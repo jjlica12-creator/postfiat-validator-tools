@@ -1,0 +1,147 @@
+# postfiat_alerts.yml - Prometheus alerting rules for postfiat_metrics.py (v1.0.0)
+# Thresholds are for a Post Fiat testnet validator (25-seat UNL, ~3 s ledgers, peers_max 21).
+# Each rule is a single comparison so postfiat_metrics.py --backtest can evaluate it offline.
+# Durations assume a 60 s scrape; with a 300 s textfile refresh, for: 5m = 2 consecutive samples.
+groups:
+  - name: postfiat-validator
+    rules:
+      # --- availability
+      - alert: PostfiatRpcDown
+        expr: postfiat_up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Admin server_info RPC did not answer (container down or RPC hung)"
+      - alert: PostfiatNotProposing
+        expr: postfiat_server_state_code < 6
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Validator is not in 'proposing' state"
+      - alert: PostfiatNotSynced
+        expr: postfiat_server_state_code < 4
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node is below 'full' (syncing/tracking/connected) - not validating"
+      - alert: PostfiatValidatedLedgerStaleWarn
+        expr: postfiat_validated_ledger_age_seconds > 15
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No new validated ledger for > 15 s (~5 ledger intervals)"
+      - alert: PostfiatValidatedLedgerStaleCrit
+        expr: postfiat_validated_ledger_age_seconds > 60
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No new validated ledger for > 60 s"
+      # --- network / peers
+      - alert: PostfiatLowPeersWarn
+        expr: postfiat_peers < 10
+        for: 10m
+        labels:
+          severity: warning
+      - alert: PostfiatLowPeersCrit
+        expr: postfiat_peers < 5
+        for: 5m
+        labels:
+          severity: critical
+      # --- consensus
+      - alert: PostfiatProposerMarginLow
+        expr: postfiat_proposers_over_quorum < 3
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Fewer than quorum+3 proposers in the last close"
+      - alert: PostfiatProposersBelowQuorum
+        expr: postfiat_proposers_over_quorum < 0
+        for: 2m
+        labels:
+          severity: critical
+      - alert: PostfiatSlowConvergence
+        expr: postfiat_last_close_converge_seconds > 6
+        for: 10m
+        labels:
+          severity: warning
+      # --- load / fees / queue
+      - alert: PostfiatLoadFactorWarn
+        expr: postfiat_load_factor > 2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Local load-based fee escalation (node overloaded)"
+      - alert: PostfiatLoadFactorCrit
+        expr: postfiat_load_factor > 10
+        for: 5m
+        labels:
+          severity: critical
+      - alert: PostfiatOpenLedgerFeeEscalated
+        expr: postfiat_fee_open_ledger_level_ratio > 10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Open-ledger fee level > 10x reference (traffic spike or spam)"
+      - alert: PostfiatTxQueueFillingWarn
+        expr: postfiat_txq_fill_ratio > 0.5
+        for: 10m
+        labels:
+          severity: warning
+      - alert: PostfiatTxQueueFillingCrit
+        expr: postfiat_txq_fill_ratio > 0.9
+        for: 5m
+        labels:
+          severity: critical
+      - alert: PostfiatIoLatencyHigh
+        expr: postfiat_io_latency_ms > 20
+        for: 10m
+        labels:
+          severity: warning
+      # --- validator list / public agreement
+      - alert: PostfiatValidatorListExpiringWarn
+        expr: postfiat_validator_list_expiry_seconds < 2592000
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Published validator list expires within 30 days"
+      - alert: PostfiatValidatorListExpiringCrit
+        expr: postfiat_validator_list_expiry_seconds < 604800
+        for: 0s
+        labels:
+          severity: critical
+      - alert: PostfiatAgreement1hLow
+        expr: postfiat_vhs_agreement_1h_ratio < 0.99
+        for: 10m
+        labels:
+          severity: warning
+      - alert: PostfiatAgreement24hLow
+        expr: postfiat_vhs_agreement_24h_ratio < 0.999
+        for: 30m
+        labels:
+          severity: warning
+      - alert: PostfiatAgreement24hCrit
+        expr: postfiat_vhs_agreement_24h_ratio < 0.99
+        for: 30m
+        labels:
+          severity: critical
+      - alert: PostfiatVhsUnreachable
+        expr: postfiat_source_up{source="vhs"} == 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Public VHS not reachable - agreement alerts are blind"
+      - alert: PostfiatNotInVhs
+        expr: postfiat_vhs_validator_found == 0
+        for: 30m
+        labels:
+          severity: warning
