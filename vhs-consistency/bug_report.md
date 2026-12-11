@@ -60,6 +60,38 @@ curl -s https://postfiat.org/testnet_vl.json | jq -r '.blobs_v2[0].blob // .blob
 | `base_fee` / `reserve_base` / `reserve_inc` | node `server_info` validated ledger | 25/25 OK (10 / 10,000,000 / 2,000,000 drops) |
 | `agreement_1h/24h/30day` internal consistency | `score == 1 - missed/total` (5 dp), `missed ≤ total`, `total` within ±20% of ledgers expected at 3.03 s/ledger | 75/75 OK |
 
+## Final coverage (25 listed validators)
+
+| Field | OK | MISMATCH | MISSING | NOT_COMPARABLE |
+| --- | --- | --- | --- | --- |
+| `unl` membership | 25 | 0 | 0 | 0 |
+| `unl` JSON type (boolean) | 0 | **25** (confirmed on recheck) | 0 | 0 |
+| `signing_key` | 25 | 0 | 0 | 0 |
+| `domain` | 25 | 0 | 0 | 0 |
+| `revoked` | 25 | 0 | 0 | 0 |
+| `ledger_hash` at `current_index` | 25 | 0 | 0 | 0 |
+| `base_fee` / `reserve_base` / `reserve_inc` | 25 each | 0 | 0 | 0 |
+| `agreement_1h` / `24h` / `30day` arithmetic | 25 each | 0 | 0 | 0 |
+| `server_version` | 1 (operator's own validator, self-check below) | 0 | 0 | 24 (no public source for remote nodes) |
+
+### server_version self-check (operator's own validator, 2026-12-11T05:30:30Z)
+
+The script cannot tell which listed validator belongs to the operator (that needs the admin
+`pubkey_validator` or an operator-supplied key), so this check was run by hand for that one row
+(`v-7b50688be6`):
+
+```
+$ K=<own master key>; V=$(curl -s https://vhs.testnet.postfiat.org/v1/network/validators | jq -r --arg k $K ".validators[] | select(.master_key==\$k) | .server_version"); N=$(curl -s 127.0.0.1:5005 -d {"method":"server_info"} | jq -r .result.info.build_version); echo vhs=$V node=$N $([ "$V" = "$N" ] && echo MATCH || echo NO-MATCH)
+vhs=1.0.9 node=1.0.9 MATCH
+record n=1 2026-12-11T05:13:57Z vhs_server_version=1.0.9
+record n=31 2026-12-11T05:15:05Z vhs_server_version=1.0.9
+record n=3 2026-12-11T05:13:57Z node_build_version=1.0.9
+record n=32 2026-12-11T05:15:05Z node_build_version=1.0.9
+```
+
+The `record n=` lines come from `raw_responses.jsonl` of the published run, where the VHS row and
+the node's `server_info` were captured in the same pass.
+
 ## Not comparable / limitations
 
 - `server_version` of other validators: public RPC only exposes the queried node's own
