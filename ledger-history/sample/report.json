@@ -1,0 +1,122 @@
+{
+  "chain": {
+    "broken_links": [],
+    "expected_links": 499,
+    "fetch_errors": [],
+    "ledgers_fetched": 500,
+    "links_checked": 499,
+    "not_validated": [],
+    "seq_jumps": [],
+    "window": [
+      8803736,
+      8804235
+    ]
+  },
+  "cross_check": {
+    "counts": {
+      "MATCH": 7
+    },
+    "sampled": 7,
+    "samples": [
+      {
+        "local_hash": "27A4F32880381DEB2E1B8308812B26B64139A5ADEE939EE11E9B7157A4ED2B09",
+        "public_error": null,
+        "public_hash": "27A4F32880381DEB2E1B8308812B26B64139A5ADEE939EE11E9B7157A4ED2B09",
+        "seq": 8803736,
+        "status": "MATCH"
+      },
+      {
+        "local_hash": "2F9BCF908656D85653638ED3179E94EB7BD876426B92C33AC126C6C41C6904A7",
+        "public_error": null,
+        "public_hash": "2F9BCF908656D85653638ED3179E94EB7BD876426B92C33AC126C6C41C6904A7",
+        "seq": 8803819,
+        "status": "MATCH"
+      },
+      {
+        "local_hash": "351A15120D8B9B5254BA09F78751FF58D4612B1922D20A9B96DFF66D95D38373",
+        "public_error": null,
+        "public_hash": "351A15120D8B9B5254BA09F78751FF58D4612B1922D20A9B96DFF66D95D38373",
+        "seq": 8803902,
+        "status": "MATCH"
+      },
+      {
+        "local_hash": "49D35DA4A9FA4068878109A724752A0974106090E92D024A6A162E2F590A4B7E",
+        "public_error": null,
+        "public_hash": "49D35DA4A9FA4068878109A724752A0974106090E92D024A6A162E2F590A4B7E",
+        "seq": 8803986,
+        "status": "MATCH"
+      },
+      {
+        "local_hash": "5AABDBF57B67D2333710D984C759FAD5FB17EE30CA07B8DE39F019EC1DA868D0",
+        "public_error": null,
+        "public_hash": "5AABDBF57B67D2333710D984C759FAD5FB17EE30CA07B8DE39F019EC1DA868D0",
+        "seq": 8804069,
+        "status": "MATCH"
+      },
+      {
+        "local_hash": "3A97B43E477D2FBAE9671AD795F81D544DEE9DC5856F7171383E5745D990EAAE",
+        "public_error": null,
+        "public_hash": "3A97B43E477D2FBAE9671AD795F81D544DEE9DC5856F7171383E5745D990EAAE",
+        "seq": 8804152,
+        "status": "MATCH"
+      },
+      {
+        "local_hash": "D10C22E679216E57D6EE1823098BB33F8DE13A48C3EE8E1207D4F8FE00F33996",
+        "public_error": null,
+        "public_hash": "D10C22E679216E57D6EE1823098BB33F8DE13A48C3EE8E1207D4F8FE00F33996",
+        "seq": 8804235,
+        "status": "MATCH"
+      }
+    ]
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-12-11T05:43:20Z",
+  "insufficient": [],
+  "local": {
+    "build_version": "1.0.9",
+    "complete_ledgers": "8803630-8804235",
+    "gap_ledgers_total": 0,
+    "gaps": [],
+    "held_ledgers_total": 606,
+    "ranges": [
+      [
+        8803630,
+        8804235
+      ]
+    ],
+    "server_state": "full",
+    "validated_in_complete_ledgers": true,
+    "validated_seq": 8804235
+  },
+  "public": {
+    "build_version": "1.0.9",
+    "complete_ledgers": "8750054-8804235",
+    "gaps": [],
+    "ranges": [
+      [
+        8750054,
+        8804235
+      ]
+    ],
+    "server_state": "full",
+    "validated_seq": 8804235
+  },
+  "retries": [],
+  "rpc_calls": {
+    "local": 501,
+    "public": 8
+  },
+  "settings": {
+    "ledgers": 500,
+    "local_url": "http://127.0.0.1:5005",
+    "public_url": "https://rpc.testnet.postfiat.org",
+    "request_delay_s": 0.25,
+    "retries": 1,
+    "samples": 7,
+    "timeout_s": 10
+  },
+  "started_utc": "2026-12-11T05:41:12Z",
+  "tool": "ledger_history_check.py",
+  "verdict": "PASS",
+  "version": "1.1.0"
+}
