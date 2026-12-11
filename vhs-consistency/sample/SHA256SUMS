@@ -1,0 +1,9 @@
+# public files in this folder
+66b72e72f3e22af8d7d76391431077cf62ff7ae9dd09ca6158f4a49f53a4e682  comparison.json
+3aab8cf0b04dc3cc74737a00edbf49424779e5e5a3f2e900849018fb237e98dd  crosscheck.sh
+a75c88137412e999ede2f9a07f32b7efdf850ca649851658d5bb2b5bc98f5a3d  crosscheck.txt
+b56fc9c195b4b2b5fae9809420beee13f5fca9da7eabc077753f28c19b6bac13  raw_responses.redacted.jsonl
+5e75e1b036a994c5cbe8cfef21655d7fe1e58fab5d8f749bcd02773933fbd90e  run_transcript.txt
+# unmodified originals on the operator's host (not published: they contain node keys)
+2def738857d2da84b73bfbe2390390ecbd70f252fc20c1f4cc223a6f88b43035  original:raw_responses.jsonl
+d9f5aedd1fdacc1e969d40f516fd076ec17698ae2fed111a9dd1783dd503ea08  original:comparison.json

@@ -1,0 +1,15 @@
+## crosscheck 2026-12-11T05:15:39Z
+$ curl -s https://vhs.testnet.postfiat.org/v1/network/validators | jq -c '[.validators[].unl | type] | group_by(.) | map({type: .[0], n: length})'
+[{"type":"boolean","n":33},{"type":"string","n":25}]
+$ jq -c '[.validators[].unl] | group_by(.) | map({value: .[0], n: length})'
+[{"value":false,"n":33},{"value":"rpc","n":25}]
+$ jq -c '{count: .count, rows: (.validators|length), result: .result}'
+{"count":58,"rows":58,"result":"success"}
+$ curl -s https://postfiat.org/testnet_vl.json | jq -r '.blobs_v2[0].blob // .blob' | base64 -d | jq -c '{sequence, n: (.validators|length)}'
+{"sequence":33,"n":25}
+$ for 3 'rpc' rows: curl manifest via node RPC, compare ephemeral_key/domain with VHS signing_key/domain; curl ledger at VHS current_index, compare hash
+v-82e2a5e8a1 domain=pft.permanentupperclass.com signing_key_equal=true domain_equal=true vhs_index=8803715 ledger_hash_equal=true
+v-7b50688be6 domain=<operator-domain> signing_key_equal=true domain_equal=true vhs_index=8803715 ledger_hash_equal=true
+v-209d5356f0 domain=pft.wizbubba.xyz signing_key_equal=true domain_equal=true vhs_index=8803715 ledger_hash_equal=true
+$ curl -s http://127.0.0.1:5005 -d '{"method":"ledger_entry","params":[{"index":"2E8A59AA...B244","ledger_index":"validated"}]}' | jq -c '.result | {status, error}'
+{"status":"error","error":"entryNotFound"}

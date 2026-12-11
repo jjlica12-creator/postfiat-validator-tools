@@ -1,0 +1,30 @@
+$ date -u
+Fri Dec 11 05:13:56 UTC 2026
+$ sha256sum vhs_rpc_consistency.py vhs_rpc_consistency_v1.0.1.py
+0ac765a6333a74b283750de5864655fd91453bbf34b581bbd5c7f76f27b2febb  vhs_rpc_consistency.py
+a3e71f40ce3ef9fc2ca46a02d6e08f7f1d7a2eafd704577561d4ca547335d7ad  vhs_rpc_consistency_v1.0.1.py
+$ python3 vhs_rpc_consistency_v1.0.1.py self-test
+[PASS] clean validator: all comparable checks OK
+[PASS] signing key differs from live manifest -> MISMATCH
+[PASS] unl flag as string 'rpc': membership OK
+[PASS] unl flag as string 'rpc': type -> MISMATCH
+[PASS] ledger outside node history -> NOT_COMPARABLE
+[PASS] score inconsistent with missed/total -> MISMATCH
+[PASS] base_fee differs -> MISMATCH
+[PASS] domain absent in VHS row -> MISSING
+[PASS] listed validator without VHS row -> MISSING
+[PASS] server_version -> NOT_COMPARABLE
+[PASS] negative UNL member reported
+[PASS] ledger hash differs from node -> MISMATCH
+[PASS] redact: no base58 key, hex key or long base64 left
+SELF-TEST PASS
+exit=0
+$ nice -n 10 python3 vhs_rpc_consistency_v1.0.1.py run --rpc http://127.0.0.1:5005 --outdir out2
+pass 1 start 2026-12-11T05:13:56Z
+pass 1 done: 25 validators, 25 with MISMATCH/TIMING/MISSING, 30 raw records
+recheck start 2026-12-11T05:15:04Z (25 validators)
+wrote out2/comparison.json and raw_responses.jsonl (59 records)
+{"agreement_1h": {"OK": 25}, "agreement_24h": {"OK": 25}, "agreement_30day": {"OK": 25}, "base_fee": {"OK": 25}, "domain": {"OK": 25}, "ledger_hash": {"OK": 25}, "negative_unl": {"NOT_COMPARABLE": 25}, "reserve_base": {"OK": 25}, "reserve_inc": {"OK": 25}, "revoked": {"OK": 25}, "server_version": {"NOT_COMPARABLE": 25}, "signing_key": {"OK": 25}, "unl_flag_type": {"MISMATCH": 25}, "unl_membership": {"OK": 25}}
+exit=0
+$ date -u
+Fri Dec 11 05:15:12 UTC 2026

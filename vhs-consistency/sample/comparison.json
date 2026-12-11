@@ -1,0 +1,4344 @@
+{
+ "context": {
+  "node_fee": {
+   "base_fee": 10,
+   "reserve_base": 10000000,
+   "reserve_inc": 2000000
+  },
+  "node_history": "8803117-8803693",
+  "node_validated_seq": 8803693
+ },
+ "endpoints": {
+  "rpc": "http://127.0.0.1:5005",
+  "vhs": "https://vhs.testnet.postfiat.org",
+  "vl": "https://postfiat.org/testnet_vl.json"
+ },
+ "listed_count": 25,
+ "negative_unl": [],
+ "negative_unl_status": "error:entryNotFound",
+ "pass1": {
+  "t_end": "2026-12-11T05:14:04Z",
+  "t_start": "2026-12-11T05:13:56Z"
+ },
+ "raw_records": 59,
+ "recheck_delay_s": 60,
+ "s_per_ledger_assumed": 3.03,
+ "script_sha256": "a3e71f40ce3ef9fc2ca46a02d6e08f7f1d7a2eafd704577561d4ca547335d7ad",
+ "tally_pass1": {
+  "agreement_1h": {
+   "OK": 25
+  },
+  "agreement_24h": {
+   "OK": 25
+  },
+  "agreement_30day": {
+   "OK": 25
+  },
+  "base_fee": {
+   "OK": 25
+  },
+  "domain": {
+   "OK": 25
+  },
+  "ledger_hash": {
+   "OK": 25
+  },
+  "negative_unl": {
+   "NOT_COMPARABLE": 25
+  },
+  "reserve_base": {
+   "OK": 25
+  },
+  "reserve_inc": {
+   "OK": 25
+  },
+  "revoked": {
+   "OK": 25
+  },
+  "server_version": {
+   "NOT_COMPARABLE": 25
+  },
+  "signing_key": {
+   "OK": 25
+  },
+  "unl_flag_type": {
+   "MISMATCH": 25
+  },
+  "unl_membership": {
+   "OK": 25
+  }
+ },
+ "tool": "vhs_rpc_consistency.py",
+ "validators": [
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-500e68d654",
+     "expected_vl": "v-500e68d654",
+     "final": "OK",
+     "observed": "v-500e68d654",
+     "recheck_class": "OK",
+     "recheck_observed": "v-500e68d654",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "app.w.ai",
+     "final": "OK",
+     "observed": "app.w.ai",
+     "recheck_class": "OK",
+     "recheck_observed": "app.w.ai"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 5,
+      "score": "0.99999",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 5,
+      "score": "0.99999",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "app.w.ai",
+   "id": "v-fd89bfaef1",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-e24d40da89",
+     "expected_vl": "v-e24d40da89",
+     "final": "OK",
+     "observed": "v-e24d40da89",
+     "recheck_class": "OK",
+     "recheck_observed": "v-e24d40da89",
+     "rpc_seq": 6,
+     "vl_seq": 6
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "jollydinger.com",
+     "final": "OK",
+     "observed": "jollydinger.com",
+     "recheck_class": "OK",
+     "recheck_observed": "jollydinger.com"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "jollydinger.com",
+   "id": "v-339174842c",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-287d63f0ed",
+     "expected_vl": "v-287d63f0ed",
+     "final": "OK",
+     "observed": "v-287d63f0ed",
+     "recheck_class": "OK",
+     "recheck_observed": "v-287d63f0ed",
+     "rpc_seq": 4,
+     "vl_seq": 4
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pftmeech.xyz",
+     "final": "OK",
+     "observed": "pftmeech.xyz",
+     "recheck_class": "OK",
+     "recheck_observed": "pftmeech.xyz"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 3,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 3,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pftmeech.xyz",
+   "id": "v-260d159ba4",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-e3a296936e",
+     "expected_vl": "v-e3a296936e",
+     "final": "OK",
+     "observed": "v-e3a296936e",
+     "recheck_class": "OK",
+     "recheck_observed": "v-e3a296936e",
+     "rpc_seq": 7,
+     "vl_seq": 7
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.hit0ri.xyz",
+     "final": "OK",
+     "observed": "pft.hit0ri.xyz",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.hit0ri.xyz"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 14,
+      "score": "0.99998",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 14,
+      "score": "0.99998",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.hit0ri.xyz",
+   "id": "v-b0952fda29",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-677dad161c",
+     "expected_vl": "v-677dad161c",
+     "final": "OK",
+     "observed": "v-677dad161c",
+     "recheck_class": "OK",
+     "recheck_observed": "v-677dad161c",
+     "rpc_seq": 5,
+     "vl_seq": 5
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "sendoeth.com",
+     "final": "OK",
+     "observed": "sendoeth.com",
+     "recheck_class": "OK",
+     "recheck_observed": "sendoeth.com"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "sendoeth.com",
+   "id": "v-19840582e6",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-97123fd230",
+     "expected_vl": "v-97123fd230",
+     "final": "OK",
+     "observed": "v-97123fd230",
+     "recheck_class": "OK",
+     "recheck_observed": "v-97123fd230",
+     "rpc_seq": 5,
+     "vl_seq": 5
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.g.money",
+     "final": "OK",
+     "observed": "pft.g.money",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.g.money"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 2,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 2,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.g.money",
+   "id": "v-abd72a715d",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-79f45a6427",
+     "expected_vl": "v-79f45a6427",
+     "final": "OK",
+     "observed": "v-79f45a6427",
+     "recheck_class": "OK",
+     "recheck_observed": "v-79f45a6427",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "postfiat.maro.dpdns.org",
+     "final": "OK",
+     "observed": "postfiat.maro.dpdns.org",
+     "recheck_class": "OK",
+     "recheck_observed": "postfiat.maro.dpdns.org"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 662,
+      "score": "0.97681",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 662,
+      "score": "0.97681",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 663,
+      "score": "0.99922",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 663,
+      "score": "0.99922",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "postfiat.maro.dpdns.org",
+   "id": "v-8201da2e15",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-65697a73c9",
+     "expected_vl": "v-65697a73c9",
+     "final": "OK",
+     "observed": "v-65697a73c9",
+     "recheck_class": "OK",
+     "recheck_observed": "v-65697a73c9",
+     "rpc_seq": 5,
+     "vl_seq": 5
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.bigwoodnode.com",
+     "final": "OK",
+     "observed": "pft.bigwoodnode.com",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.bigwoodnode.com"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.bigwoodnode.com",
+   "id": "v-263da4ea6b",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-6a1938c1dd",
+     "expected_vl": "v-6a1938c1dd",
+     "final": "OK",
+     "observed": "v-6a1938c1dd",
+     "recheck_class": "OK",
+     "recheck_observed": "v-6a1938c1dd",
+     "rpc_seq": 4,
+     "vl_seq": 4
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "postfiat.live",
+     "final": "OK",
+     "observed": "postfiat.live",
+     "recheck_class": "OK",
+     "recheck_observed": "postfiat.live"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "postfiat.live",
+   "id": "v-b854af8585",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-69e68d6965",
+     "expected_vl": "v-69e68d6965",
+     "final": "OK",
+     "observed": "v-69e68d6965",
+     "recheck_class": "OK",
+     "recheck_observed": "v-69e68d6965",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "postfiatd.devflows.dedyn.io",
+     "final": "OK",
+     "observed": "postfiatd.devflows.dedyn.io",
+     "recheck_class": "OK",
+     "recheck_observed": "postfiatd.devflows.dedyn.io"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "postfiatd.devflows.dedyn.io",
+   "id": "v-13d78197ac",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-959bdc373b",
+     "expected_vl": "v-959bdc373b",
+     "final": "OK",
+     "observed": "v-959bdc373b",
+     "recheck_class": "OK",
+     "recheck_observed": "v-959bdc373b",
+     "rpc_seq": 2,
+     "vl_seq": 2
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "validator.pftperry.com",
+     "final": "OK",
+     "observed": "validator.pftperry.com",
+     "recheck_class": "OK",
+     "recheck_observed": "validator.pftperry.com"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 31,
+      "score": "0.99996",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 31,
+      "score": "0.99996",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "validator.pftperry.com",
+   "id": "v-8dff9d3999",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-5adbc0de56",
+     "expected_vl": "v-5adbc0de56",
+     "final": "OK",
+     "observed": "v-5adbc0de56",
+     "recheck_class": "OK",
+     "recheck_observed": "v-5adbc0de56",
+     "rpc_seq": 3,
+     "vl_seq": 3
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "lc66validator.postfiatcn.org",
+     "final": "OK",
+     "observed": "lc66validator.postfiatcn.org",
+     "recheck_class": "OK",
+     "recheck_observed": "lc66validator.postfiatcn.org"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "lc66validator.postfiatcn.org",
+   "id": "v-bd0971d6c7",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-97802d0b7b",
+     "expected_vl": "v-97802d0b7b",
+     "final": "OK",
+     "observed": "v-97802d0b7b",
+     "recheck_class": "OK",
+     "recheck_observed": "v-97802d0b7b",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.thedarkmatter.xyz",
+     "final": "OK",
+     "observed": "pft.thedarkmatter.xyz",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.thedarkmatter.xyz"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.thedarkmatter.xyz",
+   "id": "v-a3ef06fa57",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-44f67b7298",
+     "expected_vl": "v-44f67b7298",
+     "final": "OK",
+     "observed": "v-44f67b7298",
+     "recheck_class": "OK",
+     "recheck_observed": "v-44f67b7298",
+     "rpc_seq": 2,
+     "vl_seq": 2
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.akirax.xyz",
+     "final": "OK",
+     "observed": "pft.akirax.xyz",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.akirax.xyz"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 61,
+      "score": "0.99993",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 61,
+      "score": "0.99993",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.akirax.xyz",
+   "id": "v-ff6bb1372b",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-89b4d7f1c7",
+     "expected_vl": "v-89b4d7f1c7",
+     "final": "OK",
+     "observed": "v-89b4d7f1c7",
+     "recheck_class": "OK",
+     "recheck_observed": "v-89b4d7f1c7",
+     "rpc_seq": 2,
+     "vl_seq": 2
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "auri0x.io",
+     "final": "OK",
+     "observed": "auri0x.io",
+     "recheck_class": "OK",
+     "recheck_observed": "auri0x.io"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "auri0x.io",
+   "id": "v-9d06f036eb",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-aa5fd7731c",
+     "expected_vl": "v-aa5fd7731c",
+     "final": "OK",
+     "observed": "v-aa5fd7731c",
+     "recheck_class": "OK",
+     "recheck_observed": "v-aa5fd7731c",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "local-maxi.github.io",
+     "final": "OK",
+     "observed": "local-maxi.github.io",
+     "recheck_class": "OK",
+     "recheck_observed": "local-maxi.github.io"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 37,
+      "score": "0.99996",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 37,
+      "score": "0.99996",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "local-maxi.github.io",
+   "id": "v-78db8b6248",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-da779b7e5c",
+     "expected_vl": "v-da779b7e5c",
+     "final": "OK",
+     "observed": "v-da779b7e5c",
+     "recheck_class": "OK",
+     "recheck_observed": "v-da779b7e5c",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "preaware.org",
+     "final": "OK",
+     "observed": "preaware.org",
+     "recheck_class": "OK",
+     "recheck_observed": "preaware.org"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 1,
+      "score": "1.00000",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "preaware.org",
+   "id": "v-360bf34c16",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-93c434c9c3",
+     "expected_vl": "v-93c434c9c3",
+     "final": "OK",
+     "observed": "v-93c434c9c3",
+     "recheck_class": "OK",
+     "recheck_observed": "v-93c434c9c3",
+     "rpc_seq": 7,
+     "vl_seq": 7
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.wizbubba.xyz",
+     "final": "OK",
+     "observed": "pft.wizbubba.xyz",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.wizbubba.xyz"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 158,
+      "score": "0.99982",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 158,
+      "score": "0.99982",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.wizbubba.xyz",
+   "id": "v-209d5356f0",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-9aa0949ffb",
+     "expected_vl": "v-9aa0949ffb",
+     "final": "OK",
+     "observed": "v-9aa0949ffb",
+     "recheck_class": "OK",
+     "recheck_observed": "v-9aa0949ffb",
+     "rpc_seq": 6,
+     "vl_seq": 6
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.permanentupperclass.com",
+     "final": "OK",
+     "observed": "pft.permanentupperclass.com",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.permanentupperclass.com"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 2,
+      "score": "0.99993",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 2,
+      "score": "0.99993",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 404,
+      "score": "0.99953",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 404,
+      "score": "0.99953",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.permanentupperclass.com",
+   "id": "v-82e2a5e8a1",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-2d3b3bb61c",
+     "expected_vl": "v-2d3b3bb61c",
+     "final": "OK",
+     "observed": "v-2d3b3bb61c",
+     "recheck_class": "OK",
+     "recheck_observed": "v-2d3b3bb61c",
+     "rpc_seq": 13,
+     "vl_seq": 13
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "qwerky2233.github.io",
+     "final": "OK",
+     "observed": "qwerky2233.github.io",
+     "recheck_class": "OK",
+     "recheck_observed": "qwerky2233.github.io"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 323,
+      "score": "0.99962",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 323,
+      "score": "0.99962",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "qwerky2233.github.io",
+   "id": "v-68bca8719c",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-493c18cbba",
+     "expected_vl": "v-493c18cbba",
+     "final": "OK",
+     "observed": "v-493c18cbba",
+     "recheck_class": "OK",
+     "recheck_observed": "v-493c18cbba",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "iopo545454-del.github.io",
+     "final": "OK",
+     "observed": "iopo545454-del.github.io",
+     "recheck_class": "OK",
+     "recheck_observed": "iopo545454-del.github.io"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 19,
+      "score": "0.99998",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 19,
+      "score": "0.99998",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "iopo545454-del.github.io",
+   "id": "v-0fdd311032",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-098ff2e1ab",
+     "expected_vl": "v-098ff2e1ab",
+     "final": "OK",
+     "observed": "v-098ff2e1ab",
+     "recheck_class": "OK",
+     "recheck_observed": "v-098ff2e1ab",
+     "rpc_seq": 5,
+     "vl_seq": 5
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "snakespartan.pftoligarchy.com",
+     "final": "OK",
+     "observed": "snakespartan.pftoligarchy.com",
+     "recheck_class": "OK",
+     "recheck_observed": "snakespartan.pftoligarchy.com"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 385,
+      "score": "0.99955",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 385,
+      "score": "0.99955",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "snakespartan.pftoligarchy.com",
+   "id": "v-a6a4e3cc51",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-43a2da6526",
+     "expected_vl": "v-43a2da6526",
+     "final": "OK",
+     "observed": "v-43a2da6526",
+     "recheck_class": "OK",
+     "recheck_observed": "v-43a2da6526",
+     "rpc_seq": 2,
+     "vl_seq": 2
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "<operator-domain>",
+     "final": "OK",
+     "observed": "<operator-domain>",
+     "recheck_class": "OK",
+     "recheck_observed": "<operator-domain>"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 909,
+      "score": "0.99894",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 909,
+      "score": "0.99894",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "<operator-domain>",
+   "id": "v-7b50688be6",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-6dd876a2df",
+     "expected_vl": "v-6dd876a2df",
+     "final": "OK",
+     "observed": "v-6dd876a2df",
+     "recheck_class": "OK",
+     "recheck_observed": "v-6dd876a2df",
+     "rpc_seq": 7,
+     "vl_seq": 7
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "pft.whiteguy.eu",
+     "final": "OK",
+     "observed": "pft.whiteguy.eu",
+     "recheck_class": "OK",
+     "recheck_observed": "pft.whiteguy.eu"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 726,
+      "score": "0.99915",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 726,
+      "score": "0.99915",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "pft.whiteguy.eu",
+   "id": "v-2deaa1c120",
+   "server_version": "1.0.9"
+  },
+  {
+   "checks": [
+    {
+     "check": "unl_membership",
+     "class": "OK",
+     "expected": true,
+     "final": "OK",
+     "observed": "rpc",
+     "recheck_class": "OK",
+     "recheck_observed": "rpc"
+    },
+    {
+     "check": "unl_flag_type",
+     "class": "MISMATCH",
+     "expected": "bool",
+     "final": "CONFIRMED_MISMATCH",
+     "observed": "str",
+     "observed_value": "rpc",
+     "recheck_class": "MISMATCH",
+     "recheck_observed": "str"
+    },
+    {
+     "check": "signing_key",
+     "class": "OK",
+     "expected_rpc": "v-633010630d",
+     "expected_vl": "v-633010630d",
+     "final": "OK",
+     "observed": "v-633010630d",
+     "recheck_class": "OK",
+     "recheck_observed": "v-633010630d",
+     "rpc_seq": 1,
+     "vl_seq": 1
+    },
+    {
+     "check": "domain",
+     "class": "OK",
+     "expected": "parshant.com",
+     "final": "OK",
+     "observed": "parshant.com",
+     "recheck_class": "OK",
+     "recheck_observed": "parshant.com"
+    },
+    {
+     "check": "revoked",
+     "class": "OK",
+     "expected": false,
+     "final": "OK",
+     "observed": false,
+     "recheck_class": "OK",
+     "recheck_observed": false
+    },
+    {
+     "check": "ledger_hash",
+     "class": "OK",
+     "expected": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "final": "OK",
+     "lag_ledgers": 20,
+     "lag_s_est": 60.6,
+     "observed": "FE8DD74F09B7BC93AB80A855B823E704D5B5AE2059352749504E02765100EAEA",
+     "recheck_class": "OK",
+     "recheck_observed": "CDF9DDC2603DB3A78908877C750D64C2400532CC360A2791D86D60E847295F67",
+     "vhs_index": 8803673
+    },
+    {
+     "check": "base_fee",
+     "class": "OK",
+     "expected": 10,
+     "final": "OK",
+     "observed": 10,
+     "recheck_class": "OK",
+     "recheck_observed": 10
+    },
+    {
+     "check": "reserve_base",
+     "class": "OK",
+     "expected": 10000000,
+     "final": "OK",
+     "observed": 10000000,
+     "recheck_class": "OK",
+     "recheck_observed": 10000000
+    },
+    {
+     "check": "reserve_inc",
+     "class": "OK",
+     "expected": 2000000,
+     "final": "OK",
+     "observed": 2000000,
+     "recheck_class": "OK",
+     "recheck_observed": 2000000
+    },
+    {
+     "check": "server_version",
+     "class": "NOT_COMPARABLE",
+     "detail": "public RPC exposes only this node's own build_version (1.0.9)",
+     "final": "NOT_COMPARABLE",
+     "observed": "1.0.9",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "1.0.9"
+    },
+    {
+     "check": "agreement_1h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 1190
+     }
+    },
+    {
+     "check": "agreement_24h",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 0,
+      "score": "1.00000",
+      "total": 28542
+     }
+    },
+    {
+     "check": "agreement_30day",
+     "class": "OK",
+     "final": "OK",
+     "observed": {
+      "incomplete": false,
+      "missed": 372,
+      "score": "0.99957",
+      "total": 855244
+     },
+     "recheck_class": "OK",
+     "recheck_observed": {
+      "incomplete": false,
+      "missed": 372,
+      "score": "0.99957",
+      "total": 855244
+     }
+    },
+    {
+     "check": "negative_unl",
+     "class": "NOT_COMPARABLE",
+     "detail": "not on NegativeUNL",
+     "expected": false,
+     "final": "NOT_COMPARABLE",
+     "observed": "VHS has no negative-UNL field",
+     "recheck_class": "NOT_COMPARABLE",
+     "recheck_observed": "VHS has no negative-UNL field"
+    }
+   ],
+   "domain": "parshant.com",
+   "id": "v-b35f4f9d02",
+   "server_version": "1.0.9"
+  }
+ ],
+ "version": "1.0.1",
+ "vhs_row_count": 58,
+ "vhs_schema": {
+  "field_types": {
+   "agreement_1h": {
+    "dict": 58
+   },
+   "agreement_24h": {
+    "dict": 58
+   },
+   "agreement_30day": {
+    "dict": 58
+   },
+   "base_fee": {
+    "int": 58
+   },
+   "chain": {
+    "str": 58
+   },
+   "current_index": {
+    "int": 58
+   },
+   "domain": {
+    "NoneType": 2,
+    "str": 56
+   },
+   "domain_verified": {
+    "NoneType": 3,
+    "bool": 55
+   },
+   "ledger_hash": {
+    "str": 58
+   },
+   "master_key": {
+    "str": 58
+   },
+   "networks": {
+    "str": 58
+   },
+   "partial": {
+    "bool": 58
+   },
+   "reserve_base": {
+    "int": 58
+   },
+   "reserve_inc": {
+    "int": 58
+   },
+   "revoked": {
+    "bool": 58
+   },
+   "server_version": {
+    "str": 58
+   },
+   "signing_key": {
+    "str": 58
+   },
+   "unl": {
+    "bool": 33,
+    "str": 25
+   },
+   "validation_public_key": {
+    "str": 58
+   }
+  },
+  "rows_missing_field": {}
+ },
+ "vhs_unl_flag_not_on_list": [],
+ "vl_expiration": 893261536,
+ "vl_sequence": 33
+}
