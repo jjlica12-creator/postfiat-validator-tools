@@ -1,0 +1,28 @@
+crosscheck.sh  2026-12-11T20:43:23Z  key=nXXXXX…XXXX  SLO=0.999
+
+### A. VHS network list endpoint (not the per-validator endpoint the tool reads)
+$ curl -s https://vhs.testnet.postfiat.org/v1/network/validators | jq '.validators[] | select(.validation_public_key=="<key>") | {agreement_1h,agreement_24h,agreement_30day}'
+{"agreement_1h":{"missed":0,"total":1187,"score":"1.00000","incomplete":false},"agreement_24h":{"missed":0,"total":28553,"score":"1.00000","incomplete":false},"agreement_30day":{"missed":909,"total":855246,"score":"0.99894","incomplete":false}}
+exit=0
+
+### B. recompute 30d burn rate and budget from A with awk
+$ ... | jq -r '.agreement_30day | "\(.missed) \(.total)"' | awk
+missed=909 total=855246 sli=0.998937 burn=1.063 allowed=855.2 used_pct=106.3 remaining=-53.8
+
+### C. UTC-day reports: last 30 complete days, jq sum + days with misses
+$ curl -s https://vhs.testnet.postfiat.org/v1/network/validator/<key>/reports | jq <window filter>
+days=30 missed=909 total=820739 from=2026-11-11 to<2026-12-11
+  2026-11-15 missed=16 total=27357
+  2026-11-22 missed=14 total=27364
+  2026-11-27 missed=857 total=27356
+  2026-12-03 missed=21 total=27362
+  2026-12-08 missed=1 total=27353
+
+### D. server_state (different RPC method than the tool's server_info), admin port via docker exec
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"server_state"}' | jq '.result.state | {server_state, server_state_duration_us, uptime, state_accounting}'
+{"server_state":"proposing","server_state_duration_us":"700086881534","uptime":700127,"full_us":700086881534,"sum_us":700126070399,"sli_since_start":0.9999440259880943}
+
+### E. validated ledger: local 'ledger' RPC vs public RPC 'ledger' (different method than server_info)
+$ ledger_index validated on both
+local=8822129 public=8822129 lag=0
+crosscheck_exit=0

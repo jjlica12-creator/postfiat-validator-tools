@@ -1,0 +1,136 @@
+{
+ "schema": "pf-validator-slo.report.v1",
+ "tool_version": "1.0.2",
+ "generated": "2026-12-11T20:44:21+00:00",
+ "raw_window": {
+  "start": "2026-12-11T19:43:27+00:00",
+  "end": "2026-12-11T20:42:28+00:00",
+  "vhs_end_snapshot": 8822102
+ },
+ "key": "nXXXXX…XXXX",
+ "slo": 0.999,
+ "agreement": {
+  "1h": {
+   "window": "1h",
+   "status": "OK",
+   "source": "VHS agreement_1h (rolling)",
+   "missed": 0,
+   "total": 1187,
+   "sli": 1.0,
+   "burn_rate": 0.0
+  },
+  "6h": {
+   "window": "6h",
+   "status": "INSUFFICIENT_DATA",
+   "source": "none",
+   "why": "VHS publishes 1h, 24h, 30d and UTC-day aggregates only; a 6h figure would need extrapolation, which this tool refuses"
+  },
+  "24h": {
+   "window": "24h",
+   "status": "OK",
+   "source": "VHS agreement_24h (rolling)",
+   "missed": 0,
+   "total": 28553,
+   "sli": 1.0,
+   "burn_rate": 0.0
+  },
+  "30d": {
+   "window": "30d",
+   "status": "OK",
+   "source": "VHS agreement_30day (rolling)",
+   "missed": 909,
+   "total": 855246,
+   "sli": 0.998937,
+   "burn_rate": 1.063
+  }
+ },
+ "budget_30d": {
+  "slo": 0.999,
+  "window_days": 30,
+  "allowed_missed": 855.2,
+  "missed": 909,
+  "used_pct": 106.3,
+  "remaining_missed": -53.8,
+  "exhausted": true
+ },
+ "daily_reconstruction_30d": {
+  "days": 30,
+  "first": "2026-11-11",
+  "last": "2026-12-10",
+  "missed": 909,
+  "total": 820739,
+  "sli": 0.998892,
+  "incomplete_days": 0,
+  "missed_days": [
+   {
+    "date": "2026-11-15",
+    "missed": 16,
+    "leaves_window": "2026-12-15"
+   },
+   {
+    "date": "2026-11-22",
+    "missed": 14,
+    "leaves_window": "2026-12-22"
+   },
+   {
+    "date": "2026-11-27",
+    "missed": 857,
+    "leaves_window": "2026-12-27"
+   },
+   {
+    "date": "2026-12-03",
+    "missed": 21,
+    "leaves_window": "2027-01-02"
+   },
+   {
+    "date": "2026-12-08",
+    "missed": 1,
+    "leaves_window": "2027-01-07"
+   }
+  ],
+  "note": "UTC-day buckets; differs from the rolling 30d by the partial days at each end"
+ },
+ "state_accounting": {
+  "status": "OK",
+  "window_s": 3541.1,
+  "full_s": 3541.1,
+  "sli_window": 1.0,
+  "since_start_s": 700069.6,
+  "uptime_s": 700070,
+  "sli_since_start": 0.999944,
+  "server_state_end": "proposing",
+  "note": "state_accounting has no 'proposing' bucket: proposing time is counted in 'full'"
+ },
+ "freshness": {
+  "samples": 60,
+  "good": 60,
+  "bad": 0,
+  "span_s": 3540.0,
+  "interval_s": 60,
+  "max_age_s": 10,
+  "max_lag": 2,
+  "sli": 1.0,
+  "resolution": 0.0167,
+  "lag_min": -1,
+  "lag_max": 0,
+  "bad_samples": [],
+  "windows": {
+   "1h": {
+    "status": "OK",
+    "burn_rate": 0.0
+   },
+   "6h": {
+    "status": "INSUFFICIENT_DATA",
+    "why": "samples cover 0.98 h < 6 h"
+   },
+   "24h": {
+    "status": "INSUFFICIENT_DATA",
+    "why": "samples cover 0.98 h < 24 h"
+   }
+  }
+ },
+ "alerts": [
+  "FREEZE: 30-day error budget exhausted"
+ ],
+ "errors": []
+}
