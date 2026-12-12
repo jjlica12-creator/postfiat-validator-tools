@@ -1,0 +1,101 @@
+$ date -u
+Sat Dec 12 05:48:10 UTC 2026
+exit=0
+$ sha256sum unl_round_verify.py crosscheck.sh runbook.md
+3ecbb3345194c9f96a24d599b2379c1857f6153d4b2bdc740b374bd469d751a7  unl_round_verify.py
+145aeb90b8aa481b92939250c06a418e302b00e613ab85d1823d03f889bcfe95  crosscheck.sh
+756d27acb8a4bc4d7a7f0261dc457343becb4f9afcedf3b35587b84da7b037ac  runbook.md
+exit=0
+$ python3 unl_round_verify.py selftest
+ok   published worked example (100, 90, 100, 40, 80) -> 90
+ok   published worked example (99, 91, 100, 55, 75) -> 90
+ok   published worked example (96, 70, 100, 62, 50) -> 83
+ok   published worked example (0, 85, 100, 40, 80) -> 25
+ok   diversity: both axes unknown -> 20
+ok   diversity: alone on both axes -> 100
+ok   diversity: lone resolved validator -> 100
+ok   diversity: half rounds up (2 of 15 share: 50 + 41.5 -> 92)
+ok   selection: gap 2 < 3 keeps incumbent
+ok   selection: gap 3 displaces incumbent
+ok   selection: score 39 is below cutoff 40
+ok   selection: open seat needs no gap
+ok   selection: ties broken by key
+ok   selection: more incumbents than seats are capped
+ok   points to flip: incumbent 80 vs challenger 82 flips at -1
+ok   key round trip
+ok   clean fixture -> every check MATCH
+ok   negative: final score +1 -> MISMATCH in score (got ['score'])
+ok   negative: diversity +1 -> MISMATCH in diversity (got ['diversity'])
+ok   negative: country count edited -> MISMATCH in evidence (got ['evidence', 'diversity', 'score'])
+ok   negative: validator removed from evidence -> MISMATCH in evidence (got ['evidence'])
+ok   negative: alternate swapped into the UNL -> MISMATCH in selection (got ['selection', 'signed_vl'])
+ok   negative: UNL order changed -> MISMATCH in selection (got ['selection'])
+ok   negative: previous UNL edited -> MISMATCH in previous (got ['previous'])
+ok   negative: one byte changed without re-hashing -> MISMATCH in hashes (got ['hashes'])
+ok   negative: signed list sequence wrong -> MISMATCH in signed_vl (got ['signed_vl'])
+ok   negative: 26th seat published, cap 25 -> MISMATCH (correct list: MATCH)
+ok   negative: validator with final score 25 seated, cutoff 40 -> MISMATCH (correct list: MATCH)
+ok   negative: challenger 2 points ahead takes a seat, gap 3 -> MISMATCH (correct list: MATCH)
+ok   negative: challenger 3 points ahead refused, gap 3 -> MISMATCH (correct list: MATCH)
+ok   evidence served as 1 instead of 1.0 -> MATCH, and the detail says so
+ok   negative: evidence score really changed (1.0 -> 0) -> MISMATCH in hashes
+ok   missing parameters -> NOT_CHECKABLE, never MATCH
+ok   negative: damaged key rejected
+34/34 passed
+exit=0
+$ python3 unl_round_verify.py fetch --out data5
+fetched 327 urls, by status: {'200': 282, '404': 45}
+exit=0
+$ python3 unl_round_verify.py verify --data data5 --json result.json --md result.md
+rounds: 34 verdicts: {'NOT_CHECKABLE': 5, 'MATCH': 29}
+round 2 NOT_CHECKABLE: no score or list artifact published
+round 3 NOT_CHECKABLE: cutoff, seat cap and minimum gap not published for this round
+round 4 NOT_CHECKABLE: cutoff, seat cap and minimum gap not published for this round
+round 5 NOT_CHECKABLE: cutoff, seat cap and minimum gap not published for this round
+round 6 NOT_CHECKABLE: cutoff, seat cap and minimum gap not published for this round
+exit=0
+$ ./crosscheck.sh result.json
+round lowest_sel highest_unsel entries exits formula_diffs unl_sha256 result
+3 78 78 0 0 n/a 9afbb9583904/hash_ok AGREE
+4 78 78 0 0 n/a 9afbb9583904/hash_ok AGREE
+5 89 89 0 0 n/a 502c02bc58f8/hash_ok AGREE
+6 85 82 2 2 n/a 69e17dbff3be/hash_ok AGREE
+7 83 82 1 1 n/a a0922bea53b1/hash_ok AGREE
+8 85 87 1 1 n/a 3518329e9ba2/hash_ok AGREE
+9 85 89 1 1 n/a e1fb16100293/hash_ok AGREE
+10 86 88 0 0 n/a c537ffafb487/hash_ok AGREE
+11 85 89 0 0 n/a 082239bdfe04/hash_ok AGREE
+12 87 86 1 1 n/a d0bd101ad66d/hash_ok AGREE
+13 87 85 0 0 n/a 972667e1e60c/hash_ok AGREE
+14 88 90 0 0 n/a d34f53db2535/hash_ok AGREE
+15 88 86 1 1 n/a c9111d281957/hash_ok AGREE
+16 90 92 0 0 0 f3c57f01b5ca/hash_ok AGREE
+17 92 93 2 2 0 9711739d475b/hash_ok AGREE
+18 92 96 0 0 0 1f3a3db529f8/hash_ok AGREE
+19 92 92 2 2 0 c9a2954ace7e/hash_ok AGREE
+20 91 93 2 2 0 fed8810e88fb/hash_ok AGREE
+21 92 92 2 2 0 d90c666d1598/hash_ok AGREE
+22 93 95 1 1 0 efd2985690aa/hash_ok AGREE
+23 93 95 2 2 0 b0c650004d38/hash_ok AGREE
+24 89 90 1 1 0 fddf9fdd32e2/hash_ok AGREE
+25 89 90 5 0 0 123754ef77a6/hash_ok AGREE
+26 89 90 0 0 0 e4946831f568/hash_ok AGREE
+27 91 93 3 3 0 15898d7991bc/hash_ok AGREE
+28 92 94 2 2 0 7dd3bc159915/hash_ok AGREE
+29 93 95 2 2 0 b1188d223e45/hash_ok AGREE
+30 93 93 1 1 0 e251962f1782/hash_ok AGREE
+31 92 94 0 0 0 dc458948171a/hash_ok AGREE
+32 92 93 1 1 0 884a9b0b2093/hash_ok AGREE
+33 89 91 1 1 0 b6759ca6d321/hash_ok AGREE
+34 91 93 2 2 0 0d863adc9e37/hash_ok AGREE
+35 88 90 0 0 0 533a0bff2bd9/hash_ok AGREE
+rows=33 bad=0
+exit=0
+$ sha256sum result.json result.md data5/fetch_index.json
+6417d90a1d3c8e5bc327131ec4df768560b4ef0b7bf85c2caead7cb043613b77  result.json
+162c36b32b1e52b176461ad172294efeead073c394e10eb737a6d0a3e3e7cf94  result.md
+c94b3c8f7616f05f0d71c3ff2a7cd865a25c0c98e9f1d1beed7b8ac2583f4775  data5/fetch_index.json
+exit=0
+$ date -u
+Sat Dec 12 05:51:22 UTC 2026
+exit=0
