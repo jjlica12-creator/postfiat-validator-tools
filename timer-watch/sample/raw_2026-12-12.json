@@ -1,0 +1,553 @@
+{
+ "tool": "timer_watch_audit.py",
+ "tool_version": "1.1.0",
+ "generated_at": "2026-12-12T01:28:02Z",
+ "parameters": {
+  "prefix": "postfiat-",
+  "days": 15.0,
+  "grace_s": 60,
+  "grace_ratio": 0.25,
+  "fail_ratio": 0.05,
+  "interval": {},
+  "expect_disabled": [
+   "postfiat-image-watch.timer",
+   "postfiat-weekly-update.timer"
+  ]
+ },
+ "window_start": "2026-11-27T01:28:02Z",
+ "journal_first_record": "2026-11-27T17:44:05Z",
+ "journal_coverage_days": 14.322,
+ "timers_found": 12,
+ "missing_from_list_timers": [
+  "postfiat-image-watch.timer",
+  "postfiat-weekly-update.timer"
+ ],
+ "verdict_counts": {
+  "OK": 8,
+  "FAILING": 1,
+  "DISABLED": 2,
+  "INSUFFICIENT_DATA": 1
+ },
+ "timers": [
+  {
+   "timer": "postfiat-autoheal.timer",
+   "service": "postfiat-autoheal.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 44 s ago, allowed 195 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnActiveUSec=1min; OnBootUSec=5min; OnUnitActiveUSec=2min",
+   "expected_interval_s": 120.0,
+   "interval_source": "OnUnitActiveUSec",
+   "allowed_gap_s": 195.0,
+   "persistent": "no",
+   "last_trigger": "2026-12-12T01:27:18Z",
+   "last_start_journal": "2026-12-12T01:27:18Z",
+   "last_run_age_s": 44,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 9672,
+   "succeeded": 9672,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 9672,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-11-27T18:56:43Z",
+   "longest_gap_s": 135.0,
+   "longest_gap_from": "2026-12-04T23:48:49Z",
+   "longest_gap_to": "2026-12-04T23:51:04Z",
+   "median_gap_s": 128.9,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-daily-summary.timer",
+   "service": "postfiat-daily-summary.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 32268 s ago, allowed 108060 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=*-*-* 16:30:00",
+   "expected_interval_s": 86400,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 108060.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-11T16:30:14Z",
+   "last_start_journal": "2026-12-11T16:30:14Z",
+   "last_run_age_s": 32268,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 15,
+   "succeeded": 15,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 15,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-11-28T16:30:06Z",
+   "longest_gap_s": 86413.2,
+   "longest_gap_from": "2026-12-04T16:30:03Z",
+   "longest_gap_to": "2026-12-05T16:30:17Z",
+   "median_gap_s": 86399.8,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-disk-trend.timer",
+   "service": "postfiat-disk-trend.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 32878 s ago, allowed 108060 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=*-*-* 16:20:00",
+   "expected_interval_s": 86400,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 108060.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-11T16:20:04Z",
+   "last_start_journal": "2026-12-11T16:20:04Z",
+   "last_run_age_s": 32878,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 14,
+   "succeeded": 14,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 14,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-11-28T16:20:06Z",
+   "longest_gap_s": 86410.1,
+   "longest_gap_from": "2026-12-07T16:20:07Z",
+   "longest_gap_to": "2026-12-08T16:20:17Z",
+   "median_gap_s": 86400.0,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-github-release-watch.timer",
+   "service": "postfiat-github-release-watch.service",
+   "verdict": "FAILING",
+   "reasons": [
+    "11 of 15 runs failed"
+   ],
+   "notes": [
+    "the last 4 run(s) succeeded: FAILING describes the whole window, use a shorter --days for the current state",
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=*-*-* 16:00:00",
+   "expected_interval_s": 86400,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 108060.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-11T16:00:17Z",
+   "last_start_journal": "2026-12-11T16:00:17Z",
+   "last_run_age_s": 34066,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 15,
+   "succeeded": 4,
+   "failed": 11,
+   "unfinished": 0,
+   "failure_ratio": 0.73333,
+   "ok_streak": 4,
+   "longest_failure_streak": 11,
+   "failures": [
+    {
+     "start": "2026-11-28T16:00:05Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-11-29T16:00:06Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-11-30T16:00:06Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-01T16:00:06Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-02T16:00:06Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-03T16:00:06Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-04T16:00:04Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-05T16:00:16Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-06T16:00:17Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-07T16:00:04Z",
+     "exit": "1",
+     "result": "exit-code"
+    },
+    {
+     "start": "2026-12-08T16:00:17Z",
+     "exit": "1",
+     "result": "exit-code"
+    }
+   ],
+   "first_run_in_window": "2026-11-28T16:00:05Z",
+   "longest_gap_s": 86412.7,
+   "longest_gap_from": "2026-12-10T16:00:04Z",
+   "longest_gap_to": "2026-12-11T16:00:17Z",
+   "median_gap_s": 86400.0,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-healthcheck.timer",
+   "service": "postfiat-healthcheck.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 205 s ago, allowed 435 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnBootUSec=2min; OnUnitActiveUSec=5min",
+   "expected_interval_s": 300.0,
+   "interval_source": "OnUnitActiveUSec",
+   "allowed_gap_s": 435.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-12T01:24:37Z",
+   "last_start_journal": "2026-12-12T01:24:37Z",
+   "last_run_age_s": 205,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 3983,
+   "succeeded": 3983,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 3983,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-11-27T18:24:52Z",
+   "longest_gap_s": 347.8,
+   "longest_gap_from": "2026-11-30T12:36:15Z",
+   "longest_gap_to": "2026-11-30T12:42:03Z",
+   "median_gap_s": 309.6,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-image-watch.timer",
+   "service": "postfiat-image-watch.service",
+   "verdict": "DISABLED",
+   "reasons": [
+    "UnitFileState=disabled ActiveState=inactive"
+   ],
+   "notes": [
+    "declared intentional with --expect-disabled"
+   ],
+   "enabled": "disabled",
+   "active": "inactive",
+   "schedule": "OnCalendar=*-*-* 16:10:00",
+   "expected_interval_s": 86400,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 108060.0,
+   "persistent": "yes",
+   "last_trigger": null,
+   "last_start_journal": "2026-11-27T18:24:56Z",
+   "last_run_age_s": 1234986,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 1,
+   "succeeded": 1,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 1,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-11-27T18:24:56Z",
+   "longest_gap_s": null,
+   "longest_gap_from": null,
+   "longest_gap_to": null,
+   "median_gap_s": null,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-monthly-reminder.timer",
+   "service": "postfiat-monthly-reminder.service",
+   "verdict": "INSUFFICIENT_DATA",
+   "reasons": [
+    "1 run(s) in 14.3 d of journal, interval 2678400 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=*-*-01 12:00:00",
+   "expected_interval_s": 2678400,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 3348060.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-01T12:00:06Z",
+   "last_start_journal": "2026-12-01T12:00:06Z",
+   "last_run_age_s": 912476,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 1,
+   "succeeded": 1,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 1,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-12-01T12:00:06Z",
+   "longest_gap_s": null,
+   "longest_gap_from": null,
+   "longest_gap_to": null,
+   "median_gap_s": null,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-reboot-watch.timer",
+   "service": "postfiat-reboot-watch.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 31981 s ago, allowed 108060 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=*-*-* 16:35:00 UTC",
+   "expected_interval_s": 86400,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 108060.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-11T16:35:01Z",
+   "last_start_journal": "2026-12-11T16:35:01Z",
+   "last_run_age_s": 31981,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 9,
+   "succeeded": 9,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 9,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-12-03T18:18:11Z",
+   "longest_gap_s": 86405.5,
+   "longest_gap_from": "2026-12-06T16:35:04Z",
+   "longest_gap_to": "2026-12-07T16:35:09Z",
+   "median_gap_s": 86399.9,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-round-report.timer",
+   "service": "postfiat-round-report.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 16078 s ago, allowed 108060 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=*-*-* 21:00:00 UTC",
+   "expected_interval_s": 86400,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 108060.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-11T21:00:04Z",
+   "last_start_journal": "2026-12-11T21:00:04Z",
+   "last_run_age_s": 16078,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 15,
+   "succeeded": 15,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 15,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-11-27T21:00:06Z",
+   "longest_gap_s": 86407.5,
+   "longest_gap_from": "2026-12-07T21:00:00Z",
+   "longest_gap_to": "2026-12-08T21:00:08Z",
+   "median_gap_s": 86400.0,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-update.timer",
+   "service": "postfiat-update.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 1655 s ago, allowed 4860 s"
+   ],
+   "notes": [
+    "1 failed run(s) in the window, later runs succeeded",
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=*-*-* *:00:00",
+   "expected_interval_s": 3600,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 4860.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-12T01:00:27Z",
+   "last_start_journal": "2026-12-12T01:00:27Z",
+   "last_run_age_s": 1655,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 343,
+   "succeeded": 342,
+   "failed": 1,
+   "unfinished": 0,
+   "failure_ratio": 0.00292,
+   "ok_streak": 141,
+   "longest_failure_streak": 1,
+   "failures": [
+    {
+     "start": "2026-12-06T04:00:17Z",
+     "exit": "1",
+     "result": "exit-code"
+    }
+   ],
+   "first_run_in_window": "2026-11-27T19:02:43Z",
+   "longest_gap_s": 3893.5,
+   "longest_gap_from": "2026-12-08T18:00:23Z",
+   "longest_gap_to": "2026-12-08T19:05:17Z",
+   "median_gap_s": 3600.0,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-weekly-reminder.timer",
+   "service": "postfiat-weekly-reminder.service",
+   "verdict": "OK",
+   "reasons": [
+    "last run 458866 s ago, allowed 756060 s"
+   ],
+   "notes": [
+    "service has no OnFailure=: systemd itself tells nobody when this job fails"
+   ],
+   "enabled": "enabled",
+   "active": "active",
+   "schedule": "OnCalendar=Sun *-*-* 18:00:00",
+   "expected_interval_s": 604800,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 756060.0,
+   "persistent": "yes",
+   "last_trigger": "2026-12-06T18:00:17Z",
+   "last_start_journal": "2026-12-06T18:00:17Z",
+   "last_run_age_s": 458866,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 2,
+   "succeeded": 2,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 2,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": "2026-11-29T18:00:06Z",
+   "longest_gap_s": 604810.5,
+   "longest_gap_from": "2026-11-29T18:00:06Z",
+   "longest_gap_to": "2026-12-06T18:00:17Z",
+   "median_gap_s": 604810.5,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  },
+  {
+   "timer": "postfiat-weekly-update.timer",
+   "service": "postfiat-weekly-update.service",
+   "verdict": "DISABLED",
+   "reasons": [
+    "UnitFileState=disabled ActiveState=inactive"
+   ],
+   "notes": [
+    "declared intentional with --expect-disabled"
+   ],
+   "enabled": "disabled",
+   "active": "inactive",
+   "schedule": "OnCalendar=Sun *-*-* 05:00:00",
+   "expected_interval_s": 604800,
+   "interval_source": "systemd-analyze calendar, longest of next 12 gaps",
+   "allowed_gap_s": 756060.0,
+   "persistent": "yes",
+   "last_trigger": null,
+   "last_start_journal": null,
+   "last_run_age_s": null,
+   "last_result": "success",
+   "last_exit_status": "0",
+   "runs": 0,
+   "succeeded": 0,
+   "failed": 0,
+   "unfinished": 0,
+   "failure_ratio": 0.0,
+   "ok_streak": 0,
+   "longest_failure_streak": 0,
+   "failures": [],
+   "first_run_in_window": null,
+   "longest_gap_s": null,
+   "longest_gap_from": null,
+   "longest_gap_to": null,
+   "median_gap_s": null,
+   "gaps_over_allowed": 0,
+   "on_failure": null
+  }
+ ]
+}
