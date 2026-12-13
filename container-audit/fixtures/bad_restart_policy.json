@@ -1,0 +1,89 @@
+[
+ {
+  "Id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "Name": "/postfiatd",
+  "Created": "2026-11-01T00:00:00Z",
+  "Image": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "LogPath": "/nonexistent/fixture-json.log",
+  "RestartCount": 0,
+  "State": {
+   "Status": "running",
+   "Running": true,
+   "OOMKilled": false,
+   "StartedAt": "2026-11-01T00:00:01Z",
+   "Health": {
+    "Status": "healthy"
+   }
+  },
+  "Config": {
+   "Image": "example/postfiatd@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "Env": [
+    "PATH=/usr/bin",
+    "VALIDATOR_TOKEN=VALIDATOR_TOKEN_SENTINEL_DO_NOT_PRINT"
+   ],
+   "Cmd": [
+    "--conf",
+    "/etc/postfiatd/postfiatd.cfg"
+   ],
+   "Healthcheck": {
+    "Test": [
+     "CMD-SHELL",
+     "postfiatd server_info >/dev/null"
+    ]
+   },
+   "ExposedPorts": {
+    "2559/tcp": {},
+    "5005/tcp": {}
+   }
+  },
+  "HostConfig": {
+   "RestartPolicy": {
+    "Name": "no",
+    "MaximumRetryCount": 0
+   },
+   "LogConfig": {
+    "Type": "json-file",
+    "Config": {
+     "max-size": "100m",
+     "max-file": "10"
+    }
+   },
+   "Memory": 8589934592,
+   "NanoCpus": 0,
+   "CpuQuota": 0,
+   "CpuPeriod": 0,
+   "Privileged": false,
+   "CapAdd": null,
+   "NetworkMode": "postfiatd_default",
+   "PortBindings": {
+    "2559/tcp": [
+     {
+      "HostIp": "",
+      "HostPort": "2559"
+     }
+    ],
+    "5005/tcp": [
+     {
+      "HostIp": "127.0.0.1",
+      "HostPort": "5005"
+     }
+    ]
+   },
+   "PublishAllPorts": false
+  },
+  "Mounts": [
+   {
+    "Type": "bind",
+    "Source": "/opt/postfiatd/postfiatd.cfg",
+    "Destination": "/etc/postfiatd/postfiatd.cfg",
+    "RW": false
+   },
+   {
+    "Type": "volume",
+    "Name": "postfiatd_data",
+    "Destination": "/var/lib/postfiatd/db",
+    "RW": true
+   }
+  ]
+ }
+]
