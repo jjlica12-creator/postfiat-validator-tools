@@ -77,11 +77,28 @@ for fx, (check, want) in EXPECT.items():
     ok = st.get(check) == want and not others
     record(fx + ".json", ok, "%s=%s (want %s) rc=%d other_non_pass=%s" % (check, st.get(check), want, rc, others))
 
-# 3. log size above max-size
+# 3. log size above max-size, isolated like the fixtures above (only json_log_size may leave PASS)
+#    3a via the --log-size override, 3b via the real stat() path: good.json with LogPath pointed at
+#    a sparse 500 MiB temp file (no --log-size; sparse = no real disk use).
 rc, js = run([os.path.join(FX, "good.json"), "--log-size", str(500 * 1024 ** 2)])
 st = statuses(js)
-record("good.json --log-size 500MiB", st["json_log_size"] == "FAIL" and rc == 2,
-       "json_log_size=%s rc=%d" % (st["json_log_size"], rc))
+others = {k: v for k, v in st.items() if k != "json_log_size" and v != "PASS"}
+record("good.json --log-size 500MiB", st["json_log_size"] == "FAIL" and rc == 2 and not others,
+       "json_log_size=%s (want FAIL) rc=%d other_non_pass=%s" % (st["json_log_size"], rc, others))
+src = json.load(open(os.path.join(FX, "good.json")))
+with tempfile.TemporaryDirectory() as td:
+    big = os.path.join(td, "fake-json.log")
+    with open(big, "wb") as f:
+        f.truncate(500 * 1024 ** 2)
+    src[0]["LogPath"] = big
+    fx = os.path.join(td, "big_log.json")
+    with open(fx, "w") as f:
+        json.dump(src, f)
+    rc, js = run([fx])
+st = statuses(js)
+others = {k: v for k, v in st.items() if k != "json_log_size" and v != "PASS"}
+record("good.json + 500MiB LogPath (stat)", st["json_log_size"] == "FAIL" and rc == 2 and not others,
+       "json_log_size=%s (want FAIL) rc=%d other_non_pass=%s" % (st["json_log_size"], rc, others))
 
 # 4. leak tests: inject a fake key into Cmd, Env and a mount source, then scan every output mode
 src = json.load(open(os.path.join(FX, "good.json")))
