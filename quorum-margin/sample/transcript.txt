@@ -1,0 +1,94 @@
+
+$ date -u
+Sun Dec 13 01:34:49 UTC 2026
+exit=0
+
+$ ssh validator-host "sudo docker inspect -f 'StartedAt={{.State.StartedAt}} Restarts={{.RestartCount}}' postfiatd"
+StartedAt=2026-12-03T18:14:35.702681874Z Restarts=0
+exit=0
+
+$ sha256sum quorum_margin.py crosscheck.sh runbook.md README.md
+d72f976592f70964b9efa949790f63db553ebd874284d74e46ca351dfe22805d  quorum_margin.py
+85e18177108dee296c0b8a4ec31ca5ba93f02e04cfcd4fe9f8687efb946e19fb  crosscheck.sh
+5bade1990d9189432ce905204759045e07f331bebdb09bd90064e051a66eb415  runbook.md
+cf48fb8bf5970e253a916707172d05fc6d43adb650f54843c26c6396f147a765  README.md
+exit=0
+
+$ python3 quorum_margin.py selftest
+ok   bounds equal exhaustive search on 1212 small cases (0 wrong)
+ok   negative control: naive bound sum/k is caught (329 of 1212 wrong)
+ok   known day: avg 1.8 missing, margin -0.8
+ok   known day: below quorum between 400 and 800 ledgers
+ok   what-if: 1 can fail, 2 stops the network
+ok   no misses: full margin, zero below quorum
+ok   negative control: missing report -> INSUFFICIENT_DATA, no numbers
+ok   negative control: incomplete report -> INSUFFICIENT_DATA, no numbers
+ok   negative control: unequal totals -> INSUFFICIENT_DATA, no numbers
+ok   negative control: unfinished day -> INSUFFICIENT_DATA, no numbers
+ok   negative control: zero ledgers -> INSUFFICIENT_DATA, no numbers
+ok   negative control: silently dropped report -> INSUFFICIENT_DATA, no numbers
+ok   negative control: missed > total is rejected (2026-01-01: missed > total)
+ok   negative control: validator row lost is rejected (raw data inconsistent: 4 validator rows, 5 members, quorum 4)
+ok   negative control: days absent from VHS are listed, not skipped
+ok   grouping joins only neighbouring days with the same reason
+selftest: PASS
+exit=0
+
+$ python3 quorum_margin.py collect --out raw.jsonl 2>/dev/null
+wrote raw.jsonl: 25 members, 306 days, 29 requests
+exit=0
+
+$ python3 quorum_margin.py report raw.jsonl
+unl=25 quorum=17 can_fail=8 stops_at=9 days_ok=50 days_insufficient=260
+exit=0
+
+$ ./crosscheck.sh result.json
+members=25 quorum=17 can_fail=8 | result.json: members=25 quorum=17 can_fail=8
+columns: day ledgers missed validators_with_a_miss two_down_max below_quorum_max
+2026-12-08 27353 85 19 36 2
+2026-12-09 27356 8 2 2 0
+2026-12-10 27347 591 2 2 0
+2026-12-11 27369 75 2 2 0
+2026-12-12 27348 369 2 2 0
+insufficient 255
+rows_compared=51 result=AGREE
+exit=0
+
+$ jq -c '.days[10].missed+=1 | .days[20].below_quorum_max=5' result.json > tampered.json; ./crosscheck.sh tampered.json   # negative control: must DIFFER
+members=25 quorum=17 can_fail=8 | result.json: members=25 quorum=17 can_fail=8
+columns: day ledgers missed validators_with_a_miss two_down_max below_quorum_max
+DIFFERENCES (< result.json, > recomputed):
+11c11
+< 2026-11-03 27341 10 1 0 0
+---
+> 2026-11-03 27341 9 1 0 0
+21c21
+< 2026-11-13 27359 18 1 0 5
+---
+> 2026-11-13 27359 18 1 0 0
+rows_compared=51 result=DIFFERS
+exit=1
+
+$ jq -c 'if .rec=="day" and .d=="2026-12-05" then .incomplete=[4] else . end' raw.jsonl > holed.jsonl; python3 quorum_margin.py report holed.jsonl --json holed.json --md holed.md; jq -c '[.insufficient[]|select(.[0]=="2026-12-05")]' holed.json   # negative control: one incomplete report removes the day
+unl=25 quorum=17 can_fail=8 stops_at=9 days_ok=49 days_insufficient=261
+[["2026-12-05","INSUFFICIENT_DATA","incomplete:1"]]
+exit=0
+
+$ jq -c '{rec,d,reports,total}|select(.d=="2026-12-08")' raw.jsonl; jq -s '[.[]|select(.rec=="day" and .d=="2026-12-08")|.missed[]]|{validators:length,missed:add,only_one:([.[]|select(.==1)]|length)}' -c raw.jsonl
+{"rec":"day","d":"2026-12-08","reports":25,"total":27353}
+{"validators":19,"missed":85,"only_one":17}
+exit=0
+
+$ ssh validator-host "sudo docker inspect -f 'StartedAt={{.State.StartedAt}} Restarts={{.RestartCount}}' postfiatd"
+StartedAt=2026-12-03T18:14:35.702681874Z Restarts=0
+exit=0
+
+$ sha256sum raw.jsonl result.json report.md
+3bc098f58d36f0e8dfd795ecd89867a2dbd8ac949f5344339004cb44c9a6c110  raw.jsonl
+72ad197d516d4c9602074d1e3c70cf73b454adcf69cca60130a6bd15f27bede3  result.json
+71a5065c01875988d0eccdb3964226b918c725a39e030fa16c6d3895d887b0a7  report.md
+exit=0
+
+$ date -u
+Sun Dec 13 01:36:48 UTC 2026
+exit=0
