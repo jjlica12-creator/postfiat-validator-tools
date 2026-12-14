@@ -1,0 +1,48 @@
+{
+ "captured_utc": "2026-12-14T00:00:00Z",
+ "endpoints": {
+  "/crawl": {
+   "body": "{\"version\": 2, \"server\": {\"build_version\": \"1.0.9\", \"pubkey_validator\": \"nHTESTvalidatorKEYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"pubkey_node\": \"n9TESTnodeKEYyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"uptime\": 904184, \"load_factor\": 256, \"io_latency_ms\": 1, \"peers\": 3, \"server_state\": \"full\", \"state_accounting\": {\"full\": {\"duration_us\": \"1\"}}, \"ports\": [{\"port\": \"2559\", \"protocol\": [\"peer\"]}, {\"port\": \"6005\", \"protocol\": [\"wss\"]}, {\"port\": \"50051\", \"protocol\": [\"grpc\"]}]}, \"overlay\": {\"active\": [{\"ip\": \"203.0.113.10\", \"port\": \"2559\", \"public_key\": \"n9peerA\", \"type\": \"out\", \"version\": \"postfiatd-1.0.9\"}, {\"ip\": \"198.51.100.22\", \"port\": \"51235\", \"public_key\": \"n9peerB\", \"type\": \"in\", \"version\": \"postfiatd-1.0.9\"}, {\"public_key\": \"n9peerC-private\", \"type\": \"out\", \"version\": \"postfiatd-1.0.8\"}]}, \"unl\": {\"validator_sites\": [{\"uri\": \"https://example.org/vl.json\"}], \"publisher_lists\": [{\"pubkey_publisher\": \"EDABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB\", \"seq\": 33, \"uri\": \"192.0.2.44:34906\"}], \"validator_list\": {\"status\": \"active\"}, \"local_static_keys\": [], \"NegativeUNL\": []}}",
+   "headers": {
+    "Connection": "close",
+    "Content-Type": "application/json",
+    "Server": "postfiatd-1.0.9"
+   },
+   "status": 200
+  },
+  "/health": {
+   "body": "{\"info\": {}}",
+   "headers": {
+    "Connection": "close",
+    "Content-Type": "application/json",
+    "Server": "postfiatd-1.0.9"
+   },
+   "status": 200
+  },
+  "/vl": {
+   "body": "Forbidden",
+   "headers": {
+    "Server": "postfiatd-1.0.9"
+   },
+   "status": 403
+  },
+  "/vl/<publisher>": {
+   "body": "{\"blob\": \"x\"}",
+   "headers": {
+    "Connection": "close",
+    "Content-Type": "application/json",
+    "Server": "postfiatd-1.0.9"
+   },
+   "status": 200
+  }
+ },
+ "requests": 5,
+ "tls": {
+  "cert_der_bytes": 700,
+  "cert_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "version": "TLSv1.3"
+ },
+ "tool": "peerport_audit",
+ "vantage": "fixture"
+}

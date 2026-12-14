@@ -1,0 +1,39 @@
+{
+ "captured_utc": "2026-12-14T00:00:00Z",
+ "endpoints": {
+  "/crawl": {
+   "body": "Forbidden",
+   "headers": {
+    "Connection": "close",
+    "Content-Type": "application/json",
+    "Server": "postfiatd-1.0.9"
+   },
+   "status": 403
+  },
+  "/health": {
+   "body": "{\"info\": {}}",
+   "headers": {
+    "Connection": "close",
+    "Content-Type": "application/json",
+    "Server": "postfiatd-1.0.9"
+   },
+   "status": 200
+  },
+  "/vl": {
+   "body": "Forbidden",
+   "headers": {
+    "Server": "postfiatd-1.0.9"
+   },
+   "status": 403
+  }
+ },
+ "requests": 4,
+ "tls": {
+  "cert_der_bytes": 700,
+  "cert_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "version": "TLSv1.3"
+ },
+ "tool": "peerport_audit",
+ "vantage": "fixture"
+}

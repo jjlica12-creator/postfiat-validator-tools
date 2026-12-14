@@ -1,0 +1,19 @@
+{
+ "endpoints": {
+  "/crawl": {
+   "error": "ConnectionRefusedError: refused"
+  },
+  "/health": {
+   "error": "ConnectionRefusedError: refused"
+  },
+  "/vl": {
+   "error": "ConnectionRefusedError: refused"
+  }
+ },
+ "requests": 4,
+ "tls": {
+  "error": "ConnectionRefusedError: refused"
+ },
+ "tool": "peerport_audit",
+ "vantage": "fixture"
+}

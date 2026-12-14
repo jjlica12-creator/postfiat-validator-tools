@@ -1,0 +1,150 @@
+{
+ "cases": [
+  {
+   "file": "default_exposed.json",
+   "kind": "baseline",
+   "status": "WARN",
+   "exit": 1,
+   "ids": [
+    "CRAWL_BUILD_VERSION",
+    "CRAWL_OPEN",
+    "CRAWL_OPS_TELEMETRY",
+    "CRAWL_PEER_IPS",
+    "CRAWL_PORTS_NONPEER",
+    "CRAWL_UNL",
+    "CRAWL_UNL_SOURCE_IP",
+    "CRAWL_VALIDATOR_KEY",
+    "HEALTH_STATUS",
+    "SERVER_HEADER_VERSION",
+    "TLS_INFO",
+    "VL_NOT_SERVED",
+    "VL_SERVED"
+   ],
+   "must_not_leak": [
+    "nHTESTvalidatorKEYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "n9TESTnodeKEYyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "203.0.113.10",
+    "198.51.100.22",
+    "192.0.2.44"
+   ]
+  },
+  {
+   "file": "hardened.json",
+   "kind": "baseline",
+   "status": "PASS",
+   "exit": 0,
+   "ids": [
+    "CRAWL_CLOSED",
+    "HEALTH_STATUS",
+    "SERVER_HEADER_VERSION",
+    "TLS_INFO",
+    "VL_NOT_SERVED"
+   ]
+  },
+  {
+   "file": "neg_private_ip.json",
+   "kind": "negative",
+   "status": "FAIL",
+   "exit": 2,
+   "ids": [
+    "CRAWL_BUILD_VERSION",
+    "CRAWL_OPEN",
+    "CRAWL_OPS_TELEMETRY",
+    "CRAWL_PEER_IPS",
+    "CRAWL_PORTS_NONPEER",
+    "CRAWL_UNL",
+    "CRAWL_UNL_SOURCE_IP",
+    "CRAWL_VALIDATOR_KEY",
+    "HEALTH_STATUS",
+    "SERVER_HEADER_VERSION",
+    "TLS_INFO",
+    "VL_NOT_SERVED",
+    "VL_SERVED",
+    "PRIVATE_IP"
+   ],
+   "must_not_leak": [
+    "nHTESTvalidatorKEYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "n9TESTnodeKEYyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "203.0.113.10",
+    "198.51.100.22",
+    "192.0.2.44",
+    "10.0.3.7",
+    "fd00::5"
+   ]
+  },
+  {
+   "file": "neg_private_ip_text.json",
+   "kind": "negative",
+   "status": "FAIL",
+   "exit": 2,
+   "ids": [
+    "CRAWL_CLOSED",
+    "HEALTH_STATUS",
+    "SERVER_HEADER_VERSION",
+    "TLS_INFO",
+    "VL_NOT_SERVED",
+    "PRIVATE_IP"
+   ],
+   "must_not_leak": [
+    "192.168.1.5"
+   ]
+  },
+  {
+   "file": "neg_tls_old.json",
+   "kind": "negative",
+   "status": "FAIL",
+   "exit": 2,
+   "ids": [
+    "CRAWL_CLOSED",
+    "HEALTH_STATUS",
+    "SERVER_HEADER_VERSION",
+    "TLS_INFO",
+    "VL_NOT_SERVED",
+    "TLS_PROTO_OLD"
+   ]
+  },
+  {
+   "file": "neg_validator_key_only.json",
+   "kind": "negative",
+   "status": "WARN",
+   "exit": 1,
+   "ids": [
+    "CRAWL_OPEN",
+    "CRAWL_VALIDATOR_KEY",
+    "HEALTH_STATUS",
+    "SERVER_HEADER_VERSION",
+    "TLS_INFO",
+    "VL_NOT_SERVED"
+   ],
+   "must_not_leak": [
+    "nHTESTvalidatorKEYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  },
+  {
+   "file": "unhealthy.json",
+   "kind": "edge",
+   "status": "PASS",
+   "exit": 0,
+   "ids": [
+    "CRAWL_CLOSED",
+    "HEALTH_STATUS",
+    "SERVER_HEADER_VERSION",
+    "TLS_INFO",
+    "VL_NOT_SERVED",
+    "HEALTH_DETAIL"
+   ]
+  },
+  {
+   "file": "unreachable.json",
+   "kind": "edge",
+   "status": "PASS",
+   "exit": 0,
+   "ids": [
+    "CRAWL_UNREACHABLE",
+    "HEALTH_UNREACHABLE",
+    "TLS_UNREACHABLE",
+    "VL_UNREACHABLE"
+   ]
+  }
+ ]
+}
