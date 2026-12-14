@@ -1,0 +1,6 @@
+manifest_rotation_check 1.0.0  key <master…key>  OVERALL: PASS
+source   status       master       ephemeral     seq domain                   ledger/state
+local    OK           <master…key>  <ephemeral…key>     2 operator.github.io    8902695/full
+public   OK           <master…key>  <ephemeral…key>     2 operator.github.io    8902695/full
+cross-source: all 2 OK sources agree on seq, ephemeral key and domain
+admin server_info: pubkey_validator <master…key> matches_key=True state=proposing

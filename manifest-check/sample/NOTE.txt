@@ -1,0 +1,2 @@
+Live run on a testnet validator host, 2026-12-14 16:28 UTC, script sha256 5d99d46e…0568.
+Published copies are masked with sed: shortened master/ephemeral keys -> <master…key>/<ephemeral…key>, operator domain name -> operator. selftest.txt is unmodified.

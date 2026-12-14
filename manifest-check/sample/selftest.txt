@@ -1,0 +1,16 @@
+PASS agree                          overall=PASS statuses=['OK', 'OK'] mismatches=[]
+PASS neg_seq_mismatch               overall=WARN statuses=['OK', 'OK'] mismatches=['SEQ_MISMATCH', 'EPHEMERAL_MISMATCH']
+PASS neg_seq_only_mismatch          overall=WARN statuses=['OK', 'OK'] mismatches=['SEQ_MISMATCH']
+PASS neg_domain_mismatch            overall=WARN statuses=['OK', 'OK'] mismatches=['DOMAIN_MISMATCH']
+PASS neg_unknown_key                overall=FAIL statuses=['OK', 'UNKNOWN_KEY'] mismatches=[]
+PASS neg_rpc_error_exception        overall=FAIL statuses=['OK', 'RPC_ERROR'] mismatches=[]
+PASS neg_rpc_error_status           overall=FAIL statuses=['RPC_ERROR', 'OK'] mismatches=[]
+PASS neg_rpc_error_not_json_shape   overall=FAIL statuses=['RPC_ERROR', 'OK'] mismatches=[]
+PASS neg_blob_details_disagree      overall=FAIL statuses=['INCONSISTENT', 'OK'] mismatches=[]
+PASS neg_blob_garbage               overall=FAIL statuses=['INCONSISTENT', 'OK'] mismatches=[]
+PASS neg_revoked                    overall=FAIL statuses=['REVOKED', 'OK'] mismatches=[]
+PASS neg_admin_key_mismatch         overall=FAIL statuses=['OK', 'OK'] mismatches=[]
+PASS neg_single_source              overall=WARN statuses=['OK'] mismatches=[]
+PASS leak_full_keys                 full keys absent from output=True
+PASS base58_round_trip              round_trip=True
+SELFTEST PASS 15/15

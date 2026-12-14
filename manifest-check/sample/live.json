@@ -1,0 +1,54 @@
+{
+ "tool_version": "manifest_rotation_check 1.0.0",
+ "key": "<master…key>",
+ "overall": "PASS",
+ "sources": [
+  {
+   "source": "local",
+   "status": "OK",
+   "reasons": [],
+   "build_version": "1.0.9",
+   "server_state": "full",
+   "validated_ledger": 8902695,
+   "master_key": "<master…key>",
+   "ephemeral_key": "<ephemeral…key>",
+   "seq": 2,
+   "domain": "operator.github.io",
+   "blob_fields": [
+    "Domain",
+    "MasterSignature",
+    "PublicKey",
+    "Sequence",
+    "Signature",
+    "SigningPubKey"
+   ]
+  },
+  {
+   "source": "public",
+   "status": "OK",
+   "reasons": [],
+   "build_version": "1.0.9",
+   "server_state": "full",
+   "validated_ledger": 8902695,
+   "master_key": "<master…key>",
+   "ephemeral_key": "<ephemeral…key>",
+   "seq": 2,
+   "domain": "operator.github.io",
+   "blob_fields": [
+    "Domain",
+    "MasterSignature",
+    "PublicKey",
+    "Sequence",
+    "Signature",
+    "SigningPubKey"
+   ]
+  }
+ ],
+ "mismatches": [],
+ "admin_server_info": {
+  "pubkey_validator": "<master…key>",
+  "matches_key": true,
+  "server_state": "proposing",
+  "build_version": "1.0.9"
+ }
+}
