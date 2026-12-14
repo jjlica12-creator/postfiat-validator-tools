@@ -140,18 +140,24 @@ def main():
     ]
     failed = 0
     for name, over, want, want_rc, want_flags, fact in cases:
-        rep, rc = aa.audit(args(fx, **over))
-        got = (rep["overall"], rc, flagged(rep))
-        ok_fact = False
+        # A crash inside audit() is recorded as an explicit case failure (same 4-part
+        # assertion, overall=CRASH), so every case reports and the run still ends in a count.
         try:
-            ok_fact = bool(fact(rep))
-        except Exception as e:  # a crash in the fact check is a failure
-            ok_fact = False
-            print(f"   fact error: {e!r}")
+            rep, rc = aa.audit(args(fx, **over))
+            got = (rep["overall"], rc, flagged(rep))
+        except Exception as e:
+            rep, rc, got = None, None, ("CRASH", None, [f"{type(e).__name__}: {e}"])
+        ok_fact = False
+        if rep is not None:
+            try:
+                ok_fact = bool(fact(rep))
+            except Exception as e:  # a crash in the fact check is a failure
+                print(f"   fact error: {e!r}")
         ok = got == (want, want_rc, want_flags) and ok_fact
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {name:40} overall={got[0]:7} rc={rc} "
-              f"flagged={got[2]} fact={'ok' if ok_fact else 'MISMATCH'}")
+              f"flagged={got[2]} fact={'ok' if ok_fact else 'MISMATCH'}"
+              + ("" if ok else f"   (want overall={want} rc={want_rc} flagged={want_flags})"))
     print(f"\n{len(cases) - failed}/{len(cases)} cases passed")
     return 1 if failed else 0
 
