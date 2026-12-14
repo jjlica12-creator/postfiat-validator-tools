@@ -1,0 +1,11 @@
+{
+ "result": {
+  "status": "success",
+  "info": {
+   "build_version": "1.0.9",
+   "server_state": "proposing",
+   "pubkey_validator": "nHTEST0000000000000000000000000000000000000000000XYZ9",
+   "amendment_blocked": true
+  }
+ }
+}

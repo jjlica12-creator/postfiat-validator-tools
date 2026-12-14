@@ -1,0 +1,31 @@
+{
+ "result": {
+  "features": {
+   "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+    "enabled": true,
+    "name": "AlphaFix",
+    "supported": true
+   },
+   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB": {
+    "enabled": true,
+    "name": "BetaFeature",
+    "supported": true
+   },
+   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC": {
+    "enabled": true,
+    "name": "GammaVote",
+    "supported": true
+   },
+   "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD": {
+    "enabled": false,
+    "name": "DeltaVeto",
+    "supported": true
+   },
+   "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE": {
+    "enabled": false,
+    "name": "EpsilonOld",
+    "supported": true
+   }
+  }
+ }
+}
