@@ -24,6 +24,7 @@ MUTANTS = [
     ("M16 pids limit ignored", 'return ratio(cur, int(mx), cfg, "tasks in cgroup", raw)',
      'return {"status": "PASS", "raw": raw}'),
     ("M17 rss compared with itself", 'return ratio(kb(rss), kb(tot), cfg, "kB resident', 'return ratio(0, kb(tot), cfg, "kB resident'),
+    ("M19 missing oom events treated as zero kills", "    kills = None\n    ev = s.text", "    kills = 0\n    ev = s.text"),
     ("M18 conntrack absent treated as pass", '"status": "NOT_APPLICABLE", "raw": [], "note": "nf_conntrack is not loaded"',
      '"status": "PASS", "raw": [], "note": "nf_conntrack is not loaded"'),
 ]

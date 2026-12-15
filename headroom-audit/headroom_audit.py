@@ -23,7 +23,7 @@ import sys
 import tempfile
 import time
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 DEFAULTS = {
     "warn_pct": 70.0,          # used share of a hard limit that gives WARN
@@ -274,14 +274,19 @@ def c09_oom(s, cfg):
     adj = need(s.integer("oom_score_adj.txt"), "oom_score_adj.txt")
     score = need(s.integer("oom_score.txt"), "oom_score.txt")
     raw = ["oom_score_adj.txt: %d" % adj, "oom_score.txt: %d" % score]
-    kills = 0
+    kills = None
     ev = s.text("cgroup-memory.events.txt")
     if ev is not None:
         for ln in ev.splitlines():
             if ln.startswith("oom_kill "):
                 kills = int(ln.split()[1])
                 raw.append("cgroup-memory.events.txt: " + ln)
-    if kills > 0:
+    if kills is None:
+        # no file, or no oom_kill line in it: the kill count is not known, so not PASS
+        st = "UNKNOWN"
+        note = ("OOM kill count not in snapshot (cgroup-memory.events.txt missing or without "
+                "an oom_kill line); oom_score_adj is %d" % adj)
+    elif kills > 0:
         st, note = "FAIL", "%d OOM kill(s) recorded in this cgroup since it was created" % kills
     elif adj > 0:
         st, note = "WARN", "oom_score_adj is positive: the kernel prefers to kill this process"

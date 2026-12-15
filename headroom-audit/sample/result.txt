@@ -1,4 +1,4 @@
-headroom_audit 1.0.0  snapshot_time=1797312449  pid=1178
+headroom_audit 1.0.1  snapshot_time=1797312449  pid=1178
 container: pid=1178 started=2026-12-03T18:14:35.702681874Z restarts=0 status=running
 [PASS          ] C01_open_files            used 52 of 1024 file descriptors = 5.08%, headroom 972; limit is the process's SOFT 'Max open files'
                    raw  proc-limits.txt: Max open files 1024 524288 files

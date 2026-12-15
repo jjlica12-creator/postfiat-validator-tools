@@ -9,8 +9,8 @@ command line, environment or config files.
 | File | What it is |
 | --- | --- |
 | `headroom_audit.py` | `collect DIR` copies raw `/proc`, `/sys` and `docker inspect` facts into a snapshot folder; `audit DIR` grades the snapshot and reads nothing else; `run DIR` does both; `selftest` runs offline. |
-| `make_fixtures.py`, `fixtures/` | A synthetic healthy snapshot (`clean/`) and 28 cases (`cases.json`). Each case changes or removes snapshot files and states the expected status of its target check, the exit code and exact numbers. |
-| `mutants.py` | 18 copies of the script with one piece of logic broken; the self-test must fail on each by a case assertion. |
+| `make_fixtures.py`, `fixtures/` | A synthetic healthy snapshot (`clean/`) and 32 cases (`cases.json`). Each case changes or removes snapshot files and states the expected status of its target check, the exit code and exact numbers. |
+| `mutants.py` | 19 copies of the script with one piece of logic broken; the self-test must fail on each by a case assertion. |
 | `headroom_runbook.md` | What to do for each WARN / FAIL. |
 | `sample/` | Output of one live run (testnet validator, Dec 15, 2026). |
 
@@ -28,7 +28,7 @@ A "ratio" check is PASS below 70% used, WARN from 70%, FAIL from 90% (`--warn-pc
 | `C06_process_rss` | `VmRSS` vs `MemTotal` | ratio |
 | `C07_swap` | swap used vs `SwapTotal`, and the process's `VmSwap` | ratio; WARN when the process has pages swapped out; PASS with a note when the host has no swap |
 | `C08_cgroup_memory` | `memory.current` vs `memory.max` | ratio; PASS when `max` |
-| `C09_oom` | `oom_kill` in the cgroup's `memory.events`, `oom_score_adj` | FAIL on any recorded OOM kill, WARN when `oom_score_adj` > 0; `oom_score` is shown for information |
+| `C09_oom` | `oom_kill` in the cgroup's `memory.events`, `oom_score_adj` | FAIL on any recorded OOM kill, WARN when `oom_score_adj` > 0, UNKNOWN when `memory.events` (or its `oom_kill` line) is not in the snapshot; `oom_score` is shown for information |
 | `C10_conntrack` | `nf_conntrack_count` vs `nf_conntrack_max` | ratio; NOT_APPLICABLE when conntrack is not loaded |
 | `C11_system_files` | allocated file handles vs `fs.file-max` (whole host) | ratio |
 | `C12_listen_backlog` | `net.core.somaxconn` | WARN below `--min-somaxconn` (512) |
