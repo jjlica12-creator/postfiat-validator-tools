@@ -1,0 +1,198 @@
+{
+ "checks": {
+  "C01_open_files": {
+   "headroom": 972,
+   "limit": 1024,
+   "note": "limit is the process's SOFT 'Max open files'",
+   "raw": [
+    "proc-limits.txt: Max open files 1024 524288 files",
+    "fd-count.txt: 52"
+   ],
+   "status": "PASS",
+   "unit": "file descriptors",
+   "used": 52,
+   "used_pct": 5.08
+  },
+  "C02_cgroup_pids": {
+   "headroom": 3724,
+   "limit": 3748,
+   "raw": [
+    "cgroup-pids.max.txt: 3748",
+    "cgroup-pids.current.txt: 24"
+   ],
+   "status": "PASS",
+   "unit": "tasks in cgroup",
+   "used": 24,
+   "used_pct": 0.64
+  },
+  "C03_threads": {
+   "headroom": 24967,
+   "limit": 24990,
+   "raw": [
+    "proc-status.txt: Threads: 23",
+    "threads-max.txt: 24990"
+   ],
+   "status": "PASS",
+   "unit": "threads (vs kernel.threads-max)",
+   "used": 23,
+   "used_pct": 0.09
+  },
+  "C04_memory_maps": {
+   "headroom": 1048380,
+   "limit": 1048576,
+   "raw": [
+    "maps-count.txt: 196",
+    "max_map_count.txt: 1048576"
+   ],
+   "status": "PASS",
+   "unit": "memory maps (vs vm.max_map_count)",
+   "used": 196,
+   "used_pct": 0.02
+  },
+  "C05_host_memory": {
+   "headroom": 650988,
+   "limit": 3924164,
+   "note": "available 16.59% of total; WARN below 15%, FAIL below 5%",
+   "raw": [
+    "meminfo.txt: MemTotal: 3924164 kB",
+    "meminfo.txt: MemAvailable: 650988 kB"
+   ],
+   "status": "PASS",
+   "unit": "kB host memory (headroom = MemAvailable)",
+   "used": 3273176,
+   "used_pct": 83.41
+  },
+  "C06_process_rss": {
+   "headroom": 1339888,
+   "limit": 3924164,
+   "raw": [
+    "proc-status.txt: VmRSS: 2584276 kB",
+    "meminfo.txt: MemTotal: 3924164 kB"
+   ],
+   "status": "PASS",
+   "unit": "kB resident (vs host MemTotal)",
+   "used": 2584276,
+   "used_pct": 65.86
+  },
+  "C07_swap": {
+   "limit": 0,
+   "note": "host has no swap: when memory runs out the kernel kills a process instead of slowing down (see C05, C06, C09)",
+   "raw": [
+    "meminfo.txt: SwapTotal: 0 kB",
+    "meminfo.txt: SwapFree: 0 kB",
+    "proc-status.txt: VmSwap: 0 kB"
+   ],
+   "status": "PASS",
+   "used": 0
+  },
+  "C08_cgroup_memory": {
+   "limit": null,
+   "note": "no memory limit on the cgroup; the host limit applies (C05)",
+   "raw": [
+    "cgroup-memory.max.txt: max",
+    "cgroup-memory.current.txt: 2685284352"
+   ],
+   "status": "PASS",
+   "used": 2685284352
+  },
+  "C09_oom": {
+   "note": "no OOM kill recorded; oom_score is shown for information only",
+   "oom_kills": 0,
+   "oom_score": 1106,
+   "oom_score_adj": 0,
+   "raw": [
+    "oom_score_adj.txt: 0",
+    "oom_score.txt: 1106",
+    "cgroup-memory.events.txt: oom_kill 0"
+   ],
+   "status": "PASS"
+  },
+  "C10_conntrack": {
+   "headroom": 1048528,
+   "limit": 1048576,
+   "raw": [
+    "conntrack_count.txt: 48",
+    "conntrack_max.txt: 1048576"
+   ],
+   "status": "PASS",
+   "unit": "tracked connections",
+   "used": 48,
+   "used_pct": 0.0
+  },
+  "C11_system_files": {
+   "headroom": 9223372036854774324,
+   "limit": 9223372036854775807,
+   "raw": [
+    "file-nr.txt: 1483 0 9223372036854775807"
+   ],
+   "status": "PASS",
+   "unit": "file handles (whole host)",
+   "used": 1483,
+   "used_pct": 0.0
+  },
+  "C12_listen_backlog": {
+   "note": "WARN below 512",
+   "raw": [
+    "somaxconn.txt: 4096"
+   ],
+   "status": "PASS",
+   "value": 4096
+  },
+  "C13_transparent_hugepage": {
+   "note": "WARN when 'always' (background compaction can stall a busy process)",
+   "raw": [
+    "thp-enabled.txt: always [madvise] never"
+   ],
+   "status": "PASS",
+   "value": "madvise"
+  }
+ },
+ "container": "pid=1178 started=2026-12-03T18:14:35.702681874Z restarts=0 status=running",
+ "exit_code": 0,
+ "overall": "PASS",
+ "pid": 1178,
+ "snapshot_time": 1797312449,
+ "thresholds": {
+  "fail_pct": 90.0,
+  "mem_avail_fail_pct": 5.0,
+  "mem_avail_warn_pct": 15.0,
+  "min_somaxconn": 512,
+  "warn_pct": 70.0
+ },
+ "tightest": [
+  {
+   "check": "C05_host_memory",
+   "used_pct": 83.41
+  },
+  {
+   "check": "C06_process_rss",
+   "used_pct": 65.86
+  },
+  {
+   "check": "C01_open_files",
+   "used_pct": 5.08
+  },
+  {
+   "check": "C02_cgroup_pids",
+   "used_pct": 0.64
+  },
+  {
+   "check": "C03_threads",
+   "used_pct": 0.09
+  },
+  {
+   "check": "C04_memory_maps",
+   "used_pct": 0.02
+  },
+  {
+   "check": "C11_system_files",
+   "used_pct": 0.0
+  },
+  {
+   "check": "C10_conntrack",
+   "used_pct": 0.0
+  }
+ ],
+ "tool": "headroom_audit",
+ "version": "1.0.0"
+}

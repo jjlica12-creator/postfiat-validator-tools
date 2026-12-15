@@ -1,0 +1,47 @@
+headroom_audit 1.0.0  snapshot_time=1797312449  pid=1178
+container: pid=1178 started=2026-12-03T18:14:35.702681874Z restarts=0 status=running
+[PASS          ] C01_open_files            used 52 of 1024 file descriptors = 5.08%, headroom 972; limit is the process's SOFT 'Max open files'
+                   raw  proc-limits.txt: Max open files 1024 524288 files
+                   raw  fd-count.txt: 52
+[PASS          ] C02_cgroup_pids           used 24 of 3748 tasks in cgroup = 0.64%, headroom 3724
+                   raw  cgroup-pids.max.txt: 3748
+                   raw  cgroup-pids.current.txt: 24
+[PASS          ] C03_threads               used 23 of 24990 threads (vs kernel.threads-max) = 0.09%, headroom 24967
+                   raw  proc-status.txt: Threads: 23
+                   raw  threads-max.txt: 24990
+[PASS          ] C04_memory_maps           used 196 of 1048576 memory maps (vs vm.max_map_count) = 0.02%, headroom 1048380
+                   raw  maps-count.txt: 196
+                   raw  max_map_count.txt: 1048576
+[PASS          ] C05_host_memory           used 3273176 of 3924164 kB host memory (headroom = MemAvailable) = 83.41%, headroom 650988; available 16.59% of total; WARN below 15%, FAIL below 5%
+                   raw  meminfo.txt: MemTotal: 3924164 kB
+                   raw  meminfo.txt: MemAvailable: 650988 kB
+[PASS          ] C06_process_rss           used 2584276 of 3924164 kB resident (vs host MemTotal) = 65.86%, headroom 1339888
+                   raw  proc-status.txt: VmRSS: 2584276 kB
+                   raw  meminfo.txt: MemTotal: 3924164 kB
+[PASS          ] C07_swap                  used 0, no limit; host has no swap: when memory runs out the kernel kills a process instead of slowing down (see C05, C06, C09)
+                   raw  meminfo.txt: SwapTotal: 0 kB
+                   raw  meminfo.txt: SwapFree: 0 kB
+                   raw  proc-status.txt: VmSwap: 0 kB
+[PASS          ] C08_cgroup_memory         used 2685284352, no limit; no memory limit on the cgroup; the host limit applies (C05)
+                   raw  cgroup-memory.max.txt: max
+                   raw  cgroup-memory.current.txt: 2685284352
+[PASS          ] C09_oom                   no OOM kill recorded; oom_score is shown for information only
+                   raw  oom_score_adj.txt: 0
+                   raw  oom_score.txt: 1106
+                   raw  cgroup-memory.events.txt: oom_kill 0
+[PASS          ] C10_conntrack             used 48 of 1048576 tracked connections = 0.00%, headroom 1048528
+                   raw  conntrack_count.txt: 48
+                   raw  conntrack_max.txt: 1048576
+[PASS          ] C11_system_files          used 1483 of 9223372036854775807 file handles (whole host) = 0.00%, headroom 9223372036854774324
+                   raw  file-nr.txt: 1483 0 9223372036854775807
+[PASS          ] C12_listen_backlog        value 4096; WARN below 512
+                   raw  somaxconn.txt: 4096
+[PASS          ] C13_transparent_hugepage  value madvise; WARN when 'always' (background compaction can stall a busy process)
+                   raw  thp-enabled.txt: always [madvise] never
+Tightest limits (highest used share first):
+   83.41%  C05_host_memory
+   65.86%  C06_process_rss
+    5.08%  C01_open_files
+    0.64%  C02_cgroup_pids
+    0.09%  C03_threads
+OVERALL: PASS (exit 0)
