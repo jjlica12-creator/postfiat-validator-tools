@@ -1,0 +1,7 @@
+Id=apt-daily.timer
+ActiveState=active
+UnitFileState=enabled
+
+Id=apt-daily-upgrade.timer
+ActiveState=active
+UnitFileState=enabled

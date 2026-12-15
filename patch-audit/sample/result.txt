@@ -1,0 +1,14 @@
+patch_audit 1.0.0  validator-host  ubuntu 24.04 (noble)  snapshot 2026-12-15T01:31:32Z
+[WARN   ] C01_reboot_pending             reboot pending for 5.8 days; requested by: dbus, libc6, linux-base, linux-image-7.0.0-1021-aws
+[WARN   ] C02_kernel_current             running 7.0.0-1018-aws, newest installed 7.0.0-1021-aws: the new kernel loads only after a reboot
+[WARN   ] C03_security_updates           1 security update(s) not installed: libarchive13t64
+[PASS   ] C04_other_updates              15 non-security update(s) pending (limit 100)
+[PASS   ] C05_package_lists_fresh        package lists refreshed 16.0 h ago
+[PASS   ] C06_unattended_upgrades        unattended-upgrades is on for 4 origin pattern(s)
+[PASS   ] C07_automatic_reboot           automatic reboot is off: a reboot happens only when the operator does it
+[WARN   ] C08_docker_auto_upgrade        a future docker.io update from Ubuntu:noble-security installs unattended; live-restore is off (docker info): the package upgrade restarts the Docker daemon and the validator container is stopped until Docker starts it again
+[PASS   ] C09_containerd_auto_upgrade    containerd can be upgraded automatically, but docker.service does not require containerd.service (Wants only): a containerd restart leaves running containers under their shims
+[PASS   ] C10_needrestart                needrestart mode 'i', docker.service is excluded by override_rc ^docker
+[PASS   ] C11_container_restart_policy   restart policy 'unless-stopped': Docker starts the container again after a daemon restart or reboot
+[PASS   ] C12_upgrade_activity           last unattended run 2026-12-14T09:31:20Z; 40 apt transaction(s) in 30 days, 38 unattended; 0 container-runtime upgrade(s) on record
+OVERALL: WARN  (8 pass, 4 warn, 0 fail, 0 unknown)  exit 1

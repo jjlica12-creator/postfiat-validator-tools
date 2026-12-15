@@ -1,0 +1,267 @@
+[
+ {
+  "name": "clean",
+  "files": {},
+  "expect": {},
+  "exit": 0
+ },
+ {
+  "name": "reboot_pending_5d",
+  "files": {
+   "reboot-required": "*** System restart required ***\n",
+   "reboot-required.pkgs": "linux-image-7.0.0-1021-aws\nlibc6\n",
+   "reboot-required.mtime": "1799568000\n"
+  },
+  "expect": {
+   "C01_reboot_pending": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "reboot_pending_45d",
+  "files": {
+   "reboot-required": "*** System restart required ***\n",
+   "reboot-required.pkgs": "libc6\n",
+   "reboot-required.mtime": "1796112000\n"
+  },
+  "expect": {
+   "C01_reboot_pending": "FAIL"
+  },
+  "exit": 2
+ },
+ {
+  "name": "kernel_behind",
+  "files": {
+   "kernels.txt": "ii \tlinux-image-7.0.0-1018-aws\t7.0.0-1018.19\nii \tlinux-image-7.0.0-1021-aws\t7.0.0-1021.22\nrc \tlinux-image-7.0.0-1030-aws\t7.0.0-1030.1\nii \tlinux-image-7.0.0-1099-generic\t7.0.0-1099.1\nii \tlinux-image-aws\t7.0.0-1021.22\n"
+  },
+  "expect": {
+   "C02_kernel_current": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "security_updates_pending",
+  "files": {
+   "apt-upgradable.txt": "Listing...\nlibarchive13t64/noble-security 3.7.2-2ubuntu0.10 amd64 [upgradable from: 3.7.2-2ubuntu0.9]\nopenssl/noble-updates,noble-security 3.0.13-0ubuntu3.9 amd64 [upgradable from: 3.0.13-0ubuntu3.8]\ntmux/noble-updates 3.4-1ubuntu0.3 amd64 [upgradable from: 3.4-1ubuntu0.2]\nnftables/noble-updates 1.0.9-1ubuntu0.2 amd64 [upgradable from: 1.0.9-1ubuntu0.1]\ngpg/noble-updates 2.4.4-2ubuntu17.7 amd64 [upgradable from: 2.4.4-2ubuntu17.6]\n"
+  },
+  "expect": {
+   "C03_security_updates": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "package_lists_stale_72h",
+  "files": {
+   "stamps.txt": "update-stamp 1799740800\nupdate-success-stamp 1799740800\nupgrade-stamp 1799992800\n"
+  },
+  "expect": {
+   "C05_package_lists_fresh": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "unattended_upgrades_disabled",
+  "files": {
+   "docker-live-restore.txt": "false\n",
+   "docker-daemon.json": null,
+   "docker-daemon.json.absent": "",
+   "apt-config.txt": "APT::Periodic \"\";\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"0\";\nUnattended-Upgrade \"\";\nUnattended-Upgrade::Allowed-Origins \"\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}-security\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}ESM:${distro_codename}-infra-security\";\n"
+  },
+  "expect": {
+   "C06_unattended_upgrades": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "upgrade_timer_disabled",
+  "files": {
+   "timers.txt": "Id=apt-daily.timer\nActiveState=active\nUnitFileState=enabled\n\nId=apt-daily-upgrade.timer\nActiveState=inactive\nUnitFileState=disabled\n"
+  },
+  "expect": {
+   "C06_unattended_upgrades": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "automatic_reboot_on",
+  "files": {
+   "apt-config.txt": "APT::Periodic \"\";\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\nUnattended-Upgrade \"\";\nUnattended-Upgrade::Allowed-Origins \"\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}-security\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}ESM:${distro_codename}-infra-security\";\nUnattended-Upgrade::Automatic-Reboot \"true\";\nUnattended-Upgrade::Automatic-Reboot-Time \"02:00\";\n"
+  },
+  "expect": {
+   "C07_automatic_reboot": "FAIL"
+  },
+  "exit": 2
+ },
+ {
+  "name": "docker_exposed_live_restore_off",
+  "files": {
+   "docker-live-restore.txt": "false\n",
+   "docker-daemon.json": null,
+   "docker-daemon.json.absent": ""
+  },
+  "expect": {
+   "C08_docker_auto_upgrade": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "docker_upgradable_live_restore_off",
+  "files": {
+   "docker-live-restore.txt": "false\n",
+   "docker-daemon.json": null,
+   "docker-daemon.json.absent": "",
+   "apt-policy-runtime.txt": "docker.io:\n  Installed: 29.1.3-0ubuntu3\n  Candidate: 29.1.3-0ubuntu3.1\n  Version table:\n     29.1.3-0ubuntu3.1 500\n        500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages\n *** 29.1.3-0ubuntu3 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n        100 /var/lib/dpkg/status\n     24.0.7-0ubuntu4 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\ncontainerd:\n  Installed: 2.2.1-0ubuntu1\n  Candidate: 2.2.1-0ubuntu1\n  Version table:\n *** 2.2.1-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\nrunc:\n  Installed: 1.3.4-0ubuntu1\n  Candidate: 1.3.4-0ubuntu1\n  Version table:\n *** 1.3.4-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+   "apt-upgradable.txt": "Listing...\ndocker.io/noble-security 29.1.3-0ubuntu3.1 amd64 [upgradable from: 29.1.3-0ubuntu3]\ntmux/noble-updates 3.4-1ubuntu0.3 amd64 [upgradable from: 3.4-1ubuntu0.2]\nnftables/noble-updates 1.0.9-1ubuntu0.2 amd64 [upgradable from: 1.0.9-1ubuntu0.1]\ngpg/noble-updates 2.4.4-2ubuntu17.7 amd64 [upgradable from: 2.4.4-2ubuntu17.6]\n"
+  },
+  "expect": {
+   "C08_docker_auto_upgrade": "FAIL",
+   "C03_security_updates": "WARN"
+  },
+  "exit": 2
+ },
+ {
+  "name": "docker_upgradable_live_restore_on",
+  "files": {
+   "apt-policy-runtime.txt": "docker.io:\n  Installed: 29.1.3-0ubuntu3\n  Candidate: 29.1.3-0ubuntu3.1\n  Version table:\n     29.1.3-0ubuntu3.1 500\n        500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages\n *** 29.1.3-0ubuntu3 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n        100 /var/lib/dpkg/status\n     24.0.7-0ubuntu4 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\ncontainerd:\n  Installed: 2.2.1-0ubuntu1\n  Candidate: 2.2.1-0ubuntu1\n  Version table:\n *** 2.2.1-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\nrunc:\n  Installed: 1.3.4-0ubuntu1\n  Candidate: 1.3.4-0ubuntu1\n  Version table:\n *** 1.3.4-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+   "apt-upgradable.txt": "Listing...\ndocker.io/noble-security 29.1.3-0ubuntu3.1 amd64 [upgradable from: 29.1.3-0ubuntu3]\ntmux/noble-updates 3.4-1ubuntu0.3 amd64 [upgradable from: 3.4-1ubuntu0.2]\nnftables/noble-updates 1.0.9-1ubuntu0.2 amd64 [upgradable from: 1.0.9-1ubuntu0.1]\ngpg/noble-updates 2.4.4-2ubuntu17.7 amd64 [upgradable from: 2.4.4-2ubuntu17.6]\n"
+  },
+  "expect": {
+   "C03_security_updates": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "docker_upgradable_blacklisted",
+  "files": {
+   "docker-live-restore.txt": "false\n",
+   "docker-daemon.json": null,
+   "docker-daemon.json.absent": "",
+   "apt-policy-runtime.txt": "docker.io:\n  Installed: 29.1.3-0ubuntu3\n  Candidate: 29.1.3-0ubuntu3.1\n  Version table:\n     29.1.3-0ubuntu3.1 500\n        500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages\n *** 29.1.3-0ubuntu3 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n        100 /var/lib/dpkg/status\n     24.0.7-0ubuntu4 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\ncontainerd:\n  Installed: 2.2.1-0ubuntu1\n  Candidate: 2.2.1-0ubuntu1\n  Version table:\n *** 2.2.1-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\nrunc:\n  Installed: 1.3.4-0ubuntu1\n  Candidate: 1.3.4-0ubuntu1\n  Version table:\n *** 1.3.4-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+   "apt-upgradable.txt": "Listing...\ndocker.io/noble-security 29.1.3-0ubuntu3.1 amd64 [upgradable from: 29.1.3-0ubuntu3]\ntmux/noble-updates 3.4-1ubuntu0.3 amd64 [upgradable from: 3.4-1ubuntu0.2]\nnftables/noble-updates 1.0.9-1ubuntu0.2 amd64 [upgradable from: 1.0.9-1ubuntu0.1]\ngpg/noble-updates 2.4.4-2ubuntu17.7 amd64 [upgradable from: 2.4.4-2ubuntu17.6]\n",
+   "apt-config.txt": "APT::Periodic \"\";\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\nUnattended-Upgrade \"\";\nUnattended-Upgrade::Allowed-Origins \"\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}-security\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}ESM:${distro_codename}-infra-security\";\nUnattended-Upgrade::Package-Blacklist \"\";\nUnattended-Upgrade::Package-Blacklist:: \"docker\\.io\";\nUnattended-Upgrade::Package-Blacklist:: \"containerd\";\n"
+  },
+  "expect": {
+   "C03_security_updates": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "docker_ce_origin_not_allowed",
+  "files": {
+   "docker-live-restore.txt": "false\n",
+   "docker-daemon.json": null,
+   "docker-daemon.json.absent": "",
+   "apt-policy-sources.txt": "Package files:\n 100 /var/lib/dpkg/status\n     release a=now\n 500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages\n     release v=24.04,o=Ubuntu,a=noble-security,n=noble,l=Ubuntu,c=universe,b=amd64\n     origin security.ubuntu.com\n 500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages\n     release v=24.04,o=Ubuntu,a=noble-security,n=noble,l=Ubuntu,c=main,b=amd64\n     origin security.ubuntu.com\n 500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n     release v=24.04,o=Ubuntu,a=noble-updates,n=noble,l=Ubuntu,c=universe,b=amd64\n     origin archive.ubuntu.com\n 500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n     release v=24.04,o=Ubuntu,a=noble-updates,n=noble,l=Ubuntu,c=main,b=amd64\n     origin archive.ubuntu.com\n 500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n     release v=24.04,o=Ubuntu,a=noble,n=noble,l=Ubuntu,c=universe,b=amd64\n     origin archive.ubuntu.com\n 500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n     release v=24.04,o=Ubuntu,a=noble,n=noble,l=Ubuntu,c=main,b=amd64\n     origin archive.ubuntu.com\n 500 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages\n     release o=Docker,a=noble,l=Docker CE,c=stable,b=amd64\n     origin download.docker.com\nPinned packages:\n",
+   "apt-policy-runtime.txt": "docker-ce:\n  Installed: 5:29.1.3-1~ubuntu.24.04~noble\n  Candidate: 5:29.2.0-1~ubuntu.24.04~noble\n  Version table:\n     5:29.2.0-1~ubuntu.24.04~noble 500\n        500 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages\n *** 5:29.1.3-1~ubuntu.24.04~noble 500\n        500 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages\n        100 /var/lib/dpkg/status\ncontainerd.io:\n  Installed: 2.2.1-1\n  Candidate: 2.2.1-1\n  Version table:\n *** 2.2.1-1 500\n        500 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages\n        100 /var/lib/dpkg/status\n"
+  },
+  "expect": {},
+  "exit": 0
+ },
+ {
+  "name": "containerd_exposed_docker_requires_it",
+  "files": {
+   "docker-live-restore.txt": "false\n",
+   "docker-daemon.json": null,
+   "docker-daemon.json.absent": "",
+   "docker-unit.txt": "Requires=sysinit.target docker.socket containerd.service\nWants=network-online.target\nBindsTo=\nPartOf=\n",
+   "apt-config.txt": "APT::Periodic \"\";\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\nUnattended-Upgrade \"\";\nUnattended-Upgrade::Allowed-Origins \"\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}-security\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}ESM:${distro_codename}-infra-security\";\nUnattended-Upgrade::Package-Blacklist \"\";\nUnattended-Upgrade::Package-Blacklist:: \"docker\\.io\";\n"
+  },
+  "expect": {
+   "C09_containerd_auto_upgrade": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "containerd_upgradable_docker_requires_it",
+  "files": {
+   "docker-live-restore.txt": "false\n",
+   "docker-daemon.json": null,
+   "docker-daemon.json.absent": "",
+   "docker-unit.txt": "Requires=sysinit.target docker.socket containerd.service\nWants=network-online.target\nBindsTo=\nPartOf=\n",
+   "apt-config.txt": "APT::Periodic \"\";\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\nUnattended-Upgrade \"\";\nUnattended-Upgrade::Allowed-Origins \"\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}:${distro_codename}-security\";\nUnattended-Upgrade::Allowed-Origins:: \"${distro_id}ESM:${distro_codename}-infra-security\";\nUnattended-Upgrade::Package-Blacklist \"\";\nUnattended-Upgrade::Package-Blacklist:: \"docker\\.io\";\n",
+   "apt-policy-runtime.txt": "docker.io:\n  Installed: 29.1.3-0ubuntu3\n  Candidate: 29.1.3-0ubuntu3\n  Version table:\n *** 29.1.3-0ubuntu3 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n        100 /var/lib/dpkg/status\n     24.0.7-0ubuntu4 500\n        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\ncontainerd:\n  Installed: 2.2.1-0ubuntu1\n  Candidate: 2.2.1-0ubuntu1.1\n  Version table:\n     2.2.1-0ubuntu1.1 500\n        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages\n *** 2.2.1-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\nrunc:\n  Installed: 1.3.4-0ubuntu1\n  Candidate: 1.3.4-0ubuntu1\n  Version table:\n *** 1.3.4-0ubuntu1 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+   "apt-upgradable.txt": "Listing...\ncontainerd/noble-security 2.2.1-0ubuntu1.1 amd64 [upgradable from: 2.2.1-0ubuntu1]\ntmux/noble-updates 3.4-1ubuntu0.3 amd64 [upgradable from: 3.4-1ubuntu0.2]\nnftables/noble-updates 1.0.9-1ubuntu0.2 amd64 [upgradable from: 1.0.9-1ubuntu0.1]\ngpg/noble-updates 2.4.4-2ubuntu17.7 amd64 [upgradable from: 2.4.4-2ubuntu17.6]\n"
+  },
+  "expect": {
+   "C09_containerd_auto_upgrade": "FAIL",
+   "C03_security_updates": "WARN"
+  },
+  "exit": 2
+ },
+ {
+  "name": "needrestart_docker_not_excluded",
+  "files": {
+   "needrestart.conf": "# needrestart configuration (synthetic)\n#$nrconf{restart} = 'i';\n$nrconf{override_rc} = {\n    qr(^dbus) => 0,\n    qr(^getty@.+\\.service) => 0,\n    #qr(^docker) => 0,\n};\n"
+  },
+  "expect": {
+   "C10_needrestart": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "needrestart_list_only_mode",
+  "files": {
+   "needrestart.conf": "# needrestart configuration (synthetic)\n#$nrconf{restart} = 'i';\n$nrconf{restart} = 'l';\n$nrconf{override_rc} = {\n    qr(^dbus) => 0,\n    qr(^getty@.+\\.service) => 0,\n    #qr(^docker) => 0,\n};\n"
+  },
+  "expect": {},
+  "exit": 0
+ },
+ {
+  "name": "restart_policy_no",
+  "files": {
+   "container.txt": "no|2027-01-01T18:14:27.123456789Z\n"
+  },
+  "expect": {
+   "C11_container_restart_policy": "FAIL"
+  },
+  "exit": 2
+ },
+ {
+  "name": "restart_policy_on_failure",
+  "files": {
+   "container.txt": "on-failure|2027-01-01T18:14:27.123456789Z\n"
+  },
+  "expect": {
+   "C11_container_restart_policy": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "unattended_log_idle_9d",
+  "files": {
+   "uu-log-tail.txt": "2027-01-06 08:00:00,101 INFO Starting unattended upgrades script\n2027-01-06 08:00:00,102 INFO Allowed origins are: o=Ubuntu,a=noble, o=Ubuntu,a=noble-security\n2027-01-06 08:00:00,900 INFO No packages found that can be upgraded unattended and no pending auto-removals\n"
+  },
+  "expect": {
+   "C12_upgrade_activity": "WARN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "inputs_missing",
+  "files": {
+   "apt-policy-runtime.txt": null,
+   "container.txt": null,
+   "stamps.txt": null,
+   "uname-r.txt": null
+  },
+  "expect": {
+   "C02_kernel_current": "UNKNOWN",
+   "C05_package_lists_fresh": "UNKNOWN",
+   "C08_docker_auto_upgrade": "UNKNOWN",
+   "C09_containerd_auto_upgrade": "UNKNOWN",
+   "C11_container_restart_policy": "UNKNOWN"
+  },
+  "exit": 1
+ },
+ {
+  "name": "live_restore_unreadable",
+  "files": {
+   "docker-live-restore.txt": null,
+   "docker-daemon.json": null
+  },
+  "expect": {
+   "C08_docker_auto_upgrade": "UNKNOWN"
+  },
+  "exit": 1
+ }
+]

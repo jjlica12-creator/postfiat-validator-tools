@@ -1,0 +1,2 @@
+ii 	linux-image-7.0.0-1018-aws	7.0.0-1018.19
+ii 	linux-image-aws	7.0.0-1018.19

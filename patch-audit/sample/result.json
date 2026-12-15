@@ -1,0 +1,200 @@
+{
+ "checks": [
+  {
+   "data": {
+    "age_days": 5.8,
+    "packages": [
+     "dbus",
+     "libc6",
+     "linux-base",
+     "linux-image-7.0.0-1021-aws"
+    ],
+    "pending": true,
+    "since": "2026-12-09T06:46:30Z"
+   },
+   "id": "C01_reboot_pending",
+   "reason": "reboot pending for 5.8 days; requested by: dbus, libc6, linux-base, linux-image-7.0.0-1021-aws",
+   "status": "WARN"
+  },
+  {
+   "data": {
+    "installed": [
+     "7.0.0-1018-aws",
+     "7.0.0-1021-aws"
+    ],
+    "newest_installed": "7.0.0-1021-aws",
+    "running": "7.0.0-1018-aws"
+   },
+   "id": "C02_kernel_current",
+   "reason": "running 7.0.0-1018-aws, newest installed 7.0.0-1021-aws: the new kernel loads only after a reboot",
+   "status": "WARN"
+  },
+  {
+   "data": {
+    "count": 1,
+    "packages": [
+     "libarchive13t64"
+    ]
+   },
+   "id": "C03_security_updates",
+   "reason": "1 security update(s) not installed: libarchive13t64",
+   "status": "WARN"
+  },
+  {
+   "data": {
+    "count": 15,
+    "packages": [
+     "dirmngr",
+     "gnupg-l10n",
+     "gnupg-utils",
+     "gnupg",
+     "gpg-agent",
+     "gpg-wks-client",
+     "gpg",
+     "gpgconf",
+     "gpgsm",
+     "gpgv",
+     "keyboxd",
+     "landscape-common",
+     "libnftables1",
+     "nftables",
+     "tmux"
+    ]
+   },
+   "id": "C04_other_updates",
+   "reason": "15 non-security update(s) pending (limit 100)",
+   "status": "PASS"
+  },
+  {
+   "data": {
+    "age_hours": 16.0,
+    "last_update": "2026-12-14T09:31:11Z"
+   },
+   "id": "C05_package_lists_fresh",
+   "reason": "package lists refreshed 16.0 h ago",
+   "status": "PASS"
+  },
+  {
+   "data": {
+    "allowed": [
+     {
+      "a": "noble",
+      "o": "Ubuntu"
+     },
+     {
+      "a": "noble-security",
+      "o": "Ubuntu"
+     },
+     {
+      "a": "noble-apps-security",
+      "o": "UbuntuESMApps"
+     },
+     {
+      "a": "noble-infra-security",
+      "o": "UbuntuESM"
+     }
+    ],
+    "enabled": true,
+    "problems": []
+   },
+   "id": "C06_unattended_upgrades",
+   "reason": "unattended-upgrades is on for 4 origin pattern(s)",
+   "status": "PASS"
+  },
+  {
+   "data": {
+    "automatic_reboot": false,
+    "time": null
+   },
+   "id": "C07_automatic_reboot",
+   "reason": "automatic reboot is off: a reboot happens only when the operator does it",
+   "status": "PASS"
+  },
+  {
+   "data": {
+    "auto_pockets": [
+     "Ubuntu:noble-security"
+    ],
+    "blacklisted": false,
+    "candidate": "29.1.3-0ubuntu3~24.04.2",
+    "installed": "29.1.3-0ubuntu3~24.04.2",
+    "live_restore": false,
+    "live_restore_source": "docker info",
+    "origins": [
+     "Ubuntu"
+    ],
+    "package": "docker.io",
+    "pending_now": false
+   },
+   "id": "C08_docker_auto_upgrade",
+   "reason": "a future docker.io update from Ubuntu:noble-security installs unattended; live-restore is off (docker info): the package upgrade restarts the Docker daemon and the validator container is stopped until Docker starts it again",
+   "status": "WARN"
+  },
+  {
+   "data": {
+    "auto_pockets": [
+     "Ubuntu:noble-security"
+    ],
+    "blacklisted": false,
+    "candidate": "2.2.1-0ubuntu1~24.04.4",
+    "installed": "2.2.1-0ubuntu1~24.04.4",
+    "live_restore": false,
+    "live_restore_source": "docker info",
+    "origins": [
+     "Ubuntu"
+    ],
+    "package": "containerd",
+    "pending_now": false
+   },
+   "id": "C09_containerd_auto_upgrade",
+   "reason": "containerd can be upgraded automatically, but docker.service does not require containerd.service (Wants only): a containerd restart leaves running containers under their shims",
+   "status": "PASS"
+  },
+  {
+   "data": {
+    "docker_excluded_by": [
+     "^docker"
+    ],
+    "installed": true,
+    "mode_is_default": true,
+    "restart_mode": "i"
+   },
+   "id": "C10_needrestart",
+   "reason": "needrestart mode 'i', docker.service is excluded by override_rc ^docker",
+   "status": "PASS"
+  },
+  {
+   "data": {
+    "policy": "unless-stopped",
+    "started_at": "2026-12-03T18:14:35Z"
+   },
+   "id": "C11_container_restart_policy",
+   "reason": "restart policy 'unless-stopped': Docker starts the container again after a daemon restart or reboot",
+   "status": "PASS"
+  },
+  {
+   "data": {
+    "last_unattended_run": "2026-12-14T09:31:20Z",
+    "runtime_package_upgrades": [],
+    "transactions_30d": 40,
+    "unattended_transactions_30d": 38
+   },
+   "id": "C12_upgrade_activity",
+   "reason": "last unattended run 2026-12-14T09:31:20Z; 40 apt transaction(s) in 30 days, 38 unattended; 0 container-runtime upgrade(s) on record",
+   "status": "PASS"
+  }
+ ],
+ "exit_code": 1,
+ "label": "validator-host",
+ "os": "ubuntu 24.04 (noble)",
+ "overall": "WARN",
+ "snapshot_time": "2026-12-15T01:31:32Z",
+ "thresholds": {
+  "max_list_age_hours": 48,
+  "max_other": 100,
+  "max_reboot_days": 30,
+  "max_uu_idle_days": 3
+ },
+ "tool": "patch_audit",
+ "tool_version": "1.0.0"
+}
