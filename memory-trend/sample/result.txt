@@ -1,0 +1,10 @@
+memtrend 1.0.0  status=GROWING  action=OK
+reason: 51.4 days to RAM plus swap exhaustion
+MemTotal 3924164 kB (3832 MiB) | SwapTotal 8388604 kB (8192 MiB)
+MemAvailable now 910040 kB (889 MiB) | SwapFree now 8053096 kB (7864 MiB)
+process RSS 2369476 kB (2314 MiB) | process swap 295084 kB (288 MiB) | PSI some avg300 0.00%
+samples 1242 | segments 1 | fitted segment 0: 209 hourly points, 207.7 h, 2026-12-07T00:30Z to 2026-12-15T16:10Z
+growth 170.4 MiB/day (174486 kB/day, std err 429) | R2 0.9987 | fitted level now 3352173 kB (3274 MiB)
+RAM exhausted:          3.3 days -> 2026-12-18T22:50Z
+RAM + swap exhausted:   51.4 days -> 2027-02-05T00:40Z
+  range at slope +/- 2 std err: 51.1 to 51.6 days

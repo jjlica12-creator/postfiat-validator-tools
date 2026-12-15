@@ -1,0 +1,56 @@
+{
+ "action": "OK",
+ "fit": {
+  "fitted_level_now_kb": 3352173.64194245,
+  "intercept_kb": 1842369.7587068137,
+  "last_observed_kb": 3406132,
+  "r2": 0.9987482243748401,
+  "slope_kb_per_day": 174486.13444170394,
+  "slope_mib_per_day": 170.3966156657265,
+  "slope_se_kb_per_day": 429.34952215819806,
+  "t0_epoch": 1796603410
+ },
+ "options": {
+  "act_days": 7.0,
+  "bucket_s": 3600,
+  "min_growth_kb_day": 10240,
+  "min_points": 12,
+  "min_r2": 0.5,
+  "min_span_h": 24.0,
+  "plan_days": 30.0,
+  "reset_drop_kb": 307200,
+  "schedule_days": 14.0
+ },
+ "projection": {
+  "days_to_ram_exhausted": 3.2781421852671793,
+  "days_to_ram_plus_swap_exhausted": 51.35419147617886,
+  "ram_already_full": false,
+  "ram_exhausted_at": "2026-12-18T22:50Z",
+  "ram_plus_swap_exhausted_at": "2027-02-05T00:40Z",
+  "range_days_ram_plus_swap": [
+   51.102699634272085,
+   51.60817089504955
+  ]
+ },
+ "reason": "51.4 days to RAM plus swap exhaustion",
+ "samples": 1242,
+ "segments": {
+  "count": 1,
+  "from": "2026-12-07T00:30Z",
+  "points": 209,
+  "span_hours": 207.67,
+  "to": "2026-12-15T16:10Z",
+  "used": 0
+ },
+ "snapshot": {
+  "mem_available_kb": 910040,
+  "mem_total_kb": 3924164,
+  "process_rss_kb": 2369476,
+  "process_swap_kb": 295084,
+  "psi_some_avg300": 0.0,
+  "swap_free_kb": 8053096,
+  "swap_total_kb": 8388604
+ },
+ "status": "GROWING",
+ "tool_version": "1.0.0"
+}

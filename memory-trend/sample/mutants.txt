@@ -1,0 +1,30 @@
+M1 restart reset not detected -> selftest rc=1, 3 FAIL lines: KILLED by assertion
+    FAIL reset_after_restart          status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'OK'; segments: got 1, want 2; slope_mib_day: got -194.8883, want 100.0000 +/- 1.0000; projection expected but none was made
+    FAIL reset_three_hours_ago        status: got 'TREND_UNCERTAIN', want 'INSUFFICIENT_DATA'; action: got 'TREND_UNCERTAIN', want 'INSUFFICIENT_DATA'; segments: got 1, want 2
+    FAIL reset_mid_hour               status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'OK'; segments: got 1, want 2; slope_mib_day: got -194.2812, want 100.0000 +/- 1.0000
+M2 slope per hour instead of per day -> selftest rc=1, 9 FAIL lines: KILLED by assertion
+    FAIL steady_growth_no_swap        status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'SCHEDULE'; exit: got 0, want 1; slope_mib_day: got 7.0833, want 170.0000 +/- 1.7000; projection expected but none was made
+    FAIL steady_growth_with_swap      status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'OK'; slope_mib_day: got 7.0833, want 170.0000 +/- 1.7000; projection expected but none was made
+    FAIL noisy_growth                 status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'SCHEDULE'; exit: got 0, want 1; slope_mib_day: got 7.0879, want 170.0000 +/- 8.5000
+    FAIL noise_hides_trend            status: got 'NO_GROWTH', want 'TREND_UNCERTAIN'; action: got 'NO_GROWTH', want 'TREND_UNCERTAIN'; exit: got 0, want 3
+    FAIL reset_after_restart          status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'OK'; slope_mib_day: got 4.1667, want 100.0000 +/- 1.0000; projection expected but none was made
+    FAIL reset_mid_hour               status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'OK'; slope_mib_day: got 4.1667, want 100.0000 +/- 1.0000
+    FAIL near_exhaustion              status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'ACT'; exit: got 0, want 2; slope_mib_day: got 7.0833, want 170.0000 +/- 1.7000; projection expected but none was made
+    FAIL ram_full_swap_in_use         status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'SCHEDULE'; exit: got 0, want 1; slope_mib_day: got 7.0833, want 170.0000 +/- 1.7000; projection expected but none was made
+    FAIL process_and_psi_not_found    status: got 'NO_GROWTH', want 'GROWING'; action: got 'NO_GROWTH', want 'SCHEDULE'; exit: got 0, want 1; slope_mib_day: got 7.0833, want 170.0000 +/- 1.7000
+M3 insufficient-data gate removed -> selftest rc=1, 2 FAIL lines: KILLED by assertion
+    FAIL too_few_points               status: got 'GROWING', want 'INSUFFICIENT_DATA'; action: got 'PLAN', want 'INSUFFICIENT_DATA'; exit: got 1, want 3; projection: got {'days_to_ram_exhausted': 15.086631831947757, 'ram_exhausted_at'
+    FAIL reset_three_hours_ago        status: got 'GROWING', want 'INSUFFICIENT_DATA'; action: got 'PLAN', want 'INSUFFICIENT_DATA'; exit: got 1, want 3; projection: got {'days_to_ram_exhausted': 21.639985102977107, 'ram_exhausted_at'
+M4 swap left out of the projection -> selftest rc=1, 2 FAIL lines: KILLED by assertion
+    FAIL steady_growth_with_swap      action: got 'SCHEDULE', want 'OK'; exit: got 1, want 0; days_ram_swap: got 7.2949, want 55.4800 +/- 0.0500
+    FAIL ram_full_swap_in_use         action: got 'ACT', want 'SCHEDULE'; exit: got 2, want 1; days_ram_swap: got 0.0000, want 10.9900 +/- 0.0500
+M5 fit-quality gate removed -> selftest rc=1, 1 FAIL lines: KILLED by assertion
+    FAIL noise_hides_trend            status: got 'GROWING', want 'TREND_UNCERTAIN'; action: got 'OK', want 'TREND_UNCERTAIN'; exit: got 0, want 3; projection: got {'days_to_ram_exhausted': 214.34370047371993, 'ram_exhausted_at': '202
+M6 no-growth gate removed -> selftest rc=1, 1 FAIL lines: KILLED by assertion
+    FAIL shrinking                    status: got 'GROWING', want 'NO_GROWTH'; action: got 'ACT', want 'NO_GROWTH'; exit: got 2, want 0; projection: got {'days_to_ram_exhausted': 0.0, 'ram_exhausted_at': '2026-01-08T23:25Z', 'days_to_
+M7 swap use not counted as consumed -> selftest rc=1, 1 FAIL lines: KILLED by assertion
+    FAIL ram_full_swap_in_use         slope_mib_day: got 139.5713, want 170.0000 +/- 1.7000; days_ram_swap: got 13.9935, want 10.9900 +/- 0.0500
+M8 missing MemTotal treated as 4 GiB -> selftest rc=1, 2 FAIL lines: KILLED by assertion
+    FAIL snapshot_without_memtotal    status: got 'GROWING', want 'UNKNOWN'; action: got 'SCHEDULE', want 'UNKNOWN'; exit: got 1, want 3; segments: got 1, want None; projection: got {'days_to_ram_exhausted': 7.294895011181958, 'ram_ex
+    FAIL snapshot_file_absent         status: got 'GROWING', want 'UNKNOWN'; action: got 'SCHEDULE', want 'UNKNOWN'; exit: got 1, want 3; segments: got 1, want None; projection: got {'days_to_ram_exhausted': 7.294895011181958, 'ram_ex
+mutants: 8, survived 0, killed only by a crash 0

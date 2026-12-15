@@ -1,0 +1,23 @@
+PASS steady_growth_no_swap        status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.00 days_ram=7.29 days_ram_swap=7.29
+PASS steady_growth_with_swap      status=GROWING action=OK exit=0 segments=1 slope_mib_day=170.00 days_ram=7.29 days_ram_swap=55.48
+PASS flat                         status=NO_GROWTH action=NO_GROWTH exit=0 segments=1 projection=None
+PASS shrinking                    status=NO_GROWTH action=NO_GROWTH exit=0 segments=1 projection=None
+PASS noisy_growth                 status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.11 r2=0.9986 r2=0.9986
+PASS noise_hides_trend            status=TREND_UNCERTAIN action=TREND_UNCERTAIN exit=3 segments=1 projection=None r2=0.3602
+PASS too_few_points               status=INSUFFICIENT_DATA action=INSUFFICIENT_DATA exit=3 segments=1 projection=None
+PASS reset_after_restart          status=GROWING action=OK exit=0 segments=2 slope_mib_day=100.00 days_ram=33.98 days_ram_swap=33.98
+PASS reset_three_hours_ago        status=INSUFFICIENT_DATA action=INSUFFICIENT_DATA exit=3 segments=2 projection=None
+PASS reset_mid_hour               status=GROWING action=OK exit=0 segments=2 slope_mib_day=100.00
+PASS near_exhaustion              status=GROWING action=ACT exit=2 segments=1 slope_mib_day=170.00 days_ram=2.47 days_ram_swap=2.47
+PASS ram_full_swap_in_use         status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.00 days_ram=0.00 days_ram_swap=10.99 ram_already_full=True
+PASS snapshot_without_memtotal    status=UNKNOWN action=UNKNOWN exit=3 segments=None projection=None
+PASS snapshot_file_absent         status=UNKNOWN action=UNKNOWN exit=3 segments=None projection=None
+PASS process_and_psi_not_found    status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.00 process_rss_kb=None rss_text=True
+PASS neg_wrong_status             checker rejected it: status: got 'GROWING', want 'NO_GROWTH'
+PASS neg_wrong_slope              checker rejected it: slope_mib_day: got 170.0000, want 150.0000 +/- 1.5000
+PASS neg_wrong_segments           checker rejected it: segments: got 2, want 1
+PASS neg_projection_expected_none checker rejected it: projection: got {'days_to_ram_exhausted': 7.294895011181958, 'ram_exhausted_at': '2026-01-16T06:29Z', 'days_to_ram_plus_swap_exhausted': 55.483130065000886, 'ram_plus_swap_exhausted_at': '2026-03-05T11:00Z', 'ram_already_full': False, 'range_days_ram_plus_swap': [55.48312461504375, 55.48313551495909]}, want None
+PASS neg_wrong_days               checker rejected it: days_ram_swap: got 2.4714, want 9.0000 +/- 0.0500
+PASS sadf_parser                  rows=[(1767312600, 905648, 7, 100), (1767313800, 864004, 0, 0)] (record without memory skipped)
+PASS sadf_parser_bad_json         bad JSON raises ValueError (collect records it per file)
+selftest: 22 checks, 0 failed -> OK

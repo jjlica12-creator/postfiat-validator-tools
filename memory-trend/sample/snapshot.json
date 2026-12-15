@@ -1,0 +1,68 @@
+{
+ "collected_at": 1797352130,
+ "meminfo": {
+  "MemAvailable": 910040,
+  "MemTotal": 3924164,
+  "SwapFree": 8053096,
+  "SwapTotal": 8388604
+ },
+ "process": {
+  "count": 1,
+  "name": "postfiatd",
+  "rss_kb": 2369476,
+  "swap_kb": 295084
+ },
+ "psi_memory": {
+  "full": {
+   "avg10": 0.0,
+   "avg300": 0.0,
+   "avg60": 0.0,
+   "total": 12903142.0
+  },
+  "some": {
+   "avg10": 0.0,
+   "avg300": 0.0,
+   "avg60": 0.0,
+   "total": 13641035.0
+  }
+ },
+ "sa_files": [
+  {
+   "file": "sa07",
+   "rows": 143
+  },
+  {
+   "file": "sa08",
+   "rows": 143
+  },
+  {
+   "file": "sa09",
+   "rows": 143
+  },
+  {
+   "file": "sa10",
+   "rows": 143
+  },
+  {
+   "file": "sa11",
+   "rows": 143
+  },
+  {
+   "file": "sa12",
+   "rows": 143
+  },
+  {
+   "file": "sa13",
+   "rows": 143
+  },
+  {
+   "file": "sa14",
+   "rows": 143
+  },
+  {
+   "file": "sa15",
+   "rows": 98
+  }
+ ],
+ "tool_version": "1.0.0"
+}
