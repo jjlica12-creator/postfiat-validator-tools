@@ -1,0 +1,927 @@
+[
+ {
+  "name": "clean",
+  "expect": {
+   "rc": 0,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  }
+ },
+ {
+  "name": "mem_available_12pct_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "WARN",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "meminfo": "MemTotal:        4000000 kB\nMemFree:          500000 kB\nMemAvailable:    480000 kB\nSwapTotal:       2000000 kB\nSwapFree:        1900000 kB\n"
+  }
+ },
+ {
+  "name": "mem_available_3pct_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "FAIL",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "meminfo": "MemTotal:        4000000 kB\nMemFree:          500000 kB\nMemAvailable:    120000 kB\nSwapTotal:       2000000 kB\nSwapFree:        1900000 kB\n"
+  }
+ },
+ {
+  "name": "mem_available_exactly_15pct_pass",
+  "expect": {
+   "rc": 0,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "meminfo": "MemTotal:        4000000 kB\nMemFree:          500000 kB\nMemAvailable:    600000 kB\nSwapTotal:       2000000 kB\nSwapFree:        1900000 kB\n"
+  }
+ },
+ {
+  "name": "mem_warn_flag_50_makes_40pct_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "WARN",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "args": [
+   "--mem-warn-pct",
+   "50"
+  ]
+ },
+ {
+  "name": "swap_60pct_used_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "PASS",
+    "C02": "WARN",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "meminfo": "MemTotal:        4000000 kB\nMemFree:          500000 kB\nMemAvailable:    1600000 kB\nSwapTotal:       2000000 kB\nSwapFree:        800000 kB\n"
+  }
+ },
+ {
+  "name": "swap_95pct_used_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "FAIL",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "meminfo": "MemTotal:        4000000 kB\nMemFree:          500000 kB\nMemAvailable:    1600000 kB\nSwapTotal:       2000000 kB\nSwapFree:        100000 kB\n"
+  }
+ },
+ {
+  "name": "swap_total_zero_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "PASS",
+    "C02": "WARN",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "meminfo": "MemTotal:        4000000 kB\nMemFree:          500000 kB\nMemAvailable:    1600000 kB\nSwapTotal:       0 kB\nSwapFree:        0 kB\n"
+  }
+ },
+ {
+  "name": "psi_some_12_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "WARN",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "pressure_memory": "some avg10=0.00 avg60=12.00 avg300=0.10 total=1000\nfull avg10=0.00 avg60=0.20 avg300=0.05 total=500\n"
+  }
+ },
+ {
+  "name": "psi_some_45_full_25_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "FAIL",
+    "C04": "FAIL",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "pressure_memory": "some avg10=0.00 avg60=45.00 avg300=0.10 total=1000\nfull avg10=0.00 avg60=25.00 avg300=0.05 total=500\n"
+  }
+ },
+ {
+  "name": "psi_file_has_only_some_line",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "UNKNOWN",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "UNKNOWN",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "pressure_memory": "some avg10=0.00 avg60=0.50 avg300=0.10 total=1000\n"
+  }
+ },
+ {
+  "name": "kernel_oom_kill_1_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "FAIL",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "vmstat": "pswpin 10\npswpout 20\npgmajfault 30\noom_kill 1\n"
+  }
+ },
+ {
+  "name": "cgroup_oom_kill_2_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "FAIL",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "cgroup_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 2\noom_group_kill 0\n"
+  }
+ },
+ {
+  "name": "docker_oomkilled_true_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "FAIL",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "docker_state.txt": "running|2026-12-01T00:00:00.000000000Z|0|true|1234\n"
+  }
+ },
+ {
+  "name": "rss_75pct_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "WARN",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "proc_status": "Name:\tpostfiatd\nVmRSS:\t 3000000 kB\nVmSwap:\t       0 kB\n"
+  }
+ },
+ {
+  "name": "rss_92pct_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "FAIL",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "proc_status": "Name:\tpostfiatd\nVmRSS:\t 3700000 kB\nVmSwap:\t       0 kB\n"
+  }
+ },
+ {
+  "name": "restart_count_1_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "WARN",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "FIRED"
+   }
+  },
+  "set": {
+   "docker_state.txt": "running|2026-12-01T00:00:00.000000000Z|1|false|1234\n"
+  }
+ },
+ {
+  "name": "started_20_min_before_collection_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "WARN",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "FIRED"
+   }
+  },
+  "set": {
+   "docker_state.txt": "running|2026-12-09T23:40:00.000000000Z|0|false|1234\n"
+  }
+ },
+ {
+  "name": "docker_status_exited_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "FAIL",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "FIRED"
+   }
+  },
+  "set": {
+   "docker_state.txt": "exited|2026-12-01T00:00:00.000000000Z|0|false|1234\n"
+  }
+ },
+ {
+  "name": "server_state_syncing_warn",
+  "expect": {
+   "rc": 1,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "WARN"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "FIRED"
+   }
+  },
+  "set": {
+   "server_state.json": "{\"server_state\": \"syncing\", \"validated_age\": 3, \"peers\": 21}\n"
+  }
+ },
+ {
+  "name": "server_state_disconnected_fail",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "FAIL"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "FIRED"
+   }
+  },
+  "set": {
+   "server_state.json": "{\"server_state\": \"disconnected\", \"validated_age\": 3, \"peers\": 21}\n"
+  }
+ },
+ {
+  "name": "missing_meminfo",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "UNKNOWN",
+    "C02": "UNKNOWN",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "UNKNOWN",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "UNKNOWN",
+    "I2": "UNKNOWN",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "delete": [
+   "meminfo"
+  ]
+ },
+ {
+  "name": "meminfo_is_garbage_text",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "UNKNOWN",
+    "C02": "UNKNOWN",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "UNKNOWN",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "UNKNOWN",
+    "I2": "UNKNOWN",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "meminfo": "not a meminfo file\n"
+  }
+ },
+ {
+  "name": "missing_pressure_memory",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "UNKNOWN",
+    "C04": "UNKNOWN",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "UNKNOWN",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "delete": [
+   "pressure_memory"
+  ]
+ },
+ {
+  "name": "missing_vmstat",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "UNKNOWN",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "UNKNOWN",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "delete": [
+   "vmstat"
+  ]
+ },
+ {
+  "name": "vmstat_without_oom_kill_line",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "UNKNOWN",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "UNKNOWN",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "vmstat": "pswpin 10\npswpout 20\npgmajfault 30\n"
+  }
+ },
+ {
+  "name": "missing_cgroup_memory_events",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "UNKNOWN",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "UNKNOWN",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "delete": [
+   "cgroup_memory_events"
+  ]
+ },
+ {
+  "name": "missing_docker_state",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "UNKNOWN",
+    "C07": "PASS",
+    "C08": "UNKNOWN",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "UNKNOWN",
+    "I5": "UNKNOWN"
+   }
+  },
+  "delete": [
+   "docker_state.txt"
+  ]
+ },
+ {
+  "name": "missing_proc_status",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "UNKNOWN",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "delete": [
+   "proc_status"
+  ]
+ },
+ {
+  "name": "missing_server_state",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "UNKNOWN"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "UNKNOWN"
+   }
+  },
+  "delete": [
+   "server_state.json"
+  ]
+ },
+ {
+  "name": "missing_meta_json",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "UNKNOWN",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "UNKNOWN"
+   }
+  },
+  "delete": [
+   "meta.json"
+  ]
+ },
+ {
+  "name": "missing_docker_state_and_cgroup_oom_kill_3",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "FAIL",
+    "C07": "PASS",
+    "C08": "UNKNOWN",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "FIRED",
+    "I5": "UNKNOWN"
+   }
+  },
+  "set": {
+   "cgroup_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 3\noom_group_kill 0\n"
+  },
+  "delete": [
+   "docker_state.txt"
+  ]
+ },
+ {
+  "name": "kernel_oom_kill_1_and_missing_pressure_memory",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "UNKNOWN",
+    "C04": "UNKNOWN",
+    "C05": "FAIL",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "UNKNOWN",
+    "I4": "FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "vmstat": "pswpin 10\npswpout 20\npgmajfault 30\noom_kill 1\n"
+  },
+  "delete": [
+   "pressure_memory"
+  ]
+ },
+ {
+  "name": "mem_available_12pct_and_missing_server_state",
+  "expect": {
+   "rc": 3,
+   "checks": {
+    "C01": "WARN",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "PASS",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "UNKNOWN"
+   },
+   "injects": {
+    "I1": "FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "NOT_FIRED",
+    "I5": "UNKNOWN"
+   }
+  },
+  "set": {
+   "meminfo": "MemTotal:        4000000 kB\nMemFree:          500000 kB\nMemAvailable:    480000 kB\nSwapTotal:       2000000 kB\nSwapFree:        1900000 kB\n"
+  },
+  "delete": [
+   "server_state.json"
+  ]
+ }
+]

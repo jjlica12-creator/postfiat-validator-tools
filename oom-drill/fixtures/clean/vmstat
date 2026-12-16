@@ -1,0 +1,4 @@
+pswpin 10
+pswpout 20
+pgmajfault 30
+oom_kill 0

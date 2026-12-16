@@ -1,0 +1,17 @@
+oom_precheck 1.0.0  snapshot collected 2026-12-16T01:29:20Z
+[PASS   ] C01 mem_available     20.11% available (789180 of 3924164 kB); warn < 15.0, fail < 5.0
+[PASS   ] C02 swap_used         4.00% used (335488 of 8388604 kB); warn >= 50.0, fail >= 90.0
+[PASS   ] C03 psi_some_avg60    some avg60 = 0.00%; warn >= 10.0, fail >= 40.0
+[PASS   ] C04 psi_full_avg60    full avg60 = 0.00%; warn >= 5.0, fail >= 20.0
+[PASS   ] C05 kernel_oom_kills  0 OOM kill(s) on this host since boot; fail >= 1
+[PASS   ] C06 container_oom     cgroup memory.events oom_kill=0, docker State.OOMKilled=false
+[PASS   ] C07 container_rss     main process RSS 2477540 kB = 63.14% of RAM (swapped out: 287352 kB); warn >= 70.0, fail >= 90.0
+[PASS   ] C08 container_run     running, RestartCount=0, StartedAt 2026-12-03T18:14:35.702681874Z, up 17714.8 min; warn if up < 60.0 min
+[PASS   ] C09 server_state      server_state=full, validated ledger age 0 s, peers 21
+Drill injects (FIRED = the signal is present in this snapshot):
+  I1 NOT_FIRED available memory under the warning line (checks C01)
+  I2 NOT_FIRED swap is filling (checks C02)
+  I3 NOT_FIRED memory pressure (tasks stalled on memory) (checks C03,C04)
+  I4 NOT_FIRED OOM kill recorded (checks C05,C06)
+  I5 NOT_FIRED container restarted or node catching up (checks C08,C09)
+SUMMARY: 9 pass, 0 warn, 0 fail, 0 unknown, exit=0

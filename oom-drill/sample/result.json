@@ -1,0 +1,146 @@
+{
+ "tool": "oom_precheck",
+ "tool_version": "1.0.0",
+ "collected_utc": "2026-12-16T01:29:20Z",
+ "checks": [
+  {
+   "id": "C01",
+   "name": "mem_available",
+   "status": "PASS",
+   "text": "20.11% available (789180 of 3924164 kB); warn < 15.0, fail < 5.0",
+   "values": {
+    "mem_total_kb": 3924164,
+    "mem_available_kb": 789180,
+    "available_pct": 20.11
+   }
+  },
+  {
+   "id": "C02",
+   "name": "swap_used",
+   "status": "PASS",
+   "text": "4.00% used (335488 of 8388604 kB); warn >= 50.0, fail >= 90.0",
+   "values": {
+    "swap_total_kb": 8388604,
+    "swap_used_kb": 335488,
+    "used_pct": 4.0
+   }
+  },
+  {
+   "id": "C03",
+   "name": "psi_some_avg60",
+   "status": "PASS",
+   "text": "some avg60 = 0.00%; warn >= 10.0, fail >= 40.0",
+   "values": {
+    "avg60": 0.0
+   }
+  },
+  {
+   "id": "C04",
+   "name": "psi_full_avg60",
+   "status": "PASS",
+   "text": "full avg60 = 0.00%; warn >= 5.0, fail >= 20.0",
+   "values": {
+    "avg60": 0.0
+   }
+  },
+  {
+   "id": "C05",
+   "name": "kernel_oom_kills",
+   "status": "PASS",
+   "text": "0 OOM kill(s) on this host since boot; fail >= 1",
+   "values": {
+    "oom_kill_since_boot": 0
+   }
+  },
+  {
+   "id": "C06",
+   "name": "container_oom",
+   "status": "PASS",
+   "text": "cgroup memory.events oom_kill=0, docker State.OOMKilled=false",
+   "values": {
+    "cgroup_oom_kill": 0,
+    "docker_oom_killed": false
+   }
+  },
+  {
+   "id": "C07",
+   "name": "container_rss",
+   "status": "PASS",
+   "text": "main process RSS 2477540 kB = 63.14% of RAM (swapped out: 287352 kB); warn >= 70.0, fail >= 90.0",
+   "values": {
+    "rss_kb": 2477540,
+    "vmswap_kb": 287352,
+    "rss_pct_of_ram": 63.14
+   }
+  },
+  {
+   "id": "C08",
+   "name": "container_run",
+   "status": "PASS",
+   "text": "running, RestartCount=0, StartedAt 2026-12-03T18:14:35.702681874Z, up 17714.8 min; warn if up < 60.0 min",
+   "values": {
+    "status": "running",
+    "started_at": "2026-12-03T18:14:35.702681874Z",
+    "restart_count": 0,
+    "uptime_min": 17714.8
+   }
+  },
+  {
+   "id": "C09",
+   "name": "server_state",
+   "status": "PASS",
+   "text": "server_state=full, validated ledger age 0 s, peers 21",
+   "values": {
+    "server_state": "full",
+    "validated_age_s": 0,
+    "peers": 21
+   }
+  }
+ ],
+ "injects": [
+  {
+   "id": "I1",
+   "title": "available memory under the warning line",
+   "checks": [
+    "C01"
+   ],
+   "status": "NOT_FIRED"
+  },
+  {
+   "id": "I2",
+   "title": "swap is filling",
+   "checks": [
+    "C02"
+   ],
+   "status": "NOT_FIRED"
+  },
+  {
+   "id": "I3",
+   "title": "memory pressure (tasks stalled on memory)",
+   "checks": [
+    "C03",
+    "C04"
+   ],
+   "status": "NOT_FIRED"
+  },
+  {
+   "id": "I4",
+   "title": "OOM kill recorded",
+   "checks": [
+    "C05",
+    "C06"
+   ],
+   "status": "NOT_FIRED"
+  },
+  {
+   "id": "I5",
+   "title": "container restarted or node catching up",
+   "checks": [
+    "C08",
+    "C09"
+   ],
+   "status": "NOT_FIRED"
+  }
+ ],
+ "rc": 0
+}
