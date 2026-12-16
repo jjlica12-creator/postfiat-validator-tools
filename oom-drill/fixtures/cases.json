@@ -865,6 +865,36 @@
   ]
  },
  {
+  "name": "docker_oomkilled_true_and_missing_cgroup_memory_events",
+  "expect": {
+   "rc": 2,
+   "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "FAIL",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS"
+   },
+   "injects": {
+    "I1": "NOT_FIRED",
+    "I2": "NOT_FIRED",
+    "I3": "NOT_FIRED",
+    "I4": "FIRED",
+    "I5": "NOT_FIRED"
+   }
+  },
+  "set": {
+   "docker_state.txt": "running|2026-12-01T00:00:00.000000000Z|0|true|1234\n"
+  },
+  "delete": [
+   "cgroup_memory_events"
+  ]
+ },
+ {
   "name": "kernel_oom_kill_1_and_missing_pressure_memory",
   "expect": {
    "rc": 2,

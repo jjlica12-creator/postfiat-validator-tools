@@ -6,7 +6,7 @@ script that shows how close each stage of the scenario is on your host today.
 | File | What it is |
 |---|---|
 | `oom_drill.md` | The drill: scenario, roles, five injects with signal, read-only command, decision and owner, safety rules, record template. |
-| `oom_precheck.py` | `collect DIR` saves a small snapshot of memory facts; `audit DIR` prints one PASS/WARN/FAIL/UNKNOWN line per check and which injects would fire; `selftest` runs 34 saved fixture cases. Python 3 standard library only. |
+| `oom_precheck.py` | `collect DIR` saves a small snapshot of memory facts; `audit DIR` prints one PASS/WARN/FAIL/UNKNOWN line per check and which injects would fire; `selftest` runs 35 saved fixture cases. Python 3 standard library only. |
 | `run_drill.sh` | Runs the live part with every command echoed: before/after `docker inspect`, self-test, collect, audit, cross-check, tamper control, hashes. |
 | `crosscheck.sh` | Recomputes the audit's numbers from the raw snapshot with awk and jq and compares them with `result.json`. |
 | `mutants.py` | Breaks 12 rules of the script one at a time and confirms the self-test fails each time. |

@@ -120,6 +120,8 @@ case("missing_meta_json", 3, {"C08": "UNKNOWN"}, {"I5": "UNKNOWN"}, delete=["met
 # --- combinations ---
 case("missing_docker_state_and_cgroup_oom_kill_3", 2, {"C06": "FAIL", "C08": "UNKNOWN"},
      {"I4": "FIRED", "I5": "UNKNOWN"}, set={"cgroup_memory_events": events(oom_kill=3)}, delete=["docker_state.txt"])
+case("docker_oomkilled_true_and_missing_cgroup_memory_events", 2, {"C06": "FAIL"}, {"I4": "FIRED"},
+     set={"docker_state.txt": dstate(oomkilled="true")}, delete=["cgroup_memory_events"])
 case("kernel_oom_kill_1_and_missing_pressure_memory", 2, {"C05": "FAIL", "C03": "UNKNOWN", "C04": "UNKNOWN"},
      {"I4": "FIRED", "I3": "UNKNOWN"}, set={"vmstat": vmstat(oom=1)}, delete=["pressure_memory"])
 case("mem_available_12pct_and_missing_server_state", 3, {"C01": "WARN", "C09": "UNKNOWN"},
