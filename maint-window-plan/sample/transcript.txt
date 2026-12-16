@@ -1,0 +1,191 @@
+== maint-window-plan live run (read-only) ==
+$ date -u
+Wed Dec 16 05:32:13 UTC 2026
+exit=0
+$ python3 ~/mwp-run-20261216/tool101/maint_window_plan.py --version
+1.0.1
+exit=0
+== 1. container state before ==
+$ sudo docker inspect -f 'started={{.State.StartedAt}} restarts={{.RestartCount}} pid={{.State.Pid}} status={{.State.Status}}' postfiatd > before.txt
+exit=0
+started=2026-12-03T18:14:35.702681874Z restarts=0 pid=1178 status=running
+== 2. raw sources (reboot flag) ==
+$ ls -l /var/run/reboot-required /var/run/reboot-required.pkgs
+-rw-r--r-- 1 root root 32 Dec  9 06:46 /var/run/reboot-required
+-rw-r--r-- 1 root root 54 Dec  9 06:46 /var/run/reboot-required.pkgs
+exit=0
+$ sort -u /var/run/reboot-required.pkgs
+dbus
+libc6
+linux-base
+linux-image-7.0.0-1021-aws
+exit=0
+== 3. collect (two server_info samples 120 s apart, VHS, scoring rounds) ==
+$ python3 ~/mwp-run-20261216/tool101/maint_window_plan.py collect ~/mwp-run-20261216/run2/snapshot --sample-seconds 120 --rpc-cmd sudo\ docker\ exec\ postfiatd\ curl\ -s\ localhost:5005\ -d\ \'\{\"method\":\"server_info\"\}\'
+snapshot written to ~/mwp-run-20261216/run2/snapshot
+exit=0
+== 4. snapshot files: the raw inputs behind every reported value ==
+$ jq -c . ~/mwp-run-20261216/run2/snapshot/meta.json
+{"collected_at":1797399253.77,"sample_seconds":120.0,"tool_version":"1.0.1"}
+exit=0
+$ jq -c . ~/mwp-run-20261216/run2/snapshot/server_info_1.json
+{"fetched_at":1797399133.687,"info":{"amendment_blocked":false,"build_version":"1.0.9","complete_ledgers":"8945965-8946774","last_close":{"converge_time_s":2,"proposers":23},"load_factor":1,"peers":21,"server_state":"proposing","time":"2026-Dec-16 05:32:13.760507 UTC","uptime":1077455,"validated_ledger":{"age":1,"seq":8946774},"validation_quorum":17}}
+exit=0
+$ jq -c . ~/mwp-run-20261216/run2/snapshot/server_info_2.json
+{"fetched_at":1797399253.687,"info":{"amendment_blocked":false,"build_version":"1.0.9","complete_ledgers":"8945965-8946814","last_close":{"converge_time_s":2,"proposers":23},"load_factor":1,"peers":21,"server_state":"proposing","time":"2026-Dec-16 05:34:13.761642 UTC","uptime":1077575,"validated_ledger":{"age":1,"seq":8946814},"validation_quorum":17}}
+exit=0
+$ jq -c . ~/mwp-run-20261216/run2/snapshot/vhs.json
+{"fetched_at":1797399134.117,"record":{"agreement_1h":{"incomplete":false,"missed":0,"score":"1.00000","total":1190},"agreement_24h":{"incomplete":false,"missed":0,"score":"1.00000","total":28547},"agreement_30day":{"incomplete":false,"missed":893,"score":"0.99896","total":855210},"chain":"test","current_index":8946770,"partial":false,"server_version":"1.0.9","unl":"rpc"}}
+exit=0
+$ jq -c . ~/mwp-run-20261216/run2/snapshot/rounds.json
+{"fetched_at":1797399134.55,"rounds":[{"input_frozen_at":"2026-12-15T16:05:09.653395+00:00","round_number":36,"status":"COMPLETE"},{"input_frozen_at":"2026-12-08T16:07:58.194241+00:00","round_number":35,"status":"COMPLETE"},{"input_frozen_at":"2026-12-01T16:14:17.485405+00:00","round_number":34,"status":"COMPLETE"},{"input_frozen_at":"2026-11-24T16:11:18.563698+00:00","round_number":33,"status":"COMPLETE"},{"input_frozen_at":"2026-11-17T16:09:49.475427+00:00","round_number":32,"status":"COMPLETE"},{"input_frozen_at":"2026-11-10T16:12:24.040790+00:00","round_number":31,"status":"COMPLETE"},{"input_frozen_at":"2026-11-03T16:09:42.522700+00:00","round_number":30,"status":"COMPLETE"},{"input_frozen_at":"2026-10-27T16:13:41.726835+00:00","round_number":29,"status":"COMPLETE"},{"input_frozen_at":"2026-10-20T16:13:03.274250+00:00","round_number":28,"status":"COMPLETE"},{"input_frozen_at":"2026-10-13T16:06:27.445831+00:00","round_number":27,"status":"COMPLETE"},{"input_frozen_at":"2026-10-06T16:07:33.133231+00:00","round_number":26,"status":"COMPLETE"},{"input_frozen_at":"2026-09-29T16:08:32.603017+00:00","round_number":25,"status":"COMPLETE"}]}
+exit=0
+$ jq -c . ~/mwp-run-20261216/run2/snapshot/reboot.json
+{"checked":true,"pending":true,"pkgs":["dbus","libc6","linux-base","linux-image-7.0.0-1021-aws"]}
+exit=0
+== 4b. raw VHS index against the node, read now with curl (independent of the tool) ==
+$ curl -s $VHS/v1/network/validator/<key> | jq -c '{current_index, agreement_24h, agreement_30day}'
+{"current_index":8946814,"agreement_24h":{"missed":0,"total":28547,"score":"1.00000","incomplete":false},"agreement_30day":{"missed":893,"total":855210,"score":"0.99896","incomplete":false}}
+$ sudo docker exec postfiatd curl -s localhost:5005 -d server_info | jq -c '.result.info | {server_state, peers, validation_quorum, last_close, validated_ledger: {seq: .validated_ledger.seq, age: .validated_ledger.age}}'
+{"server_state":"proposing","peers":21,"validation_quorum":17,"last_close":{"converge_time_s":2,"proposers":23},"validated_ledger":{"seq":8946814,"age":2}}
+== 5. audit: planned outage 300 s starting now ==
+$ python3 ~/mwp-run-20261216/tool101/maint_window_plan.py audit ~/mwp-run-20261216/run2/snapshot --outage-seconds 300 --now 1797399253
+maint-window-plan 1.0.1   planned start 2026-12-16 05:34:13 UTC   outage 300 s + resync 120 s
+[GO     ] C01 node state                     proposing
+[GO     ] C02 validated ledger age           1 s (limit 10 s)
+[GO     ] C03 peers                          21 (minimum 10)
+[GO     ] C04 amendment blocked              false
+[GO     ] C05 ledger interval                3.0000 s per ledger (40 ledgers in 120.000 s)
+[GO     ] C06 expected missed validations    140 = ceil((300 s outage + 120 s resync) / 3.0000 s)
+[GO     ] C07 24 h agreement after outage    1.000000 -> 0.995096 (floor 0.99); (0 + 140) missed of 28547
+[GO     ] C08 30-day agreement after outage  0.998956 -> 0.998792 (floor 0.995); (893 + 140) missed of 855210
+[GO     ] C09 quorum margin while away       23 other proposers - quorum 17 = 6 spare (want at least 3)
+[WAIT   ] C10 flag ledger clear of outage    flag ledger 8946944 is due about 391 s after the start, inside the outage; start 451 s later instead
+[GO     ] C11 scoring round distance         round 36 frozen 2026-12-15 16:05:09 UTC; next expected 2026-12-22 16:04:10 UTC, 154.50 h after the start (guard 24 h)
+[GO     ] C12 reboot-pending state known     reboot pending for: dbus, libc6, linux-base, linux-image-7.0.0-1021-aws
+[GO     ] C13 data freshness                 snapshot is -1 s old at the start (limit 900 s); VHS is 4 ledgers from the node's sample 1 (limit 40)
+OVERALL: WAIT (exit 1)
+exit=1
+== 6. jq/awk cross-check of every computed number ==
+$ bash ~/mwp-run-20261216/tool101/crosscheck.sh ~/mwp-run-20261216/run2/snapshot
+inputs: t1=1797399133.687 t2=1797399253.687 seq1=8946774 seq2=8946814 now=1797399253.0 start=1797399253.000 away=420
+MATCH     interval_s                 tool=3.0 recomputed=3.0000
+MATCH     sample_ledgers             tool=40 recomputed=40
+MATCH     expected_missed            tool=140 recomputed=140
+inputs: agreement_24h missed=0 total=28547
+MATCH     agreement_24h.before       tool=1.0 recomputed=1.000000
+MATCH     agreement_24h.after        tool=0.995096 recomputed=0.995096
+inputs: agreement_30day missed=893 total=855210
+MATCH     agreement_30day.before     tool=0.998956 recomputed=0.998956
+MATCH     agreement_30day.after      tool=0.998792 recomputed=0.998792
+inputs: proposers=23 quorum=17
+MATCH     quorum_margin              tool=6 recomputed=6
+MATCH     next_flag_ledger           tool=8946944 recomputed=8946944
+MATCH     flag_seconds_after_start   tool=390.7 recomputed=390.7
+inputs: last round frozen epoch=1797350709 median period s=604741
+MATCH     round_period_h             tool=167.983 recomputed=167.984
+MATCH     hours_to_next_round        tool=154.5 recomputed=154.50
+inputs: collected_at=1797399253.77 vhs current_index=8946770
+MATCH     snapshot_age_s             tool=-0.8 recomputed=-0.8
+MATCH     vhs_lag_ledgers            tool=4 recomputed=4
+crosscheck: mismatches=0
+exit=0
+== 7. control: the cross-check must fail on a tampered result (3 values changed) ==
+$ bash ~/mwp-run-20261216/tool101/crosscheck.sh ~/mwp-run-20261216/run2/snapshot ~/mwp-run-20261216/run2/tamper
+inputs: t1=1797399133.687 t2=1797399253.687 seq1=8946774 seq2=8946814 now=1797399253.0 start=1797399253.000 away=420
+MATCH     interval_s                 tool=3.0 recomputed=3.0000
+MATCH     sample_ledgers             tool=40 recomputed=40
+MISMATCH  expected_missed            tool=141 recomputed=140
+inputs: agreement_24h missed=0 total=28547
+MATCH     agreement_24h.before       tool=1.0 recomputed=1.000000
+MATCH     agreement_24h.after        tool=0.995096 recomputed=0.995096
+inputs: agreement_30day missed=893 total=855210
+MATCH     agreement_30day.before     tool=0.998956 recomputed=0.998956
+MISMATCH  agreement_30day.after      tool=0.5 recomputed=0.998792
+inputs: proposers=23 quorum=17
+MISMATCH  quorum_margin              tool=5 recomputed=6
+MATCH     next_flag_ledger           tool=8946944 recomputed=8946944
+MATCH     flag_seconds_after_start   tool=390.7 recomputed=390.7
+inputs: last round frozen epoch=1797350709 median period s=604741
+MATCH     round_period_h             tool=167.983 recomputed=167.984
+MATCH     hours_to_next_round        tool=154.5 recomputed=154.50
+inputs: collected_at=1797399253.77 vhs current_index=8946770
+MATCH     snapshot_age_s             tool=-0.8 recomputed=-0.8
+MATCH     vhs_lag_ledgers            tool=4 recomputed=4
+crosscheck: mismatches=3
+exit=1
+== 8. what-if: 900 s outage, same snapshot and clock ==
+$ python3 ~/mwp-run-20261216/tool101/maint_window_plan.py audit ~/mwp-run-20261216/run2/snapshot --out ~/mwp-run-20261216/run2/whatif900 --outage-seconds 900 --now 1797399253
+maint-window-plan 1.0.1   planned start 2026-12-16 05:34:13 UTC   outage 900 s + resync 120 s
+[GO     ] C01 node state                     proposing
+[GO     ] C02 validated ledger age           1 s (limit 10 s)
+[GO     ] C03 peers                          21 (minimum 10)
+[GO     ] C04 amendment blocked              false
+[GO     ] C05 ledger interval                3.0000 s per ledger (40 ledgers in 120.000 s)
+[GO     ] C06 expected missed validations    340 = ceil((900 s outage + 120 s resync) / 3.0000 s)
+[WAIT   ] C07 24 h agreement after outage    1.000000 -> 0.988090 (floor 0.99); (0 + 340) missed of 28547
+[GO     ] C08 30-day agreement after outage  0.998956 -> 0.998558 (floor 0.995); (893 + 340) missed of 855210
+[GO     ] C09 quorum margin while away       23 other proposers - quorum 17 = 6 spare (want at least 3)
+[GO     ] C10 flag ledger clear of outage    outage is too long to fit between flag ledgers (768 s apart); flag ledger 8946944 will pass during it
+[GO     ] C11 scoring round distance         round 36 frozen 2026-12-15 16:05:09 UTC; next expected 2026-12-22 16:04:10 UTC, 154.50 h after the start (guard 24 h)
+[GO     ] C12 reboot-pending state known     reboot pending for: dbus, libc6, linux-base, linux-image-7.0.0-1021-aws
+[GO     ] C13 data freshness                 snapshot is -1 s old at the start (limit 900 s); VHS is 4 ledgers from the node's sample 1 (limit 40)
+OVERALL: WAIT (exit 1)
+exit=1
+$ bash ~/mwp-run-20261216/tool101/crosscheck.sh ~/mwp-run-20261216/run2/snapshot ~/mwp-run-20261216/run2/whatif900
+inputs: t1=1797399133.687 t2=1797399253.687 seq1=8946774 seq2=8946814 now=1797399253.0 start=1797399253.000 away=1020
+MATCH     interval_s                 tool=3.0 recomputed=3.0000
+MATCH     sample_ledgers             tool=40 recomputed=40
+MATCH     expected_missed            tool=340 recomputed=340
+inputs: agreement_24h missed=0 total=28547
+MATCH     agreement_24h.before       tool=1.0 recomputed=1.000000
+MATCH     agreement_24h.after        tool=0.98809 recomputed=0.988090
+inputs: agreement_30day missed=893 total=855210
+MATCH     agreement_30day.before     tool=0.998956 recomputed=0.998956
+MATCH     agreement_30day.after      tool=0.998558 recomputed=0.998558
+inputs: proposers=23 quorum=17
+MATCH     quorum_margin              tool=6 recomputed=6
+MATCH     next_flag_ledger           tool=8946944 recomputed=8946944
+MATCH     flag_seconds_after_start   tool=390.7 recomputed=390.7
+inputs: last round frozen epoch=1797350709 median period s=604741
+MATCH     round_period_h             tool=167.983 recomputed=167.984
+MATCH     hours_to_next_round        tool=154.5 recomputed=154.50
+inputs: collected_at=1797399253.77 vhs current_index=8946770
+MATCH     snapshot_age_s             tool=-0.8 recomputed=-0.8
+MATCH     vhs_lag_ledgers            tool=4 recomputed=4
+crosscheck: mismatches=0
+exit=0
+== 9. container state after, and comparison ==
+$ sudo docker inspect -f 'started={{.State.StartedAt}} restarts={{.RestartCount}} pid={{.State.Pid}} status={{.State.Status}}' postfiatd > after.txt
+exit=0
+started=2026-12-03T18:14:35.702681874Z restarts=0 pid=1178 status=running
+$ diff -u ~/mwp-run-20261216/run2/before.txt ~/mwp-run-20261216/run2/after.txt
+exit=0
+$ sha256sum ~/mwp-run-20261216/run2/before.txt ~/mwp-run-20261216/run2/after.txt
+19238bae70bd97e31cb76358d58b9199b8db432396ec7f4c18e38efb650bdee0  ~/mwp-run-20261216/run2/before.txt
+19238bae70bd97e31cb76358d58b9199b8db432396ec7f4c18e38efb650bdee0  ~/mwp-run-20261216/run2/after.txt
+exit=0
+== 10. hashes ==
+$ sha256sum snapshot/meta.json snapshot/reboot.json snapshot/result.json snapshot/rounds.json snapshot/server_info_1.json snapshot/server_info_2.json snapshot/vhs.json snapshot/result.txt whatif900/result.json whatif900/result.txt
+7d89a50891429f252ac1011b9469cfb0f0eac9c19c509d439e2fe7366ac1c941  snapshot/meta.json
+b5f5e2a5ea8074afcdc0ab19c681e225a4d654bf7dc0333794cdf4d72f660717  snapshot/reboot.json
+e7d31cad13fe5449333f79cb2660df07f1b3a65c6f4c2a071dd2fdc71637afab  snapshot/result.json
+99c586196911bf3e09be9e2de5088c163442c9a758d1559699cc354cced8fcb0  snapshot/rounds.json
+ec71eed1166aff3fa654912245c30548551704cfc612eb427d033021c86c1a1d  snapshot/server_info_1.json
+560bd25690b66ce8cb40ef517429e481e343b44feef1fc1e8a69687423c18180  snapshot/server_info_2.json
+a84814f5b3b865f0db34ed38596e7aa844c6ad96bafdfac8f1707312979663cf  snapshot/vhs.json
+6bcc92f30f2a17010e3bd0e990ecbb41fe8daadb93f577d4ef6b1eb910bf33e0  snapshot/result.txt
+35b8b61db4d7bec1435524b5c9b0b9028fed86085cd886d3f9354b82ed41162b  whatif900/result.json
+f491d6cd7dddb86cf6b344cd6ef18706b0738c13d0d63f12779463d918b7087e  whatif900/result.txt
+exit=0
+$ sha256sum maint_window_plan.py crosscheck.sh run_live.sh mutants.py make_cases.py fixtures/cases.json
+4ad6ef0bea65c4f15ac7fca348a6880efec5e8e0171a9b76f3e927fd287b558c  maint_window_plan.py
+7736b3be004b8a24f335f9161d8de5f373e20e0228e54e1c824b899782ce8042  crosscheck.sh
+c8580f1f7d4fac53f2f9b910f2cc3a7e7ceb263d7c2602c3237efce782475695  run_live.sh
+21878300cd22282253e2b8f0ebb41b9f63c678b69e18a4ef4d24f8cb04208a55  mutants.py
+3da52f249d7e19909941c885e271daf5c013a1c1f9b0cec41225955b6c97f17d  make_cases.py
+28dd022b9a2bbb6c2909235ab09bbbdee8482913dc413e7faac1c110e20f84b1  fixtures/cases.json
+exit=0
+$ date -u
+Wed Dec 16 05:34:15 UTC 2026
+exit=0

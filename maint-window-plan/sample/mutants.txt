@@ -1,0 +1,42 @@
+M1_missing_number_reads_as_zero    KILLED rc=1 failing cases=11 crash=False
+    FAIL missing_server_info_2        C02 expected UNKNOWN got GO; C03 expected UNKNOWN got WAIT; C09 expected UNKNOWN got NO-GO; overall expected UNKNOWN got NO-GO; exit expected 3 got 2
+    FAIL missing_server_info_1        C05 expected UNKNOWN got WAIT; C06 expected UNKNOWN got GO; C07 expected UNKNOWN got GO; C08 expected UNKNOWN got GO; C10 expected UNKNOWN got GO; C13 expected UNKNOWN got WAIT; overall expected UNKNOWN got WAIT; exit expected 3 got 1
+    FAIL missing_vhs                  C13 expected UNKNOWN got WAIT
+    FAIL missing_meta                 C13 expected UNKNOWN got WAIT; overall expected UNKNOWN got WAIT; exit expected 3 got 1
+    FAIL missing_ledger_age           C02 expected UNKNOWN got GO; overall expected UNKNOWN got GO; exit expected 3 got 0
+    FAIL missing_peers                C03 expected UNKNOWN got WAIT; overall expected UNKNOWN got WAIT; exit expected 3 got 1
+    FAIL peers_is_boolean             C03 expected UNKNOWN got WAIT; overall expected UNKNOWN got WAIT; exit expected 3 got 1
+    FAIL missing_30d_missed           C08 expected UNKNOWN got GO; overall expected UNKNOWN got GO; exit expected 3 got 0
+    FAIL missing_proposers            C09 expected UNKNOWN got NO-GO; overall expected UNKNOWN got NO-GO; exit expected 3 got 2
+    FAIL missing_quorum               C09 expected UNKNOWN got GO; overall expected UNKNOWN got GO; exit expected 3 got 0
+    FAIL missing_vhs_index            C13 expected UNKNOWN got WAIT; overall expected UNKNOWN got WAIT; exit expected 3 got 1
+M2_margin_counts_self              KILLED rc=1 failing cases=3 crash=False
+    FAIL healthy_baseline             value quorum_margin expected 7 got 8
+    FAIL neg_thin_quorum              value quorum_margin expected 1 got 2
+    FAIL neg_no_quorum_spare          C09 expected NO-GO got WAIT; overall expected NO-GO got WAIT; exit expected 2 got 1; value quorum_margin expected 0 got 1
+M3_missed_rounded_down             KILLED rc=1 failing cases=1 crash=False
+    FAIL neg_slow_ledgers             value expected_missed expected 53 got 52
+M4_resync_ignored                  KILLED rc=1 failing cases=3 crash=False
+    FAIL healthy_baseline             value expected_missed expected 140 got 100
+    FAIL neg_long_outage_24h_floor    value expected_missed expected 340 got 300
+    FAIL neg_slow_ledgers             value expected_missed expected 53 got 38
+M5_wait_outranks_unknown           KILLED rc=1 failing cases=1 crash=False
+    FAIL unknown_beats_wait           overall expected UNKNOWN got WAIT; exit expected 3 got 1
+M6_flag_ledger_ignored             KILLED rc=1 failing cases=2 crash=False
+    FAIL neg_flag_ledger_inside       C10 expected WAIT got GO; overall expected WAIT got GO; exit expected 1 got 0
+    FAIL neg_stale_snapshot           C10 expected WAIT got GO
+M7_round_status_ignored            KILLED rc=1 failing cases=1 crash=False
+    FAIL neg_scoring_round_running    C11 expected WAIT got GO; overall expected WAIT got GO; exit expected 1 got 0
+M8_missing_amendment_flag_is_go    KILLED rc=1 failing cases=2 crash=False
+    FAIL missing_server_info_2        C04 expected UNKNOWN got GO
+    FAIL missing_amendment_flag       C04 expected UNKNOWN got GO; overall expected UNKNOWN got GO; exit expected 3 got 0
+M9_30d_floor_uses_before_value     KILLED rc=1 failing cases=2 crash=False
+    FAIL neg_long_outage_24h_floor    C07 expected WAIT got GO; overall expected WAIT got GO; exit expected 1 got 0
+    FAIL neg_30d_floor                C08 expected WAIT got GO; overall expected WAIT got GO; exit expected 1 got 0
+M11_vhs_lag_from_sample_2          KILLED rc=1 failing cases=2 crash=False
+    FAIL long_sample_vhs_vs_sample_1  C13 expected GO got WAIT; overall expected GO got WAIT; exit expected 0 got 1; value vhs_lag_ledgers expected 10 got 210
+    FAIL neg_vhs_lagging              value vhs_lag_ledgers expected 60 got 100
+M10_round_guard_ignored            KILLED rc=1 failing cases=2 crash=False
+    FAIL neg_scoring_round_close      C11 expected WAIT got GO; overall expected WAIT got GO; exit expected 1 got 0
+    FAIL neg_scoring_round_overdue    C11 expected WAIT got GO; overall expected WAIT got GO; exit expected 1 got 0
+mutants: 11, not cleanly killed: 0

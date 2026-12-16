@@ -1,0 +1,10 @@
+{
+ "checked": true,
+ "pending": true,
+ "pkgs": [
+  "dbus",
+  "libc6",
+  "linux-base",
+  "linux-image-7.0.0-1021-aws"
+ ]
+}

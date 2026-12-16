@@ -1,0 +1,22 @@
+{
+ "fetched_at": 1797399133.687,
+ "info": {
+  "amendment_blocked": false,
+  "build_version": "1.0.9",
+  "complete_ledgers": "8945965-8946774",
+  "last_close": {
+   "converge_time_s": 2,
+   "proposers": 23
+  },
+  "load_factor": 1,
+  "peers": 21,
+  "server_state": "proposing",
+  "time": "2026-Dec-16 05:32:13.760507 UTC",
+  "uptime": 1077455,
+  "validated_ledger": {
+   "age": 1,
+   "seq": 8946774
+  },
+  "validation_quorum": 17
+ }
+}

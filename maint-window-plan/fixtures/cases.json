@@ -1,0 +1,1468 @@
+{
+ "base_snapshot": {
+  "server_info_1.json": {
+   "fetched_at": 1800000000.0,
+   "info": {
+    "validated_ledger": {
+     "seq": 999960,
+     "age": 2
+    }
+   }
+  },
+  "server_info_2.json": {
+   "fetched_at": 1800000120.0,
+   "info": {
+    "build_version": "1.0.9",
+    "server_state": "proposing",
+    "peers": 21,
+    "validation_quorum": 17,
+    "amendment_blocked": false,
+    "last_close": {
+     "proposers": 24,
+     "converge_time_s": 2
+    },
+    "validated_ledger": {
+     "seq": 1000000,
+     "age": 2
+    }
+   }
+  },
+  "vhs.json": {
+   "fetched_at": 1800000020.0,
+   "record": {
+    "agreement_24h": {
+     "missed": 0,
+     "total": 28000,
+     "score": "1.00000"
+    },
+    "agreement_30day": {
+     "missed": 860,
+     "total": 850000,
+     "score": "0.99899"
+    },
+    "current_index": 999998,
+    "unl": "rpc"
+   }
+  },
+  "rounds.json": {
+   "fetched_at": 1800000020.0,
+   "rounds": [
+    {
+     "round_number": 12,
+     "status": "COMPLETE",
+     "input_frozen_at": "2027-01-12T16:00:00+00:00"
+    },
+    {
+     "round_number": 11,
+     "status": "COMPLETE",
+     "input_frozen_at": "2027-01-05T16:00:00+00:00"
+    },
+    {
+     "round_number": 10,
+     "status": "COMPLETE",
+     "input_frozen_at": "2026-12-29T16:00:00+00:00"
+    }
+   ]
+  },
+  "reboot.json": {
+   "checked": true,
+   "pending": true,
+   "pkgs": [
+    "linux-image-example"
+   ]
+  },
+  "meta.json": {
+   "tool_version": "fixture",
+   "collected_at": 1800000121.0,
+   "sample_seconds": 120
+  }
+ },
+ "parameters": {
+  "now": 1800000130.0,
+  "start_in": 0,
+  "outage_seconds": 300,
+  "resync_seconds": 120,
+  "max_ledger_age": 10,
+  "min_peers": 10,
+  "min_sample_ledgers": 5,
+  "min_interval": 2.0,
+  "max_interval": 6.0,
+  "min_24h": 0.99,
+  "min_30d": 0.995,
+  "min_margin": 3,
+  "nogo_margin": 1,
+  "flag_guard": 60,
+  "round_guard_hours": 24,
+  "max_snapshot_age": 900,
+  "max_vhs_lag": 40,
+  "clock_slack": 5
+ },
+ "cases": [
+  {
+   "name": "healthy_baseline",
+   "kind": "positive",
+   "why": "all inputs good",
+   "patch": [],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "GO",
+   "exit_code": 0,
+   "values": {
+    "interval_s": 3.0,
+    "expected_missed": 140,
+    "quorum_margin": 7,
+    "next_flag_ledger": 1000192,
+    "flag_seconds_after_start": 566.0,
+    "hours_to_next_round": 103.96
+   }
+  },
+  {
+   "name": "long_sample_vhs_vs_sample_1",
+   "kind": "positive",
+   "why": "200 ledgers between samples; VHS is 10 ledgers from sample 1 (210 from sample 2)",
+   "patch": [
+    [
+     "server_info_1.json",
+     [
+      "fetched_at"
+     ],
+     1799999520.0
+    ],
+    [
+     "server_info_1.json",
+     [
+      "info",
+      "validated_ledger",
+      "seq"
+     ],
+     999800
+    ],
+    [
+     "vhs.json",
+     [
+      "record",
+      "current_index"
+     ],
+     999790
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "GO",
+   "exit_code": 0,
+   "values": {
+    "interval_s": 3.0,
+    "vhs_lag_ledgers": 10
+   }
+  },
+  {
+   "name": "no_reboot_pending",
+   "kind": "positive",
+   "why": "reboot flag absent is a known state",
+   "patch": [
+    [
+     "reboot.json",
+     [
+      "pending"
+     ],
+     false
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "GO",
+   "exit_code": 0
+  },
+  {
+   "name": "neg_thin_quorum",
+   "kind": "negative",
+   "why": "18 other proposers - quorum 17 = 1 spare (< 3)",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "last_close",
+      "proposers"
+     ],
+     18
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "WAIT",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1,
+   "values": {
+    "quorum_margin": 1
+   }
+  },
+  {
+   "name": "neg_no_quorum_spare",
+   "kind": "negative",
+   "why": "17 other proposers - quorum 17 = 0 spare (< 1)",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "last_close",
+      "proposers"
+     ],
+     17
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "NO-GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "NO-GO",
+   "exit_code": 2,
+   "values": {
+    "quorum_margin": 0
+   }
+  },
+  {
+   "name": "neg_not_proposing",
+   "kind": "negative",
+   "why": "node is only tracking",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "server_state"
+     ],
+     "full"
+    ]
+   ],
+   "expect": {
+    "C01": "NO-GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "NO-GO",
+   "exit_code": 2
+  },
+  {
+   "name": "neg_ledger_stale",
+   "kind": "negative",
+   "why": "validated ledger 45 s old",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "validated_ledger",
+      "age"
+     ],
+     45
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "NO-GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "NO-GO",
+   "exit_code": 2
+  },
+  {
+   "name": "neg_few_peers",
+   "kind": "negative",
+   "why": "4 peers (< 10)",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "peers"
+     ],
+     4
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "WAIT",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1
+  },
+  {
+   "name": "neg_amendment_blocked",
+   "kind": "negative",
+   "why": "node is amendment blocked",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "amendment_blocked"
+     ],
+     true
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "NO-GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "NO-GO",
+   "exit_code": 2
+  },
+  {
+   "name": "neg_scoring_round_close",
+   "kind": "negative",
+   "why": "next round expected 19.96 h after the start (< 24 h)",
+   "patch": [
+    [
+     "rounds.json",
+     [
+      "rounds"
+     ],
+     [
+      {
+       "round_number": 12,
+       "status": "COMPLETE",
+       "input_frozen_at": "2027-01-09T04:00:00+00:00"
+      },
+      {
+       "round_number": 11,
+       "status": "COMPLETE",
+       "input_frozen_at": "2027-01-02T04:00:00+00:00"
+      }
+     ]
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "WAIT",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1,
+   "values": {
+    "hours_to_next_round": 19.96
+   }
+  },
+  {
+   "name": "neg_scoring_round_running",
+   "kind": "negative",
+   "why": "latest round not COMPLETE",
+   "patch": [
+    [
+     "rounds.json",
+     [
+      "rounds"
+     ],
+     [
+      {
+       "round_number": 12,
+       "status": "RUNNING",
+       "input_frozen_at": "2027-01-12T16:00:00+00:00"
+      },
+      {
+       "round_number": 11,
+       "status": "COMPLETE",
+       "input_frozen_at": "2027-01-05T16:00:00+00:00"
+      }
+     ]
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "WAIT",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1
+  },
+  {
+   "name": "neg_scoring_round_overdue",
+   "kind": "negative",
+   "why": "next round was expected 24 h ago",
+   "patch": [
+    [
+     "rounds.json",
+     [
+      "rounds"
+     ],
+     [
+      {
+       "round_number": 12,
+       "status": "COMPLETE",
+       "input_frozen_at": "2027-01-07T08:00:00+00:00"
+      },
+      {
+       "round_number": 11,
+       "status": "COMPLETE",
+       "input_frozen_at": "2026-12-31T08:00:00+00:00"
+      }
+     ]
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "WAIT",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1
+  },
+  {
+   "name": "neg_flag_ledger_inside",
+   "kind": "negative",
+   "why": "flag ledger 1,000,192 due 266 s after the start, outage lasts 420 s",
+   "patch": [
+    [
+     "server_info_1.json",
+     [
+      "info",
+      "validated_ledger",
+      "seq"
+     ],
+     1000060
+    ],
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "validated_ledger",
+      "seq"
+     ],
+     1000100
+    ],
+    [
+     "vhs.json",
+     [
+      "record",
+      "current_index"
+     ],
+     1000099
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "WAIT",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1,
+   "values": {
+    "flag_seconds_after_start": 266.0
+   }
+  },
+  {
+   "name": "neg_long_outage_24h_floor",
+   "kind": "negative",
+   "why": "900 s outage: 340 missed, 24 h falls to 0.987857; too long to dodge flag ledgers",
+   "patch": [],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "WAIT",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1,
+   "parameters": {
+    "outage_seconds": 900
+   },
+   "values": {
+    "expected_missed": 340
+   }
+  },
+  {
+   "name": "neg_30d_floor",
+   "kind": "negative",
+   "why": "(4200 + 140) / 850000 missed leaves 0.994894 (< 0.995)",
+   "patch": [
+    [
+     "vhs.json",
+     [
+      "record",
+      "agreement_30day",
+      "missed"
+     ],
+     4200
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "WAIT",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1
+  },
+  {
+   "name": "neg_slow_ledgers",
+   "kind": "negative",
+   "why": "40 ledgers in 320 s = 8 s per ledger (> 6)",
+   "patch": [
+    [
+     "server_info_1.json",
+     [
+      "fetched_at"
+     ],
+     1799999800.0
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "WAIT",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "WAIT",
+   "exit_code": 1,
+   "values": {
+    "interval_s": 8.0,
+    "expected_missed": 53
+   }
+  },
+  {
+   "name": "neg_stale_snapshot",
+   "kind": "negative",
+   "why": "snapshot 1879 s old; by then a later flag ledger falls inside the outage",
+   "patch": [],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "WAIT",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "WAIT"
+   },
+   "overall": "WAIT",
+   "exit_code": 1,
+   "parameters": {
+    "now": 1800002000.0
+   }
+  },
+  {
+   "name": "neg_vhs_lagging",
+   "kind": "negative",
+   "why": "VHS index 60 ledgers behind sample 1 (> 40)",
+   "patch": [
+    [
+     "vhs.json",
+     [
+      "record",
+      "current_index"
+     ],
+     999900
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "WAIT"
+   },
+   "overall": "WAIT",
+   "exit_code": 1,
+   "values": {
+    "vhs_lag_ledgers": 60
+   }
+  },
+  {
+   "name": "neg_snapshot_from_future",
+   "kind": "negative",
+   "why": "snapshot stamped 300 s after now: clocks disagree",
+   "patch": [
+    [
+     "meta.json",
+     [
+      "collected_at"
+     ],
+     1800000430.0
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "WAIT"
+   },
+   "overall": "WAIT",
+   "exit_code": 1
+  },
+  {
+   "name": "missing_server_info_2",
+   "kind": "missing",
+   "why": "second sample file absent",
+   "patch": [
+    [
+     "server_info_2.json",
+     [],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "UNKNOWN",
+    "C02": "UNKNOWN",
+    "C03": "UNKNOWN",
+    "C04": "UNKNOWN",
+    "C05": "UNKNOWN",
+    "C06": "UNKNOWN",
+    "C07": "UNKNOWN",
+    "C08": "UNKNOWN",
+    "C09": "UNKNOWN",
+    "C10": "UNKNOWN",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_server_info_1",
+   "kind": "missing",
+   "why": "first sample file absent",
+   "patch": [
+    [
+     "server_info_1.json",
+     [],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "UNKNOWN",
+    "C06": "UNKNOWN",
+    "C07": "UNKNOWN",
+    "C08": "UNKNOWN",
+    "C09": "GO",
+    "C10": "UNKNOWN",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "UNKNOWN"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_vhs",
+   "kind": "missing",
+   "why": "VHS fetch failed",
+   "patch": [
+    [
+     "vhs.json",
+     [],
+     {
+      "error": "URLError"
+     }
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "UNKNOWN",
+    "C08": "UNKNOWN",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "UNKNOWN"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_rounds",
+   "kind": "missing",
+   "why": "scoring fetch failed",
+   "patch": [
+    [
+     "rounds.json",
+     [],
+     {
+      "error": "URLError"
+     }
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "UNKNOWN",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_reboot",
+   "kind": "missing",
+   "why": "reboot flag not read",
+   "patch": [
+    [
+     "reboot.json",
+     [],
+     {
+      "error": "RuntimeError"
+     }
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "UNKNOWN",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_meta",
+   "kind": "missing",
+   "why": "meta.json absent",
+   "patch": [
+    [
+     "meta.json",
+     [],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "UNKNOWN"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_state",
+   "kind": "missing",
+   "why": "server_state absent",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "server_state"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "UNKNOWN",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_ledger_age",
+   "kind": "missing",
+   "why": "validated_ledger.age absent",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "validated_ledger",
+      "age"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "UNKNOWN",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_peers",
+   "kind": "missing",
+   "why": "peers absent",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "peers"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "UNKNOWN",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "peers_is_boolean",
+   "kind": "missing",
+   "why": "peers = true is not a number",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "peers"
+     ],
+     true
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "UNKNOWN",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_amendment_flag",
+   "kind": "missing",
+   "why": "amendment_blocked absent",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "amendment_blocked"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "UNKNOWN",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "too_few_sample_ledgers",
+   "kind": "missing",
+   "why": "2 ledgers between samples (need 5)",
+   "patch": [
+    [
+     "server_info_1.json",
+     [
+      "info",
+      "validated_ledger",
+      "seq"
+     ],
+     999998
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "UNKNOWN",
+    "C06": "UNKNOWN",
+    "C07": "UNKNOWN",
+    "C08": "UNKNOWN",
+    "C09": "GO",
+    "C10": "UNKNOWN",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_24h_total",
+   "kind": "missing",
+   "why": "agreement_24h.total absent",
+   "patch": [
+    [
+     "vhs.json",
+     [
+      "record",
+      "agreement_24h",
+      "total"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "UNKNOWN",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_30d_missed",
+   "kind": "missing",
+   "why": "agreement_30day.missed absent",
+   "patch": [
+    [
+     "vhs.json",
+     [
+      "record",
+      "agreement_30day",
+      "missed"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "UNKNOWN",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_proposers",
+   "kind": "missing",
+   "why": "last_close.proposers absent",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "last_close",
+      "proposers"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "UNKNOWN",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_quorum",
+   "kind": "missing",
+   "why": "validation_quorum absent",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "validation_quorum"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "UNKNOWN",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "one_round_only",
+   "kind": "missing",
+   "why": "one round cannot give a period",
+   "patch": [
+    [
+     "rounds.json",
+     [
+      "rounds"
+     ],
+     [
+      {
+       "round_number": 12,
+       "status": "COMPLETE",
+       "input_frozen_at": "2027-01-12T16:00:00+00:00"
+      }
+     ]
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "UNKNOWN",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "reboot_pending_not_boolean",
+   "kind": "missing",
+   "why": "pending = 'yes' is not a boolean",
+   "patch": [
+    [
+     "reboot.json",
+     [
+      "pending"
+     ],
+     "yes"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "UNKNOWN",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "missing_vhs_index",
+   "kind": "missing",
+   "why": "VHS current_index absent",
+   "patch": [
+    [
+     "vhs.json",
+     [
+      "record",
+      "current_index"
+     ],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "GO",
+    "C13": "UNKNOWN"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  },
+  {
+   "name": "nogo_beats_unknown",
+   "kind": "precedence",
+   "why": "not proposing + no rounds",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "server_state"
+     ],
+     "full"
+    ],
+    [
+     "rounds.json",
+     [],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "NO-GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "GO",
+    "C10": "GO",
+    "C11": "UNKNOWN",
+    "C12": "GO",
+    "C13": "GO"
+   },
+   "overall": "NO-GO",
+   "exit_code": 2
+  },
+  {
+   "name": "unknown_beats_wait",
+   "kind": "precedence",
+   "why": "thin quorum + reboot flag not read",
+   "patch": [
+    [
+     "server_info_2.json",
+     [
+      "info",
+      "last_close",
+      "proposers"
+     ],
+     18
+    ],
+    [
+     "reboot.json",
+     [],
+     "__DELETE__"
+    ]
+   ],
+   "expect": {
+    "C01": "GO",
+    "C02": "GO",
+    "C03": "GO",
+    "C04": "GO",
+    "C05": "GO",
+    "C06": "GO",
+    "C07": "GO",
+    "C08": "GO",
+    "C09": "WAIT",
+    "C10": "GO",
+    "C11": "GO",
+    "C12": "UNKNOWN",
+    "C13": "GO"
+   },
+   "overall": "UNKNOWN",
+   "exit_code": 3
+  }
+ ]
+}

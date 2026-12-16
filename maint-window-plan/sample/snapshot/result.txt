@@ -1,0 +1,15 @@
+maint-window-plan 1.0.1   planned start 2026-12-16 05:34:13 UTC   outage 300 s + resync 120 s
+[GO     ] C01 node state                     proposing
+[GO     ] C02 validated ledger age           1 s (limit 10 s)
+[GO     ] C03 peers                          21 (minimum 10)
+[GO     ] C04 amendment blocked              false
+[GO     ] C05 ledger interval                3.0000 s per ledger (40 ledgers in 120.000 s)
+[GO     ] C06 expected missed validations    140 = ceil((300 s outage + 120 s resync) / 3.0000 s)
+[GO     ] C07 24 h agreement after outage    1.000000 -> 0.995096 (floor 0.99); (0 + 140) missed of 28547
+[GO     ] C08 30-day agreement after outage  0.998956 -> 0.998792 (floor 0.995); (893 + 140) missed of 855210
+[GO     ] C09 quorum margin while away       23 other proposers - quorum 17 = 6 spare (want at least 3)
+[WAIT   ] C10 flag ledger clear of outage    flag ledger 8946944 is due about 391 s after the start, inside the outage; start 451 s later instead
+[GO     ] C11 scoring round distance         round 36 frozen 2026-12-15 16:05:09 UTC; next expected 2026-12-22 16:04:10 UTC, 154.50 h after the start (guard 24 h)
+[GO     ] C12 reboot-pending state known     reboot pending for: dbus, libc6, linux-base, linux-image-7.0.0-1021-aws
+[GO     ] C13 data freshness                 snapshot is -1 s old at the start (limit 900 s); VHS is 4 ledgers from the node's sample 1 (limit 40)
+OVERALL: WAIT (exit 1)

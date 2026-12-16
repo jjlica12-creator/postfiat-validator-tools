@@ -1,0 +1,41 @@
+PASS healthy_baseline             overall=GO exit=0 non-GO: none; other 13 checks GO
+PASS long_sample_vhs_vs_sample_1  overall=GO exit=0 non-GO: none; other 13 checks GO
+PASS no_reboot_pending            overall=GO exit=0 non-GO: none; other 13 checks GO
+PASS neg_thin_quorum              overall=WAIT exit=1 non-GO: C09=WAIT; other 12 checks GO
+PASS neg_no_quorum_spare          overall=NO-GO exit=2 non-GO: C09=NO-GO; other 12 checks GO
+PASS neg_not_proposing            overall=NO-GO exit=2 non-GO: C01=NO-GO; other 12 checks GO
+PASS neg_ledger_stale             overall=NO-GO exit=2 non-GO: C02=NO-GO; other 12 checks GO
+PASS neg_few_peers                overall=WAIT exit=1 non-GO: C03=WAIT; other 12 checks GO
+PASS neg_amendment_blocked        overall=NO-GO exit=2 non-GO: C04=NO-GO; other 12 checks GO
+PASS neg_scoring_round_close      overall=WAIT exit=1 non-GO: C11=WAIT; other 12 checks GO
+PASS neg_scoring_round_running    overall=WAIT exit=1 non-GO: C11=WAIT; other 12 checks GO
+PASS neg_scoring_round_overdue    overall=WAIT exit=1 non-GO: C11=WAIT; other 12 checks GO
+PASS neg_flag_ledger_inside       overall=WAIT exit=1 non-GO: C10=WAIT; other 12 checks GO
+PASS neg_long_outage_24h_floor    overall=WAIT exit=1 non-GO: C07=WAIT; other 12 checks GO
+PASS neg_30d_floor                overall=WAIT exit=1 non-GO: C08=WAIT; other 12 checks GO
+PASS neg_slow_ledgers             overall=WAIT exit=1 non-GO: C05=WAIT; other 12 checks GO
+PASS neg_stale_snapshot           overall=WAIT exit=1 non-GO: C10=WAIT C13=WAIT; other 11 checks GO
+PASS neg_vhs_lagging              overall=WAIT exit=1 non-GO: C13=WAIT; other 12 checks GO
+PASS neg_snapshot_from_future     overall=WAIT exit=1 non-GO: C13=WAIT; other 12 checks GO
+PASS missing_server_info_2        overall=UNKNOWN exit=3 non-GO: C01=UNKNOWN C02=UNKNOWN C03=UNKNOWN C04=UNKNOWN C05=UNKNOWN C06=UNKNOWN C07=UNKNOWN C08=UNKNOWN C09=UNKNOWN C10=UNKNOWN; other 3 checks GO
+PASS missing_server_info_1        overall=UNKNOWN exit=3 non-GO: C05=UNKNOWN C06=UNKNOWN C07=UNKNOWN C08=UNKNOWN C10=UNKNOWN C13=UNKNOWN; other 7 checks GO
+PASS missing_vhs                  overall=UNKNOWN exit=3 non-GO: C07=UNKNOWN C08=UNKNOWN C13=UNKNOWN; other 10 checks GO
+PASS missing_rounds               overall=UNKNOWN exit=3 non-GO: C11=UNKNOWN; other 12 checks GO
+PASS missing_reboot               overall=UNKNOWN exit=3 non-GO: C12=UNKNOWN; other 12 checks GO
+PASS missing_meta                 overall=UNKNOWN exit=3 non-GO: C13=UNKNOWN; other 12 checks GO
+PASS missing_state                overall=UNKNOWN exit=3 non-GO: C01=UNKNOWN; other 12 checks GO
+PASS missing_ledger_age           overall=UNKNOWN exit=3 non-GO: C02=UNKNOWN; other 12 checks GO
+PASS missing_peers                overall=UNKNOWN exit=3 non-GO: C03=UNKNOWN; other 12 checks GO
+PASS peers_is_boolean             overall=UNKNOWN exit=3 non-GO: C03=UNKNOWN; other 12 checks GO
+PASS missing_amendment_flag       overall=UNKNOWN exit=3 non-GO: C04=UNKNOWN; other 12 checks GO
+PASS too_few_sample_ledgers       overall=UNKNOWN exit=3 non-GO: C05=UNKNOWN C06=UNKNOWN C07=UNKNOWN C08=UNKNOWN C10=UNKNOWN; other 8 checks GO
+PASS missing_24h_total            overall=UNKNOWN exit=3 non-GO: C07=UNKNOWN; other 12 checks GO
+PASS missing_30d_missed           overall=UNKNOWN exit=3 non-GO: C08=UNKNOWN; other 12 checks GO
+PASS missing_proposers            overall=UNKNOWN exit=3 non-GO: C09=UNKNOWN; other 12 checks GO
+PASS missing_quorum               overall=UNKNOWN exit=3 non-GO: C09=UNKNOWN; other 12 checks GO
+PASS one_round_only               overall=UNKNOWN exit=3 non-GO: C11=UNKNOWN; other 12 checks GO
+PASS reboot_pending_not_boolean   overall=UNKNOWN exit=3 non-GO: C12=UNKNOWN; other 12 checks GO
+PASS missing_vhs_index            overall=UNKNOWN exit=3 non-GO: C13=UNKNOWN; other 12 checks GO
+PASS nogo_beats_unknown           overall=NO-GO exit=2 non-GO: C01=NO-GO C11=UNKNOWN; other 11 checks GO
+PASS unknown_beats_wait           overall=UNKNOWN exit=3 non-GO: C09=WAIT C12=UNKNOWN; other 11 checks GO
+selftest: 40 cases, 40 passed, 0 failed

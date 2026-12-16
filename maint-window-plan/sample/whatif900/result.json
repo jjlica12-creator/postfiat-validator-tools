@@ -1,0 +1,139 @@
+{
+ "checks": [
+  {
+   "detail": "proposing",
+   "id": "C01",
+   "name": "node state",
+   "status": "GO"
+  },
+  {
+   "detail": "1 s (limit 10 s)",
+   "id": "C02",
+   "name": "validated ledger age",
+   "status": "GO"
+  },
+  {
+   "detail": "21 (minimum 10)",
+   "id": "C03",
+   "name": "peers",
+   "status": "GO"
+  },
+  {
+   "detail": "false",
+   "id": "C04",
+   "name": "amendment blocked",
+   "status": "GO"
+  },
+  {
+   "detail": "3.0000 s per ledger (40 ledgers in 120.000 s)",
+   "id": "C05",
+   "name": "ledger interval",
+   "status": "GO"
+  },
+  {
+   "detail": "340 = ceil((900 s outage + 120 s resync) / 3.0000 s)",
+   "id": "C06",
+   "name": "expected missed validations",
+   "status": "GO"
+  },
+  {
+   "detail": "1.000000 -> 0.988090 (floor 0.99); (0 + 340) missed of 28547",
+   "id": "C07",
+   "name": "24 h agreement after outage",
+   "status": "WAIT"
+  },
+  {
+   "detail": "0.998956 -> 0.998558 (floor 0.995); (893 + 340) missed of 855210",
+   "id": "C08",
+   "name": "30-day agreement after outage",
+   "status": "GO"
+  },
+  {
+   "detail": "23 other proposers - quorum 17 = 6 spare (want at least 3)",
+   "id": "C09",
+   "name": "quorum margin while away",
+   "status": "GO"
+  },
+  {
+   "detail": "outage is too long to fit between flag ledgers (768 s apart); flag ledger 8946944 will pass during it",
+   "id": "C10",
+   "name": "flag ledger clear of outage",
+   "status": "GO"
+  },
+  {
+   "detail": "round 36 frozen 2026-12-15 16:05:09 UTC; next expected 2026-12-22 16:04:10 UTC, 154.50 h after the start (guard 24 h)",
+   "id": "C11",
+   "name": "scoring round distance",
+   "status": "GO"
+  },
+  {
+   "detail": "reboot pending for: dbus, libc6, linux-base, linux-image-7.0.0-1021-aws",
+   "id": "C12",
+   "name": "reboot-pending state known",
+   "status": "GO"
+  },
+  {
+   "detail": "snapshot is -1 s old at the start (limit 900 s); VHS is 4 ledgers from the node's sample 1 (limit 40)",
+   "id": "C13",
+   "name": "data freshness",
+   "status": "GO"
+  }
+ ],
+ "exit_code": 1,
+ "overall": "WAIT",
+ "parameters": {
+  "clock_slack": 5,
+  "flag_guard": 60,
+  "max_interval": 6.0,
+  "max_ledger_age": 10,
+  "max_snapshot_age": 900,
+  "max_vhs_lag": 40,
+  "min_24h": 0.99,
+  "min_30d": 0.995,
+  "min_interval": 2.0,
+  "min_margin": 3,
+  "min_peers": 10,
+  "min_sample_ledgers": 5,
+  "nogo_margin": 1,
+  "now": 1797399253.0,
+  "outage_seconds": 900.0,
+  "resync_seconds": 120,
+  "round_guard_hours": 24,
+  "start_in": 0
+ },
+ "tool_version": "1.0.1",
+ "values": {
+  "agreement_24h": {
+   "after": 0.98809,
+   "before": 1.0,
+   "missed": 0,
+   "total": 28547
+  },
+  "agreement_30day": {
+   "after": 0.998558,
+   "before": 0.998956,
+   "missed": 893,
+   "total": 855210
+  },
+  "away_seconds": 1020.0,
+  "expected_missed": 340,
+  "flag_seconds_after_start": 390.7,
+  "hours_to_next_round": 154.5,
+  "interval_s": 3.0,
+  "last_round": 36,
+  "last_round_frozen": 1797350709.7,
+  "next_flag_eta": 1797399643.7,
+  "next_flag_ledger": 8946944,
+  "next_round_expected": 1797955450.2,
+  "now": 1797399253.0,
+  "outage_seconds": 900.0,
+  "quorum_margin": 6,
+  "resync_seconds": 120,
+  "round_period_h": 167.983,
+  "sample_ledgers": 40,
+  "sample_seconds": 120.0,
+  "snapshot_age_s": -0.8,
+  "start": 1797399253.0,
+  "vhs_lag_ledgers": 4
+ }
+}

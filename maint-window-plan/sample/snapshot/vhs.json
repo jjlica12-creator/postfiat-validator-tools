@@ -1,0 +1,28 @@
+{
+ "fetched_at": 1797399134.117,
+ "record": {
+  "agreement_1h": {
+   "incomplete": false,
+   "missed": 0,
+   "score": "1.00000",
+   "total": 1190
+  },
+  "agreement_24h": {
+   "incomplete": false,
+   "missed": 0,
+   "score": "1.00000",
+   "total": 28547
+  },
+  "agreement_30day": {
+   "incomplete": false,
+   "missed": 893,
+   "score": "0.99896",
+   "total": 855210
+  },
+  "chain": "test",
+  "current_index": 8946770,
+  "partial": false,
+  "server_version": "1.0.9",
+  "unl": "rpc"
+ }
+}

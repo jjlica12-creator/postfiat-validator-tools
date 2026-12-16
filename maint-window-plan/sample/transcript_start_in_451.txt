@@ -1,0 +1,44 @@
+== 11. follow the suggestion: same snapshot and clock, start 451 s later ==
+$ python3 tool101/maint_window_plan.py audit run2/snapshot --out run2/startin451 --outage-seconds 300 --now 1797399253 --start-in 451
+maint-window-plan 1.0.1   planned start 2026-12-16 05:41:44 UTC   outage 300 s + resync 120 s
+[GO     ] C01 node state                     proposing
+[GO     ] C02 validated ledger age           1 s (limit 10 s)
+[GO     ] C03 peers                          21 (minimum 10)
+[GO     ] C04 amendment blocked              false
+[GO     ] C05 ledger interval                3.0000 s per ledger (40 ledgers in 120.000 s)
+[GO     ] C06 expected missed validations    140 = ceil((300 s outage + 120 s resync) / 3.0000 s)
+[GO     ] C07 24 h agreement after outage    1.000000 -> 0.995096 (floor 0.99); (0 + 140) missed of 28547
+[GO     ] C08 30-day agreement after outage  0.998956 -> 0.998792 (floor 0.995); (893 + 140) missed of 855210
+[GO     ] C09 quorum margin while away       23 other proposers - quorum 17 = 6 spare (want at least 3)
+[GO     ] C10 flag ledger clear of outage    next flag ledger 8947200 in about 708 s after the start; outage + guard needs 480 s
+[GO     ] C11 scoring round distance         round 36 frozen 2026-12-15 16:05:09 UTC; next expected 2026-12-22 16:04:10 UTC, 154.37 h after the start (guard 24 h)
+[GO     ] C12 reboot-pending state known     reboot pending for: dbus, libc6, linux-base, linux-image-7.0.0-1021-aws
+[GO     ] C13 data freshness                 snapshot is 450 s old at the start (limit 900 s); VHS is 4 ledgers from the node's sample 1 (limit 40)
+OVERALL: GO (exit 0)
+exit=0
+$ bash tool101/crosscheck.sh run2/snapshot run2/startin451
+inputs: t1=1797399133.687 t2=1797399253.687 seq1=8946774 seq2=8946814 now=1797399253.0 start=1797399704.000 away=420
+MATCH     interval_s                 tool=3.0 recomputed=3.0000
+MATCH     sample_ledgers             tool=40 recomputed=40
+MATCH     expected_missed            tool=140 recomputed=140
+inputs: agreement_24h missed=0 total=28547
+MATCH     agreement_24h.before       tool=1.0 recomputed=1.000000
+MATCH     agreement_24h.after        tool=0.995096 recomputed=0.995096
+inputs: agreement_30day missed=893 total=855210
+MATCH     agreement_30day.before     tool=0.998956 recomputed=0.998956
+MATCH     agreement_30day.after      tool=0.998792 recomputed=0.998792
+inputs: proposers=23 quorum=17
+MATCH     quorum_margin              tool=6 recomputed=6
+MATCH     next_flag_ledger           tool=8947200 recomputed=8947200
+MATCH     flag_seconds_after_start   tool=707.7 recomputed=707.7
+inputs: last round frozen epoch=1797350709 median period s=604741
+MATCH     round_period_h             tool=167.983 recomputed=167.984
+MATCH     hours_to_next_round        tool=154.37 recomputed=154.37
+inputs: collected_at=1797399253.77 vhs current_index=8946770
+MATCH     snapshot_age_s             tool=450.2 recomputed=450.2
+MATCH     vhs_lag_ledgers            tool=4 recomputed=4
+crosscheck: mismatches=0
+exit=0
+$ sudo docker inspect (same format) postfiatd
+started=2026-12-03T18:14:35.702681874Z restarts=0 pid=1178 status=running
+Wed Dec 16 05:34:33 UTC 2026
