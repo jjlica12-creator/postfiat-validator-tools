@@ -1,0 +1,111 @@
+== run start 2026-12-16T16:33:56Z  python 3.12.3  tool sha256 5f67fb647167542d037633871e31158d1c73a30988e8ead9e38e4e547238cdcc
+== 1. state before
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+sshd_effective_sha256=459cc769b1eb7978a9712391c7566604385e5ef8833f959354b7e2d21acc9365
+ufw_status_sha256=f729bc88062e0cfaf69b5bf06b452505b3fe805b2e818945d8dd9b768dabbb93
+== 2. self-test on this host (generated fixtures)
+wrote 67 fixture snapshots and cases.json
+selftest exit=0
+selftest: 67 cases, 0 failed
+PASS lines: 67  FAIL lines: 0
+== 3. collect (read-only commands, 168 h window)
+collect sshd_T.txt           rc=0 lines=95
+collect sshd_journal.txt     rc=0 lines=17466
+collect sudo_journal.txt     rc=0 lines=8767
+collect listen.txt           rc=0 lines=11
+collect firewall.txt         rc=0 lines=12
+collect authorized_keys.txt  rc=0 lines=2
+snapshot written to run/snapshot (private: raw addresses and names inside)
+== 4. audit, no known_keys list
+ssh_access_audit 1.0.1  snapshot 2026-12-16 16:33:57 UTC  window 168 h  (addresses, users and keys shown as salted hashes)
+[WARN   ] C01 root login over SSH          permitrootlogin without-password: root can log in with a key (root has 1 authorized key(s), 1 line(s) limited by a forced command)
+[PASS   ] C02 password login               passwordauthentication no, kbdinteractiveauthentication no
+[PASS   ] C03 auth tries per connection    maxauthtries 6 (limit 6)
+[PASS   ] C04 accepted logins              792 accepted logins: 1 user(s), 1 key(s), 3 source(s); all by publickey
+[PASS   ] C05 login keys still authorized  1 key(s) used, all present in authorized_keys
+[UNKNOWN] C06 authorized keys are known    no known_keys list configured (2 authorized key(s) found; see known-keys)
+[PASS   ] C07 new login source             no login source first seen in the last 24 h (3 source(s) in 168 h)
+[PASS   ] C08 failed-attempt rate          6611 failed attempts in 168 h = 39.35 per hour from 837 source(s) (warn at 300)
+[PASS   ] C09 failures before a login      no login source had 5 or more failed attempts before its first login
+[WARN   ] C10 connection throttling        sshd throttled new connections 6 time(s) and dropped 32 connection(s) (MaxStartups): a real login can be refused during a flood
+[PASS   ] C11 sudo activity                2922 sudo commands by 2 user(s); no refused attempts
+[PASS   ] C12 listening ports              ports listening beyond loopback: [22, 2559]; admin ports on loopback only
+[PASS   ] C13 host firewall                ufw active, default incoming deny, open to any source: ['22', '2559']
+[WARN   ] C14 SSH source restriction       SSH port [22] is open to any source address
+OVERALL: WARN  (10 pass, 3 warn, 0 fail, 1 unknown)  exit 1
+accepted logins (user, method, key, source, logins, first/last hours ago):
+  user_3f60e98a  publickey  key_9912443c  src_e8880e1d    782    167.0     0.0
+  user_3f60e98a  publickey  key_9912443c  src_d0fc7f4a      8    166.9   166.8
+  user_3f60e98a  publickey  key_9912443c  src_1e832782      2     68.2    68.2
+sudo commands (user, command, count):
+  root           tee                           1959
+  user_3f60e98a  docker                         182
+  user_3f60e98a  grep                           177
+  user_3f60e98a  tail                           120
+  user_3f60e98a  journalctl                      57
+  user_3f60e98a  test                            52
+  user_3f60e98a  cat                             38
+  user_3f60e98a  postfiat-health-report          38
+  user_3f60e98a  bash                            33
+  user_3f60e98a  postfiat-tg-send                31
+  user_3f60e98a  install                         29
+  user_3f60e98a  awk                             27
+  user_3f60e98a  env                             20
+  user_3f60e98a  python3                         16
+  user_3f60e98a  ls                              16
+  ... 35 more rows in the JSON result
+audit exit=1
+== 5. audit, known_keys list taken from this snapshot (not yet confirmed by the operator)
+known-keys exit=0 keys=1
+audit exit=1
+[PASS   ] C05 login keys still authorized  1 key(s) used, all present in authorized_keys
+[PASS   ] C06 authorized keys are known    2 authorized key(s), all in known_keys
+OVERALL: WARN  (11 pass, 3 warn, 0 fail, 0 unknown)  exit 1
+diff of the two results (check lines only):
+6c6
+< [UNKNOWN] C06 authorized keys are known    no known_keys list configured (2 authorized key(s) found; see known-keys)
+---
+> [PASS   ] C06 authorized keys are known    2 authorized key(s), all in known_keys
+diff exit=1
+== 6. cross-check with grep/awk
+MATCH    sshd_lines tool=17466 independent=17466
+MATCH    accepted tool=792 independent=792
+MATCH    accepted_publickey tool=792 independent=792
+MATCH    accepted_password tool=0 independent=0
+MATCH    accepted_sources tool=3 independent=3
+MATCH    accepted_users tool=1 independent=1
+MATCH    accepted_keys tool=1 independent=1
+MATCH    invalid_user tool=5124 independent=5124
+MATCH    auth_preauth_end tool=1487 independent=1487
+MATCH    failed_valid_user tool=0 independent=0
+MATCH    failed_events tool=6611 independent=6611
+MATCH    failed_sources tool=837 independent=837
+MATCH    failed_per_hour tool=39.35 independent=39.35
+MATCH    throttle_drops tool=6 independent=6
+MATCH    throttle_dropped tool=32 independent=32
+MATCH    throttle_starts tool=6 independent=6
+MATCH    sudo_commands tool=2922 independent=2922
+MATCH    sudo_not_in_sudoers tool=0 independent=0
+MATCH    authorized_keys tool=2 independent=2
+MATCH    public_listen_ports tool=22,2559 independent=22,2559
+crosscheck: all MATCH
+crosscheck exit=0
+== 7. tamper control: 3 numbers changed in a copy of the result
+MISMATCH accepted tool=793 independent=792
+MISMATCH invalid_user tool=5125 independent=5124
+MISMATCH sudo_commands tool=2923 independent=2922
+crosscheck: MISMATCH found
+crosscheck exit=1
+== 8. state after
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+sshd_effective_sha256=459cc769b1eb7978a9712391c7566604385e5ef8833f959354b7e2d21acc9365
+ufw_status_sha256=f729bc88062e0cfaf69b5bf06b452505b3fe805b2e818945d8dd9b768dabbb93
+before == after (diff exit=0): container, effective sshd settings and firewall status unchanged
+== 9. hashes
+ccde7d2be714d1b0601c63b8c8501a6d8c14e1fe65a5bfcfc05da69ea6cc708a  result.json
+19bf40090223a7ba65a018fc552de30258da7c80dbea9a6fc4912d3c8af603c4  result.txt
+8e79204366f11157ade2cb29f60d34511ab6d98e8ed9ba69a779e6153481e6de  result_known.txt
+98625d74f2dcefbc988c1ca41828ec9f707a8701a0ea5336906ee9313ed50bf7  selftest.txt
+a657316b2da1d39709b984b4ee5b99de3b7c770d34ca862e1cb0e2f5965a149f  before.txt
+a657316b2da1d39709b984b4ee5b99de3b7c770d34ca862e1cb0e2f5965a149f  after.txt
+== run end 2026-12-16T16:34:01Z

@@ -1,0 +1,37 @@
+ssh_access_audit 1.0.1  snapshot 2026-12-16 16:33:57 UTC  window 168 h  (addresses, users and keys shown as salted hashes)
+[WARN   ] C01 root login over SSH          permitrootlogin without-password: root can log in with a key (root has 1 authorized key(s), 1 line(s) limited by a forced command)
+[PASS   ] C02 password login               passwordauthentication no, kbdinteractiveauthentication no
+[PASS   ] C03 auth tries per connection    maxauthtries 6 (limit 6)
+[PASS   ] C04 accepted logins              792 accepted logins: 1 user(s), 1 key(s), 3 source(s); all by publickey
+[PASS   ] C05 login keys still authorized  1 key(s) used, all present in authorized_keys
+[UNKNOWN] C06 authorized keys are known    no known_keys list configured (2 authorized key(s) found; see known-keys)
+[PASS   ] C07 new login source             no login source first seen in the last 24 h (3 source(s) in 168 h)
+[PASS   ] C08 failed-attempt rate          6611 failed attempts in 168 h = 39.35 per hour from 837 source(s) (warn at 300)
+[PASS   ] C09 failures before a login      no login source had 5 or more failed attempts before its first login
+[WARN   ] C10 connection throttling        sshd throttled new connections 6 time(s) and dropped 32 connection(s) (MaxStartups): a real login can be refused during a flood
+[PASS   ] C11 sudo activity                2922 sudo commands by 2 user(s); no refused attempts
+[PASS   ] C12 listening ports              ports listening beyond loopback: [22, 2559]; admin ports on loopback only
+[PASS   ] C13 host firewall                ufw active, default incoming deny, open to any source: ['22', '2559']
+[WARN   ] C14 SSH source restriction       SSH port [22] is open to any source address
+OVERALL: WARN  (10 pass, 3 warn, 0 fail, 1 unknown)  exit 1
+accepted logins (user, method, key, source, logins, first/last hours ago):
+  user_3f60e98a  publickey  key_9912443c  src_e8880e1d    782    167.0     0.0
+  user_3f60e98a  publickey  key_9912443c  src_d0fc7f4a      8    166.9   166.8
+  user_3f60e98a  publickey  key_9912443c  src_1e832782      2     68.2    68.2
+sudo commands (user, command, count):
+  root           tee                           1959
+  user_3f60e98a  docker                         182
+  user_3f60e98a  grep                           177
+  user_3f60e98a  tail                           120
+  user_3f60e98a  journalctl                      57
+  user_3f60e98a  test                            52
+  user_3f60e98a  cat                             38
+  user_3f60e98a  postfiat-health-report          38
+  user_3f60e98a  bash                            33
+  user_3f60e98a  postfiat-tg-send                31
+  user_3f60e98a  install                         29
+  user_3f60e98a  awk                             27
+  user_3f60e98a  env                             20
+  user_3f60e98a  python3                         16
+  user_3f60e98a  ls                              16
+  ... 35 more rows in the JSON result

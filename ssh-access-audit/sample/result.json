@@ -1,0 +1,387 @@
+{
+ "checks": {
+  "C01": {
+   "detail": "permitrootlogin without-password: root can log in with a key (root has 1 authorized key(s), 1 line(s) limited by a forced command)",
+   "status": "WARN"
+  },
+  "C02": {
+   "detail": "passwordauthentication no, kbdinteractiveauthentication no",
+   "status": "PASS"
+  },
+  "C03": {
+   "detail": "maxauthtries 6 (limit 6)",
+   "status": "PASS"
+  },
+  "C04": {
+   "detail": "792 accepted logins: 1 user(s), 1 key(s), 3 source(s); all by publickey",
+   "status": "PASS"
+  },
+  "C05": {
+   "detail": "1 key(s) used, all present in authorized_keys",
+   "status": "PASS"
+  },
+  "C06": {
+   "detail": "no known_keys list configured (2 authorized key(s) found; see known-keys)",
+   "status": "UNKNOWN"
+  },
+  "C07": {
+   "detail": "no login source first seen in the last 24 h (3 source(s) in 168 h)",
+   "status": "PASS"
+  },
+  "C08": {
+   "detail": "6611 failed attempts in 168 h = 39.35 per hour from 837 source(s) (warn at 300)",
+   "status": "PASS"
+  },
+  "C09": {
+   "detail": "no login source had 5 or more failed attempts before its first login",
+   "status": "PASS"
+  },
+  "C10": {
+   "detail": "sshd throttled new connections 6 time(s) and dropped 32 connection(s) (MaxStartups): a real login can be refused during a flood",
+   "status": "WARN"
+  },
+  "C11": {
+   "detail": "2922 sudo commands by 2 user(s); no refused attempts",
+   "status": "PASS"
+  },
+  "C12": {
+   "detail": "ports listening beyond loopback: [22, 2559]; admin ports on loopback only",
+   "status": "PASS"
+  },
+  "C13": {
+   "detail": "ufw active, default incoming deny, open to any source: ['22', '2559']",
+   "status": "PASS"
+  },
+  "C14": {
+   "detail": "SSH port [22] is open to any source address",
+   "status": "WARN"
+  }
+ },
+ "collected_at": 1797438837,
+ "counts": {
+  "accepted": 792,
+  "accepted_keys": 1,
+  "accepted_password": 0,
+  "accepted_publickey": 792,
+  "accepted_sources": 3,
+  "accepted_users": 1,
+  "auth_preauth_end": 1487,
+  "authorized_key_users": 2,
+  "authorized_keys": 2,
+  "failed_events": 6611,
+  "failed_per_hour": 39.35,
+  "failed_sources": 837,
+  "failed_valid_user": 0,
+  "firewall_open_to_any": [
+   "22",
+   "2559"
+  ],
+  "invalid_user": 5124,
+  "loopback_listen_ports": [
+   53,
+   5005,
+   6005,
+   6006,
+   39621,
+   50051
+  ],
+  "public_listen_ports": [
+   22,
+   2559
+  ],
+  "sshd_lines": 17466,
+  "sudo_auth_problems": 0,
+  "sudo_commands": 2922,
+  "sudo_not_in_sudoers": 0,
+  "throttle_dropped": 32,
+  "throttle_drops": 6,
+  "throttle_starts": 6
+ },
+ "exit_code": 1,
+ "logins": [
+  {
+   "first_h_ago": 167.0,
+   "key": "key_9912443c",
+   "last_h_ago": 0.0,
+   "logins": 782,
+   "method": "publickey",
+   "source": "src_e8880e1d",
+   "user": "user_3f60e98a"
+  },
+  {
+   "first_h_ago": 166.9,
+   "key": "key_9912443c",
+   "last_h_ago": 166.8,
+   "logins": 8,
+   "method": "publickey",
+   "source": "src_d0fc7f4a",
+   "user": "user_3f60e98a"
+  },
+  {
+   "first_h_ago": 68.2,
+   "key": "key_9912443c",
+   "last_h_ago": 68.2,
+   "logins": 2,
+   "method": "publickey",
+   "source": "src_1e832782",
+   "user": "user_3f60e98a"
+  }
+ ],
+ "overall": "WARN",
+ "redacted": true,
+ "sudo": [
+  {
+   "command": "tee",
+   "count": 1959,
+   "user": "root"
+  },
+  {
+   "command": "docker",
+   "count": 182,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "grep",
+   "count": 177,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "tail",
+   "count": 120,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "journalctl",
+   "count": 57,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "test",
+   "count": 52,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "cat",
+   "count": 38,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "postfiat-health-report",
+   "count": 38,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "bash",
+   "count": 33,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "postfiat-tg-send",
+   "count": 31,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "install",
+   "count": 29,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "awk",
+   "count": 27,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "env",
+   "count": 20,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "python3",
+   "count": 16,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "ls",
+   "count": 16,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "sed",
+   "count": 9,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "sh",
+   "count": 9,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "tee",
+   "count": 9,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "du",
+   "count": 8,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "rm",
+   "count": 8,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "sshd",
+   "count": 6,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "chmod",
+   "count": 5,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "sha256sum",
+   "count": 5,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "ufw",
+   "count": 5,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "ss",
+   "count": 4,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "tar",
+   "count": 4,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "crontab",
+   "count": 4,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "gzip",
+   "count": 4,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "head",
+   "count": 4,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "chown",
+   "count": 4,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "systemctl",
+   "count": 4,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "mkdir",
+   "count": 3,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "cp",
+   "count": 3,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "jq",
+   "count": 3,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "run.sh",
+   "count": 3,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "nohup",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "find",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "df",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "wc",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "postfiat_metrics.py",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "postfiat-notify",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "crosscheck.sh",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "ssh-keygen",
+   "count": 2,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "stat",
+   "count": 1,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "diff",
+   "count": 1,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "validator_storage_audit.py",
+   "count": 1,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "mv",
+   "count": 1,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "setsid",
+   "count": 1,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "true",
+   "count": 1,
+   "user": "user_3f60e98a"
+  },
+  {
+   "command": "systemd-analyze",
+   "count": 1,
+   "user": "user_3f60e98a"
+  }
+ ],
+ "tool": "ssh_access_audit",
+ "version": "1.0.1",
+ "window_hours": 168
+}

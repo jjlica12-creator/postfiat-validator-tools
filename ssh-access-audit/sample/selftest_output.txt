@@ -1,0 +1,68 @@
+PASS clean                                exit=0 under_test: C01=PASS C04=PASS C12=PASS | non-PASS: none | 14 other checks PASS | counts ok: {"accepted": 10, "accepted_keys": 1, "accepted_sources": 1, "auth_preauth_end": 20, "authorized_keys": 1, "failed_events": 220, "failed_sources": 40, "invalid_user": 200, "public_listen_ports": [22, 2559], "sudo_commands": 5, "throttle_dropped": 0}
+PASS root_login_yes                       exit=2 under_test: C01=FAIL | non-PASS: {"C01": "FAIL"} | 13 other checks PASS
+PASS root_login_key_only                  exit=1 under_test: C01=WARN | non-PASS: {"C01": "WARN"} | 13 other checks PASS
+PASS password_login_enabled               exit=2 under_test: C02=FAIL | non-PASS: {"C02": "FAIL"} | 13 other checks PASS
+PASS kbdinteractive_enabled               exit=1 under_test: C02=WARN | non-PASS: {"C02": "WARN"} | 13 other checks PASS
+PASS maxauthtries_at_limit                exit=0 under_test: C03=PASS | non-PASS: none | 14 other checks PASS
+PASS maxauthtries_above_limit             exit=1 under_test: C03=WARN | non-PASS: {"C03": "WARN"} | 13 other checks PASS
+PASS sshd_settings_missing                exit=1 under_test: C01=UNKNOWN C02=UNKNOWN C03=UNKNOWN | non-PASS: {"C01": "UNKNOWN", "C02": "UNKNOWN", "C03": "UNKNOWN"} | 11 other checks PASS
+PASS permitrootlogin_line_absent          exit=1 under_test: C01=UNKNOWN | non-PASS: {"C01": "UNKNOWN"} | 13 other checks PASS
+PASS kbdinteractive_line_absent           exit=1 under_test: C02=UNKNOWN | non-PASS: {"C02": "UNKNOWN"} | 13 other checks PASS
+PASS maxauthtries_line_absent             exit=1 under_test: C03=UNKNOWN | non-PASS: {"C03": "UNKNOWN"} | 13 other checks PASS
+PASS accepted_password_login              exit=2 under_test: C04=FAIL | non-PASS: {"C04": "FAIL"} | 13 other checks PASS
+PASS accepted_kbdinteractive_login        exit=2 under_test: C04=FAIL | non-PASS: {"C04": "FAIL"} | 13 other checks PASS
+PASS accepted_hostbased_login             exit=1 under_test: C04=WARN | non-PASS: {"C04": "WARN"} | 13 other checks PASS
+PASS login_with_removed_key               exit=1 under_test: C05=WARN C06=PASS | non-PASS: {"C05": "WARN"} | 13 other checks PASS
+PASS login_logged_without_fingerprint     exit=1 under_test: C05=UNKNOWN | non-PASS: {"C05": "UNKNOWN"} | 13 other checks PASS
+PASS new_key_fingerprint                  exit=2 under_test: C06=FAIL | non-PASS: {"C06": "FAIL"} | 13 other checks PASS
+PASS login_with_unknown_key               exit=2 under_test: C05=PASS C06=FAIL | non-PASS: {"C06": "FAIL"} | 13 other checks PASS
+PASS no_known_keys_list                   exit=1 under_test: C06=UNKNOWN | non-PASS: {"C06": "UNKNOWN"} | 13 other checks PASS
+PASS authorized_keys_missing              exit=1 under_test: C05=UNKNOWN C06=UNKNOWN | non-PASS: {"C05": "UNKNOWN", "C06": "UNKNOWN"} | 12 other checks PASS
+PASS authorized_keys_none_found           exit=1 under_test: C05=WARN C06=PASS | non-PASS: {"C05": "WARN"} | 13 other checks PASS
+PASS new_source_23h_ago                   exit=1 under_test: C07=WARN | non-PASS: {"C07": "WARN"} | 13 other checks PASS
+PASS source_first_seen_25h_ago            exit=0 under_test: C07=PASS | non-PASS: none | 14 other checks PASS
+PASS new_source_in_known_range            exit=0 under_test: C07=PASS | non-PASS: none | 14 other checks PASS
+PASS new_ipv6_source                      exit=1 under_test: C07=WARN | non-PASS: {"C07": "WARN"} | 13 other checks PASS
+PASS window_too_short_for_new_source      exit=1 under_test: C07=UNKNOWN | non-PASS: {"C07": "UNKNOWN"} | 13 other checks PASS
+PASS window_exactly_twice                 exit=0 under_test: C07=PASS | non-PASS: none | 14 other checks PASS
+PASS fail_rate_at_threshold               exit=1 under_test: C08=WARN | non-PASS: {"C08": "WARN"} | 13 other checks PASS
+PASS fail_rate_just_below                 exit=0 under_test: C08=PASS | non-PASS: none | 14 other checks PASS
+PASS window_length_missing                exit=1 under_test: C07=UNKNOWN C08=UNKNOWN | non-PASS: {"C07": "UNKNOWN", "C08": "UNKNOWN"} | 12 other checks PASS
+PASS five_failures_before_first_login     exit=1 under_test: C09=WARN | non-PASS: {"C09": "WARN"} | 13 other checks PASS
+PASS four_failures_before_first_login     exit=0 under_test: C09=PASS | non-PASS: none | 14 other checks PASS
+PASS failures_only_after_first_login      exit=0 under_test: C09=PASS | non-PASS: none | 14 other checks PASS
+PASS invalid_user_then_login_same_source  exit=1 under_test: C09=WARN | non-PASS: {"C09": "WARN"} | 13 other checks PASS
+PASS failed_password_valid_user_counted   exit=1 under_test: C08=PASS C09=WARN | non-PASS: {"C09": "WARN"} | 13 other checks PASS
+PASS maxstartups_throttling               exit=1 under_test: C10=WARN | non-PASS: {"C10": "WARN"} | 13 other checks PASS | counts ok: {"throttle_dropped": 27, "throttle_drops": 1, "throttle_starts": 2}
+PASS maxstartups_exit_line_only           exit=1 under_test: C10=WARN | non-PASS: {"C10": "WARN"} | 13 other checks PASS | counts ok: {"throttle_dropped": 4, "throttle_drops": 0, "throttle_starts": 0}
+PASS journal_missing                      exit=1 under_test: C04=UNKNOWN C05=UNKNOWN C07=UNKNOWN C08=UNKNOWN C09=UNKNOWN C10=UNKNOWN | non-PASS: {"C04": "UNKNOWN", "C05": "UNKNOWN", "C07": "UNKNOWN", "C08": "UNKNOWN", "C09": "UNKNOWN", "C10": "UNKNOWN"} | 8 other checks PASS
+PASS journal_empty_file                   exit=1 under_test: C04=UNKNOWN C08=UNKNOWN | non-PASS: {"C04": "UNKNOWN", "C05": "UNKNOWN", "C07": "UNKNOWN", "C08": "UNKNOWN", "C09": "UNKNOWN", "C10": "UNKNOWN"} | 8 other checks PASS
+PASS journal_no_entries_marker            exit=0 under_test: C04=PASS C08=PASS | non-PASS: none | 14 other checks PASS
+PASS journal_old_timestamp_format         exit=0 under_test: C04=PASS C07=PASS | non-PASS: none | 14 other checks PASS
+PASS no_logins_in_window                  exit=0 under_test: C04=PASS C05=PASS C07=PASS | non-PASS: none | 14 other checks PASS
+PASS sudo_user_not_in_sudoers             exit=2 under_test: C11=FAIL | non-PASS: {"C11": "FAIL"} | 13 other checks PASS
+PASS sudo_incorrect_password              exit=1 under_test: C11=WARN | non-PASS: {"C11": "WARN"} | 13 other checks PASS
+PASS sudo_password_required               exit=1 under_test: C11=WARN | non-PASS: {"C11": "WARN"} | 13 other checks PASS
+PASS sudo_journal_missing                 exit=1 under_test: C11=UNKNOWN | non-PASS: {"C11": "UNKNOWN"} | 13 other checks PASS
+PASS sudo_no_entries_marker               exit=0 under_test: C11=PASS | non-PASS: none | 14 other checks PASS
+PASS admin_port_on_all_addresses          exit=2 under_test: C12=FAIL | non-PASS: {"C12": "FAIL"} | 13 other checks PASS
+PASS admin_port_on_wildcard_star          exit=2 under_test: C12=FAIL | non-PASS: {"C12": "FAIL"} | 13 other checks PASS
+PASS extra_public_port                    exit=1 under_test: C12=WARN | non-PASS: {"C12": "WARN"} | 13 other checks PASS
+PASS admin_port_on_ipv6_loopback          exit=0 under_test: C12=PASS | non-PASS: none | 14 other checks PASS
+PASS admin_port_on_private_address        exit=2 under_test: C12=FAIL | non-PASS: {"C12": "FAIL"} | 13 other checks PASS
+PASS listeners_missing                    exit=1 under_test: C12=UNKNOWN | non-PASS: {"C12": "UNKNOWN"} | 13 other checks PASS
+PASS listeners_unparsable                 exit=1 under_test: C12=UNKNOWN | non-PASS: {"C12": "UNKNOWN"} | 13 other checks PASS
+PASS firewall_inactive                    exit=1 under_test: C13=WARN C14=UNKNOWN | non-PASS: {"C13": "WARN", "C14": "UNKNOWN"} | 12 other checks PASS
+PASS firewall_missing                     exit=1 under_test: C13=UNKNOWN C14=UNKNOWN | non-PASS: {"C13": "UNKNOWN", "C14": "UNKNOWN"} | 12 other checks PASS
+PASS firewall_no_status_line              exit=1 under_test: C13=UNKNOWN C14=UNKNOWN | non-PASS: {"C13": "UNKNOWN", "C14": "UNKNOWN"} | 12 other checks PASS
+PASS firewall_admin_port_allowed          exit=2 under_test: C13=FAIL | non-PASS: {"C13": "FAIL"} | 13 other checks PASS
+PASS firewall_extra_port_allowed          exit=1 under_test: C13=WARN | non-PASS: {"C13": "WARN"} | 13 other checks PASS
+PASS firewall_admin_port_from_one_address exit=0 under_test: C13=PASS | non-PASS: none | 14 other checks PASS
+PASS firewall_default_allow               exit=1 under_test: C13=WARN C14=WARN | non-PASS: {"C13": "WARN", "C14": "WARN"} | 12 other checks PASS
+PASS ssh_open_to_anywhere                 exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_open_to_anywhere_v6_only         exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_limit_from_anywhere              exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_app_profile_open                 exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_denied_from_anywhere             exit=0 under_test: C14=PASS | non-PASS: none | 14 other checks PASS
+PASS ssh_on_other_port_open               exit=1 under_test: C13=WARN C14=WARN | non-PASS: {"C12": "WARN", "C13": "WARN", "C14": "WARN"} | 11 other checks PASS
+selftest: 67 cases, 0 failed

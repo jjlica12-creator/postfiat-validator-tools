@@ -1,0 +1,92 @@
+KILLED   M01 root login yes not a FAIL: selftest exit=3, 1 case(s) failed
+    FAIL root_login_yes: C01 expected FAIL got WARN; exit expected 2 got 1
+KILLED   M02 root login by key passes: selftest exit=3, 1 case(s) failed
+    FAIL root_login_key_only: C01 expected WARN got PASS; exit expected 1 got 0
+KILLED   M03 password login ignored: selftest exit=3, 1 case(s) failed
+    FAIL password_login_enabled: C02 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M04 keyboard-interactive ignored: selftest exit=3, 1 case(s) failed
+    FAIL kbdinteractive_enabled: C02 expected WARN got PASS; exit expected 1 got 0
+KILLED   M05 auth-tries limit off by one: selftest exit=3, 1 case(s) failed
+    FAIL maxauthtries_at_limit: C03 expected PASS got WARN; exit expected 0 got 1
+KILLED   M06 missing sshd setting passes: selftest exit=3, 2 case(s) failed
+    FAIL sshd_settings_missing: C01 expected UNKNOWN got PASS
+    FAIL permitrootlogin_line_absent: C01 expected UNKNOWN got PASS; exit expected 1 got 0
+KILLED   M07 accepted password login passes: selftest exit=3, 2 case(s) failed
+    FAIL accepted_password_login: C04 expected FAIL got PASS; exit expected 2 got 0
+    FAIL accepted_kbdinteractive_login: C04 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M08 keyboard-interactive login not counted: selftest exit=3, 1 case(s) failed
+    FAIL accepted_kbdinteractive_login: C04 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M09 login with removed key ignored: selftest exit=3, 2 case(s) failed
+    FAIL login_with_removed_key: C05 expected WARN got PASS; exit expected 1 got 0
+    FAIL authorized_keys_none_found: C05 expected WARN got PASS; exit expected 1 got 0
+KILLED   M10 unknown key passes: selftest exit=3, 2 case(s) failed
+    FAIL new_key_fingerprint: C06 expected FAIL got PASS; exit expected 2 got 0
+    FAIL login_with_unknown_key: C06 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M11 no known_keys list passes: selftest exit=3, 1 case(s) failed
+    FAIL no_known_keys_list: C06 expected UNKNOWN got PASS; exit expected 1 got 0
+KILLED   M12 missing authorized_keys passes: selftest exit=3, 1 case(s) failed
+    FAIL authorized_keys_missing: C06 expected UNKNOWN got PASS
+KILLED   M13 new-source window doubled: selftest exit=3, 1 case(s) failed
+    FAIL source_first_seen_25h_ago: C07 expected PASS got WARN; exit expected 0 got 1
+KILLED   M14 known_sources ignored: selftest exit=3, 1 case(s) failed
+    FAIL new_source_in_known_range: C07 expected PASS got WARN; exit expected 0 got 1
+KILLED   M15 short window not UNKNOWN: selftest exit=3, 2 case(s) failed
+    FAIL window_too_short_for_new_source: C07 expected UNKNOWN got PASS; exit expected 1 got 0
+    FAIL window_length_missing: C07 expected UNKNOWN got PASS
+KILLED   M16 rate threshold exclusive: selftest exit=3, 1 case(s) failed
+    FAIL fail_rate_at_threshold: C08 expected WARN got PASS; exit expected 1 got 0
+KILLED   M17 failures after the login counted: selftest exit=3, 1 case(s) failed
+    FAIL failures_only_after_first_login: C09 expected PASS got WARN; exit expected 0 got 1
+KILLED   M18 failures-before-login off by one: selftest exit=3, 3 case(s) failed
+    FAIL five_failures_before_first_login: C09 expected WARN got PASS; exit expected 1 got 0
+    FAIL invalid_user_then_login_same_source: C09 expected WARN got PASS; exit expected 1 got 0
+KILLED   M19 throttling ignored: selftest exit=3, 2 case(s) failed
+    FAIL maxstartups_throttling: C10 expected WARN got PASS; exit expected 1 got 0
+    FAIL maxstartups_exit_line_only: C10 expected WARN got PASS; exit expected 1 got 0
+KILLED   M35 dropped total from the exit line ignored: selftest exit=3, 1 case(s) failed
+    FAIL maxstartups_exit_line_only: C10 expected WARN got PASS; exit expected 1 got 0
+KILLED   M36 dropped connections counted as lines: selftest exit=3, 2 case(s) failed
+    FAIL maxstartups_throttling: count throttle_dropped expected 27 got 2
+    FAIL maxstartups_exit_line_only: count throttle_dropped expected 4 got 1
+KILLED   M37 accepted sources counted as logins: selftest exit=3, 1 case(s) failed
+    FAIL clean: count accepted_sources expected 1 got 10
+KILLED   M20 not-in-sudoers passes: selftest exit=3, 1 case(s) failed
+    FAIL sudo_user_not_in_sudoers: C11 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M21 refused sudo ignored: selftest exit=3, 2 case(s) failed
+    FAIL sudo_incorrect_password: C11 expected WARN got PASS; exit expected 1 got 0
+    FAIL sudo_password_required: C11 expected WARN got PASS; exit expected 1 got 0
+KILLED   M22 public admin port ignored: selftest exit=3, 3 case(s) failed
+    FAIL admin_port_on_all_addresses: C12 expected FAIL got PASS; exit expected 2 got 0
+    FAIL admin_port_on_wildcard_star: C12 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M23 private address treated as loopback: selftest exit=3, 1 case(s) failed
+    FAIL admin_port_on_private_address: C12 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M24 missing listeners pass: selftest exit=3, 2 case(s) failed
+    FAIL listeners_missing: C12 expected UNKNOWN got PASS; exit expected 1 got 0
+    FAIL listeners_unparsable: C12 expected UNKNOWN got PASS; exit expected 1 got 0
+KILLED   M25 inactive firewall passes: selftest exit=3, 1 case(s) failed
+    FAIL firewall_inactive: C13 expected WARN got PASS
+KILLED   M26 firewall admin port passes: selftest exit=3, 1 case(s) failed
+    FAIL firewall_admin_port_allowed: C13 expected FAIL got PASS; exit expected 2 got 0
+KILLED   M27 SSH open to anywhere ignored: selftest exit=3, 6 case(s) failed
+    FAIL firewall_default_allow: C14 expected WARN got PASS
+    FAIL ssh_open_to_anywhere: C14 expected WARN got PASS; exit expected 1 got 0
+KILLED   M28 v6 firewall rules not read: selftest exit=3, 1 case(s) failed
+    FAIL ssh_open_to_anywhere_v6_only: C14 expected WARN got PASS; exit expected 1 got 0
+KILLED   M29 UNKNOWN does not change exit: selftest exit=3, 16 case(s) failed
+    FAIL sshd_settings_missing: exit expected 1 got 0
+    FAIL permitrootlogin_line_absent: exit expected 1 got 0
+KILLED   M30 FAIL exit code wrong: selftest exit=3, 11 case(s) failed
+    FAIL root_login_yes: exit expected 2 got 1
+    FAIL password_login_enabled: exit expected 2 got 1
+KILLED   M31 empty file read as collected: selftest exit=3, 1 case(s) failed
+    FAIL journal_empty_file: C04 expected UNKNOWN got PASS; C05 expected UNKNOWN got PASS; C07 expected UNKNOWN got PASS; C08 expected UNKNOWN got PASS; C09 expected UNKNOWN got PASS; C10 expected UNKNOWN got PASS; exit expected 1 got 0
+KILLED   M32 invalid users not counted as failures: selftest exit=3, 3 case(s) failed
+    FAIL clean: count failed_events expected 220 got 20; count failed_sources expected 40 got 20
+    FAIL fail_rate_at_threshold: C08 expected WARN got PASS; exit expected 1 got 0
+KILLED   M33 missing firewall status passes: selftest exit=3, 2 case(s) failed
+    FAIL firewall_missing: C14 expected UNKNOWN got PASS
+    FAIL firewall_no_status_line: C14 expected UNKNOWN got PASS
+KILLED   M34 missing journal passes: selftest exit=3, 2 case(s) failed
+    FAIL journal_missing: C04 expected UNKNOWN got PASS; C05 expected UNKNOWN got PASS; C07 expected UNKNOWN got PASS; C08 expected UNKNOWN got PASS; C09 expected UNKNOWN got PASS; C10 expected UNKNOWN got PASS; exit expected 1 got 0
+    FAIL journal_empty_file: C04 expected UNKNOWN got PASS; C05 expected UNKNOWN got PASS; C07 expected UNKNOWN got PASS; C08 expected UNKNOWN got PASS; C09 expected UNKNOWN got PASS; C10 expected UNKNOWN got PASS; exit expected 1 got 0
+mutants: 37, not killed by an assertion: 0
