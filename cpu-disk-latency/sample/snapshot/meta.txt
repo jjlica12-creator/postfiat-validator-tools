@@ -1,0 +1,4 @@
+ncpu=2
+sa_files=9
+collected_utc=2026-12-17 16:31:49
+sysstat=sysstat version 12.6.1
