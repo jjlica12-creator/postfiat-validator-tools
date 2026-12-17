@@ -1,0 +1,54 @@
+mutation run: 26 mutants against selftest.py
+KILLED   M01_unlistable_group_ignored: selftest exit 1; 1 case(s) failed by assertion: unlistable_group
+           first: FAIL unlistable_group: file:/usr/local/bin/postfiat-healthcheck got REMOVED[] want UNKNOWN['group-not-listable']; file:/usr/local/bin/postfiat-memguard got REMOVED[] want UNKNOWN['group-not-listable']; exit 1 (result.json 1), want
+KILLED   M02_unreadable_not_unknown: selftest exit 1; 4 case(s) failed by assertion: unreadable_item, unreadable_item_in_both, unreadable_then_readable, drift_and_unknown_together
+           first: FAIL unreadable_item: file:/usr/local/bin/postfiat-memguard got CHANGED['sha256', 'mode'] want UNKNOWN['state:ok->unreadable']; exit 1 (result.json 1), want 2
+KILLED   M03_failed_fact_not_unknown: selftest exit 1; 5 case(s) failed by assertion: docker_unavailable, docker_unavailable_in_both, docker_version_unavailable, inspect_field_missing, kernel_file_unreadable
+           first: FAIL docker_unavailable: fact:container.cap_add got UNCHANGED[] want UNKNOWN['state:ok->unknown']; fact:container.cmd got UNCHANGED[] want UNKNOWN['state:ok->unknown']; fact:container.config_image got CHANGED['value'] want UNKNOWN
+KILLED   M04_absent_in_both_unchanged: selftest exit 1; 1 case(s) failed by assertion: required_file_absent_in_both
+           first: FAIL required_file_absent_in_both: file:/opt/postfiatd/docker-compose.yml got UNCHANGED[] want UNKNOWN['absent-in-both']; exit 0 (result.json 0), want 2
+KILLED   M05_added_hidden: selftest exit 1; 5 case(s) failed by assertion: added_script, required_file_added, new_secret_file_added, added_unit, added_docker_daemon_json
+           first: FAIL added_script: file:/usr/local/bin/postfiat-new-helper got UNCHANGED[] want ADDED[]; exit 0 (result.json 0), want 1
+KILLED   M06_removed_hidden: selftest exit 1; 4 case(s) failed by assertion: removed_timer, required_file_removed, secret_file_removed, timer_disabled
+           first: FAIL removed_timer: file:/etc/systemd/system/postfiat-memguard.timer got UNCHANGED[] want REMOVED[]; exit 0 (result.json 0), want 1
+KILLED   M07_file_content_not_compared: selftest exit 1; 2 case(s) failed by assertion: changed_unit_file, drift_and_unknown_together
+           first: FAIL changed_unit_file: file:/etc/systemd/system/postfiat-healthcheck.service got UNCHANGED[] want CHANGED['sha256']; exit 0 (result.json 0), want 1
+KILLED   M08_link_target_not_compared: selftest exit 1; 1 case(s) failed by assertion: symlink_retarget
+           first: FAIL symlink_retarget: file:/etc/systemd/system/timers.target.wants/postfiat-memguard.timer got UNCHANGED[] want CHANGED['link_target']; exit 0 (result.json 0), want 1
+KILLED   M09_file_mode_not_compared: selftest exit 1; 1 case(s) failed by assertion: unit_mode_change
+           first: FAIL unit_mode_change: file:/etc/systemd/system/postfiat-healthcheck.service got UNCHANGED[] want CHANGED['mode']; exit 0 (result.json 0), want 1
+KILLED   M10_file_owner_not_compared: selftest exit 1; 1 case(s) failed by assertion: file_owner_change
+           first: FAIL file_owner_change: file:/etc/systemd/system/postfiat-healthcheck.service got UNCHANGED[] want CHANGED['uid']; exit 0 (result.json 0), want 1
+KILLED   M11_secret_mode_not_compared: selftest exit 1; 1 case(s) failed by assertion: secret_permission_change
+           first: FAIL secret_permission_change: secret:/opt/postfiatd/postfiatd.cfg got UNCHANGED[] want CHANGED['mode']; exit 0 (result.json 0), want 1
+KILLED   M12_secret_size_not_compared: selftest exit 1; 1 case(s) failed by assertion: secret_size_change
+           first: FAIL secret_size_change: secret:/opt/postfiatd/.env got UNCHANGED[] want CHANGED['size']; exit 0 (result.json 0), want 1
+KILLED   M13_secret_mtime_not_compared: selftest exit 1; 1 case(s) failed by assertion: secret_mtime_change
+           first: FAIL secret_mtime_change: secret:/opt/postfiatd/.env got UNCHANGED[] want CHANGED['mtime_ns']; exit 0 (result.json 0), want 1
+KILLED   M14_secret_group_not_compared: selftest exit 1; 1 case(s) failed by assertion: secret_group_change
+           first: FAIL secret_group_change: secret:/opt/postfiatd/postfiatd.cfg got UNCHANGED[] want CHANGED['gid']; exit 0 (result.json 0), want 1
+KILLED   M15_fact_value_not_compared: selftest exit 1; 7 case(s) failed by assertion: changed_image_digest, container_restarted, env_name_added, kernel_changed, docker_version_changed, mount_changed, port_binding_opened
+           first: FAIL changed_image_digest: fact:container.image_id got UNCHANGED[] want CHANGED['value']; exit 0 (result.json 0), want 1
+KILLED   M16_secret_content_hashed: selftest exit 1; 41 case(s) failed by assertion: identical_host, changed_unit_file, removed_timer, added_script, changed_image_digest, secret_permission_change, unreadable_item, unreadable_item_in_both, unreadable_then_readable, required_file_absent_in_both, required_file_removed, required_file_added, unlistable_group, unlistable_secret_dir_in_both, docker_unavailable, docker_unavailable_in_both, docker_version_unavailable, inspect_field_missing, kernel_file_unreadable, unit_mode_change, touch_only_unit, secret_size_change, secret_mtime_change, limit_secret_same_size_same_mtime, new_secret_file_added, secret_file_removed, container_restarted, limit_env_value_change, env_name_added, kernel_changed, docker_version_changed, timer_disabled, symlink_retarget, added_unit, added_docker_daemon_json, file_owner_change, secret_group_change, mount_changed, port_binding_opened, drift_and_unknown_together, secret_wins_over_hashed_glob
+           first: FAIL identical_host: secret item secret:/etc/postfiat/alert.env carries a content fingerprint
+KILLED   M17_env_values_recorded: selftest exit 1; 40 case(s) failed by assertion: identical_host, changed_unit_file, removed_timer, added_script, changed_image_digest, secret_permission_change, unreadable_item, unreadable_item_in_both, unreadable_then_readable, required_file_absent_in_both, required_file_removed, required_file_added, unlistable_group, unlistable_secret_dir_in_both, docker_unavailable, docker_version_unavailable, inspect_field_missing, kernel_file_unreadable, unit_mode_change, touch_only_unit, secret_size_change, secret_mtime_change, limit_secret_same_size_same_mtime, new_secret_file_added, secret_file_removed, container_restarted, limit_env_value_change, env_name_added, kernel_changed, docker_version_changed, timer_disabled, symlink_retarget, added_unit, added_docker_daemon_json, file_owner_change, secret_group_change, mount_changed, port_binding_opened, drift_and_unknown_together, secret_wins_over_hashed_glob
+           first: FAIL identical_host: secret canary CANARY_ENV_789 found in output
+KILLED   M18_drift_exit_zero: selftest exit 1; 25 case(s) failed by assertion: changed_unit_file, removed_timer, added_script, changed_image_digest, secret_permission_change, required_file_removed, required_file_added, unit_mode_change, secret_size_change, secret_mtime_change, new_secret_file_added, secret_file_removed, container_restarted, env_name_added, kernel_changed, docker_version_changed, timer_disabled, symlink_retarget, added_unit, added_docker_daemon_json, file_owner_change, secret_group_change, mount_changed, port_binding_opened, drift_and_unknown_together
+           first: FAIL changed_unit_file: exit 0 (result.json 0), want 1
+KILLED   M19_unknown_exit_zero: selftest exit 1; 11 case(s) failed by assertion: unreadable_item, unreadable_item_in_both, unreadable_then_readable, required_file_absent_in_both, unlistable_group, unlistable_secret_dir_in_both, docker_unavailable, docker_unavailable_in_both, docker_version_unavailable, inspect_field_missing, kernel_file_unreadable
+           first: FAIL unreadable_item: exit 0 (result.json 0), want 2
+KILLED   M20_group_row_always_unchanged: selftest exit 1; 2 case(s) failed by assertion: unlistable_group, unlistable_secret_dir_in_both
+           first: FAIL unlistable_group: group:/usr/local/bin/postfiat* got UNCHANGED['group-not-listable'] want UNKNOWN['group-not-listable']
+KILLED   M21_secret_also_hashed_by_glob: selftest exit 1; 1 case(s) failed by assertion: secret_wins_over_hashed_glob
+           first: FAIL secret_wins_over_hashed_glob: a secret path was fingerprinted as a normal file
+KILLED   M22_config_mismatch_accepted: selftest exit 1; 1 case(s) failed by assertion: config_mismatch
+           first: FAIL config_mismatch: exit 2, want 3
+KILLED   M23_baseline_overwritten: selftest exit 1; 1 case(s) failed by assertion: baseline_never_overwritten
+           first: FAIL baseline_never_overwritten: exit 0 (want 3), baseline unchanged=True
+KILLED   M24_unlistable_dir_reads_as_empty: selftest exit 1; 2 case(s) failed by assertion: unlistable_group, unlistable_secret_dir_in_both
+           first: FAIL unlistable_group: file:/usr/local/bin/postfiat-healthcheck got REMOVED[] want UNKNOWN['group-not-listable']; file:/usr/local/bin/postfiat-memguard got REMOVED[] want UNKNOWN['group-not-listable']; group:/usr/local/bin/postfia
+KILLED   M25_missing_inspect_field_reads_as_null: selftest exit 1; 1 case(s) failed by assertion: inspect_field_missing
+           first: FAIL inspect_field_missing: fact:container.restart_policy got CHANGED['value'] want UNKNOWN['state:ok->unknown']; exit 1 (result.json 1), want 2
+KILLED   M26_missing_file_reads_as_present: selftest exit 1; 3 case(s) failed by assertion: required_file_absent_in_both, required_file_removed, required_file_added
+           first: FAIL required_file_absent_in_both: file:/opt/postfiatd/docker-compose.yml got UNCHANGED[] want UNKNOWN['absent-in-both']; exit 0 (result.json 0), want 2
+RESULT: 26 killed by assertion, 0 crash-only, 0 survived, of 26

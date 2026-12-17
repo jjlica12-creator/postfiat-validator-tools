@@ -1,0 +1,46 @@
+selftest for host_drift.py (tool_version 1.0.0), 44 cases
+PASS identical_host: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["file:/etc/systemd/system/postfiat-healthcheck.service", "secret:/opt/postfiatd/.env"]; all UNCHANGED items: 43
+PASS changed_unit_file: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[sha256]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS removed_timer: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-memguard.timer": "REMOVED"}; asserted UNCHANGED ["file:/etc/systemd/system/timers.target.wants/postfiat-memguard.timer"]; all UNCHANGED items: 42
+PASS added_script: exit 1 verdict DRIFT; non-UNCHANGED {"file:/usr/local/bin/postfiat-new-helper": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS changed_image_digest: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.image_id": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS secret_permission_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/postfiatd.cfg": "CHANGED[mode]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unreadable_item: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:ok->unreadable]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unreadable_item_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:unreadable->unreadable]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unreadable_then_readable: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:unreadable->ok]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS required_file_absent_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/opt/postfiatd/docker-compose.yml": "UNKNOWN[absent-in-both]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS required_file_removed: exit 1 verdict DRIFT; non-UNCHANGED {"file:/opt/postfiatd/docker-compose.yml": "REMOVED"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS required_file_added: exit 1 verdict DRIFT; non-UNCHANGED {"file:/opt/postfiatd/docker-compose.yml": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unlistable_group: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-healthcheck": "UNKNOWN[group-not-listable]", "file:/usr/local/bin/postfiat-memguard": "UNKNOWN[group-not-listable]", "group:/usr/local/bin/postfiat*": "UNKNOWN[group-not-listable]"}; asserted UNCHANGED []; all UNCHANGED items: 40
+PASS unlistable_secret_dir_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED {"group:/etc/postfiat/*": "UNKNOWN[group-not-listable]"}; asserted UNCHANGED []; all UNCHANGED items: 41
+PASS docker_unavailable: exit 2 verdict INCOMPLETE; non-UNCHANGED 17 items {"UNKNOWN[state:ok->unknown]": 17}; asserted UNCHANGED ["fact:docker.server_version"]; all UNCHANGED items: 26
+PASS docker_unavailable_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED 17 items {"UNKNOWN[state:unknown->unknown]": 17}; asserted UNCHANGED []; all UNCHANGED items: 26
+PASS docker_version_unavailable: exit 2 verdict INCOMPLETE; non-UNCHANGED {"fact:docker.server_version": "UNKNOWN[state:ok->unknown]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS inspect_field_missing: exit 2 verdict INCOMPLETE; non-UNCHANGED {"fact:container.restart_policy": "UNKNOWN[state:ok->unknown]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS kernel_file_unreadable: exit 2 verdict INCOMPLETE; non-UNCHANGED {"fact:kernel.release": "UNKNOWN[state:ok->unknown]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unit_mode_change: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[mode]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS touch_only_unit: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["file:/etc/systemd/system/postfiat-healthcheck.service"]; all UNCHANGED items: 43
+PASS secret_size_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/.env": "CHANGED[size]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS secret_mtime_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/.env": "CHANGED[mtime_ns]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS limit_secret_same_size_same_mtime: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["secret:/opt/postfiatd/.env"]; all UNCHANGED items: 43
+PASS new_secret_file_added: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/etc/postfiat/extra.env": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS secret_file_removed: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/etc/postfiat/alert.env": "REMOVED"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS container_restarted: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.restart_count": "CHANGED[value]", "fact:container.started_at": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 41
+PASS limit_env_value_change: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["fact:container.env_names"]; all UNCHANGED items: 43
+PASS env_name_added: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.env_names": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS kernel_changed: exit 1 verdict DRIFT; non-UNCHANGED {"fact:kernel.release": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS docker_version_changed: exit 1 verdict DRIFT; non-UNCHANGED {"fact:docker.server_version": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS timer_disabled: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/timers.target.wants/postfiat-memguard.timer": "REMOVED"}; asserted UNCHANGED ["file:/etc/systemd/system/postfiat-memguard.timer"]; all UNCHANGED items: 42
+PASS symlink_retarget: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/timers.target.wants/postfiat-memguard.timer": "CHANGED[link_target]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS added_unit: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-extra.service": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS added_docker_daemon_json: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/docker/daemon.json": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS file_owner_change: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[uid]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS secret_group_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/postfiatd.cfg": "CHANGED[gid]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS mount_changed: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.mounts": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS port_binding_opened: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.port_bindings": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS drift_and_unknown_together: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[sha256]", "file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:ok->unreadable]"}; asserted UNCHANGED []; all UNCHANGED items: 41
+PASS secret_wins_over_hashed_glob: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["secret:/opt/postfiatd/.env", "secret:/opt/postfiatd/postfiatd.cfg"]; all UNCHANGED items: 44
+PASS config_mismatch: exit 3, no result written, message: ERROR: the two snapshots were taken with different configs; take a new baseline
+PASS corrupt_snapshot: exit 3, no result written, message: ERROR: cannot load snapshot: Unterminated string starting at: line 205 column 13 (char 4625)
+PASS baseline_never_overwritten: second snapshot into the same folder: exit 3, baseline file byte-identical
+RESULT: 44 passed, 0 failed, 0 skipped
