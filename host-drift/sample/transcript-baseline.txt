@@ -1,0 +1,118 @@
+$ date -u
+Thu Dec 17 20:35:13 UTC 2026
+exit=0
+$ python3 --version
+Python 3.12.3
+exit=0
+$ sha256sum host_drift.py selftest.py crosscheck.sh
+0500de979c450213bbb2446030e16bc078b074e317b4697ad3e3dd4e85753075  host_drift.py
+43e2fadf999c0b4018f51838ee7052dfc442744c4a3cbc4ac9bb9dcaefe07f16  selftest.py
+407a119291be79ef2d35e166f1412df1006a4aedee9512e3273ec4c658428fc5  crosscheck.sh
+exit=0
+$ sudo -n docker inspect -f StartedAt=\{\{.State.StartedAt\}\}\ RestartCount=\{\{.RestartCount\}\}\ Image=\{\{.Image\}\} postfiatd
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+exit=0
+$ python3 selftest.py | tail -n 1
+RESULT: 44 passed, 0 failed, 0 skipped
+$ python3 host_drift.py snapshot --out snap-baseline --docker-cmd sudo\ -n\ docker
+snapshot written: snap-baseline/snapshot.json  items=93  not-ok=1
+  unlistable group:/etc/postfiat/*
+exit=0
+$ sha256sum snap-baseline/snapshot.json
+f853802e0e465e5164c671b77a27f4fc278f3a53d6e2c7b87aa504d9c5670921  snap-baseline/snapshot.json
+exit=0
+$ bash crosscheck.sh snap-baseline sudo\ -n\ docker
+MATCH    sha256 /etc/apt/apt.conf.d/20auto-upgrades  b81a3a01864d5ed7f8d023f3fa86d65087ad6b85706d399dc229a60b1c784807
+MATCH    sha256 /etc/apt/apt.conf.d/50unattended-upgrades  ac8eb4fbfeb483815e5a7a224a86d4242f70bdb41ceb84333b05a9a39f5296be
+MATCH    sha256 /etc/ssh/sshd_config.d/10-postfiat-hardening.conf  4c1878cac601a3ef51b5a3deadb0e5c32404d6eb0bb7978d970eed2f35b820fd
+MATCH    sha256 /etc/ssh/sshd_config.d/60-cloudimg-settings.conf  474ef6932d6b998ec97b122a9d86af024b988d64c243f3caf01dd9e5ed41618e
+MATCH    sha256 /etc/systemd/system/postfiat-autoheal.service  2998ffd894317702f052396862a120439b398bc6a90639ad419b8e164b55c7ee
+MATCH    sha256 /etc/systemd/system/postfiat-autoheal.timer  7195fdf65442a3a1c0526cc2ccad5d3b6d656172f353e71d6af3efdcc8c01356
+MATCH    sha256 /etc/systemd/system/postfiat-bot.service  d336b0e1ec86ba0b2ed14e55f532ab59bc851719b1e8018cf4f926f8a6704673
+MATCH    sha256 /etc/systemd/system/postfiat-daily-summary.service  5761b57aaf9d07f30f3051431c99536a65468fea48976852829759650e6594a0
+MATCH    sha256 /etc/systemd/system/postfiat-daily-summary.timer  0a22b9e07762a99f3fd5c585dc10eb0ae3367fd9063831f91cf1d4e5f9311c5b
+MATCH    sha256 /etc/systemd/system/postfiat-disk-trend.service  c0e9cd0b92ff7faaf70199b514ca1ade4be7046758ba406b98c4442e3f16e6c1
+MATCH    sha256 /etc/systemd/system/postfiat-disk-trend.timer  1e0e0d4e4c917ac90f1b94a177a0d4dbbdf996bb84ab3757d342d8f2ddb7b51d
+MATCH    sha256 /etc/systemd/system/postfiat-github-release-watch.service  01270779129ab7ec724fc4b6d85d413a395ca9ef7c34281328bd79190daef087
+MATCH    sha256 /etc/systemd/system/postfiat-github-release-watch.timer  4826b27d1a6890d337c007486ac96f519d454380df610e6249ec662d961f1ebc
+MATCH    sha256 /etc/systemd/system/postfiat-healthcheck.service  b2c5160988bd17c3afe816d97e7689648fe13df5717f2fa038c7f583bfa92d7c
+MATCH    sha256 /etc/systemd/system/postfiat-healthcheck.timer  3867e331d817af0da499e649adebd2034fa61528274f86cd2c877002ce07baf3
+MATCH    sha256 /etc/systemd/system/postfiat-image-watch.service  989ecf1a0590b7d68cec1bb0fa6b36b5897c7937c4aa4c42a5955e60b9a0ccc7
+MATCH    sha256 /etc/systemd/system/postfiat-image-watch.timer  a07402ba7694c0055010bbd5b6802b71e514f91c2ead1314535f29c300ca63a5
+MATCH    sha256 /etc/systemd/system/postfiat-memguard.service  7693e5ad0012e0e0a58d847930da19c9cf5210f7fd88eb1d8ffdc7ae4dc6cd4e
+MATCH    sha256 /etc/systemd/system/postfiat-memguard.timer  91963749533b45fe3e28c399a455fe45da39b6c6394e87b029ec01033703fbb4
+MATCH    sha256 /etc/systemd/system/postfiat-monthly-reminder.service  7dfc8b37e39ff35559afbacd756952c5a435dc998d0a5afd07ecebb30c2ff6a0
+MATCH    sha256 /etc/systemd/system/postfiat-monthly-reminder.timer  b7256d2ec269c79aec4962a0dc8d504f6137dafd12d53e312e9edf6b4326570d
+MATCH    sha256 /etc/systemd/system/postfiat-reboot-watch.service  3f7d9939400e87f5e8a72567d798c89014824d7d152bee0d347a83aa0541b6ac
+MATCH    sha256 /etc/systemd/system/postfiat-reboot-watch.timer  4aa0578f64b331e4335bf1696a6b415b514321842c9d3ce881ae52a3d9bb69d4
+MATCH    sha256 /etc/systemd/system/postfiat-round-report.service  b7695730be709b37c5030b2111b291099af61185b3a513d52f92934869bf6554
+MATCH    sha256 /etc/systemd/system/postfiat-round-report.timer  e2412d08ac4b2fad78fa9330ae8dd0e34056f1e3feda020a480cd711af51de63
+MATCH    sha256 /etc/systemd/system/postfiat-update.service  9d4288ca50a81c82764fce9cc04f90ff7c553b1b2fa8bb81022518fbc0d71c1a
+MATCH    sha256 /etc/systemd/system/postfiat-update.timer  3f1bb4fba150b6bec1c53556ac156c3e4c19da9df6ca89ce1661867c11e0019d
+MATCH    sha256 /etc/systemd/system/postfiat-weekly-reminder.service  2046c066664579279945b357129ca7ddaccff632d6eb5cb0f5e4c6053defce40
+MATCH    sha256 /etc/systemd/system/postfiat-weekly-reminder.timer  d81d47302e26afc1f5fdb23d40588ddd5be1a23f1dab70516e0ea282c106d532
+MATCH    sha256 /etc/systemd/system/postfiat-weekly-update.service  c65146d7d4b82ab7ea540c4c5f67543900edc3ee8607c4bef01204208b9aaefd
+MATCH    sha256 /etc/systemd/system/postfiat-weekly-update.timer  43a2783cb116edbc06d906c38c44392adfbebfc00913bb1d24372e221a7929d7
+MATCH    sha256 /opt/postfiatd/docker-compose.yml  17af3ed519f4aaf51b68e60fc94a2b495e9d26ac14361b74014b054f56865e87
+MATCH    sha256 /usr/local/bin/postfiat-autoheal  da52422a97dc7b812b02aa4b11e8bc9aaa49cdae20f1e11819be5aaef0315228
+MATCH    sha256 /usr/local/bin/postfiat-bot-listener  0a3be6f66ab3c63401a89a313320a23fae069e5c1946f01e325971e57a61294f
+MATCH    sha256 /usr/local/bin/postfiat-daily-summary  c6eaf49e9dadd81eaeb43b02d3fafb03f375d2d40f702e038f719fcff62e588a
+MATCH    sha256 /usr/local/bin/postfiat-disk-trend  7ad3bc79d6ad91b3e4f8e903e3c87fac969eed7ee57f3084383fbff8a1afdcfe
+MATCH    sha256 /usr/local/bin/postfiat-github-release-watch  4cecb8783457bb214612ec3f8f5fb8c1507a1018f168c9cd0c7dc73438dbb7d4
+MATCH    sha256 /usr/local/bin/postfiat-health-report  f980262b686cdd109943a8ed8d8675b3ac4973142076fb06c6e93644fde8a5e4
+MATCH    sha256 /usr/local/bin/postfiat-healthcheck  54e2b996b663d3ae6a1f79af859fae93b80e135f64b896e53ec6f531da10ce98
+MATCH    sha256 /usr/local/bin/postfiat-image-watch  4d492fe6a02c7ab38d04f2e85a145934f57a876f101b94f37d3efc55803c41b6
+MATCH    sha256 /usr/local/bin/postfiat-memguard  f20dceb52d0fa0ac5cdfaa7d73516b2a5643f4aefbfd239aac7785971fc4af92
+MATCH    sha256 /usr/local/bin/postfiat-monthly-reminder  25350ff821393151688931e164331808375702a2621abd28a333d1e5b08c6375
+MATCH    sha256 /usr/local/bin/postfiat-reboot-watch  8e5a7fb7750ea3b7c2535d9144f3aa7abfc2393fa06a69077350707b23187cda
+MATCH    sha256 /usr/local/bin/postfiat-round-report  fc85b50c304d8669a21b6db801de55411495e1f40e384aeed7597eb8c2549d7f
+MATCH    sha256 /usr/local/bin/postfiat-tg-send  2aec6419ac31b5c52aef2079fc1e083d1a6446edf9895fa58089c0e6d39a02ad
+MATCH    sha256 /usr/local/bin/postfiat-update  a333fbb8200035c601bb30bf59a19bb6d968bcce3bb22a7c64acfb9137c3b14c
+MATCH    sha256 /usr/local/bin/postfiat-weekly-reminder  2bfbec9443f9edee2b5e3272f09f28ee409b782a1db35096433c1e9c5d4e16bb
+MATCH    sha256 /usr/local/bin/postfiat-weekly-update  6452658ca14bc4b8ecdc7db0fc6dfafabd351c91d1ead384faff591e9fb15926
+MATCH    sha256 /usr/local/bin/postfiat_metrics.py  2cb539c2b635377a866d132084b865b3f5d09808cc370b35f0682cefad6bc65c
+MATCH    link   /etc/systemd/system/multi-user.target.wants/postfiat-bot.service  /etc/systemd/system/postfiat-bot.service
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-autoheal.timer  /etc/systemd/system/postfiat-autoheal.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-daily-summary.timer  /etc/systemd/system/postfiat-daily-summary.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-disk-trend.timer  /etc/systemd/system/postfiat-disk-trend.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-github-release-watch.timer  /etc/systemd/system/postfiat-github-release-watch.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-healthcheck.timer  /etc/systemd/system/postfiat-healthcheck.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-memguard.timer  /etc/systemd/system/postfiat-memguard.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-monthly-reminder.timer  /etc/systemd/system/postfiat-monthly-reminder.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-reboot-watch.timer  /etc/systemd/system/postfiat-reboot-watch.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-round-report.timer  /etc/systemd/system/postfiat-round-report.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-update.timer  /etc/systemd/system/postfiat-update.timer
+MATCH    link   /etc/systemd/system/timers.target.wants/postfiat-weekly-reminder.timer  /etc/systemd/system/postfiat-weekly-reminder.timer
+MATCH    stat   /opt/postfiatd/.env (mode uid gid size mtime_ns)  0644 0 0 40 1795801925556619745
+MATCH    stat   /opt/postfiatd/postfiatd.cfg (mode uid gid size mtime_ns)  0600 0 0 57404 1795802389419899863
+MATCH    stat   /opt/postfiatd/postfiatd.cfg.pre-token (mode uid gid size mtime_ns)  0600 0 0 56808 1795801922641606679
+MATCH    fact kernel.release  7.0.0-1018-aws
+MATCH    fact docker.server_version  29.1.3
+MATCH    fact container.image_id  sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+MATCH    fact container.config_image  agtipft/postfiatd:testnet-light-latest
+MATCH    fact container.started_at  2026-12-03T18:14:35.702681874Z
+MATCH    fact container.restart_count  0
+MATCH    fact container.network_mode  postfiatd_default
+MATCH    count  /etc/apt/apt.conf.d/*upgrades  2
+MATCH    count  /etc/docker/*.json  0
+MATCH    count  /etc/ssh/sshd_config.d/*.conf  2
+MATCH    count  /etc/systemd/system/multi-user.target.wants/postfiat*  1
+MATCH    count  /etc/systemd/system/postfiat*.service  14
+MATCH    count  /etc/systemd/system/postfiat*.timer  13
+MATCH    count  /etc/systemd/system/timers.target.wants/postfiat*  11
+MATCH    count  /opt/postfiatd/postfiatd.cfg*  2
+MATCH    count  /usr/local/bin/postfiat*  17
+CROSSCHECK: 80 checks, 0 mismatch(es)
+exit=0
+# tamper control: change one file hash and the kernel value in a COPY of the snapshot; the cross-check must fail
+$ bash crosscheck.sh <tampered copy> | grep -v '^MATCH'
+MISMATCH sha256 /usr/local/bin/postfiat-healthcheck  independent=54e2b996b663d3ae6a1f79af859fae93b80e135f64b896e53ec6f531da10ce98  snapshot=0000000000000000000000000000000000000000000000000000000000000000
+MISMATCH fact kernel.release  independent=7.0.0-1018-aws  snapshot=0.0.0-tampered
+CROSSCHECK: 80 checks, 2 mismatch(es)
+exit=1
+$ sudo -n docker inspect -f StartedAt=\{\{.State.StartedAt\}\}\ RestartCount=\{\{.RestartCount\}\}\ Image=\{\{.Image\}\} postfiatd
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+exit=0
+$ date -u
+Thu Dec 17 20:35:15 UTC 2026
+exit=0
