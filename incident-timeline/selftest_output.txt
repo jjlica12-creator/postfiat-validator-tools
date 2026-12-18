@@ -1,0 +1,129 @@
+PASS clean: classification
+PASS clean: reboots counted
+PASS clean: host_down
+PASS clean: container_not_running
+PASS clean: shutdown_duration
+PASS clean: request_to_container_stop
+PASS clean: boot_to_network_online
+PASS clean: boot_to_container_start
+PASS clean: first monitor check gap
+PASS clean: first monitor text
+PASS clean: totals
+PASS clean: no clock correction key
+PASS clean: container_now matches
+PASS clean: events kept / entries read
+PASS clean: timeline anchored on the request
+PASS clean: timeline order
+PASS clean: no problems
+PASS clean: text names the classification
+PASS clean: deterministic JSON
+PASS crash: classification
+PASS crash: host_down is an upper bound
+PASS crash: container_not_running is an upper bound
+PASS crash: shutdown_duration UNKNOWN
+PASS crash: request_to_container_stop UNKNOWN
+PASS crash: total keeps the upper-bound label
+PASS restart: classification
+PASS restart: no reboot
+PASS restart: host_down_total is zero
+PASS restart: container_not_running
+PASS restart: total
+PASS restart: operator command recorded
+PASS restart: no oom
+PASS missing journal: classification UNKNOWN
+PASS missing journal: totals UNKNOWN
+PASS missing journal: three problems listed
+PASS missing journal: container_now UNKNOWN
+PASS missing journal: build exits 3
+PASS missing journal: text says UNKNOWN
+PASS step: step detected
+PASS step: raw host_down from wall clock
+PASS step: corrected host_down
+PASS step: raw and corrected container_not_running
+PASS step: monotonic gap ignores the step
+PASS step: monitor gap ignores the step
+PASS step: total corrected
+PASS step: step total reported
+PASS step: container_now within tolerance
+PASS step back: sign kept
+PASS step back: raw and corrected host_down
+PASS wobble: below threshold, no step
+PASS quiet: classification
+PASS quiet: totals are zero
+PASS quiet: unrelated line read but not kept
+PASS quiet: container_now cannot be matched
+PASS no return: still a clean reboot
+PASS no return: host_down measured
+PASS no return: container_not_running UNKNOWN
+PASS no return: total UNKNOWN
+PASS no return: boot_to_container_start UNKNOWN
+PASS no return: monitor gap UNKNOWN
+PASS two reboots: count
+PASS two reboots: mixed classification
+PASS two reboots: host_down parts
+PASS two reboots: host_down total
+PASS two reboots: container total
+PASS two reboots: monitor of boot 2 not used for boot 3
+PASS no monitor: gap UNKNOWN
+PASS no monitor: other metrics still measured
+PASS early monitor: first check is the one after the start
+PASS no docker: container_now UNKNOWN
+PASS no docker: problem listed
+PASS no docker: wildcard id still finds the container lines
+PASS no docker: text renders
+PASS later restart: container_now does not match
+PASS later restart: tolerance edge 5.0 s is YES
+PASS later restart: 5.1 s is NO
+PASS later restart: unparseable StartedAt is UNKNOWN
+PASS oom: classification
+PASS oom: flag set
+PASS oom: no operator command
+PASS oom: duration
+PASS stopped: classification
+PASS stopped: duration UNKNOWN
+PASS no request line: classification
+PASS no request line: shutdown_duration UNKNOWN
+PASS no request line: host_down still measured
+PASS no container stop line: upper bound from last old-boot entry
+PASS redact: IPv4
+PASS redact: IPv6
+PASS redact: MAC
+PASS redact: key fingerprint
+PASS redact: base58 key
+PASS redact: hostname
+PASS redact: container id shortened
+PASS redact: exact output
+PASS redact: version numbers survive
+PASS redact: applied to stored events
+PASS filter: unparsed lines counted
+PASS filter: entries read
+PASS filter: kept kinds
+PASS filter: other container ignored when the id is known
+PASS filter: byte-list message decoded
+PASS filter: systemd/sudo lines never count as monitoring
+PASS filter: a catch-all monitor regex still skips systemd, sudo and kernel
+PASS filter: first/last times
+PASS unit: parse_iso nanoseconds
+PASS unit: parse_iso zero time is None
+PASS unit: parse_iso junk is None
+PASS unit: iso round trip
+PASS unit: dur with a missing end
+PASS collect: exit 0
+PASS collect: files written
+PASS collect: build agrees with the direct fixture
+PASS collect: container id stored short
+PASS collect: no full container id or hostname in the snapshot
+PASS collect: meta counts
+PASS collect: journalctl failure exits 2
+PASS collect: no journal file left behind
+PASS collect: build of that snapshot is UNKNOWN
+PASS collect: a failed re-run removes the old journal files
+PASS collect: docker failure still collects the journal
+PASS collect: docker failure gives container_now UNKNOWN
+PASS collect: empty window builds to UNKNOWN
+PASS collect: empty window names the problem
+PASS collect: missing journalctl exits 2
+PASS build: exit 0 and hash line matches the file
+PASS build: text file has the timeline header
+PASS build: a damaged journal line gives UNKNOWN, not a crash
+selftest: 128 checks, 128 passed, 0 failed

@@ -1,0 +1,32 @@
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 518988536904, "msg": "ok: proposing", "t_us": 1796320855766373}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 519116687131, "msg": "ok: proposing", "t_us": 1796320983916600}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 519246684495, "msg": "ok: proposing", "t_us": 1796321113913964}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 519367361311, "msg": "ok: proposing", "t_us": 1796321234590780}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 519496691354, "msg": "ok: proposing", "t_us": 1796321363920823}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 519626681400, "msg": "ok: proposing", "t_us": 1796321493910869}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 519754472382, "msg": "ok: proposing", "t_us": 1796321621701851}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "sudo", "kind": "shutdown_requested", "mono_us": 519788895221, "msg": "  ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/systemctl reboot", "t_us": 1796321656124690}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "systemd-logind", "kind": "shutdown_requested", "mono_us": 519788900484, "msg": "The system will reboot now!", "t_us": 1796321656129953}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "systemd-logind", "kind": "shutdown_requested", "mono_us": 519788929780, "msg": "System is rebooting.", "t_us": 1796321656159249}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "systemd", "kind": "docker_stopping", "mono_us": 519789218675, "msg": "Stopping docker.service - Docker Application Container Engine...", "t_us": 1796321656448145}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "systemd", "kind": "container_stopped", "mono_us": 519790322968, "msg": "docker-131a3b8e7db9.scope: Deactivated successfully.", "t_us": 1796321657552438}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "systemd", "kind": "docker_stopped", "mono_us": 519790605300, "msg": "Stopped docker.service - Docker Application Container Engine.", "t_us": 1796321657834770}
+{"boot_id": "fee7a8476ee048668c89a446b6eeb874", "ident": "systemd-journald", "kind": "journal_stopped", "mono_us": 519797033126, "msg": "Journal stopped", "t_us": 1796321664262595}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "kernel", "kind": "kernel_boot", "mono_us": 1812411, "msg": "Linux version 7.0.0-1018-aws (buildd@lcy02-amd64-118) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (Ubuntu 7.0.0-1018.19~24.04.1-aws 7.0.14)", "t_us": 1796321668011141}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "systemd-journald", "kind": "journal_started", "mono_us": 1843588, "msg": "Journal started", "t_us": 1796321668042318}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "systemd", "kind": "network_online", "mono_us": 6275425, "msg": "Reached target network-online.target - Network is Online.", "t_us": 1796321672474155}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "systemd", "kind": "docker_starting", "mono_us": 7987034, "msg": "Starting docker.service - Docker Application Container Engine...", "t_us": 1796321674185763}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "systemd", "kind": "container_started", "mono_us": 9565247, "msg": "Started docker-131a3b8e7db9.scope - libcontainer container 131a3b8e7db9.", "t_us": 1796321675763977}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "systemd", "kind": "docker_started", "mono_us": 9935961, "msg": "Started docker.service - Docker Application Container Engine.", "t_us": 1796321676134691}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "systemd", "kind": "boot_finished", "mono_us": 10972205, "msg": "Startup finished in 1.039s (kernel) + 9.892s (userspace) = 10.932s.", "t_us": 1796321677170935}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "chronyd", "kind": "time_source_selected", "mono_us": 14011921, "msg": "Selected source <ip>", "t_us": 1796321681270244}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "chronyd", "kind": "clock_step_logged", "mono_us": 14012486, "msg": "System clock was stepped by 1.059593 seconds", "t_us": 1796321681270810}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 61673533, "msg": "ok: proposing", "t_us": 1796321728931856}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 73743317, "msg": "ok: proposing", "t_us": 1796321741001640}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 197195297, "msg": "ok: proposing", "t_us": 1796321864453620}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 296151457, "msg": "ok: proposing", "t_us": 1796321963409780}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 307253789, "msg": "ok: proposing", "t_us": 1796321974512112}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 437266563, "msg": "ok: proposing", "t_us": 1796322104524886}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 567196875, "msg": "ok: proposing", "t_us": 1796322234455198}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 697195158, "msg": "ok: proposing", "t_us": 1796322364453481}
+{"boot_id": "30309d09fbba48198bee2743bcbb53e5", "ident": "postfiat-autoheal", "kind": "monitor_check", "mono_us": 827193622, "msg": "ok: proposing", "t_us": 1796322494451945}

@@ -1,0 +1,387 @@
+{
+ "classification": "clean_reboot",
+ "container_now": {
+  "gap_s": 0.061,
+  "matches_last_start_in_window": "YES",
+  "oom_killed": "false",
+  "reason": "docker StartedAt is the start seen in the window: no restart since",
+  "restart_count": "0",
+  "started_at": "2026-12-03T18:14:35.702681874Z",
+  "status": "running"
+ },
+ "container_restarts": [],
+ "problems": [],
+ "reboots": [
+  {
+   "boot_to_container_start": {
+    "basis": "kernel boot -> container start (monotonic clock)",
+    "status": "MEASURED",
+    "value_s": 7.753
+   },
+   "boot_to_network_online": {
+    "basis": "kernel boot -> network-online target (monotonic clock)",
+    "status": "MEASURED",
+    "value_s": 4.463
+   },
+   "classification": "clean_reboot",
+   "clock_step_total_s": 1.059593,
+   "clock_steps": [
+    {
+     "after_utc": "2026-12-03T18:14:41.270244Z",
+     "step_s": 1.059593
+    }
+   ],
+   "container_not_running": {
+    "basis": "container scope 'Deactivated' line -> container scope 'Started' line",
+    "clock_corrected_s": 19.271,
+    "from_utc": "2026-12-03T18:14:17.552438Z",
+    "status": "MEASURED",
+    "to_utc": "2026-12-03T18:14:35.763977Z",
+    "value_s": 18.212
+   },
+   "container_start_to_first_monitor_check": {
+    "basis": "container start -> first monitoring line (monotonic clock)",
+    "status": "MEASURED",
+    "value_s": 52.108
+   },
+   "first_monitor_check_text": "ok: proposing",
+   "host_down": {
+    "basis": "'Journal stopped' line -> kernel 'Linux version' line",
+    "clock_corrected_s": 4.808,
+    "from_utc": "2026-12-03T18:14:24.262595Z",
+    "note": "new boot's clock was stepped by +1.059593 s after these lines; corrected value adds the step",
+    "status": "MEASURED",
+    "to_utc": "2026-12-03T18:14:28.011141Z",
+    "value_s": 3.749
+   },
+   "new_boot": "30309d09",
+   "old_boot": "fee7a847",
+   "oom_kill_seen_before": false,
+   "request_to_container_stop": {
+    "basis": "first shutdown request -> container scope 'Deactivated'",
+    "status": "MEASURED",
+    "value_s": 1.428
+   },
+   "shutdown_duration": {
+    "basis": "first shutdown request -> 'Journal stopped'",
+    "status": "MEASURED",
+    "value_s": 8.138
+   }
+  }
+ ],
+ "summary": {
+  "boots_in_window": 2,
+  "container_not_running_total": {
+   "basis": "sum of 1 part(s)",
+   "clock_corrected_s": 19.271,
+   "status": "MEASURED",
+   "value_s": 18.212
+  },
+  "container_restarts_without_reboot": 0,
+  "events_classified": 32,
+  "host_down_total": {
+   "basis": "sum of 1 part(s)",
+   "clock_corrected_s": 4.808,
+   "status": "MEASURED",
+   "value_s": 3.749
+  },
+  "journal_entries_read": 2605,
+  "reboots": 1
+ },
+ "timeline": [
+  {
+   "boot": "fee7a847",
+   "gap_s": null,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": -800.358,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:00:55.766373Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 128.15,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": -672.208,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:03:03.916600Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 129.997,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": -542.211,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:05:13.913964Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 120.677,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": -421.534,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:07:14.590780Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 129.33,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": -292.204,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:09:23.920823Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 129.99,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": -162.214,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:11:33.910869Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 127.791,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": -34.423,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:13:41.701851Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 34.423,
+   "ident": "sudo",
+   "kind": "shutdown_requested",
+   "t_rel_s": 0.0,
+   "text": "  ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/systemctl reboot",
+   "utc": "2026-12-03T18:14:16.124690Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 0.005,
+   "ident": "systemd-logind",
+   "kind": "shutdown_requested",
+   "t_rel_s": 0.005,
+   "text": "The system will reboot now!",
+   "utc": "2026-12-03T18:14:16.129953Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 0.029,
+   "ident": "systemd-logind",
+   "kind": "shutdown_requested",
+   "t_rel_s": 0.035,
+   "text": "System is rebooting.",
+   "utc": "2026-12-03T18:14:16.159249Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 0.289,
+   "ident": "systemd",
+   "kind": "docker_stopping",
+   "t_rel_s": 0.323,
+   "text": "Stopping docker.service - Docker Application Container Engine...",
+   "utc": "2026-12-03T18:14:16.448145Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 1.104,
+   "ident": "systemd",
+   "kind": "container_stopped",
+   "t_rel_s": 1.428,
+   "text": "docker-131a3b8e7db9.scope: Deactivated successfully.",
+   "utc": "2026-12-03T18:14:17.552438Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 0.282,
+   "ident": "systemd",
+   "kind": "docker_stopped",
+   "t_rel_s": 1.71,
+   "text": "Stopped docker.service - Docker Application Container Engine.",
+   "utc": "2026-12-03T18:14:17.834770Z"
+  },
+  {
+   "boot": "fee7a847",
+   "gap_s": 6.428,
+   "ident": "systemd-journald",
+   "kind": "journal_stopped",
+   "t_rel_s": 8.138,
+   "text": "Journal stopped",
+   "utc": "2026-12-03T18:14:24.262595Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 3.749,
+   "ident": "kernel",
+   "kind": "kernel_boot",
+   "t_rel_s": 11.886,
+   "text": "Linux version 7.0.0-1018-aws (buildd@lcy02-amd64-118) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1",
+   "utc": "2026-12-03T18:14:28.011141Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 0.031,
+   "ident": "systemd-journald",
+   "kind": "journal_started",
+   "t_rel_s": 11.918,
+   "text": "Journal started",
+   "utc": "2026-12-03T18:14:28.042318Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 4.432,
+   "ident": "systemd",
+   "kind": "network_online",
+   "t_rel_s": 16.349,
+   "text": "Reached target network-online.target - Network is Online.",
+   "utc": "2026-12-03T18:14:32.474155Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 1.712,
+   "ident": "systemd",
+   "kind": "docker_starting",
+   "t_rel_s": 18.061,
+   "text": "Starting docker.service - Docker Application Container Engine...",
+   "utc": "2026-12-03T18:14:34.185763Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 1.578,
+   "ident": "systemd",
+   "kind": "container_started",
+   "t_rel_s": 19.639,
+   "text": "Started docker-131a3b8e7db9.scope - libcontainer container 131a3b8e7db9.",
+   "utc": "2026-12-03T18:14:35.763977Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 0.371,
+   "ident": "systemd",
+   "kind": "docker_started",
+   "t_rel_s": 20.01,
+   "text": "Started docker.service - Docker Application Container Engine.",
+   "utc": "2026-12-03T18:14:36.134691Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 1.036,
+   "ident": "systemd",
+   "kind": "boot_finished",
+   "t_rel_s": 21.046,
+   "text": "Startup finished in 1.039s (kernel) + 9.892s (userspace) = 10.932s.",
+   "utc": "2026-12-03T18:14:37.170935Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 4.099,
+   "ident": "chronyd",
+   "kind": "time_source_selected",
+   "t_rel_s": 25.146,
+   "text": "Selected source <ip>",
+   "utc": "2026-12-03T18:14:41.270244Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 0.001,
+   "ident": "chronyd",
+   "kind": "clock_step_logged",
+   "t_rel_s": 25.146,
+   "text": "System clock was stepped by 1.059593 seconds",
+   "utc": "2026-12-03T18:14:41.270810Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 47.661,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 72.807,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:15:28.931856Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 12.07,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 84.877,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:15:41.001640Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 123.452,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 208.329,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:17:44.453620Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 98.956,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 307.285,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:19:23.409780Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 11.102,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 318.387,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:19:34.512112Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 130.013,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 448.4,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:21:44.524886Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 129.93,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 578.331,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:23:54.455198Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 129.998,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 708.329,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:26:04.453481Z"
+  },
+  {
+   "boot": "30309d09",
+   "gap_s": 129.998,
+   "ident": "postfiat-autoheal",
+   "kind": "monitor_check",
+   "t_rel_s": 838.327,
+   "text": "ok: proposing",
+   "utc": "2026-12-03T18:28:14.451945Z"
+  }
+ ],
+ "tool": "incident_timeline",
+ "version": "1.0.0",
+ "window": {
+  "since": "2026-12-03 18:00:00",
+  "until": "2026-12-03 18:30:00"
+ }
+}

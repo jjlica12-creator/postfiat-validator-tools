@@ -1,0 +1,24 @@
+{
+ "collected_at": "2026-12-18T16:25:08.087050Z",
+ "commands": [
+  {
+   "cmd": "sudo docker inspect --format <fields> postfiatd",
+   "exit": 0
+  },
+  {
+   "cmd": "journalctl --no-pager -q --utc -o json --since '2026-12-03 18:00:00' --until '2026-12-03 18:30:00'",
+   "exit": 0
+  }
+ ],
+ "container": "postfiatd",
+ "journal": {
+  "entries_read": 2605,
+  "events_kept": 32,
+  "unparsed_lines": 0
+ },
+ "monitor_regex": "(healthcheck|autoheal|monitor|watchdog)",
+ "since": "2026-12-03 18:00:00",
+ "tool": "incident_timeline",
+ "until": "2026-12-03 18:30:00",
+ "version": "1.0.0"
+}

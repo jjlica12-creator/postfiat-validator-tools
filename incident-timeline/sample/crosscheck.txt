@@ -1,0 +1,30 @@
+$ ./crosscheck.sh run2/result.json "2026-12-03 18:00:00" "2026-12-03 18:30:00" "sudo docker" postfiatd
+journal entries in the window (wc -l): 2605
+boots in the window (jq, uniq):        fee7a847 30309d09 
+key lines (microseconds since 1970, boot, identifier, message):
+  req        1796321656124690 fee7a847 sudo   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/systemctl reboot
+  cstop      1796321657552438 fee7a847 systemd docker-<container id>.scope: Deactivated successfully.
+  jstop      1796321664262595 fee7a847 systemd-journald Journal stopped
+  kboot      1796321668011141 30309d09 kernel Linux version 7.0.0-1018-aws (buildd@lcy02-amd64-118) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.
+  net        1796321672474155 30309d09 systemd Reached target network-online.target - Network is Online.
+  cstart     1796321675763977 30309d09 systemd Started docker-<container id>.scope - libcontainer container <container id>.
+  step       1796321681270810 30309d09 chronyd System clock was stepped by 1.059593 seconds
+durations (seconds):
+  host_down (jstop -> kboot)                 independent=3.749      tool=3.749      MATCH
+  container_not_running (cstop->cstart)      independent=18.212     tool=18.212     MATCH
+  shutdown_duration (req -> jstop)           independent=8.138      tool=8.138      MATCH
+  request_to_container_stop                  independent=1.428      tool=1.428      MATCH
+  boot_to_network_online (monotonic)         independent=4.463      tool=4.463      MATCH
+  boot_to_container_start (monotonic)        independent=7.753      tool=7.753      MATCH
+  clock step (chronyd's own log text)        independent=1.06       tool=1.06       MATCH
+  host_down clock-corrected (+ step)         independent=4.808      tool=4.808      MATCH
+  journal entries read                       independent=2605       tool=2605       MATCH
+docker's own record now:
+  StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running
+  tool: {"started_at":"2026-12-03T18:14:35.702681874Z","restart_count":"0","status":"running","matches_last_start_in_window":"YES"}
+boot list (journalctl --list-boots, last 3):
+   -2 0c813f7e25394638a55d196b977413fa Fri 2026-11-27 17:44:04 UTC Fri 2026-11-27 17:51:05 UTC
+   -1 fee7a8476ee048668c89a446b6eeb874 Fri 2026-11-27 17:51:08 UTC Thu 2026-12-03 18:14:24 UTC
+    0 30309d09fbba48198bee2743bcbb53e5 Thu 2026-12-03 18:14:28 UTC Fri 2026-12-18 16:25:09 UTC
+crosscheck: all values MATCH
+exit=0

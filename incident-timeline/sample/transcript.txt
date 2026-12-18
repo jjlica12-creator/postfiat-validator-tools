@@ -1,0 +1,79 @@
+
+$ date -u
+2026-12-18T16:25:07Z
+
+$ python3 --version
+Python 3.12.3
+
+$ sha256sum incident_timeline.py
+8fd7c40ba8a8eef7f88132f4dbb491cbec29b9a08a8c96a8054d75f1b671464e  incident_timeline.py
+
+$ sudo docker inspect (before)
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running
+
+$ incident_timeline.py collect --since "2026-12-03 18:00:00" --until "2026-12-03 18:30:00" --container postfiatd --docker-cmd "sudo docker" --out run2/snapshot
+collect: wrote run2/snapshot ({"entries_read": 2605, "events_kept": 32, "unparsed_lines": 0})
+exit=0
+
+$ incident_timeline.py build run2/snapshot --json-out run2/result.json --text-out run2/timeline.txt
+incident timeline  window 2026-12-03 18:00:00 -> 2026-12-03 18:30:00
+classification: clean_reboot
+host down total:             3.749 s [MEASURED] sum of 1 part(s); clock-corrected 4.808 s
+container not running total: 18.212 s [MEASURED] sum of 1 part(s); clock-corrected 19.271 s
+reboots: 1   container restarts without reboot: 0   journal entries read: 2605   events: 32
+
+reboot 1: clean_reboot  (boot fee7a847 -> 30309d09)
+  host_down                                3.749 s [MEASURED] 'Journal stopped' line -> kernel 'Linux version' line; clock-corrected 4.808 s
+  container_not_running                    18.212 s [MEASURED] container scope 'Deactivated' line -> container scope 'Started' line; clock-corrected 19.271 s
+  shutdown_duration                        8.138 s [MEASURED] first shutdown request -> 'Journal stopped'
+  request_to_container_stop                1.428 s [MEASURED] first shutdown request -> container scope 'Deactivated'
+  boot_to_network_online                   4.463 s [MEASURED] kernel boot -> network-online target (monotonic clock)
+  boot_to_container_start                  7.753 s [MEASURED] kernel boot -> container start (monotonic clock)
+  container_start_to_first_monitor_check   52.108 s [MEASURED] container start -> first monitoring line (monotonic clock)
+  first_monitor_check_text                 ok: proposing
+  clock_steps                              [{"after_utc": "2026-12-03T18:14:41.270244Z", "step_s": 1.059593}]
+  oom_kill_seen_before                     False
+
+container now: status=running started_at=2026-12-03T18:14:35.702681874Z restart_count=0; matches last start in window: YES (docker StartedAt is the start seen in the window: no restart since)
+
+UTC                              T+ (s)   gap (s) boot     event                  text
+2026-12-03T18:00:55.766373Z    -800.358           fee7a847 monitor_check          ok: proposing
+2026-12-03T18:03:03.916600Z    -672.208   128.150 fee7a847 monitor_check          ok: proposing
+2026-12-03T18:05:13.913964Z    -542.211   129.997 fee7a847 monitor_check          ok: proposing
+2026-12-03T18:14:16.124690Z       0.000    34.423 fee7a847 shutdown_requested       ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/systemctl reboot
+2026-12-03T18:14:16.129953Z       0.005     0.005 fee7a847 shutdown_requested     The system will reboot now!
+2026-12-03T18:14:16.159249Z       0.035     0.029 fee7a847 shutdown_requested     System is rebooting.
+2026-12-03T18:14:16.448145Z       0.323     0.289 fee7a847 docker_stopping        Stopping docker.service - Docker Application Container Engine...
+2026-12-03T18:14:17.552438Z       1.428     1.104 fee7a847 container_stopped      docker-131a3b8e7db9.scope: Deactivated successfully.
+2026-12-03T18:14:17.834770Z       1.710     0.282 fee7a847 docker_stopped         Stopped docker.service - Docker Application Container Engine.
+2026-12-03T18:14:24.262595Z       8.138     6.428 fee7a847 journal_stopped        Journal stopped
+2026-12-03T18:14:28.011141Z      11.886     3.749 30309d09 kernel_boot            Linux version 7.0.0-1018-aws (buildd@lcy02-amd64-118) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1
+2026-12-03T18:14:28.042318Z      11.918     0.031 30309d09 journal_started        Journal started
+2026-12-03T18:14:32.474155Z      16.349     4.432 30309d09 network_online         Reached target network-online.target - Network is Online.
+2026-12-03T18:14:34.185763Z      18.061     1.712 30309d09 docker_starting        Starting docker.service - Docker Application Container Engine...
+2026-12-03T18:14:35.763977Z      19.639     1.578 30309d09 container_started      Started docker-131a3b8e7db9.scope - libcontainer container 131a3b8e7db9.
+2026-12-03T18:14:36.134691Z      20.010     0.371 30309d09 docker_started         Started docker.service - Docker Application Container Engine.
+2026-12-03T18:14:37.170935Z      21.046     1.036 30309d09 boot_finished          Startup finished in 1.039s (kernel) + 9.892s (userspace) = 10.932s.
+2026-12-03T18:14:41.270244Z      25.146     4.099 30309d09 time_source_selected   Selected source <ip>
+2026-12-03T18:14:41.270810Z      25.146     0.001 30309d09 clock_step_logged      System clock was stepped by 1.059593 seconds
+2026-12-03T18:15:28.931856Z      72.807    47.661 30309d09 monitor_check          ok: proposing
+2026-12-03T18:15:41.001640Z      84.877    12.070 30309d09 monitor_check          ok: proposing
+2026-12-03T18:17:44.453620Z     208.329   123.452 30309d09 monitor_check          ok: proposing
+(10 further monitor_check lines not shown; all are in the JSON result)
+result sha256: 852f3fc26e7c4ea9b86b2c02ff871ca1c39cfbcf6185555744a0f49095a71cc2  run2/result.json
+exit=0
+
+$ sha256sum (snapshot and results)
+9032ff9a4c0011ef4cae8149828cf0595f78f6a5a859c0ba98e896b8f85f719d  snapshot/boots.json
+7b4825d42eaad9d32f0206699768053df4b1790295c5178e196702e0e36a81ab  snapshot/container.json
+457b6af15daae2df33b4b4f36481680b717e72a979a8a5d9cab6c68d10dad1ed  snapshot/journal.jsonl
+d60bdad63f6cdff56e48284125204ac244134aa6434acbd63c044197e1d5c9d2  snapshot/meta.json
+852f3fc26e7c4ea9b86b2c02ff871ca1c39cfbcf6185555744a0f49095a71cc2  result.json
+bb3dc8915b1abc59dd628ecc9c6d1329ec578007b3425f6b1ad199330324b665  timeline.txt
+
+$ sudo docker inspect (after)
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running
+container state unchanged by this run: YES
+
+$ date -u
+2026-12-18T16:25:08Z
