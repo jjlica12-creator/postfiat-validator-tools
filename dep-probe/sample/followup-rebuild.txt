@@ -1,0 +1,24 @@
+Rebuild check from a fresh clone of commit 572f01ddf47eec9d24f9f7ac7ab37dc0260686bc
+(macOS, Python 3.13.2, 2026-12-18 01:36 UTC). `git status --short` printed nothing before and after.
+
+Note: --out names a FOLDER. The audit writes result.json and result.txt into it, so
+`--out /tmp/rebuilt.json` creates the folder /tmp/rebuilt.json and the file to compare is
+/tmp/rebuilt.json/result.json.
+
+$ python3 dep-probe/dep_probe.py audit dep-probe/sample/snapshot --out /tmp/rebuilt.json; echo exit=$?; cmp /tmp/rebuilt.json dep-probe/sample/snapshot/result.json && echo identical
+dep_probe 1.0.0  snapshot time 2026-12-18 01:31:29 UTC  OVERALL WARN  (23 PASS, 1 WARN, 0 FAIL, 0 UNKNOWN)
+  [... the same 24 check lines and impact list as sample/snapshot/result.txt; result.txt was also compared, see below ...]
+exit=1
+cmp: /tmp/rebuilt.json: Is a directory
+
+(exit=1 is the audit's exit code for OVERALL WARN. cmp refused because the path is a folder.)
+
+$ cmp /tmp/rebuilt.json/result.json dep-probe/sample/snapshot/result.json && echo identical
+identical
+$ echo "cmp exit=$?"
+cmp exit=0
+$ shasum -a 256 /tmp/rebuilt.json/result.json dep-probe/sample/snapshot/result.json
+73c065666c64d60717a99e89ec205cda93bbc29c5ed8f0250b9be8b0b9dd5772  /tmp/rebuilt.json/result.json
+73c065666c64d60717a99e89ec205cda93bbc29c5ed8f0250b9be8b0b9dd5772  dep-probe/sample/snapshot/result.json
+$ cmp /tmp/rebuilt.json/result.txt dep-probe/sample/snapshot/result.txt && echo "result.txt identical"
+result.txt identical
