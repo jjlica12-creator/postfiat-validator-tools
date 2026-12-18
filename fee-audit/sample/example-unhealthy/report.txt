@@ -1,0 +1,60 @@
+fee_audit 1.0.0  snapshot 2026-01-01T00:00:00Z
+[PASS   ] local.rpc                failed_methods=[]
+                                    all four read-only calls answered
+[PASS   ] local.server_state       server_state="proposing"
+                                    node is synced
+[PASS   ] local.validated_age      si_validated_age_s=2
+                                    age of the last validated ledger as server_info reports it
+[PASS   ] local.fee_settings       fs_format="legacy" fs_ledger_index=1000 fs_reference_fee_units=10 fs_validated=true
+                                    FeeSettings read from a validated ledger (legacy form)
+[PASS   ] local.base_fee           fs_base_fee_drops=10
+                                    matches the expected value
+[PASS   ] local.reserve_base       fs_reserve_base_drops=10000000
+                                    matches the expected value
+[PASS   ] local.reserve_inc        fs_reserve_inc_drops=2000000
+                                    matches the expected value
+[PASS   ] local.consistency        base_fee_drops=10 comparisons_made=7 differences=0 fee_base_fee_drops=10 fs_ledger_index=1000 reserve_base_drops=10000000 reserve_inc_drops=2000000 seq=1000 si_base_fee_drops=10 si_reserve_base_drops=10000000 si_reserve_inc_drops=2000000
+                                    server_state, server_info and fee all agree with the FeeSettings object
+[PASS   ] local.load               load_base=256 load_factor=256 load_factor_fee_escalation=256 load_factor_fee_queue=256 load_factor_server=256 load_ratio=1.0
+                                    load_factor / load_base: the multiple of the base fee this node asks for right now
+[WARN   ] local.open_ledger_fee    current_ledger_size=1 expected_ledger_size=32 median_fee_drops=5000 minimum_fee_drops=10 open_fee_multiple=5.0 open_ledger_fee_drops=10 open_ledger_level=1280 reference_level=256
+                                    open_ledger_level / reference_level: cost to get into the open ledger without queueing
+[WARN   ] local.queue              current_queue_size=450 max_queue_size=2000 queue_fill_pct=22.5
+                                    how full the transaction queue is
+[PASS   ] local.network_id         network_id=2025
+                                    expected network
+[UNKNOWN] public.rpc               failed_methods=["fee"]
+                                    calls without a usable answer: fee
+[PASS   ] public.server_state      server_state="full"
+                                    node is synced
+[PASS   ] public.validated_age     si_validated_age_s=2
+                                    age of the last validated ledger as server_info reports it
+[PASS   ] public.fee_settings      fs_format="legacy" fs_ledger_index=1001 fs_reference_fee_units=10 fs_validated=true
+                                    FeeSettings read from a validated ledger (legacy form)
+[PASS   ] public.base_fee          fs_base_fee_drops=10
+                                    matches the expected value
+[FAIL   ] public.reserve_base      fs_reserve_base_drops=20000000
+                                    the ledger's setting differs from the expected value
+[PASS   ] public.reserve_inc       fs_reserve_inc_drops=2000000
+                                    matches the expected value
+[UNKNOWN] public.consistency       base_fee_drops=10 comparisons_made=6 differences=0 fee_base_fee_drops=null fs_ledger_index=1001 reserve_base_drops=20000000 reserve_inc_drops=2000000 seq=1001 si_base_fee_drops=10 si_reserve_base_drops=20000000 si_reserve_inc_drops=2000000
+                                    only 6 of 7 comparisons possible (a value is missing)
+[PASS   ] public.load              load_base=256 load_factor=256 load_factor_fee_escalation=256 load_factor_fee_queue=256 load_factor_server=256 load_ratio=1.0
+                                    load_factor / load_base: the multiple of the base fee this node asks for right now
+[UNKNOWN] public.open_ledger_fee   current_ledger_size=null expected_ledger_size=null median_fee_drops=null minimum_fee_drops=null open_fee_multiple=null open_ledger_fee_drops=null open_ledger_level=null reference_level=null
+                                    open_ledger_level / reference_level: cost to get into the open ledger without queueing
+[UNKNOWN] public.queue             current_queue_size=null max_queue_size=null queue_fill_pct=null
+                                    how full the transaction queue is
+[PASS   ] public.network_id        network_id=2025
+                                    expected network
+[PASS   ] views.seq_gap            local_seq=1000 public_seq=1001 seq_gap=1
+                                    distance between the two validated ledgers
+[FAIL   ] views.settings_agree     local={"base_fee_drops": 10, "reserve_base_drops": 10000000, "reserve_inc_drops": 2000000} public={"base_fee_drops": 10, "reserve_base_drops": 20000000, "reserve_inc_drops": 2000000} seq_gap=1
+                                    the two views are at about the same ledger but hold different settings
+[PASS   ] views.network_id         local_network_id=2025 public_network_id=2025
+                                    same network
+[PASS   ] views.build_version      local_build_version="1.0.9" public_build_version="1.0.9"
+                                    same software version
+[UNKNOWN] views.open_fee_agree     local_open_fee_multiple=5.0 public_open_fee_multiple=null
+                                    open-ledger fee level missing on one side
+OVERALL: FAIL  (20 pass, 2 warn, 2 fail, 5 unknown)  exit=2

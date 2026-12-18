@@ -1,0 +1,148 @@
+{
+ "collected_at_utc": "2026-01-01T00:00:00Z",
+ "sources": {
+  "local": {
+   "replies": {
+    "fee": {
+     "current_ledger_size": "1",
+     "current_queue_size": "450",
+     "drops": {
+      "base_fee": "10",
+      "median_fee": "5000",
+      "minimum_fee": "10",
+      "open_ledger_fee": "10"
+     },
+     "expected_ledger_size": "32",
+     "ledger_current_index": 1001,
+     "levels": {
+      "median_level": "128000",
+      "minimum_level": "256",
+      "open_ledger_level": "1280",
+      "reference_level": "256"
+     },
+     "max_queue_size": "2000",
+     "status": "success"
+    },
+    "ledger_entry": {
+     "ledger_hash": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+     "ledger_index": 1000,
+     "node": {
+      "BaseFee": "a",
+      "Flags": 0,
+      "LedgerEntryType": "FeeSettings",
+      "ReferenceFeeUnits": 10,
+      "ReserveBase": 10000000,
+      "ReserveIncrement": 2000000
+     },
+     "status": "success",
+     "validated": true
+    },
+    "server_info": {
+     "info": {
+      "build_version": "1.0.9",
+      "load_factor": 1,
+      "network_id": 2025,
+      "server_state": "proposing",
+      "validated_ledger": {
+       "age": 2,
+       "base_fee_xrp": 1e-05,
+       "hash": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+       "reserve_base_xrp": 10,
+       "reserve_inc_xrp": 2,
+       "seq": 1000
+      }
+     },
+     "status": "success"
+    },
+    "server_state": {
+     "state": {
+      "build_version": "1.0.9",
+      "load_base": 256,
+      "load_factor": 256,
+      "load_factor_fee_escalation": 256,
+      "load_factor_fee_queue": 256,
+      "load_factor_fee_reference": 256,
+      "load_factor_server": 256,
+      "network_id": 2025,
+      "server_state": "proposing",
+      "validated_ledger": {
+       "base_fee": 10,
+       "close_time": 1,
+       "hash": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+       "reserve_base": 10000000,
+       "reserve_inc": 2000000,
+       "seq": 1000
+      }
+     },
+     "status": "success"
+    }
+   },
+   "transport": "exec"
+  },
+  "public": {
+   "replies": {
+    "fee": {
+     "error": "transport: URLError",
+     "status": "error"
+    },
+    "ledger_entry": {
+     "ledger_hash": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+     "ledger_index": 1001,
+     "node": {
+      "BaseFee": "a",
+      "Flags": 0,
+      "LedgerEntryType": "FeeSettings",
+      "ReferenceFeeUnits": 10,
+      "ReserveBase": 20000000,
+      "ReserveIncrement": 2000000
+     },
+     "status": "success",
+     "validated": true
+    },
+    "server_info": {
+     "info": {
+      "build_version": "1.0.9",
+      "load_factor": 1,
+      "network_id": 2025,
+      "server_state": "full",
+      "validated_ledger": {
+       "age": 2,
+       "base_fee_xrp": 1e-05,
+       "hash": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+       "reserve_base_xrp": 20.0,
+       "reserve_inc_xrp": 2,
+       "seq": 1001
+      }
+     },
+     "status": "success"
+    },
+    "server_state": {
+     "state": {
+      "build_version": "1.0.9",
+      "load_base": 256,
+      "load_factor": 256,
+      "load_factor_fee_escalation": 256,
+      "load_factor_fee_queue": 256,
+      "load_factor_fee_reference": 256,
+      "load_factor_server": 256,
+      "network_id": 2025,
+      "server_state": "full",
+      "validated_ledger": {
+       "base_fee": 10,
+       "close_time": 1,
+       "hash": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+       "reserve_base": 20000000,
+       "reserve_inc": 2000000,
+       "seq": 1001
+      }
+     },
+     "status": "success"
+    }
+   },
+   "transport": "url",
+   "url": "https://rpc.example.invalid"
+  }
+ },
+ "tool": "fee_audit",
+ "tool_version": "test"
+}

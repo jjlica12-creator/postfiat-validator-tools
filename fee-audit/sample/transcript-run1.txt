@@ -1,0 +1,176 @@
+$ date -u
+Fri Dec 18 20:30:58 UTC 2026
+exit=0
+$ python3 -V
+Python 3.12.3
+exit=0
+$ sha256sum fee_audit.py selftest.py mutants.py crosscheck.sh run_live.sh expected.json
+54a4694f8af95f1b19009a04c6c454811222e87d6427a6acdc4efdac2c0f1ff3  fee_audit.py
+10af1fcd5050a7270614538b1654c5313fd6e60103dfb94dd7a7b85d265787c9  selftest.py
+b81185f4e012ba63f11e1dd965393be368982d4f8de2882f133f26152f2488e7  mutants.py
+9557aa1249e3e947ef1176a4a1a55d72b5f2993178f471730411867f234c8540  crosscheck.sh
+3512e7cc6b01ec0dba4db3bf963cf560fbb594322c5f3320e65988c2e8aea776  run_live.sh
+9586a099e5956a79610c9d5a1e0b3d82f97cbf3273713d57dd177fcb4327876d  expected.json
+exit=0
+## before
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\}\ image=\{\{.Image\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0 image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+exit=0
+## self-test and mutants on this host (last lines)
+selftest exit=0
+selftest: 181 assertions, 181 ok, 0 failed (48 fixtures, 32 unit checks)
+mutants exit=0
+mutants: 36 of 36 killed, 0 problem(s)
+## collect (four read-only RPC calls per endpoint)
+$ python3 fee_audit.py collect --out run1/snapshot.json --local-exec sudo\ docker\ exec\ -i\ postfiatd\ curl\ -s\ -m\ 10\ localhost:5005\ -d\ @- --public-url https://rpc.testnet.postfiat.org
+local  server_info=success server_state=success fee=success ledger_entry=success
+public server_info=success server_state=success fee=success ledger_entry=success
+snapshot written: run1/snapshot.json
+exit=0
+## build
+$ python3 fee_audit.py build --snapshot run1/snapshot.json --config expected.json --out run1/result.json
+fee_audit 1.0.0  snapshot 2026-12-18T20:31:03Z
+[PASS   ] local.rpc                failed_methods=[]
+                                    all four read-only calls answered
+[PASS   ] local.server_state       server_state="proposing"
+                                    node is synced
+[PASS   ] local.validated_age      si_validated_age_s=3
+                                    age of the last validated ledger as server_info reports it
+[PASS   ] local.fee_settings       fs_format="legacy" fs_ledger_index=9021657 fs_reference_fee_units=10 fs_validated=true
+                                    FeeSettings read from a validated ledger (legacy form)
+[PASS   ] local.base_fee           fs_base_fee_drops=10
+                                    matches the expected value
+[PASS   ] local.reserve_base       fs_reserve_base_drops=10000000
+                                    matches the expected value
+[PASS   ] local.reserve_inc        fs_reserve_inc_drops=2000000
+                                    matches the expected value
+[PASS   ] local.consistency        base_fee_drops=10 comparisons_made=7 differences=0 fee_base_fee_drops=10 fs_ledger_index=9021657 reserve_base_drops=10000000 reserve_inc_drops=2000000 seq=9021657 si_base_fee_drops=10 si_reserve_base_drops=10000000 si_reserve_inc_drops=2000000
+                                    server_state, server_info and fee all agree with the FeeSettings object
+[PASS   ] local.load               load_base=256 load_factor=256 load_factor_fee_escalation=256 load_factor_fee_queue=256 load_factor_server=256 load_ratio=1.0
+                                    load_factor / load_base: the multiple of the base fee this node asks for right now
+[PASS   ] local.open_ledger_fee    current_ledger_size=0 expected_ledger_size=32 median_fee_drops=5000 minimum_fee_drops=10 open_fee_multiple=1.0 open_ledger_fee_drops=10 open_ledger_level=256 reference_level=256
+                                    open_ledger_level / reference_level: cost to get into the open ledger without queueing
+[PASS   ] local.queue              current_queue_size=0 max_queue_size=2000 queue_fill_pct=0.0
+                                    how full the transaction queue is
+[PASS   ] local.network_id         network_id=2025
+                                    expected network
+[PASS   ] public.rpc               failed_methods=[]
+                                    all four read-only calls answered
+[PASS   ] public.server_state      server_state="full"
+                                    node is synced
+[PASS   ] public.validated_age     si_validated_age_s=3
+                                    age of the last validated ledger as server_info reports it
+[PASS   ] public.fee_settings      fs_format="legacy" fs_ledger_index=9021657 fs_reference_fee_units=10 fs_validated=true
+                                    FeeSettings read from a validated ledger (legacy form)
+[PASS   ] public.base_fee          fs_base_fee_drops=10
+                                    matches the expected value
+[PASS   ] public.reserve_base      fs_reserve_base_drops=10000000
+                                    matches the expected value
+[PASS   ] public.reserve_inc       fs_reserve_inc_drops=2000000
+                                    matches the expected value
+[PASS   ] public.consistency       base_fee_drops=10 comparisons_made=7 differences=0 fee_base_fee_drops=10 fs_ledger_index=9021657 reserve_base_drops=10000000 reserve_inc_drops=2000000 seq=9021657 si_base_fee_drops=10 si_reserve_base_drops=10000000 si_reserve_inc_drops=2000000
+                                    server_state, server_info and fee all agree with the FeeSettings object
+[PASS   ] public.load              load_base=256 load_factor=256 load_factor_fee_escalation=256 load_factor_fee_queue=256 load_factor_server=256 load_ratio=1.0
+                                    load_factor / load_base: the multiple of the base fee this node asks for right now
+[PASS   ] public.open_ledger_fee   current_ledger_size=0 expected_ledger_size=32 median_fee_drops=5000 minimum_fee_drops=10 open_fee_multiple=1.0 open_ledger_fee_drops=10 open_ledger_level=256 reference_level=256
+                                    open_ledger_level / reference_level: cost to get into the open ledger without queueing
+[PASS   ] public.queue             current_queue_size=0 max_queue_size=2000 queue_fill_pct=0.0
+                                    how full the transaction queue is
+[PASS   ] public.network_id        network_id=2025
+                                    expected network
+[PASS   ] views.seq_gap            local_seq=9021657 public_seq=9021657 seq_gap=0
+                                    distance between the two validated ledgers
+[PASS   ] views.settings_agree     local={"base_fee_drops": 10, "reserve_base_drops": 10000000, "reserve_inc_drops": 2000000} public={"base_fee_drops": 10, "reserve_base_drops": 10000000, "reserve_inc_drops": 2000000} seq_gap=0
+                                    both views hold the same base fee and reserves
+[PASS   ] views.network_id         local_network_id=2025 public_network_id=2025
+                                    same network
+[PASS   ] views.build_version      local_build_version="1.0.9" public_build_version="1.0.9"
+                                    same software version
+[PASS   ] views.open_fee_agree     local_open_fee_multiple=1.0 public_open_fee_multiple=1.0
+                                    both nodes agree on whether the open-ledger fee is escalated
+OVERALL: PASS  (29 pass, 0 warn, 0 fail, 0 unknown)  exit=0
+result written: run1/result.json
+exit=0
+## rebuild from the saved snapshot: must give the same bytes
+$ cmp run1/result.json run1/result-rebuild.json
+exit=0
+## independent cross-check (jq recomputation, then live curl + jq)
+$ bash crosscheck.sh run1/snapshot.json run1/result.json
+## Part A: jq recomputation from run1/snapshot.json
+MATCH    local fs_base_fee_drops (hex BaseFee -> drops) = 10
+MATCH    local fs_reserve_base_drops = 10000000
+MATCH    local fs_reserve_inc_drops = 2000000
+MATCH    local base_fee_drops (server_state) = 10
+MATCH    local si_base_fee_drops (XRP x 1e6) = 10
+MATCH    local si_reserve_base_drops (XRP x 1e6) = 10000000
+MATCH    local si_reserve_inc_drops (XRP x 1e6) = 2000000
+MISMATCH local load_ratio (load_factor / load_base): independent=1 tool=1.0
+MISMATCH local open_fee_multiple (open / reference level): independent=1 tool=1.0
+MISMATCH local queue_fill_pct: independent=0 tool=0.0
+MATCH    local seq = 9021657
+MATCH    public fs_base_fee_drops (hex BaseFee -> drops) = 10
+MATCH    public fs_reserve_base_drops = 10000000
+MATCH    public fs_reserve_inc_drops = 2000000
+MATCH    public base_fee_drops (server_state) = 10
+MATCH    public si_base_fee_drops (XRP x 1e6) = 10
+MATCH    public si_reserve_base_drops (XRP x 1e6) = 10000000
+MATCH    public si_reserve_inc_drops (XRP x 1e6) = 2000000
+MISMATCH public load_ratio (load_factor / load_base): independent=1 tool=1.0
+MISMATCH public open_fee_multiple (open / reference level): independent=1 tool=1.0
+MISMATCH public queue_fill_pct: independent=0 tool=0.0
+MATCH    public seq = 9021657
+MATCH    views seq_gap (absolute) = 0
+MATCH    count of checks = sum of the four grade counts = 29
+MATCH    overall = worst grade present (FAIL > UNKNOWN > WARN > PASS) = PASS
+## Part B: live curl + jq read of the settings, compared with run1/result.json
+info     local live read at validated ledger 9021658 (snapshot was at 9021657)
+MATCH    local live FeeSettings base fee = 10
+MATCH    local live FeeSettings account reserve = 10000000
+MATCH    local live FeeSettings owner reserve = 2000000
+MATCH    local live server_state base fee = 10
+MATCH    local live server_state account reserve = 10000000
+MATCH    local live server_state owner reserve = 2000000
+MATCH    local live network id = 2025
+info     public live read at validated ledger 9021658 (snapshot was at 9021657)
+MATCH    public live FeeSettings base fee = 10
+MATCH    public live FeeSettings account reserve = 10000000
+MATCH    public live FeeSettings owner reserve = 2000000
+MATCH    public live server_state base fee = 10
+MATCH    public live server_state account reserve = 10000000
+MATCH    public live server_state owner reserve = 2000000
+MATCH    public live network id = 2025
+crosscheck: 6 mismatch(es)
+exit=1
+## tamper control: change 3 numbers in a copy of the result; the cross-check must report 3 MISMATCH
+MISMATCH local fs_base_fee_drops (hex BaseFee -> drops): independent=10 tool=12
+MISMATCH local load_ratio (load_factor / load_base): independent=1 tool=1.0
+MISMATCH local open_fee_multiple (open / reference level): independent=1 tool=1.0
+MISMATCH local queue_fill_pct: independent=0 tool=50
+MISMATCH public load_ratio (load_factor / load_base): independent=1 tool=3
+MISMATCH public open_fee_multiple (open / reference level): independent=1 tool=1.0
+MISMATCH public queue_fill_pct: independent=0 tool=0.0
+crosscheck: 7 mismatch(es)
+exit=1
+## address / key scan of what the run wrote (must print 0 each)
+$ bash -c cat\ \'run1\'/snapshot.json\ \'run1\'/result.json\ \|\ grep\ -cE\ \'\(\[0-9\]\{1\,3\}\\.\)\{3\}\[0-9\]\{1\,3\}\'
+0
+exit=1
+$ bash -c cat\ \'run1\'/snapshot.json\ \'run1\'/result.json\ \|\ grep\ -cE\ \'\"n\[1-9A-HJ-NP-Za-km-z\]\{40\,\}\'
+0
+exit=1
+$ bash -c cat\ \'run1\'/snapshot.json\ \'run1\'/result.json\ \|\ grep\ -ciE\ \'pubkey\|hostid\|\"ports\"\|seed\|token\'
+0
+exit=1
+## after
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\}\ image=\{\{.Image\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0 image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+exit=0
+$ diff run1/before.txt run1/after.txt
+exit=0
+$ sha256sum run1/snapshot.json run1/result.json
+39833b19f371c14945f23c63e7a40e20e2942cccf78c788bbd49848c833a722c  run1/snapshot.json
+74474353553df60b10adf5c8d428eef730ffa7fc1a250f78318f45f4c510e13d  run1/result.json
+exit=0
+$ date -u
+Fri Dec 18 20:31:04 UTC 2026
+exit=0

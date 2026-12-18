@@ -1,0 +1,542 @@
+{
+ "checks": [
+  {
+   "detail": "all four read-only calls answered",
+   "expected": {
+    "failed_methods": []
+   },
+   "id": "local.rpc",
+   "observed": {
+    "failed_methods": []
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "node is synced",
+   "expected": {
+    "ok_server_states": [
+     "proposing",
+     "validating",
+     "full"
+    ]
+   },
+   "id": "local.server_state",
+   "observed": {
+    "server_state": "proposing"
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "age of the last validated ledger as server_info reports it",
+   "expected": {
+    "fail_above_s": 120,
+    "warn_above_s": 20
+   },
+   "id": "local.validated_age",
+   "observed": {
+    "si_validated_age_s": 2
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "FeeSettings read from a validated ledger (legacy form)",
+   "expected": {
+    "fs_validated": true
+   },
+   "id": "local.fee_settings",
+   "observed": {
+    "fs_format": "legacy",
+    "fs_ledger_index": 1000,
+    "fs_reference_fee_units": 10,
+    "fs_validated": true
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "matches the expected value",
+   "expected": {
+    "base_fee_drops": 10
+   },
+   "id": "local.base_fee",
+   "observed": {
+    "fs_base_fee_drops": 10
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "matches the expected value",
+   "expected": {
+    "reserve_base_drops": 10000000
+   },
+   "id": "local.reserve_base",
+   "observed": {
+    "fs_reserve_base_drops": 10000000
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "matches the expected value",
+   "expected": {
+    "reserve_inc_drops": 2000000
+   },
+   "id": "local.reserve_inc",
+   "observed": {
+    "fs_reserve_inc_drops": 2000000
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "server_state, server_info and fee all agree with the FeeSettings object",
+   "expected": {
+    "comparisons_made": 7,
+    "differences": 0
+   },
+   "id": "local.consistency",
+   "observed": {
+    "base_fee_drops": 10,
+    "comparisons_made": 7,
+    "differences": 0,
+    "fee_base_fee_drops": 10,
+    "fs_ledger_index": 1000,
+    "reserve_base_drops": 10000000,
+    "reserve_inc_drops": 2000000,
+    "seq": 1000,
+    "si_base_fee_drops": 10,
+    "si_reserve_base_drops": 10000000,
+    "si_reserve_inc_drops": 2000000
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "load_factor / load_base: the multiple of the base fee this node asks for right now",
+   "expected": {
+    "fail_above": 1000.0,
+    "warn_above": 1.0
+   },
+   "id": "local.load",
+   "observed": {
+    "load_base": 256,
+    "load_factor": 256,
+    "load_factor_fee_escalation": 256,
+    "load_factor_fee_queue": 256,
+    "load_factor_server": 256,
+    "load_ratio": 1.0
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "open_ledger_level / reference_level: cost to get into the open ledger without queueing",
+   "expected": {
+    "fail_above": 1000.0,
+    "warn_above": 1.0
+   },
+   "id": "local.open_ledger_fee",
+   "observed": {
+    "current_ledger_size": 1,
+    "expected_ledger_size": 32,
+    "median_fee_drops": 5000,
+    "minimum_fee_drops": 10,
+    "open_fee_multiple": 5.0,
+    "open_ledger_fee_drops": 10,
+    "open_ledger_level": 1280,
+    "reference_level": 256
+   },
+   "status": "WARN"
+  },
+  {
+   "detail": "how full the transaction queue is",
+   "expected": {
+    "fail_above_pct": 90.0,
+    "warn_above_pct": 10.0
+   },
+   "id": "local.queue",
+   "observed": {
+    "current_queue_size": 450,
+    "max_queue_size": 2000,
+    "queue_fill_pct": 22.5
+   },
+   "status": "WARN"
+  },
+  {
+   "detail": "expected network",
+   "expected": {
+    "network_id": 2025
+   },
+   "id": "local.network_id",
+   "observed": {
+    "network_id": 2025
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "calls without a usable answer: fee",
+   "expected": {
+    "failed_methods": []
+   },
+   "id": "public.rpc",
+   "observed": {
+    "failed_methods": [
+     "fee"
+    ]
+   },
+   "status": "UNKNOWN"
+  },
+  {
+   "detail": "node is synced",
+   "expected": {
+    "ok_server_states": [
+     "proposing",
+     "validating",
+     "full"
+    ]
+   },
+   "id": "public.server_state",
+   "observed": {
+    "server_state": "full"
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "age of the last validated ledger as server_info reports it",
+   "expected": {
+    "fail_above_s": 120,
+    "warn_above_s": 20
+   },
+   "id": "public.validated_age",
+   "observed": {
+    "si_validated_age_s": 2
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "FeeSettings read from a validated ledger (legacy form)",
+   "expected": {
+    "fs_validated": true
+   },
+   "id": "public.fee_settings",
+   "observed": {
+    "fs_format": "legacy",
+    "fs_ledger_index": 1001,
+    "fs_reference_fee_units": 10,
+    "fs_validated": true
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "matches the expected value",
+   "expected": {
+    "base_fee_drops": 10
+   },
+   "id": "public.base_fee",
+   "observed": {
+    "fs_base_fee_drops": 10
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "the ledger's setting differs from the expected value",
+   "expected": {
+    "reserve_base_drops": 10000000
+   },
+   "id": "public.reserve_base",
+   "observed": {
+    "fs_reserve_base_drops": 20000000
+   },
+   "status": "FAIL"
+  },
+  {
+   "detail": "matches the expected value",
+   "expected": {
+    "reserve_inc_drops": 2000000
+   },
+   "id": "public.reserve_inc",
+   "observed": {
+    "fs_reserve_inc_drops": 2000000
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "only 6 of 7 comparisons possible (a value is missing)",
+   "expected": {
+    "comparisons_made": 7,
+    "differences": 0
+   },
+   "id": "public.consistency",
+   "observed": {
+    "base_fee_drops": 10,
+    "comparisons_made": 6,
+    "differences": 0,
+    "fee_base_fee_drops": null,
+    "fs_ledger_index": 1001,
+    "reserve_base_drops": 20000000,
+    "reserve_inc_drops": 2000000,
+    "seq": 1001,
+    "si_base_fee_drops": 10,
+    "si_reserve_base_drops": 20000000,
+    "si_reserve_inc_drops": 2000000
+   },
+   "status": "UNKNOWN"
+  },
+  {
+   "detail": "load_factor / load_base: the multiple of the base fee this node asks for right now",
+   "expected": {
+    "fail_above": 1000.0,
+    "warn_above": 1.0
+   },
+   "id": "public.load",
+   "observed": {
+    "load_base": 256,
+    "load_factor": 256,
+    "load_factor_fee_escalation": 256,
+    "load_factor_fee_queue": 256,
+    "load_factor_server": 256,
+    "load_ratio": 1.0
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "open_ledger_level / reference_level: cost to get into the open ledger without queueing",
+   "expected": {
+    "fail_above": 1000.0,
+    "warn_above": 1.0
+   },
+   "id": "public.open_ledger_fee",
+   "observed": {
+    "current_ledger_size": null,
+    "expected_ledger_size": null,
+    "median_fee_drops": null,
+    "minimum_fee_drops": null,
+    "open_fee_multiple": null,
+    "open_ledger_fee_drops": null,
+    "open_ledger_level": null,
+    "reference_level": null
+   },
+   "status": "UNKNOWN"
+  },
+  {
+   "detail": "how full the transaction queue is",
+   "expected": {
+    "fail_above_pct": 90.0,
+    "warn_above_pct": 10.0
+   },
+   "id": "public.queue",
+   "observed": {
+    "current_queue_size": null,
+    "max_queue_size": null,
+    "queue_fill_pct": null
+   },
+   "status": "UNKNOWN"
+  },
+  {
+   "detail": "expected network",
+   "expected": {
+    "network_id": 2025
+   },
+   "id": "public.network_id",
+   "observed": {
+    "network_id": 2025
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "distance between the two validated ledgers",
+   "expected": {
+    "fail_above": 100,
+    "warn_above": 5
+   },
+   "id": "views.seq_gap",
+   "observed": {
+    "local_seq": 1000,
+    "public_seq": 1001,
+    "seq_gap": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "the two views are at about the same ledger but hold different settings",
+   "expected": {
+    "equal": true
+   },
+   "id": "views.settings_agree",
+   "observed": {
+    "local": {
+     "base_fee_drops": 10,
+     "reserve_base_drops": 10000000,
+     "reserve_inc_drops": 2000000
+    },
+    "public": {
+     "base_fee_drops": 10,
+     "reserve_base_drops": 20000000,
+     "reserve_inc_drops": 2000000
+    },
+    "seq_gap": 1
+   },
+   "status": "FAIL"
+  },
+  {
+   "detail": "same network",
+   "expected": {
+    "equal": true
+   },
+   "id": "views.network_id",
+   "observed": {
+    "local_network_id": 2025,
+    "public_network_id": 2025
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "same software version",
+   "expected": {
+    "equal": true
+   },
+   "id": "views.build_version",
+   "observed": {
+    "local_build_version": "1.0.9",
+    "public_build_version": "1.0.9"
+   },
+   "status": "PASS"
+  },
+  {
+   "detail": "open-ledger fee level missing on one side",
+   "expected": {
+    "both_on_same_side_of": 1.0
+   },
+   "id": "views.open_fee_agree",
+   "observed": {
+    "local_open_fee_multiple": 5.0,
+    "public_open_fee_multiple": null
+   },
+   "status": "UNKNOWN"
+  }
+ ],
+ "config": {
+  "expected": {
+   "base_fee_drops": 10,
+   "network_id": 2025,
+   "reserve_base_drops": 10000000,
+   "reserve_inc_drops": 2000000
+  },
+  "thresholds": {
+   "load_ratio_fail": 1000.0,
+   "load_ratio_warn": 1.0,
+   "ok_server_states": [
+    "proposing",
+    "validating",
+    "full"
+   ],
+   "open_fee_multiple_fail": 1000.0,
+   "open_fee_multiple_warn": 1.0,
+   "queue_fill_fail_pct": 90.0,
+   "queue_fill_warn_pct": 10.0,
+   "seq_gap_fail": 100,
+   "seq_gap_warn": 5,
+   "validated_age_fail_s": 120,
+   "validated_age_warn_s": 20
+  }
+ },
+ "counts": {
+  "FAIL": 2,
+  "PASS": 20,
+  "UNKNOWN": 5,
+  "WARN": 2
+ },
+ "exit_code": 2,
+ "overall": "FAIL",
+ "public_url": "https://rpc.example.invalid",
+ "snapshot_collected_at_utc": "2026-01-01T00:00:00Z",
+ "tool": "fee_audit",
+ "version": "1.0.0",
+ "views": {
+  "local": {
+   "base_fee_drops": 10,
+   "build_version": "1.0.9",
+   "current_ledger_size": 1,
+   "current_queue_size": 450,
+   "expected_ledger_size": 32,
+   "fee_base_fee_drops": 10,
+   "fs_base_fee_drops": 10,
+   "fs_format": "legacy",
+   "fs_ledger_index": 1000,
+   "fs_reference_fee_units": 10,
+   "fs_reserve_base_drops": 10000000,
+   "fs_reserve_inc_drops": 2000000,
+   "fs_validated": true,
+   "ledger_current_index": 1001,
+   "load_base": 256,
+   "load_factor": 256,
+   "load_factor_fee_escalation": 256,
+   "load_factor_fee_queue": 256,
+   "load_factor_fee_reference": 256,
+   "load_factor_server": 256,
+   "load_ratio": 1.0,
+   "max_queue_size": 2000,
+   "median_fee_drops": 5000,
+   "median_level": 128000,
+   "minimum_fee_drops": 10,
+   "minimum_level": 256,
+   "network_id": 2025,
+   "open_fee_multiple": 5.0,
+   "open_ledger_fee_drops": 10,
+   "open_ledger_level": 1280,
+   "queue_fill_pct": 22.5,
+   "reference_level": 256,
+   "reserve_base_drops": 10000000,
+   "reserve_inc_drops": 2000000,
+   "rpc_failed": [],
+   "seq": 1000,
+   "server_state": "proposing",
+   "si_base_fee_drops": 10,
+   "si_load_factor": 1.0,
+   "si_reserve_base_drops": 10000000,
+   "si_reserve_inc_drops": 2000000,
+   "si_validated_age_s": 2
+  },
+  "public": {
+   "base_fee_drops": 10,
+   "build_version": "1.0.9",
+   "current_ledger_size": null,
+   "current_queue_size": null,
+   "expected_ledger_size": null,
+   "fee_base_fee_drops": null,
+   "fs_base_fee_drops": 10,
+   "fs_format": "legacy",
+   "fs_ledger_index": 1001,
+   "fs_reference_fee_units": 10,
+   "fs_reserve_base_drops": 20000000,
+   "fs_reserve_inc_drops": 2000000,
+   "fs_validated": true,
+   "ledger_current_index": null,
+   "load_base": 256,
+   "load_factor": 256,
+   "load_factor_fee_escalation": 256,
+   "load_factor_fee_queue": 256,
+   "load_factor_fee_reference": 256,
+   "load_factor_server": 256,
+   "load_ratio": 1.0,
+   "max_queue_size": null,
+   "median_fee_drops": null,
+   "median_level": null,
+   "minimum_fee_drops": null,
+   "minimum_level": null,
+   "network_id": 2025,
+   "open_fee_multiple": null,
+   "open_ledger_fee_drops": null,
+   "open_ledger_level": null,
+   "queue_fill_pct": null,
+   "reference_level": null,
+   "reserve_base_drops": 20000000,
+   "reserve_inc_drops": 2000000,
+   "rpc_failed": [
+    "fee"
+   ],
+   "seq": 1001,
+   "server_state": "full",
+   "si_base_fee_drops": 10,
+   "si_load_factor": 1.0,
+   "si_reserve_base_drops": 20000000,
+   "si_reserve_inc_drops": 2000000,
+   "si_validated_age_s": 2
+  }
+ }
+}

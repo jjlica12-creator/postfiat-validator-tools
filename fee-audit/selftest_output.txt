@@ -1,0 +1,182 @@
+ok   F01 healthy: all 29 checks PASS
+ok   F01 healthy: overall
+ok   F02 local ledger has base fee 12: local.base_fee
+ok   F02 local ledger has base fee 12: local.consistency
+ok   F02 local ledger has base fee 12: public.base_fee
+ok   F02 local ledger has base fee 12: views.settings_agree
+ok   F02 local ledger has base fee 12: overall
+ok   F03 both ledgers have reserve 20 units: local.base_fee
+ok   F03 both ledgers have reserve 20 units: local.reserve_base
+ok   F03 both ledgers have reserve 20 units: public.reserve_base
+ok   F03 both ledgers have reserve 20 units: views.settings_agree
+ok   F03 both ledgers have reserve 20 units: overall
+ok   F04 FeeSettings owner reserve differs, same ledger: local.consistency
+ok   F04 FeeSettings owner reserve differs, same ledger: local.reserve_inc
+ok   F04 FeeSettings owner reserve differs, same ledger: overall
+ok   F05 FeeSettings owner reserve differs, next ledger: local.consistency
+ok   F05 FeeSettings owner reserve differs, next ledger: local.reserve_inc
+ok   F05 FeeSettings owner reserve differs, next ledger: overall
+ok   F06 server_info base fee in XRP units is off: local.base_fee
+ok   F06 server_info base fee in XRP units is off: local.consistency
+ok   F06 server_info base fee in XRP units is off: overall
+ok   F07 fee call reports another base fee: local.consistency
+ok   F07 fee call reports another base fee: overall
+ok   F08 server_state reserve differs, next ledger: local.consistency
+ok   F08 server_state reserve differs, next ledger: local.reserve_base
+ok   F08 server_state reserve differs, next ledger: overall
+ok   F09 load factor 2x: local.load
+ok   F09 load factor 2x: public.load
+ok   F09 load factor 2x: overall
+ok   F10 load factor exactly 1000x (limit): local.load
+ok   F10 load factor exactly 1000x (limit): overall
+ok   F11 load factor 1001x: local.load
+ok   F11 load factor 1001x: overall
+ok   F12 load_base missing: local.load
+ok   F12 load_base missing: overall
+ok   F13 local open-ledger fee 2x: local.open_ledger_fee
+ok   F13 local open-ledger fee 2x: public.open_ledger_fee
+ok   F13 local open-ledger fee 2x: views.open_fee_agree
+ok   F13 local open-ledger fee 2x: overall
+ok   F14 both open-ledger fees 2x: local.open_ledger_fee
+ok   F14 both open-ledger fees 2x: public.open_ledger_fee
+ok   F14 both open-ledger fees 2x: views.open_fee_agree
+ok   F14 both open-ledger fees 2x: overall
+ok   F15 open-ledger fee exactly 1000x (limit): local.open_ledger_fee
+ok   F15 open-ledger fee exactly 1000x (limit): overall
+ok   F16 open-ledger fee 1001x: local.open_ledger_fee
+ok   F16 open-ledger fee 1001x: overall
+ok   F17 queue exactly 10% (limit): local.queue
+ok   F17 queue exactly 10% (limit): overall
+ok   F18 queue just above 10%: local.queue
+ok   F18 queue just above 10%: overall
+ok   F19 queue exactly 90% (limit): local.queue
+ok   F19 queue exactly 90% (limit): overall
+ok   F20 queue just above 90%: local.queue
+ok   F20 queue just above 90%: overall
+ok   F21 max_queue_size 0: local.queue
+ok   F21 max_queue_size 0: overall
+ok   F22 local RPC gave no answers: local.base_fee
+ok   F22 local RPC gave no answers: local.consistency
+ok   F22 local RPC gave no answers: local.fee_settings
+ok   F22 local RPC gave no answers: local.load
+ok   F22 local RPC gave no answers: local.network_id
+ok   F22 local RPC gave no answers: local.open_ledger_fee
+ok   F22 local RPC gave no answers: local.queue
+ok   F22 local RPC gave no answers: local.reserve_base
+ok   F22 local RPC gave no answers: local.reserve_inc
+ok   F22 local RPC gave no answers: local.rpc
+ok   F22 local RPC gave no answers: local.server_state
+ok   F22 local RPC gave no answers: local.validated_age
+ok   F22 local RPC gave no answers: public.base_fee
+ok   F22 local RPC gave no answers: views.build_version
+ok   F22 local RPC gave no answers: views.network_id
+ok   F22 local RPC gave no answers: views.open_fee_agree
+ok   F22 local RPC gave no answers: views.seq_gap
+ok   F22 local RPC gave no answers: views.settings_agree
+ok   F22 local RPC gave no answers: overall
+ok   F23 local unreachable and public base fee wrong: local.base_fee
+ok   F23 local unreachable and public base fee wrong: public.base_fee
+ok   F23 local unreachable and public base fee wrong: views.settings_agree
+ok   F23 local unreachable and public base fee wrong: overall
+ok   F24 no public source collected: local.base_fee
+ok   F24 no public source collected: public.base_fee
+ok   F24 no public source collected: public.rpc
+ok   F24 no public source collected: views.seq_gap
+ok   F24 no public source collected: overall
+ok   F25 only ledger_entry failed: local.base_fee
+ok   F25 only ledger_entry failed: local.consistency
+ok   F25 only ledger_entry failed: local.fee_settings
+ok   F25 only ledger_entry failed: local.load
+ok   F25 only ledger_entry failed: local.reserve_base
+ok   F25 only ledger_entry failed: local.rpc
+ok   F25 only ledger_entry failed: overall
+ok   F26 FeeSettings in the newer ...Drops form: all 29 checks PASS
+ok   F26 FeeSettings in the newer ...Drops form: overall
+ok   F27 FeeSettings ledger not validated: local.base_fee
+ok   F27 FeeSettings ledger not validated: local.fee_settings
+ok   F27 FeeSettings ledger not validated: overall
+ok   F28 ledger_entry returned another object type: local.base_fee
+ok   F28 ledger_entry returned another object type: local.fee_settings
+ok   F28 ledger_entry returned another object type: overall
+ok   F29 local node syncing: local.server_state
+ok   F29 local node syncing: overall
+ok   F30 server state missing: local.server_state
+ok   F30 server state missing: overall
+ok   F31 validated ledger age exactly 20 s (limit): local.validated_age
+ok   F31 validated ledger age exactly 20 s (limit): overall
+ok   F32 validated ledger age 21 s: local.validated_age
+ok   F32 validated ledger age 21 s: overall
+ok   F33 validated ledger age exactly 120 s (limit): local.validated_age
+ok   F33 validated ledger age exactly 120 s (limit): overall
+ok   F34 validated ledger age 121 s: local.validated_age
+ok   F34 validated ledger age 121 s: overall
+ok   F35 validated ledger age missing: local.validated_age
+ok   F35 validated ledger age missing: overall
+ok   F36 local node on another network: local.network_id
+ok   F36 local node on another network: public.network_id
+ok   F36 local node on another network: views.network_id
+ok   F36 local node on another network: overall
+ok   F37 views exactly 5 ledgers apart (limit): views.seq_gap
+ok   F37 views exactly 5 ledgers apart (limit): overall
+ok   F38 views 6 ledgers apart: views.seq_gap
+ok   F38 views 6 ledgers apart: overall
+ok   F39 views exactly 100 ledgers apart (limit): views.seq_gap
+ok   F39 views exactly 100 ledgers apart (limit): overall
+ok   F40 views 101 ledgers apart: views.seq_gap
+ok   F40 views 101 ledgers apart: overall
+ok   F41 public behind by 6 ledgers (absolute gap): views.seq_gap
+ok   F41 public behind by 6 ledgers (absolute gap): overall
+ok   F42 settings differ, views 6 ledgers apart: local.base_fee
+ok   F42 settings differ, views 6 ledgers apart: views.settings_agree
+ok   F42 settings differ, views 6 ledgers apart: overall
+ok   F43 settings differ, views exactly 5 apart: views.settings_agree
+ok   F43 settings differ, views exactly 5 apart: overall
+ok   F44 different software versions: views.build_version
+ok   F44 different software versions: overall
+ok   F45 BaseFee is not hex: local.base_fee
+ok   F45 BaseFee is not hex: local.consistency
+ok   F45 BaseFee is not hex: local.reserve_base
+ok   F45 BaseFee is not hex: views.settings_agree
+ok   F45 BaseFee is not hex: overall
+ok   F46 ReserveBase is a boolean: local.reserve_base
+ok   F46 ReserveBase is a boolean: overall
+ok   F47 reserve given as text: local.consistency
+ok   F47 reserve given as text: local.reserve_inc
+ok   F47 reserve given as text: overall
+ok   F48 public endpoint syncing and escalated: local.load
+ok   F48 public endpoint syncing and escalated: public.load
+ok   F48 public endpoint syncing and escalated: public.server_state
+ok   F48 public endpoint syncing and escalated: overall
+ok   U01 healthy result has 29 checks
+ok   U02 exit code PASS
+ok   U03 build is deterministic
+ok   U04 exit code WARN
+ok   U05 load_ratio field
+ok   U06 exit code FAIL
+ok   U07 hex base fee c reads as 12 drops
+ok   U08 exit code UNKNOWN
+ok   U09 failed methods listed
+ok   U10 queue_fill_pct field
+ok   U11 xrp_to_drops(1e-05)
+ok   U12 xrp_to_drops(10)
+ok   U13 num rejects bool / text / fraction
+ok   U14 num accepts int and digit string
+ok   U15 hexnum
+ok   U16 ratio guards zero and missing
+ok   U17 above()
+ok   U18 only four methods can be sent
+ok   U19 rpc_body refuses any other method
+ok   U20 ledger_entry asks for the FeeSettings index in the validated ledger
+ok   U21 collection drops node keys, host id, ports, peers
+ok   U22 error reply kept as an error
+ok   U23 garbage reply
+ok   U24 transport failure recorded by class name only
+ok   U25 report shows the WARN line with its number
+ok   U26 default config loads
+ok   U27 network_id check left out when not configured
+ok   U28 expected value comes from the config
+ok   U29 a source that was never collected is named as such
+ok   U30 config file overrides the defaults, the rest stays
+ok   U31 misspelled config key is rejected
+ok   U32 non-numeric expected value is rejected
+selftest: 181 assertions, 181 ok, 0 failed (48 fixtures, 32 unit checks)

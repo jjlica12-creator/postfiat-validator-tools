@@ -1,0 +1,38 @@
+unmodified tool: selftest exit=0  selftest: 181 assertions, 181 ok, 0 failed (48 fixtures, 32 unit checks)
+M01 missing value grades PASS                  KILLED   13 assertion(s) failed, first: F12 load_base missing: local.load: got 'PASS', wanted 'UNKNOWN'
+M02 FAIL limit off by one                      KILLED   11 assertion(s) failed, first: F10 load factor exactly 1000x (limit): local.load: got 'FAIL', wanted 'WARN'
+M03 WARN limit off by one                      KILLED   16 assertion(s) failed, first: F01 healthy: all 29 checks PASS: got ['PASS', 'WARN'], wanted ['PASS']
+M04 wrong setting only a WARN                  KILLED   11 assertion(s) failed, first: F02 local ledger has base fee 12: local.base_fee: got 'WARN', wanted 'FAIL'
+M05 expected value never compared              KILLED   11 assertion(s) failed, first: F02 local ledger has base fee 12: local.base_fee: got 'PASS', wanted 'FAIL'
+M06 hex base fee read as decimal               KILLED   53 assertion(s) failed, first: F01 healthy: all 29 checks PASS: got ['PASS', 'UNKNOWN'], wanted ['PASS']
+M07 XRP units scaled by 1e5                    KILLED   41 assertion(s) failed, first: F01 healthy: all 29 checks PASS: got ['FAIL', 'PASS'], wanted ['PASS']
+M08 UNKNOWN outranks FAIL                      KILLED   1 assertion(s) failed, first: F23 local unreachable and public base fee wrong: overall: got 'UNKNOWN', wanted 'FAIL'
+M09 internal difference ignored                KILLED   8 assertion(s) failed, first: F04 FeeSettings owner reserve differs, same ledger: local.consistency: got 'PASS', wanted 'FAIL'
+M10 same-ledger difference only a WARN         KILLED   5 assertion(s) failed, first: F04 FeeSettings owner reserve differs, same ledger: local.consistency: got 'WARN', wanted 'FAIL'
+M11 different-ledger difference a FAIL         KILLED   3 assertion(s) failed, first: F05 FeeSettings owner reserve differs, next ledger: local.consistency: got 'FAIL', wanted 'WARN'
+M12 fewer comparisons accepted                 KILLED   3 assertion(s) failed, first: F45 BaseFee is not hex: local.consistency: got 'PASS', wanted 'UNKNOWN'
+M13 unvalidated FeeSettings accepted           KILLED   2 assertion(s) failed, first: F27 FeeSettings ledger not validated: local.fee_settings: got 'PASS', wanted 'WARN'
+M14 any object type taken as FeeSettings       KILLED   3 assertion(s) failed, first: F28 ledger_entry returned another object type: local.base_fee: got 'PASS', wanted 'UNKNOWN'
+M15 newer ...Drops form not read               KILLED   2 assertion(s) failed, first: F26 FeeSettings in the newer ...Drops form: all 29 checks PASS: got ['PASS', 'UNKNOWN'], wanted ['PASS']
+M16 bad server state accepted                  KILLED   3 assertion(s) failed, first: F29 local node syncing: local.server_state: got 'PASS', wanted 'WARN'
+M17 failed RPC calls not reported              KILLED   2 assertion(s) failed, first: F22 local RPC gave no answers: local.rpc: got 'PASS', wanted 'UNKNOWN'
+M18 missing source graded like a present one   KILLED   1 assertion(s) failed, first: U29 a source that was never collected is named as such: got ['calls without a usable answer: fee, ledger_
+M19 sequence gap signed, not absolute          KILLED   7 assertion(s) failed, first: F38 views 6 ledgers apart: views.seq_gap: got 'PASS', wanted 'WARN'
+M20 differing views never FAIL                 KILLED   2 assertion(s) failed, first: F02 local ledger has base fee 12: views.settings_agree: got 'WARN', wanted 'FAIL'
+M21 far-apart views still FAIL                 KILLED   1 assertion(s) failed, first: F42 settings differ, views 6 ledgers apart: views.settings_agree: got 'FAIL', wanted 'WARN'
+M22 view comparison skipped when equal test broken KILLED   3 assertion(s) failed, first: F02 local ledger has base fee 12: views.settings_agree: got 'PASS', wanted 'FAIL'
+M23 network mismatch ignored (source)          KILLED   1 assertion(s) failed, first: F36 local node on another network: local.network_id: got 'PASS', wanted 'FAIL'
+M24 network mismatch ignored (views)           KILLED   1 assertion(s) failed, first: F36 local node on another network: views.network_id: got 'PASS', wanted 'FAIL'
+M25 version difference ignored                 KILLED   2 assertion(s) failed, first: F44 different software versions: views.build_version: got 'PASS', wanted 'WARN'
+M26 one-sided escalation ignored               KILLED   1 assertion(s) failed, first: F13 local open-ledger fee 2x: views.open_fee_agree: got 'PASS', wanted 'WARN'
+M27 queue fill computed as a fraction          KILLED   7 assertion(s) failed, first: F18 queue just above 10%: local.queue: got 'PASS', wanted 'WARN'
+M28 zero divisor not guarded                   KILLED   1 assertion(s) failed, first: F21 max_queue_size 0: build ran: got 'raised ZeroDivisionError', wanted 'a result'
+M29 booleans counted as numbers                KILLED   3 assertion(s) failed, first: F46 ReserveBase is a boolean: local.reserve_base: got 'FAIL', wanted 'UNKNOWN'
+M30 any RPC method allowed                     KILLED   1 assertion(s) failed, first: U19 rpc_body refuses any other method: got False, wanted True
+M31 whitelist switched off                     KILLED   1 assertion(s) failed, first: U21 collection drops node keys, host id, ports, peers: got {'status': 'success', 'state': {'pubkey_node':
+M32 transport error message kept               KILLED   1 assertion(s) failed, first: U24 transport failure recorded by class name only: got {'status': 'error', 'error': 'transport: connect t
+M33 open-ledger fee uses the minimum level     KILLED   10 assertion(s) failed, first: F13 local open-ledger fee 2x: local.open_ledger_fee: got 'PASS', wanted 'WARN'
+M34 load ratio inverted                        KILLED   10 assertion(s) failed, first: F09 load factor 2x: local.load: got 'PASS', wanted 'WARN'
+M35 exit codes for WARN and FAIL swapped       KILLED   2 assertion(s) failed, first: U04 exit code WARN: got 2, wanted 1
+M36 configured expected value ignored          KILLED   2 assertion(s) failed, first: U30 config file overrides the defaults, the rest stays: got [10, 5, 10000000], wanted [12, 9, 10000000]
+mutants: 36 of 36 killed, 0 problem(s)

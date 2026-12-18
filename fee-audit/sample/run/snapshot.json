@@ -1,0 +1,164 @@
+{
+ "collected_at_utc": "2026-12-18T20:31:27Z",
+ "sources": {
+  "local": {
+   "replies": {
+    "fee": {
+     "current_ledger_size": "1",
+     "current_queue_size": "0",
+     "drops": {
+      "base_fee": "10",
+      "median_fee": "5000",
+      "minimum_fee": "10",
+      "open_ledger_fee": "10"
+     },
+     "expected_ledger_size": "32",
+     "ledger_current_index": 9021667,
+     "levels": {
+      "median_level": "128000",
+      "minimum_level": "256",
+      "open_ledger_level": "256",
+      "reference_level": "256"
+     },
+     "max_queue_size": "2000",
+     "status": "success"
+    },
+    "ledger_entry": {
+     "ledger_hash": "BA25663023F5B1D050058CF03EF3AADE96C8D94F9927559FB858BD8C3DA6FAC4",
+     "ledger_index": 9021666,
+     "node": {
+      "BaseFee": "a",
+      "Flags": 0,
+      "LedgerEntryType": "FeeSettings",
+      "ReferenceFeeUnits": 10,
+      "ReserveBase": 10000000,
+      "ReserveIncrement": 2000000
+     },
+     "status": "success",
+     "validated": true
+    },
+    "server_info": {
+     "info": {
+      "build_version": "1.0.9",
+      "load_factor": 1,
+      "network_id": 2025,
+      "server_state": "proposing",
+      "validated_ledger": {
+       "age": 3,
+       "base_fee_xrp": 1e-05,
+       "hash": "C10045758EEF0B5360392086AFCE42AB5246CA54B412E7861133B3D3DA02B6BE",
+       "reserve_base_xrp": 10,
+       "reserve_inc_xrp": 2,
+       "seq": 9021665
+      }
+     },
+     "status": "success"
+    },
+    "server_state": {
+     "state": {
+      "build_version": "1.0.9",
+      "load_base": 256,
+      "load_factor": 256,
+      "load_factor_fee_escalation": 256,
+      "load_factor_fee_queue": 256,
+      "load_factor_fee_reference": 256,
+      "load_factor_server": 256,
+      "network_id": 2025,
+      "server_state": "proposing",
+      "validated_ledger": {
+       "base_fee": 10,
+       "close_time": 850941082,
+       "hash": "C10045758EEF0B5360392086AFCE42AB5246CA54B412E7861133B3D3DA02B6BE",
+       "reserve_base": 10000000,
+       "reserve_inc": 2000000,
+       "seq": 9021665
+      }
+     },
+     "status": "success"
+    }
+   },
+   "transport": "exec"
+  },
+  "public": {
+   "replies": {
+    "fee": {
+     "current_ledger_size": "1",
+     "current_queue_size": "0",
+     "drops": {
+      "base_fee": "10",
+      "median_fee": "5000",
+      "minimum_fee": "10",
+      "open_ledger_fee": "10"
+     },
+     "expected_ledger_size": "32",
+     "ledger_current_index": 9021667,
+     "levels": {
+      "median_level": "128000",
+      "minimum_level": "256",
+      "open_ledger_level": "256",
+      "reference_level": "256"
+     },
+     "max_queue_size": "2000",
+     "status": "success"
+    },
+    "ledger_entry": {
+     "ledger_hash": "BA25663023F5B1D050058CF03EF3AADE96C8D94F9927559FB858BD8C3DA6FAC4",
+     "ledger_index": 9021666,
+     "node": {
+      "BaseFee": "a",
+      "Flags": 0,
+      "LedgerEntryType": "FeeSettings",
+      "ReferenceFeeUnits": 10,
+      "ReserveBase": 10000000,
+      "ReserveIncrement": 2000000
+     },
+     "status": "success",
+     "validated": true
+    },
+    "server_info": {
+     "info": {
+      "build_version": "1.0.9",
+      "load_factor": 1,
+      "network_id": 2025,
+      "server_state": "full",
+      "validated_ledger": {
+       "age": 1,
+       "base_fee_xrp": 1e-05,
+       "hash": "BA25663023F5B1D050058CF03EF3AADE96C8D94F9927559FB858BD8C3DA6FAC4",
+       "reserve_base_xrp": 10,
+       "reserve_inc_xrp": 2,
+       "seq": 9021666
+      }
+     },
+     "status": "success"
+    },
+    "server_state": {
+     "state": {
+      "build_version": "1.0.9",
+      "load_base": 256,
+      "load_factor": 256,
+      "load_factor_fee_escalation": 256,
+      "load_factor_fee_queue": 256,
+      "load_factor_fee_reference": 256,
+      "load_factor_server": 256,
+      "network_id": 2025,
+      "server_state": "full",
+      "validated_ledger": {
+       "base_fee": 10,
+       "close_time": 850941090,
+       "hash": "BA25663023F5B1D050058CF03EF3AADE96C8D94F9927559FB858BD8C3DA6FAC4",
+       "reserve_base": 10000000,
+       "reserve_inc": 2000000,
+       "seq": 9021666
+      }
+     },
+     "status": "success"
+    }
+   },
+   "transport": "url",
+   "url": "https://rpc.testnet.postfiat.org"
+  }
+ },
+ "tool": "fee_audit",
+ "tool_version": "1.0.0"
+}

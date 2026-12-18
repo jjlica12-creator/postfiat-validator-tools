@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "base_fee_drops": 10,
+  "reserve_base_drops": 10000000,
+  "reserve_inc_drops": 2000000,
+  "network_id": 2025
+ },
+ "thresholds": {
+  "seq_gap_warn": 5,
+  "seq_gap_fail": 100,
+  "load_ratio_warn": 1.0,
+  "load_ratio_fail": 1000.0,
+  "open_fee_multiple_warn": 1.0,
+  "open_fee_multiple_fail": 1000.0,
+  "queue_fill_warn_pct": 10.0,
+  "queue_fill_fail_pct": 90.0,
+  "validated_age_warn_s": 20,
+  "validated_age_fail_s": 120,
+  "ok_server_states": ["proposing", "validating", "full"]
+ }
+}
