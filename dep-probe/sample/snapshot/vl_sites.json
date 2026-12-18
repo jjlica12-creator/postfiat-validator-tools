@@ -1,0 +1,11 @@
+{
+ "validator_sites": [
+  {
+   "last_refresh_message": null,
+   "last_refresh_status": "same_sequence",
+   "last_refresh_time": "2026-Dec-18 01:29:39.372147028 UTC",
+   "refresh_interval_min": 5,
+   "uri": "https://postfiat.org/testnet_vl.json"
+  }
+ ]
+}

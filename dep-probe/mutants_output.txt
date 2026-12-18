@@ -1,0 +1,22 @@
+unmodified tool: selftest exit=0  selftest: 64 checks, 0 failed, tool 1.0.0 -> OK
+M01 missing value grades PASS            KILLED exit=1 failing=1 crashes=0: dns_time_missing_unknown
+M02 FAIL boundary off by one             KILLED exit=1 failing=2 crashes=0: vl_refresh_stale_60_min_boundary_fail, slow_dns_3000ms_boundary_fail
+M03 WARN boundary off by one             KILLED exit=1 failing=1 crashes=0: vl_refresh_stale_15_min_boundary_warn
+M04 cert FAIL boundary off by one        KILLED exit=1 failing=1 crashes=0: cert_7_days_left_boundary_fail
+M05 cert WARN boundary off by one        KILLED exit=1 failing=1 crashes=0: cert_21_days_left_boundary_warn
+M06 bad refresh status accepted          KILLED exit=1 failing=1 crashes=0: vl_refresh_status_invalid_fail
+M07 stale-refresh WARN limit 3 -> 4      KILLED exit=1 failing=1 crashes=0: vl_refresh_stale_15_min_boundary_warn
+M08 leap status ignored                  KILLED exit=1 failing=1 crashes=0: clock_unsynchronised_fail
+M09 old clock update ignored             KILLED exit=1 failing=1 crashes=0: clock_last_update_5000s_ago_warn
+M10 reach 0 counted as reachable         KILLED exit=1 failing=2 crashes=0: time_one_reachable_source_warn, time_no_reachable_source_fail
+M11 stub-only resolver not UNKNOWN       KILLED exit=1 failing=1 crashes=0: only_stub_resolver_known_unknown
+M12 HTTP 5xx only a WARN                 KILLED exit=1 failing=2 crashes=0: http_503_fail, order_fail_beats_unknown
+M13 ok_http allowance ignored            KILLED exit=1 failing=51 crashes=0: base_all_pass, unreachable_site_refused, unreachable_site_dns_failure, cert_expired_rejected_by_tls ...
+M14 UNKNOWN outranks FAIL                KILLED exit=1 failing=5 crashes=0: unreachable_site_refused, unreachable_site_dns_failure, cert_expired_rejected_by_tls, order_fail_beats_unknown ...
+M15 connect error ignored                KILLED exit=1 failing=3 crashes=0: unreachable_site_refused, cert_expired_rejected_by_tls, collect_closed_port_connect_fail
+M16 DNS error ignored                    KILLED exit=1 failing=2 crashes=0: unreachable_site_dns_failure, collect_unresolvable_name_dns_fail
+M17 rejected certificate not FAIL        KILLED exit=1 failing=1 crashes=0: cert_expired_rejected_by_tls
+M18 redaction switched off               KILLED exit=1 failing=3 crashes=0: redact_ipv4_replaced, redact_ipv6_and_same_address_same_tag, collect_stores_no_address_literal
+M19 missing meta not reported            KILLED exit=1 failing=2 crashes=0: missing_file_meta, empty_snapshot_folder
+M20 missing cert date grades PASS        KILLED exit=1 failing=5 crashes=0: unreachable_site_refused, unreachable_site_dns_failure, cert_end_date_missing_unknown, missing_file_meta ...
+mutants: 20, not killed by an assertion: 0 -> OK

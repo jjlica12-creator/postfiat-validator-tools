@@ -40,6 +40,7 @@ Python 3.8+ and the standard library only, unless a script's header says otherwi
 python3 log-triage/validator_log_triage.py --logs '/opt/postfiatd/logs/debug.log*' --hours 24
 python3 unl-domain-audit/unl_manifest_domain_audit.py --self-test
 ```
+| [`dep-probe/`](dep-probe/) | `dep_probe.py` maps what a validator depends on outside its own host and checks each item, read-only. `collect` saves a snapshot (validator-list sites and refresh state from the node's RPC, DNS resolvers, time sources and sync state, and one DNS / TCP / TLS / HTTP measurement per endpoint, with certificate end dates); `audit` grades it offline into PASS / WARN / FAIL / UNKNOWN with the threshold used and a "what breaks if this is down" line. Missing data is UNKNOWN, never PASS; addresses are stored only as placeholders. Comes with `selftest.py` (55 fixture cases + 9 unit checks), `mutants.py` (20 mutants), a curl / openssl / jq cross-check, a one-page runbook and a sample run. |
 
 ## Notes
 

@@ -1,0 +1,11 @@
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^* <ip:link-local#3>               3   4   377    14   +929ns[+1136ns] +/-  388us
+^? <ip:public#4>            2   6     0    8d   +155ms[ +262us] +/- 8224us
+^? <ip:public#5>            2   6     0    8d   +155ms[ -121us] +/- 8499us
+^- <ip:public#6>                2  10   377    13  -2626us[-2626us] +/-   12ms
+^? <ip:public#7>            2   6     0    8d   +155ms[  +74us] +/- 5654us
+^- <ip:public#8>                 3   7   377    97   -766us[ -757us] +/-   11ms
+^- <ip:public#9>                  2   7   377    30   +100us[  +96us] +/- 1404us
+^? <ip:public#10>      2   6     0    8d   +155ms[  -60us] +/- 1228us
+^? <ip:public#11>             3   6     0    8d   +154ms[ -468us] +/-   10ms

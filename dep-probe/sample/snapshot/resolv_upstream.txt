@@ -1,0 +1,2 @@
+nameserver <ip:private#2>
+search <1 names>

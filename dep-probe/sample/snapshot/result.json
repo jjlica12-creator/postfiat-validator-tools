@@ -1,0 +1,250 @@
+{
+ "checks": [
+  {
+   "dependency": "https://postfiat.org/testnet_vl.json",
+   "detail": "status=same_sequence, last refresh 110 s before the snapshot = 0.37 intervals of 5 min",
+   "id": "vl1.refresh",
+   "impact": "The node cannot refresh its validator list. It keeps using the cached list until that list expires; after expiry it stops trusting validators and stops validating.",
+   "role": "unl_site",
+   "status": "PASS",
+   "threshold": "status in ['accepted', 'same_sequence']; last refresh younger than 3 refresh intervals (WARN) / 12 (FAIL)"
+  },
+  {
+   "dependency": "DNS resolvers",
+   "detail": "1 upstream resolver(s) in resolv_upstream.txt: <ip:private#2>",
+   "id": "dns.resolvers",
+   "impact": "No name lookups: validator-list refresh, fixed peers given by name, monitoring and alerts all fail. Existing peer connections by address keep working.",
+   "role": "dns",
+   "status": "WARN",
+   "threshold": "upstream resolvers: 0 FAIL, fewer than 2 WARN"
+  },
+  {
+   "dependency": "clock synchronisation",
+   "detail": "leap=Normal, offset 0.000001996 s slow, last update 14 s before the snapshot",
+   "id": "time.sync",
+   "impact": "The host clock drifts. A clock more than a few seconds off makes the node's proposals and validations look late or early to peers, so agreement drops.",
+   "role": "time",
+   "status": "PASS",
+   "threshold": "leap status Normal; |offset| < 0.1 s (WARN) / 1 s (FAIL); last update younger than 4096 s (WARN)"
+  },
+  {
+   "dependency": "time sources",
+   "detail": "9 source(s) listed, 4 reachable, 1 selected, 5 with reach 0",
+   "id": "time.sources",
+   "impact": "The host clock drifts. A clock more than a few seconds off makes the node's proposals and validations look late or early to peers, so agreement drops.",
+   "role": "time",
+   "status": "PASS",
+   "threshold": "reachable time sources (reach not 0): 0 FAIL, fewer than 2 WARN"
+  },
+  {
+   "dependency": "https://postfiat.org/testnet_vl.json",
+   "detail": "lookup 3.0 ms",
+   "id": "unl_site_1.dns",
+   "impact": "The node cannot refresh its validator list. It keeps using the cached list until that list expires; after expiry it stops trusting validators and stops validating.",
+   "role": "unl_site",
+   "status": "PASS",
+   "threshold": "lookup answered; < 500 ms (WARN) / 3000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://postfiat.org/testnet_vl.json",
+   "detail": "tcp 0.9 ms + tls 6.5 ms = 7.4 ms, TLSv1.3",
+   "id": "unl_site_1.connect",
+   "impact": "The node cannot refresh its validator list. It keeps using the cached list until that list expires; after expiry it stops trusting validators and stops validating.",
+   "role": "unl_site",
+   "status": "PASS",
+   "threshold": "TCP + TLS connect succeeded; < 1500 ms (WARN) / 6000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://postfiat.org/testnet_vl.json",
+   "detail": "notAfter Mar  3 13:50:21 2027 GMT = 75.5 days after the snapshot",
+   "id": "unl_site_1.cert",
+   "impact": "The node cannot refresh its validator list. It keeps using the cached list until that list expires; after expiry it stops trusting validators and stops validating.",
+   "role": "unl_site",
+   "status": "PASS",
+   "threshold": "certificate valid for more than 21 days (WARN) / 7 days (FAIL)"
+  },
+  {
+   "dependency": "https://postfiat.org/testnet_vl.json",
+   "detail": "HTTP 200 in 2.8 ms",
+   "id": "unl_site_1.http",
+   "impact": "The node cannot refresh its validator list. It keeps using the cached list until that list expires; after expiry it stops trusting validators and stops validating.",
+   "role": "unl_site",
+   "status": "PASS",
+   "threshold": "HTTP 200-399 PASS; other 4xx WARN; 5xx or no answer FAIL"
+  },
+  {
+   "dependency": "https://rpc.testnet.postfiat.org/",
+   "detail": "lookup 13.0 ms",
+   "id": "public_rpc.dns",
+   "impact": "Operator cross-checks against the public RPC fail. The validator itself is not affected.",
+   "role": "public_rpc",
+   "status": "PASS",
+   "threshold": "lookup answered; < 500 ms (WARN) / 3000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://rpc.testnet.postfiat.org/",
+   "detail": "tcp 16.8 ms + tls 22.4 ms = 39.2 ms, TLSv1.3",
+   "id": "public_rpc.connect",
+   "impact": "Operator cross-checks against the public RPC fail. The validator itself is not affected.",
+   "role": "public_rpc",
+   "status": "PASS",
+   "threshold": "TCP + TLS connect succeeded; < 1500 ms (WARN) / 6000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://rpc.testnet.postfiat.org/",
+   "detail": "notAfter Jan 23 06:03:06 2027 GMT = 36.2 days after the snapshot",
+   "id": "public_rpc.cert",
+   "impact": "Operator cross-checks against the public RPC fail. The validator itself is not affected.",
+   "role": "public_rpc",
+   "status": "PASS",
+   "threshold": "certificate valid for more than 21 days (WARN) / 7 days (FAIL)"
+  },
+  {
+   "dependency": "https://rpc.testnet.postfiat.org/",
+   "detail": "HTTP 400 in 74.8 ms",
+   "id": "public_rpc.http",
+   "impact": "Operator cross-checks against the public RPC fail. The validator itself is not affected.",
+   "role": "public_rpc",
+   "status": "PASS",
+   "threshold": "HTTP 200-399 or [400] PASS; other 4xx WARN; 5xx or no answer FAIL"
+  },
+  {
+   "dependency": "https://vhs.testnet.postfiat.org/v1/health",
+   "detail": "lookup 28.7 ms",
+   "id": "vhs.dns",
+   "impact": "Agreement and Dynamic UNL monitoring read stale or no data. The validator itself is not affected.",
+   "role": "vhs",
+   "status": "PASS",
+   "threshold": "lookup answered; < 500 ms (WARN) / 3000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://vhs.testnet.postfiat.org/v1/health",
+   "detail": "tcp 108.5 ms + tls 115.0 ms = 223.5 ms, TLSv1.3",
+   "id": "vhs.connect",
+   "impact": "Agreement and Dynamic UNL monitoring read stale or no data. The validator itself is not affected.",
+   "role": "vhs",
+   "status": "PASS",
+   "threshold": "TCP + TLS connect succeeded; < 1500 ms (WARN) / 6000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://vhs.testnet.postfiat.org/v1/health",
+   "detail": "notAfter Mar  1 22:20:38 2027 GMT = 73.9 days after the snapshot",
+   "id": "vhs.cert",
+   "impact": "Agreement and Dynamic UNL monitoring read stale or no data. The validator itself is not affected.",
+   "role": "vhs",
+   "status": "PASS",
+   "threshold": "certificate valid for more than 21 days (WARN) / 7 days (FAIL)"
+  },
+  {
+   "dependency": "https://vhs.testnet.postfiat.org/v1/health",
+   "detail": "HTTP 200 in 261.6 ms",
+   "id": "vhs.http",
+   "impact": "Agreement and Dynamic UNL monitoring read stale or no data. The validator itself is not affected.",
+   "role": "vhs",
+   "status": "PASS",
+   "threshold": "HTTP 200-399 PASS; other 4xx WARN; 5xx or no answer FAIL"
+  },
+  {
+   "dependency": "https://explorer.testnet.postfiat.org/",
+   "detail": "lookup 1.4 ms",
+   "id": "explorer.dns",
+   "impact": "Scoring-round and explorer checks fail. The validator itself is not affected.",
+   "role": "explorer",
+   "status": "PASS",
+   "threshold": "lookup answered; < 500 ms (WARN) / 3000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://explorer.testnet.postfiat.org/",
+   "detail": "tcp 102.3 ms + tls 108.0 ms = 210.3 ms, TLSv1.3",
+   "id": "explorer.connect",
+   "impact": "Scoring-round and explorer checks fail. The validator itself is not affected.",
+   "role": "explorer",
+   "status": "PASS",
+   "threshold": "TCP + TLS connect succeeded; < 1500 ms (WARN) / 6000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://explorer.testnet.postfiat.org/",
+   "detail": "notAfter Mar 15 01:17:10 2027 GMT = 87.0 days after the snapshot",
+   "id": "explorer.cert",
+   "impact": "Scoring-round and explorer checks fail. The validator itself is not affected.",
+   "role": "explorer",
+   "status": "PASS",
+   "threshold": "certificate valid for more than 21 days (WARN) / 7 days (FAIL)"
+  },
+  {
+   "dependency": "https://explorer.testnet.postfiat.org/",
+   "detail": "HTTP 200 in 251.5 ms",
+   "id": "explorer.http",
+   "impact": "Scoring-round and explorer checks fail. The validator itself is not affected.",
+   "role": "explorer",
+   "status": "PASS",
+   "threshold": "HTTP 200-399 PASS; other 4xx WARN; 5xx or no answer FAIL"
+  },
+  {
+   "dependency": "https://api.telegram.org/",
+   "detail": "lookup 0.7 ms",
+   "id": "alert_api.dns",
+   "impact": "Alerts cannot be delivered: a real outage would go unnoticed. The validator itself is not affected.",
+   "role": "alert",
+   "status": "PASS",
+   "threshold": "lookup answered; < 500 ms (WARN) / 3000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://api.telegram.org/",
+   "detail": "tcp 14.6 ms + tls 18.5 ms = 33.1 ms, TLSv1.3",
+   "id": "alert_api.connect",
+   "impact": "Alerts cannot be delivered: a real outage would go unnoticed. The validator itself is not affected.",
+   "role": "alert",
+   "status": "PASS",
+   "threshold": "TCP + TLS connect succeeded; < 1500 ms (WARN) / 6000 ms (FAIL)"
+  },
+  {
+   "dependency": "https://api.telegram.org/",
+   "detail": "notAfter May 29 15:19:27 2027 GMT = 162.6 days after the snapshot",
+   "id": "alert_api.cert",
+   "impact": "Alerts cannot be delivered: a real outage would go unnoticed. The validator itself is not affected.",
+   "role": "alert",
+   "status": "PASS",
+   "threshold": "certificate valid for more than 21 days (WARN) / 7 days (FAIL)"
+  },
+  {
+   "dependency": "https://api.telegram.org/",
+   "detail": "HTTP 302 in 29.2 ms",
+   "id": "alert_api.http",
+   "impact": "Alerts cannot be delivered: a real outage would go unnoticed. The validator itself is not affected.",
+   "role": "alert",
+   "status": "PASS",
+   "threshold": "HTTP 200-399 PASS; other 4xx WARN; 5xx or no answer FAIL"
+  }
+ ],
+ "collected_at": 1797557489,
+ "counts": {
+  "FAIL": 0,
+  "PASS": 23,
+  "UNKNOWN": 0,
+  "WARN": 1
+ },
+ "exit_code": 1,
+ "overall": "WARN",
+ "thresholds": {
+  "cert_fail_days": 7,
+  "cert_warn_days": 21,
+  "clock_offset_fail_s": 1.0,
+  "clock_offset_warn_s": 0.1,
+  "clock_ref_age_warn_s": 4096,
+  "connect_fail_ms": 6000,
+  "connect_warn_ms": 1500,
+  "dns_fail_ms": 3000,
+  "dns_warn_ms": 500,
+  "resolvers_warn_below": 2,
+  "time_sources_warn_below": 2,
+  "vl_refresh_age_fail_intervals": 12,
+  "vl_refresh_age_warn_intervals": 3,
+  "vl_refresh_ok_status": [
+   "accepted",
+   "same_sequence"
+  ]
+ },
+ "tool": "dep_probe",
+ "tool_version": "1.0.0"
+}

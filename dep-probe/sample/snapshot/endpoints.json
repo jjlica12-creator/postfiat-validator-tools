@@ -1,0 +1,115 @@
+{
+ "endpoints": [
+  {
+   "addresses": [
+    "<ip:public#12>",
+    "<ip:public#13>",
+    "<ip:public#14>",
+    "<ip:public#15>"
+   ],
+   "cert_not_after": "Mar  3 13:50:21 2027 GMT",
+   "cert_not_after_epoch": 1804081821,
+   "connect_error": null,
+   "dns_error": null,
+   "dns_ms": 3.0,
+   "http_error": null,
+   "http_ms": 2.8,
+   "http_status": 200,
+   "https": true,
+   "name": "unl_site_1",
+   "ok_http": [],
+   "role": "unl_site",
+   "tcp_ms": 0.9,
+   "tls_ms": 6.5,
+   "tls_version": "TLSv1.3",
+   "url": "https://postfiat.org/testnet_vl.json"
+  },
+  {
+   "addresses": [
+    "<ip:public#16>"
+   ],
+   "cert_not_after": "Jan 23 06:03:06 2027 GMT",
+   "cert_not_after_epoch": 1800684186,
+   "connect_error": null,
+   "dns_error": null,
+   "dns_ms": 13.0,
+   "http_error": null,
+   "http_ms": 74.8,
+   "http_status": 400,
+   "https": true,
+   "name": "public_rpc",
+   "ok_http": [
+    400
+   ],
+   "role": "public_rpc",
+   "tcp_ms": 16.8,
+   "tls_ms": 22.4,
+   "tls_version": "TLSv1.3",
+   "url": "https://rpc.testnet.postfiat.org/"
+  },
+  {
+   "addresses": [
+    "<ip:public#17>"
+   ],
+   "cert_not_after": "Mar  1 22:20:38 2027 GMT",
+   "cert_not_after_epoch": 1803939638,
+   "connect_error": null,
+   "dns_error": null,
+   "dns_ms": 28.7,
+   "http_error": null,
+   "http_ms": 261.6,
+   "http_status": 200,
+   "https": true,
+   "name": "vhs",
+   "ok_http": [],
+   "role": "vhs",
+   "tcp_ms": 108.5,
+   "tls_ms": 115.0,
+   "tls_version": "TLSv1.3",
+   "url": "https://vhs.testnet.postfiat.org/v1/health"
+  },
+  {
+   "addresses": [
+    "<ip:public#18>"
+   ],
+   "cert_not_after": "Mar 15 01:17:10 2027 GMT",
+   "cert_not_after_epoch": 1805073430,
+   "connect_error": null,
+   "dns_error": null,
+   "dns_ms": 1.4,
+   "http_error": null,
+   "http_ms": 251.5,
+   "http_status": 200,
+   "https": true,
+   "name": "explorer",
+   "ok_http": [],
+   "role": "explorer",
+   "tcp_ms": 102.3,
+   "tls_ms": 108.0,
+   "tls_version": "TLSv1.3",
+   "url": "https://explorer.testnet.postfiat.org/"
+  },
+  {
+   "addresses": [
+    "<ip:public#19>",
+    "<ip:public#20>"
+   ],
+   "cert_not_after": "May 29 15:19:27 2027 GMT",
+   "cert_not_after_epoch": 1811603967,
+   "connect_error": null,
+   "dns_error": null,
+   "dns_ms": 0.7,
+   "http_error": null,
+   "http_ms": 29.2,
+   "http_status": 302,
+   "https": true,
+   "name": "alert_api",
+   "ok_http": [],
+   "role": "alert",
+   "tcp_ms": 14.6,
+   "tls_ms": 18.5,
+   "tls_version": "TLSv1.3",
+   "url": "https://api.telegram.org/"
+  }
+ ]
+}

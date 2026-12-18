@@ -1,0 +1,65 @@
+PASS base_all_pass                                    exit=0 non-PASS={}; 15 other checks PASS
+PASS unreachable_site_refused                         exit=2 non-PASS={"unl_site_1.cert": "UNKNOWN", "unl_site_1.connect": "FAIL", "unl_site_1.http": "UNKNOWN"}; 12 other checks PASS
+PASS unreachable_site_dns_failure                     exit=2 non-PASS={"unl_site_1.cert": "UNKNOWN", "unl_site_1.connect": "UNKNOWN", "unl_site_1.dns": "FAIL", "unl_site_1.http": "UNKNOWN"}; 11 other checks PASS
+PASS cert_expired_rejected_by_tls                     exit=2 non-PASS={"unl_site_1.cert": "FAIL", "unl_site_1.connect": "FAIL", "unl_site_1.http": "UNKNOWN"}; 12 other checks PASS
+PASS cert_end_date_in_the_past                        exit=2 non-PASS={"unl_site_1.cert": "FAIL"}; 14 other checks PASS
+PASS cert_7_days_left_boundary_fail                   exit=2 non-PASS={"unl_site_1.cert": "FAIL"}; 14 other checks PASS
+PASS cert_8_days_left_warn                            exit=1 non-PASS={"unl_site_1.cert": "WARN"}; 14 other checks PASS
+PASS cert_21_days_left_boundary_warn                  exit=1 non-PASS={"unl_site_1.cert": "WARN"}; 14 other checks PASS
+PASS cert_22_days_left_pass                           exit=0 non-PASS={}; 15 other checks PASS
+PASS cert_end_date_missing_unknown                    exit=3 non-PASS={"unl_site_1.cert": "UNKNOWN"}; 14 other checks PASS
+PASS vl_refresh_14_min_pass                           exit=0 non-PASS={}; 15 other checks PASS
+PASS vl_refresh_stale_15_min_boundary_warn            exit=1 non-PASS={"vl1.refresh": "WARN"}; 14 other checks PASS
+PASS vl_refresh_stale_59_min_warn                     exit=1 non-PASS={"vl1.refresh": "WARN"}; 14 other checks PASS
+PASS vl_refresh_stale_60_min_boundary_fail            exit=2 non-PASS={"vl1.refresh": "FAIL"}; 14 other checks PASS
+PASS vl_refresh_status_same_sequence_pass             exit=0 non-PASS={}; 15 other checks PASS
+PASS vl_refresh_status_invalid_fail                   exit=2 non-PASS={"vl1.refresh": "FAIL"}; 14 other checks PASS
+PASS vl_no_site_configured_fail                       exit=2 non-PASS={"vl.refresh": "FAIL"}; 14 other checks PASS
+PASS vl_status_missing_unknown                        exit=3 non-PASS={"vl1.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS vl_refresh_time_garbled_unknown                  exit=3 non-PASS={"vl1.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS vl_interval_zero_unknown                         exit=3 non-PASS={"vl1.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS clock_unsynchronised_fail                        exit=2 non-PASS={"time.sync": "FAIL"}; 14 other checks PASS
+PASS clock_offset_0.25s_warn                          exit=1 non-PASS={"time.sync": "WARN"}; 14 other checks PASS
+PASS clock_offset_1.5s_fail                           exit=2 non-PASS={"time.sync": "FAIL"}; 14 other checks PASS
+PASS clock_last_update_5000s_ago_warn                 exit=1 non-PASS={"time.sync": "WARN"}; 14 other checks PASS
+PASS clock_leap_line_missing_unknown                  exit=3 non-PASS={"time.sync": "UNKNOWN"}; 14 other checks PASS
+PASS clock_offset_line_missing_unknown                exit=3 non-PASS={"time.sync": "UNKNOWN"}; 14 other checks PASS
+PASS time_one_reachable_source_warn                   exit=1 non-PASS={"time.sources": "WARN"}; 14 other checks PASS
+PASS time_no_reachable_source_fail                    exit=2 non-PASS={"time.sources": "FAIL"}; 14 other checks PASS
+PASS time_sources_garbled_unknown                     exit=3 non-PASS={"time.sources": "UNKNOWN"}; 14 other checks PASS
+PASS slow_dns_800ms_warn                              exit=1 non-PASS={"unl_site_1.dns": "WARN"}; 14 other checks PASS
+PASS slow_dns_3000ms_boundary_fail                    exit=2 non-PASS={"unl_site_1.dns": "FAIL"}; 14 other checks PASS
+PASS dns_time_missing_unknown                         exit=3 non-PASS={"unl_site_1.dns": "UNKNOWN"}; 14 other checks PASS
+PASS one_resolver_warn                                exit=1 non-PASS={"dns.resolvers": "WARN"}; 14 other checks PASS
+PASS no_resolver_fail                                 exit=2 non-PASS={"dns.resolvers": "FAIL"}; 14 other checks PASS
+PASS only_stub_resolver_known_unknown                 exit=3 non-PASS={"dns.resolvers": "UNKNOWN"}; 14 other checks PASS
+PASS no_upstream_file_but_real_resolvers_in_stub_pass exit=0 non-PASS={}; 15 other checks PASS
+PASS slow_connect_2000ms_warn                         exit=1 non-PASS={"unl_site_1.connect": "WARN"}; 14 other checks PASS
+PASS slow_connect_7000ms_fail                         exit=2 non-PASS={"unl_site_1.connect": "FAIL"}; 14 other checks PASS
+PASS tls_time_missing_unknown                         exit=3 non-PASS={"unl_site_1.connect": "UNKNOWN"}; 14 other checks PASS
+PASS tcp_time_missing_unknown                         exit=3 non-PASS={"plain.connect": "UNKNOWN"}; 14 other checks PASS
+PASS http_503_fail                                    exit=2 non-PASS={"unl_site_1.http": "FAIL"}; 14 other checks PASS
+PASS http_404_warn                                    exit=1 non-PASS={"unl_site_1.http": "WARN"}; 14 other checks PASS
+PASS http_400_without_allowance_warn                  exit=1 non-PASS={"public_rpc.http": "WARN"}; 14 other checks PASS
+PASS http_no_answer_fail                              exit=2 non-PASS={"unl_site_1.http": "FAIL"}; 14 other checks PASS
+PASS http_status_missing_unknown                      exit=3 non-PASS={"unl_site_1.http": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_vl_sites                            exit=3 non-PASS={"vl.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_resolver_both                       exit=3 non-PASS={"dns.resolvers": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_chrony_tracking                     exit=3 non-PASS={"time.sync": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_chrony_sources                      exit=3 non-PASS={"time.sources": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_endpoints                           exit=3 non-PASS={"endpoints": "UNKNOWN"}; 4 other checks PASS
+PASS malformed_endpoints_json                         exit=3 non-PASS={"endpoints": "UNKNOWN"}; 4 other checks PASS
+PASS missing_file_meta                                exit=3 non-PASS={"public_rpc.cert": "UNKNOWN", "snapshot.meta": "UNKNOWN", "time.sync": "UNKNOWN", "unl_site_1.cert": "UNKNOWN", "vl1.refresh": "UNKNOWN"}; 11 other checks PASS
+PASS empty_snapshot_folder                            exit=3 non-PASS={"dns.resolvers": "UNKNOWN", "endpoints": "UNKNOWN", "snapshot.meta": "UNKNOWN", "time.sources": "UNKNOWN", "time.sync": "UNKNOWN", "vl.refresh": "UNKNOWN"}; 0 other checks PASS
+PASS order_fail_beats_unknown                         exit=2 non-PASS={"time.sources": "UNKNOWN", "unl_site_1.http": "FAIL"}; 13 other checks PASS
+PASS order_unknown_beats_warn                         exit=3 non-PASS={"time.sources": "UNKNOWN", "unl_site_1.http": "WARN"}; 13 other checks PASS
+PASS redact_ipv4_replaced                             'nameserver <ip:private#1>'
+PASS redact_clock_time_untouched                      'Ref time (UTC)  : Fri Dec 18 01:24:13 2026'
+PASS redact_ipv6_and_same_address_same_tag            'peer [<ip:private#2>]:2559 and <ip:private#1> again, <ip:private#3>'
+PASS redact_decimal_number_untouched                  'System time     : 0.000012345 seconds fast\n'
+PASS collect_closed_port_connect_fail                 closed.connect=FAIL closed.http=UNKNOWN
+PASS collect_unresolvable_name_dns_fail               noname.dns=FAIL noname.cert=UNKNOWN
+PASS collect_vl_site_and_resolvers_graded             vl1.refresh=PASS dns.resolvers=PASS
+PASS collect_stores_no_address_literal                'nameserver <ip:private#1>\nnameserver <ip:private#2>\nsearch <2 names>\n'
+PASS collect_exit_0_audit_exit_2                      collect rc=0 audit exit=2
+selftest: 64 checks, 0 failed, tool 1.0.0 -> OK

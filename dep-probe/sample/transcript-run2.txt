@@ -1,0 +1,256 @@
+$ date -u
+Fri Dec 18 01:31:29 UTC 2026
+exit=0
+$ python3 -V
+Python 3.12.3
+exit=0
+$ sha256sum dep_probe.py selftest.py mutants.py crosscheck.sh run_live.sh
+e23401642ec99c0ab020b8d59811deeec70ba80ab5d15f5ce435f62a18ab56e4  dep_probe.py
+e7e7b1c3d023a98f0152f90f5d66920627ff37326f68c584abe0bcbb69e8ed1c  selftest.py
+28af337c2554bf06776e26d7266596a62eaa2e87016b15b1796fdb1690bc385a  mutants.py
+fc939d3971dbc86b9ae9c93c2b1e90efb1e5f677afd1e111271107683702fe39  crosscheck.sh
+95bd37cbe39ee3879970d6840461aa871eb1f6a9b2a949b267e314d1abe6cce8  run_live.sh
+exit=0
+## before
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\}\ image=\{\{.Image\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0 image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+exit=0
+$ sha256sum /etc/resolv.conf /run/systemd/resolve/resolv.conf
+24002eb409ef9a6255e2b09113f9571211a4c3b9db63ada51092fa8d281b4bbb  /etc/resolv.conf
+285bb3a83744a36ddbff55be0b53a450afb235d951da44918563757cc5e27a18  /run/systemd/resolve/resolv.conf
+exit=0
+## self-test on this host (last line)
+selftest exit=0
+selftest: 64 checks, 0 failed, tool 1.0.0 -> OK
+## collect
+$ python3 dep_probe.py collect run2/snap --vl-cmd sudo\ docker\ exec\ postfiatd\ curl\ -s\ -m\ 10\ localhost:5005\ -d\ \'\{\"method\":\"validator_list_sites\"\}\'
+collected 5 endpoint(s), 1 validator-list site(s) into run2/snap; notes: 0
+exit=0
+$ ls -l run2/snap
+total 32
+-rw-rw-r-- 1 ubuntu ubuntu  854 Dec 18 01:31 chrony_sources.txt
+-rw-rw-r-- 1 ubuntu ubuntu  463 Dec 18 01:31 chrony_tracking.txt
+-rw-rw-r-- 1 ubuntu ubuntu 2475 Dec 18 01:31 endpoints.json
+-rw-rw-r-- 1 ubuntu ubuntu   94 Dec 18 01:31 meta.json
+-rw-rw-r-- 1 ubuntu ubuntu   67 Dec 18 01:31 resolv_stub.txt
+-rw-rw-r-- 1 ubuntu ubuntu   43 Dec 18 01:31 resolv_upstream.txt
+-rw-rw-r-- 1 ubuntu ubuntu   28 Dec 18 01:31 timedatectl.txt
+-rw-rw-r-- 1 ubuntu ubuntu  254 Dec 18 01:31 vl_sites.json
+exit=0
+## audit
+$ python3 dep_probe.py audit run2/snap
+dep_probe 1.0.0  snapshot time 2026-12-18 01:31:29 UTC  OVERALL WARN  (23 PASS, 1 WARN, 0 FAIL, 0 UNKNOWN)
+[PASS   ] vl1.refresh          status=same_sequence, last refresh 110 s before the snapshot = 0.37 intervals of 5 min
+[WARN   ] dns.resolvers        1 upstream resolver(s) in resolv_upstream.txt: <ip:private#2>
+            dependency: DNS resolvers
+            threshold:  upstream resolvers: 0 FAIL, fewer than 2 WARN
+            if down:    No name lookups: validator-list refresh, fixed peers given by name, monitoring and alerts all fail. Existing peer connections by address keep working.
+[PASS   ] time.sync            leap=Normal, offset 0.000001996 s slow, last update 14 s before the snapshot
+[PASS   ] time.sources         9 source(s) listed, 4 reachable, 1 selected, 5 with reach 0
+[PASS   ] unl_site_1.dns       lookup 3.0 ms
+[PASS   ] unl_site_1.connect   tcp 0.9 ms + tls 6.5 ms = 7.4 ms, TLSv1.3
+[PASS   ] unl_site_1.cert      notAfter Mar  3 13:50:21 2027 GMT = 75.5 days after the snapshot
+[PASS   ] unl_site_1.http      HTTP 200 in 2.8 ms
+[PASS   ] public_rpc.dns       lookup 13.0 ms
+[PASS   ] public_rpc.connect   tcp 16.8 ms + tls 22.4 ms = 39.2 ms, TLSv1.3
+[PASS   ] public_rpc.cert      notAfter Jan 23 06:03:06 2027 GMT = 36.2 days after the snapshot
+[PASS   ] public_rpc.http      HTTP 400 in 74.8 ms
+[PASS   ] vhs.dns              lookup 28.7 ms
+[PASS   ] vhs.connect          tcp 108.5 ms + tls 115.0 ms = 223.5 ms, TLSv1.3
+[PASS   ] vhs.cert             notAfter Mar  1 22:20:38 2027 GMT = 73.9 days after the snapshot
+[PASS   ] vhs.http             HTTP 200 in 261.6 ms
+[PASS   ] explorer.dns         lookup 1.4 ms
+[PASS   ] explorer.connect     tcp 102.3 ms + tls 108.0 ms = 210.3 ms, TLSv1.3
+[PASS   ] explorer.cert        notAfter Mar 15 01:17:10 2027 GMT = 87.0 days after the snapshot
+[PASS   ] explorer.http        HTTP 200 in 251.5 ms
+[PASS   ] alert_api.dns        lookup 0.7 ms
+[PASS   ] alert_api.connect    tcp 14.6 ms + tls 18.5 ms = 33.1 ms, TLSv1.3
+[PASS   ] alert_api.cert       notAfter May 29 15:19:27 2027 GMT = 162.6 days after the snapshot
+[PASS   ] alert_api.http       HTTP 302 in 29.2 ms
+
+What breaks if a dependency is down:
+  unl_site   The node cannot refresh its validator list. It keeps using the cached list until that list expires; after expiry it stops trusting validators and stops validating.
+  dns        No name lookups: validator-list refresh, fixed peers given by name, monitoring and alerts all fail. Existing peer connections by address keep working.
+  time       The host clock drifts. A clock more than a few seconds off makes the node's proposals and validations look late or early to peers, so agreement drops.
+  public_rpc Operator cross-checks against the public RPC fail. The validator itself is not affected.
+  vhs        Agreement and Dynamic UNL monitoring read stale or no data. The validator itself is not affected.
+  explorer   Scoring-round and explorer checks fail. The validator itself is not affected.
+  alert      Alerts cannot be delivered: a real outage would go unnoticed. The validator itself is not affected.
+exit=1
+$ sha256sum run2/snap/chrony_sources.txt run2/snap/chrony_tracking.txt run2/snap/endpoints.json run2/snap/meta.json run2/snap/resolv_stub.txt run2/snap/resolv_upstream.txt run2/snap/result.json run2/snap/result.txt run2/snap/timedatectl.txt run2/snap/vl_sites.json
+7d269ed9e5eb503983c0580e166481f761a92922386bb455e5c8ef0c2a39a883  run2/snap/chrony_sources.txt
+a04ad94c4e12663d6f18d238a3197d4c926eacb5a4215bfab774e747d922e7cd  run2/snap/chrony_tracking.txt
+5fe5aef6c3aab6d4f4b115b890a7ad077a30655c59da8434b33c2c763c2b5227  run2/snap/endpoints.json
+eaeb73cad276598e4a62707c3abef6959c4ca9b138593fcce8ce62843c9c9c58  run2/snap/meta.json
+91fc1103fb9a75b998289c0ecbf97f5dcbbaad3c3971b9630eaed9eb34a66d58  run2/snap/resolv_stub.txt
+875b91f80166c195a56647b0f49573324b42c666a305bd57ad88c6b522ddb51e  run2/snap/resolv_upstream.txt
+73c065666c64d60717a99e89ec205cda93bbc29c5ed8f0250b9be8b0b9dd5772  run2/snap/result.json
+47a2a98c4e099e58364b7bcabf7045f4b2690dc0bb8fbb4591ea662879a6e9ba  run2/snap/result.txt
+21c1057150443316077b8aaad33bd13747bde6db3760ebfd0fb70272f6bf0fcf  run2/snap/timedatectl.txt
+30de9b97a74b6b4c873a8046a66a4f2a4d77bc016e7055b2e56595eb918aaf01  run2/snap/vl_sites.json
+exit=0
+## snapshot files
+$ cat run2/snap/meta.json
+{
+ "collected_at": 1797557489,
+ "notes": [],
+ "tool": "dep_probe",
+ "tool_version": "1.0.0"
+}
+exit=0
+$ cat run2/snap/vl_sites.json
+{
+ "validator_sites": [
+  {
+   "last_refresh_message": null,
+   "last_refresh_status": "same_sequence",
+   "last_refresh_time": "2026-Dec-18 01:29:39.372147028 UTC",
+   "refresh_interval_min": 5,
+   "uri": "https://postfiat.org/testnet_vl.json"
+  }
+ ]
+}
+exit=0
+$ cat run2/snap/resolv_stub.txt
+nameserver <ip:loopback#1>
+options edns0 trust-ad
+search <1 names>
+exit=0
+$ cat run2/snap/resolv_upstream.txt
+nameserver <ip:private#2>
+search <1 names>
+exit=0
+$ cat run2/snap/chrony_tracking.txt
+Reference ID    : <refid> (<ip:link-local#3>)
+Stratum         : 4
+Ref time (UTC)  : Fri Dec 18 01:31:15 2026
+System time     : 0.000001996 seconds slow of NTP time
+Last offset     : +0.000000207 seconds
+RMS offset      : 0.000005882 seconds
+Frequency       : 5.618 ppm slow
+Residual freq   : -0.000 ppm
+Skew            : 0.322 ppm
+Root delay      : 0.000349632 seconds
+Root dispersion : 0.000218704 seconds
+Update interval : 16.2 seconds
+Leap status     : Normal
+exit=0
+$ cat run2/snap/chrony_sources.txt
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^* <ip:link-local#3>               3   4   377    14   +929ns[+1136ns] +/-  388us
+^? <ip:public#4>            2   6     0    8d   +155ms[ +262us] +/- 8224us
+^? <ip:public#5>            2   6     0    8d   +155ms[ -121us] +/- 8499us
+^- <ip:public#6>                2  10   377    13  -2626us[-2626us] +/-   12ms
+^? <ip:public#7>            2   6     0    8d   +155ms[  +74us] +/- 5654us
+^- <ip:public#8>                 3   7   377    97   -766us[ -757us] +/-   11ms
+^- <ip:public#9>                  2   7   377    30   +100us[  +96us] +/- 1404us
+^? <ip:public#10>      2   6     0    8d   +155ms[  -60us] +/- 1228us
+^? <ip:public#11>             3   6     0    8d   +154ms[ -468us] +/-   10ms
+exit=0
+$ cat run2/snap/timedatectl.txt
+NTP=yes
+NTPSynchronized=yes
+exit=0
+$ jq -c .endpoints\[\] run2/snap/endpoints.json
+{"addresses":["<ip:public#12>","<ip:public#13>","<ip:public#14>","<ip:public#15>"],"cert_not_after":"Mar  3 13:50:21 2027 GMT","cert_not_after_epoch":1804081821,"connect_error":null,"dns_error":null,"dns_ms":3.0,"http_error":null,"http_ms":2.8,"http_status":200,"https":true,"name":"unl_site_1","ok_http":[],"role":"unl_site","tcp_ms":0.9,"tls_ms":6.5,"tls_version":"TLSv1.3","url":"https://postfiat.org/testnet_vl.json"}
+{"addresses":["<ip:public#16>"],"cert_not_after":"Jan 23 06:03:06 2027 GMT","cert_not_after_epoch":1800684186,"connect_error":null,"dns_error":null,"dns_ms":13.0,"http_error":null,"http_ms":74.8,"http_status":400,"https":true,"name":"public_rpc","ok_http":[400],"role":"public_rpc","tcp_ms":16.8,"tls_ms":22.4,"tls_version":"TLSv1.3","url":"https://rpc.testnet.postfiat.org/"}
+{"addresses":["<ip:public#17>"],"cert_not_after":"Mar  1 22:20:38 2027 GMT","cert_not_after_epoch":1803939638,"connect_error":null,"dns_error":null,"dns_ms":28.7,"http_error":null,"http_ms":261.6,"http_status":200,"https":true,"name":"vhs","ok_http":[],"role":"vhs","tcp_ms":108.5,"tls_ms":115.0,"tls_version":"TLSv1.3","url":"https://vhs.testnet.postfiat.org/v1/health"}
+{"addresses":["<ip:public#18>"],"cert_not_after":"Mar 15 01:17:10 2027 GMT","cert_not_after_epoch":1805073430,"connect_error":null,"dns_error":null,"dns_ms":1.4,"http_error":null,"http_ms":251.5,"http_status":200,"https":true,"name":"explorer","ok_http":[],"role":"explorer","tcp_ms":102.3,"tls_ms":108.0,"tls_version":"TLSv1.3","url":"https://explorer.testnet.postfiat.org/"}
+{"addresses":["<ip:public#19>","<ip:public#20>"],"cert_not_after":"May 29 15:19:27 2027 GMT","cert_not_after_epoch":1811603967,"connect_error":null,"dns_error":null,"dns_ms":0.7,"http_error":null,"http_ms":29.2,"http_status":302,"https":true,"name":"alert_api","ok_http":[],"role":"alert","tcp_ms":14.6,"tls_ms":18.5,"tls_version":"TLSv1.3","url":"https://api.telegram.org/"}
+exit=0
+## independent cross-check (curl, openssl, jq, chronyc)
+$ bash crosscheck.sh run2/snap
+$ curl -s -o /dev/null -m 10 -w '%{http_code} %{time_namelookup} %{time_connect} %{time_appconnect}' https://postfiat.org/testnet_vl.json
+200 0.001038 0.001809 0.031551
+MATCH    unl_site_1 http status: tool='200' independent='200'
+INFO     unl_site_1 timings ms: tool dns=3.0 tcp+tls=7.4; curl dns=1.0 dns+tcp+tls=31.6
+MATCH    unl_site_1 dns side of 500 ms: tool='under' independent='under'
+MATCH    unl_site_1 connect side of 1500 ms: tool='under' independent='under'
+$ openssl s_client -connect postfiat.org:443 -servername postfiat.org </dev/null 2>/dev/null | openssl x509 -noout -enddate
+notAfter=Mar  3 13:50:21 2027 GMT
+MATCH    unl_site_1 certificate notAfter: tool='Mar  3 13:50:21 2027 GMT' independent='Mar  3 13:50:21 2027 GMT'
+$ curl -s -o /dev/null -m 10 -w '%{http_code} %{time_namelookup} %{time_connect} %{time_appconnect}' https://rpc.testnet.postfiat.org/
+400 0.000947 0.018920 0.051455
+MATCH    public_rpc http status: tool='400' independent='400'
+INFO     public_rpc timings ms: tool dns=13.0 tcp+tls=39.2; curl dns=0.9 dns+tcp+tls=51.5
+MATCH    public_rpc dns side of 500 ms: tool='under' independent='under'
+MATCH    public_rpc connect side of 1500 ms: tool='under' independent='under'
+$ openssl s_client -connect rpc.testnet.postfiat.org:443 -servername rpc.testnet.postfiat.org </dev/null 2>/dev/null | openssl x509 -noout -enddate
+notAfter=Jan 23 06:03:06 2027 GMT
+MATCH    public_rpc certificate notAfter: tool='Jan 23 06:03:06 2027 GMT' independent='Jan 23 06:03:06 2027 GMT'
+$ curl -s -o /dev/null -m 10 -w '%{http_code} %{time_namelookup} %{time_connect} %{time_appconnect}' https://vhs.testnet.postfiat.org/v1/health
+200 0.000878 0.106469 0.222597
+MATCH    vhs http status: tool='200' independent='200'
+INFO     vhs timings ms: tool dns=28.7 tcp+tls=223.5; curl dns=0.9 dns+tcp+tls=222.6
+MATCH    vhs dns side of 500 ms: tool='under' independent='under'
+MATCH    vhs connect side of 1500 ms: tool='under' independent='under'
+$ openssl s_client -connect vhs.testnet.postfiat.org:443 -servername vhs.testnet.postfiat.org </dev/null 2>/dev/null | openssl x509 -noout -enddate
+notAfter=Mar  1 22:20:38 2027 GMT
+MATCH    vhs certificate notAfter: tool='Mar  1 22:20:38 2027 GMT' independent='Mar  1 22:20:38 2027 GMT'
+$ curl -s -o /dev/null -m 10 -w '%{http_code} %{time_namelookup} %{time_connect} %{time_appconnect}' https://explorer.testnet.postfiat.org/
+200 0.000992 0.109097 0.225147
+MATCH    explorer http status: tool='200' independent='200'
+INFO     explorer timings ms: tool dns=1.4 tcp+tls=210.3; curl dns=1.0 dns+tcp+tls=225.1
+MATCH    explorer dns side of 500 ms: tool='under' independent='under'
+MATCH    explorer connect side of 1500 ms: tool='under' independent='under'
+$ openssl s_client -connect explorer.testnet.postfiat.org:443 -servername explorer.testnet.postfiat.org </dev/null 2>/dev/null | openssl x509 -noout -enddate
+notAfter=Mar 15 01:17:10 2027 GMT
+MATCH    explorer certificate notAfter: tool='Mar 15 01:17:10 2027 GMT' independent='Mar 15 01:17:10 2027 GMT'
+$ curl -s -o /dev/null -m 10 -w '%{http_code} %{time_namelookup} %{time_connect} %{time_appconnect}' https://api.telegram.org/
+302 0.000756 0.015614 0.047604
+MATCH    alert_api http status: tool='302' independent='302'
+INFO     alert_api timings ms: tool dns=0.7 tcp+tls=33.1; curl dns=0.8 dns+tcp+tls=47.6
+MATCH    alert_api dns side of 500 ms: tool='under' independent='under'
+MATCH    alert_api connect side of 1500 ms: tool='under' independent='under'
+$ openssl s_client -connect api.telegram.org:443 -servername api.telegram.org </dev/null 2>/dev/null | openssl x509 -noout -enddate
+notAfter=May 29 15:19:27 2027 GMT
+MATCH    alert_api certificate notAfter: tool='May 29 15:19:27 2027 GMT' independent='May 29 15:19:27 2027 GMT'
+$ <validator_list_sites RPC> | jq -r '.result.validator_sites[] | "\(.uri) \(.last_refresh_status) \(.refresh_interval_min) \(.last_refresh_time)"'
+https://postfiat.org/testnet_vl.json same_sequence 5 2026-Dec-18 01:29:39.372147028 UTC
+INFO     snapshot refresh time: 2026-Dec-18 01:29:39.372147028 UTC (a refresh happens every interval, so the live time may be newer)
+MATCH    validator-list site uri: tool='https://postfiat.org/testnet_vl.json' independent='https://postfiat.org/testnet_vl.json'
+MATCH    validator-list refresh interval: tool='5' independent='5'
+MATCH    validator-list refresh status class: tool='ok' independent='ok'
+$ grep -c '^nameserver' /run/systemd/resolve/resolv.conf
+1
+MATCH    upstream resolver count: tool='1' independent='1'
+$ chronyc tracking | grep -E 'Leap status|System time'
+System time     : 0.000000192 seconds slow of NTP time
+Leap status     : Normal
+MATCH    leap status: tool='Normal' independent='Normal'
+MATCH    clock offset side of 0.1 s: tool='under' independent='under'
+$ timedatectl show -p NTPSynchronized --value
+yes
+MATCH    time.sync PASS agrees with timedatectl: tool='PASS' independent='PASS'
+$ chronyc -n sources | awk '/^\^/ && $5 != "0"' | wc -l    (and total rows)
+4 reachable of 9
+MATCH    time sources listed/reachable: tool='4 of 9' independent='4 of 9'
+crosscheck: 0 MISMATCH
+exit=0
+## tamper control: change 3 values in a copy of the snapshot; the cross-check must report 3 MISMATCH
+MISMATCH unl_site_1 http status: tool='418' independent='200'
+MISMATCH public_rpc certificate notAfter: tool='Jan  1 00:00:00 2000 GMT' independent='Jan 23 06:03:06 2027 GMT'
+MISMATCH validator-list refresh interval: tool='99' independent='5'
+crosscheck: 3 MISMATCH
+exit=1
+## address / key scan of everything the run wrote (must print 0 lines each)
+$ bash -c grep\ -rnE\ \'\(\[0-9\]\{1\,3\}\\.\)\{3\}\[0-9\]\{1\,3\}\'\ \'run2\'\ \|\ grep\ -v\ \'selftest.txt\'\ \|\ wc\ -l
+0
+exit=0
+$ bash -c grep\ -rnE\ \'n\[1-9A-HJ-NP-Za-km-z\]\{40\,\}\'\ \'run2\'\ \|\ wc\ -l
+0
+exit=0
+## after
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\}\ image=\{\{.Image\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0 image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+exit=0
+$ sha256sum /etc/resolv.conf /run/systemd/resolve/resolv.conf
+24002eb409ef9a6255e2b09113f9571211a4c3b9db63ada51092fa8d281b4bbb  /etc/resolv.conf
+285bb3a83744a36ddbff55be0b53a450afb235d951da44918563757cc5e27a18  /run/systemd/resolve/resolv.conf
+exit=0
+$ diff run2/before.txt run2/after.txt
+exit=0
+$ date -u
+Fri Dec 18 01:31:36 UTC 2026
+exit=0
