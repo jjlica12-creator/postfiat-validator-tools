@@ -63,6 +63,8 @@ MUTANTS = [
     ("M34 the guide accepts a symptom with missing fields", 'if key not in s:', 'if False:'),
     ("M35 the guide command writes the file before checking", 'text = build_guide(sym, results)\n    with open(a.out, "w") as f:\n        f.write(text)',
      'open(a.out, "w").close()\n    text = build_guide(sym, results)\n    with open(a.out, "w") as f:\n        f.write(text)'),
+    ("M37 absolute paths are left in the kept output", 'output = normalize_output(output, repo, tmp)', 'pass'),
+    ("M38 only the temp path is replaced, not the repo path", 'for real, name in ((tmp, "$TMP"), (repo, "<repo>")):', 'for real, name in ((tmp, "$TMP"),):'),
     ("M36 the self-test does not run in its own folder", 'p = subprocess.run(cmd, cwd=folder, env=env,', 'p = subprocess.run(cmd, cwd=repo, env=env,'),
 ]
 

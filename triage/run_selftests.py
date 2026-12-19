@@ -31,6 +31,10 @@ Exit code of `run`: 0 every self-test that ran is PASS, 1 a FAIL / TIMEOUT / ERR
 3 an UNKNOWN and nothing worse, 2 usage or input error. NOT_RUN and NO_SELFTEST do
 not change the exit code; they are counted in `summary` and listed in the guide.
 
+Output: each self-test's output is kept with the repo's and the temp folder's absolute
+paths replaced by <repo> and $TMP, so `output_sha256` is the same wherever the repo
+is cloned.
+
 Network: the self-tests are meant to be offline. As a soft guard the runner points
 the proxy variables at a closed local port, so a stray urllib call fails at once.
 That is not a sandbox; it is recorded in the results as `net_guard`.
@@ -247,6 +251,18 @@ def parse_counts(text):
             "summary_line": (lines[-1].strip()[:200] if lines else None)}
 
 
+def normalize_output(text, repo, tmp):
+    """Replace the repo's and the temp folder's absolute paths, so that the stored
+    output and its hash do not depend on where the repo was cloned."""
+    pairs = []
+    for real, name in ((tmp, "$TMP"), (repo, "<repo>")):
+        for variant in {real, os.path.realpath(real), os.path.abspath(real)}:
+            pairs.append((variant, name))
+    for variant, name in sorted(pairs, key=lambda x: -len(x[0])):
+        text = text.replace(variant, name)
+    return text
+
+
 def grade(exit_code, counts):
     if exit_code != 0:
         return "FAIL"
@@ -325,6 +341,7 @@ def run_one(repo, plan, python, timeout):
     finally:
         rec["duration_s"] = round(time.monotonic() - start, 3)
         shutil.rmtree(tmp, ignore_errors=True)
+    output = normalize_output(output, repo, tmp)
     after = tree_hashes(folder)
     rec["files_changed"] = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
     rec["output_lines"] = len(output.splitlines())

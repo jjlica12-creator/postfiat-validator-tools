@@ -68,6 +68,7 @@ The runner does not know each tool's output format. It looks for a summary line 
 - The count is read from text. A tool that prints a new summary format would fall back to counted lines or `UNKNOWN`; `selftest.py` holds the formats the repo uses today.
 - A passing self-test says the tool handles its fixtures. It does not say the tool's live commands work on your host.
 - The proxy guard is a soft guard against stray `urllib` calls, not a sandbox. `net_guard` in the results says so.
+- Each self-test's output is kept with the absolute paths of the repo and of the temp folder replaced by `<repo>` and `$TMP`, so `output_sha256` does not depend on where the repo sits. Other machine-dependent text in a self-test's output would still change its hash; today no self-test in the repo prints any.
 - `files_changed` compares file hashes in the tool's folder before and after its self-test; writes elsewhere are not seen.
 - The guide's commands were checked against each tool's `--help` and README when it was written, and `selftest.py` checks that every first command starts a script that exists in the named folder. It cannot check that the options fit your host.
 - `unl-domain-audit` is not run: its self-test is a live check that needs the network and a non-standard package. `log-triage` and `storage-audit` have no self-test. All three are listed in the guide's "Gaps" section by the generator.

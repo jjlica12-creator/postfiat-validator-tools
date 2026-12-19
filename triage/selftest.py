@@ -39,9 +39,15 @@ def write(path, text):
         f.write(text)
 
 
+PRIVATE_TMP = None    # set below: the runner's temp folders are made here, so leftovers can be seen
+
+
 def runner(*args):
+    env = dict(os.environ)
+    if PRIVATE_TMP:
+        env["TMPDIR"] = PRIVATE_TMP
     p = subprocess.run([sys.executable, RUNNER] + list(args), stdout=subprocess.PIPE,
-                       stderr=subprocess.STDOUT, timeout=120)
+                       stderr=subprocess.STDOUT, timeout=120, env=env)
     return p.returncode, p.stdout.decode()
 
 
@@ -198,6 +204,8 @@ try:
     write(rp + "/t_env/selftest.py", "import os\nprint('proxy=' + os.environ.get('https_proxy', '-') + ' no_proxy=' + "
           "os.environ.get('no_proxy', '-') + ' bytecode=' + os.environ.get('PYTHONDONTWRITEBYTECODE', '-'))\n"
           "print('cwd=' + os.path.basename(os.getcwd()))\nprint('1/1 cases passed')\n")
+    write(rp + "/t_paths/selftest.py", "import os, sys\nprint('here ' + os.getcwd())\nprint('real ' + os.path.realpath(os.getcwd()))\n"
+          "print('file ' + os.path.abspath(sys.argv[0]))\nprint('1/1 cases passed')\n")
     write(rp + "/t_setup/make_fx.py", "import sys, os\nos.makedirs(sys.argv[1])\nopen(sys.argv[1] + '/n.txt', 'w').write('6')\n")
     write(rp + "/t_setup/tool.py", "import sys\nn = int(open(sys.argv[2] + '/n.txt').read())\n"
           "print('tmp=' + sys.argv[2])\nprint('%d/%d cases passed' % (n, n))\n")
@@ -215,6 +223,8 @@ try:
     }, open(ovp, "w"))
     out = os.path.join(TMP, "results.json")
     log = os.path.join(TMP, "log.txt")
+    PRIVATE_TMP = os.path.join(TMP, "runner_tmp")
+    os.makedirs(PRIVATE_TMP)
     rc, text = runner("run", "--repo", rp, "--overrides", ovp, "--out", out, "--log", log, "--timeout", "2")
     check("run: exit code 1 when something failed", rc, 1)
     res = json.load(open(out))
@@ -222,7 +232,7 @@ try:
     check("run: --out is written as a file", os.path.isfile(out), True)
     check("run: status of every tool", {k: v["status"] for k, v in sorted(T.items())}, {
         "t_crash": "FAIL", "t_env": "PASS", "t_fail_count": "FAIL", "t_fail_rc": "FAIL", "t_none": "NO_SELFTEST",
-        "t_nostart": "ERROR", "t_notrun": "NOT_RUN", "t_pass": "PASS", "t_setup": "PASS",
+        "t_nostart": "ERROR", "t_notrun": "NOT_RUN", "t_pass": "PASS", "t_paths": "PASS", "t_setup": "PASS",
         "t_setup_bad": "ERROR", "t_silent": "UNKNOWN", "t_slow": "TIMEOUT", "t_writes": "PASS"})
     check("run: tests of a passing tool", (T["t_pass"]["tests_run"], T["t_pass"]["tests_failed"], T["t_pass"]["exit_code"]), (2, 0, 0))
     check("run: command as recorded", T["t_pass"]["command"], "python3 selftest.py")
@@ -240,9 +250,20 @@ try:
     check("run: setup step ran and {tmp} reached the command", (T["t_setup"]["tests_run"], T["t_setup"]["setup"], T["t_setup"]["command"]),
           (6, ["python3 make_fx.py $TMP/fx"], "python3 tool.py selftest $TMP/fx"))
     logtext = open(log).read()
-    tmplines = [l[4:] for l in logtext.splitlines() if l.startswith("tmp=")]
-    check("run: the temp folder was used and is removed afterwards",
-          (len(tmplines), any(os.path.exists(os.path.dirname(t)) for t in tmplines)), (1, False))
+    check("run: the temp folder's path is replaced by $TMP in the kept output", "tmp=$TMP/fx" in logtext, True)
+    check("run: the temp folder is removed afterwards",
+          os.listdir(PRIVATE_TMP), [])
+    check("run: the repo's path is replaced by <repo> in the kept output",
+          ("here <repo>/t_paths" in logtext, "real <repo>/t_paths" in logtext, "file <repo>/t_paths/selftest.py" in logtext,
+           rp in logtext, os.path.realpath(rp) in logtext), (True, True, True, False, False))
+    moved = os.path.join(TMP, "elsewhere", "deeper")
+    shutil.copytree(rp, moved)
+    out_moved = os.path.join(TMP, "moved.json")
+    runner("run", "--repo", moved, "--overrides", ovp, "--out", out_moved, "--timeout", "2", "--only", "t_paths", "--only", "t_setup", "--only", "t_pass")
+    Tm = {t["tool"]: t for t in json.load(open(out_moved))["tools"]}
+    check("run: output hashes do not depend on where the repo is",
+          [Tm[k]["output_sha256"] for k in ("t_paths", "t_setup", "t_pass")],
+          [T[k]["output_sha256"] for k in ("t_paths", "t_setup", "t_pass")])
     check("run: failed setup is ERROR, command not run", (T["t_setup_bad"]["exit_code"], T["t_setup_bad"]["tests_run"], T["t_setup_bad"]["reason"]),
           (5, None, "setup step failed with exit code 5"))
     check("run: missing interpreter is ERROR", (T["t_nostart"]["status"], "could not start" in T["t_nostart"]["reason"]), ("ERROR", True))
@@ -262,11 +283,11 @@ try:
           (3, hashlib.sha256(b"ok one\nok two\nselftest: 2 checks, 0 failed\n").hexdigest()))
     s = res["summary"]
     check("run: summary counts", [s[k] for k in ("tools", "pass", "fail", "unknown", "timeout", "error", "not_run", "no_selftest", "with_selftest_run")],
-          [13, 4, 3, 1, 1, 2, 1, 1, 11])
-    check("run: summary test totals", (s["tests_run_total"], s["tests_failed_total"]), (2 + 2 + 4 + 1 + 1 + 6 + 1, 3))
+          [14, 5, 3, 1, 1, 2, 1, 1, 12])
+    check("run: summary test totals", (s["tests_run_total"], s["tests_failed_total"]), (2 + 2 + 4 + 1 + 1 + 6 + 1 + 1, 3))
     check("run: summary overall", (s["overall"], s["exit_code"], s["tools_that_changed_files"]), ("FAIL", 1, 1))
     check("run: tools are in name order", [t["tool"] for t in res["tools"]], sorted(T))
-    check("run: last line of the transcript", text.strip().splitlines()[-1].startswith("OVERALL: FAIL  tools=13  pass=4 fail=3 unknown=1 timeout=1 error=2 not_run=1 no_selftest=1"), True)
+    check("run: last line of the transcript", text.strip().splitlines()[-1].startswith("OVERALL: FAIL  tools=14  pass=5 fail=3 unknown=1 timeout=1 error=2 not_run=1 no_selftest=1"), True)
     if os.path.exists(rp + "/t_writes/left_behind.txt"):
         os.remove(rp + "/t_writes/left_behind.txt")
 
@@ -327,7 +348,7 @@ try:
     del o2["tools"][0]
     json.dump(o2, open(b, "w"))
     rc, text = runner("compare", a, b)
-    check("compare: a missing tool is reported", (rc, "13 items against 12" in text), (1, True))
+    check("compare: a missing tool is reported", (rc, "14 items against 13" in text), (1, True))
     rc, text = runner("compare", a, os.path.join(TMP, "none.json"))
     check("compare: missing file is exit 2", rc, 2)
 
@@ -355,8 +376,8 @@ try:
           (["NO_SELFTEST", "-", "-", "-"], "`%s`" % T["t_none"]["tool_scripts"][0]["sha256"][:12]))
     check("guide: unmapped tool shows its reason", rows["t_env"][1], "none: reason for t_env")
     check("guide: totals line uses the summary fields",
-          "`tools` = 13, `with_selftest_run` = 11, `pass` = 4, `fail` = 3, `unknown` = 1, `timeout` = 1, `error` = 2, "
-          "`not_run` = 1, `no_selftest` = 1, `tests_run_total` = 17, `tests_failed_total` = 3" in g, True)
+          "`tools` = 14, `with_selftest_run` = 12, `pass` = 5, `fail` = 3, `unknown` = 1, `timeout` = 1, `error` = 2, "
+          "`not_run` = 1, `no_selftest` = 1, `tests_run_total` = 18, `tests_failed_total` = 3" in g, True)
     check("guide: gaps list NOT_RUN and NO_SELFTEST with reasons",
           ("| `t_notrun` | NOT_RUN | needs the network |" in g, "| `t_none` | NO_SELFTEST |" in g), (True, True))
     check("guide: failed self-tests are listed", ("| `t_slow` | TIMEOUT | no result after 2 s |" in g,
