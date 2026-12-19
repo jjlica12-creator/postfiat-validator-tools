@@ -1,0 +1,14 @@
+{
+ "ssh-access-audit": {
+  "why": "the selftest command takes a folder of fixture snapshots that make_fixtures.py writes first",
+  "setup": [["{python}", "make_fixtures.py", "{tmp}/fx"]],
+  "cmd": ["{python}", "ssh_access_audit.py", "selftest", "{tmp}/fx"]
+ },
+ "prometheus-exporter": {
+  "why": "the --self-test flag takes the alert rules file as its argument",
+  "cmd": ["{python}", "postfiat_metrics.py", "--self-test", "postfiat_alerts.yml"]
+ },
+ "unl-domain-audit": {
+  "not_run": "its --self-test is a live check, not an offline one: it downloads a real validator's manifest and domain file from the public network and needs the non-standard `cryptography` package to verify signatures"
+ }
+}

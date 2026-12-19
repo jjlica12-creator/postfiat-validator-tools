@@ -1,0 +1,332 @@
+{
+ "intro": "For an operator who has just been alerted, or has just noticed something wrong, and wants to know which of the tools in this repo to run first. Each section gives one symptom, the first read-only command, how to read its result, the next safe action and which tools to try after it. Commands are written from the repo root, for a node in a Docker container called `postfiatd`; change the container name, paths and URLs to yours. `<MASTER>` is your validator's master public key.",
+ "rules": [
+  "Look first, change nothing. Every command in this guide only reads. None restarts the node, edits its config or touches keys, tokens or wallet seeds.",
+  "A restart is not a diagnostic step. A validator that restarts stops validating while it catches up, and the evidence in memory is lost. Decide on a restart only after the first tool and at least one follow-up tool have been read.",
+  "Write down the UTC time and the container's `StartedAt` and `RestartCount` before you start (`sudo docker inspect -f '{{.State.StartedAt}} {{.RestartCount}}' postfiatd`) and again when you finish. If they differ, something restarted the node while you were looking.",
+  "UNKNOWN, INSUFFICIENT_DATA and NOT_CHECKABLE mean the tool could not see enough. Treat them as \"not checked\", never as \"fine\".",
+  "One symptom often has a cause two sections away (a clock step shows up as lost agreement, a full disk as a restart). Follow the \"then\" list before deciding."
+ ],
+ "symptoms": [
+  {
+   "id": "S01",
+   "symptom": "The validator is not proposing",
+   "you_see": "`server_state` is not `proposing` (for example `connected`, `syncing`, `tracking` or `full`), an alert says the node is not proposing, or the validated ledger is getting old.",
+   "first_tool": "prometheus-exporter",
+   "first_command": "python3 prometheus-exporter/postfiat_metrics.py | grep -E '^postfiat_(up|source_up|server_state_code|server_state_duration_seconds|peers|load_factor|last_close_proposers|proposers_over_quorum)'",
+   "needs": "Permission to run `docker exec` on the validator host (the script reads the admin RPC inside the container), or `--rpc-url` for a node whose admin RPC you can reach. One scrape, a few requests.",
+   "result_means": {
+    "`postfiat_up` 1, state is proposing, peers and proposers normal": "The node is healthy right now. The alert was a short dip or came from the monitoring side: go to S10.",
+    "`postfiat_up` 1, state below proposing, `postfiat_server_state_duration_seconds` small and growing": "The node dropped out and is catching up. Watch it for a few minutes; it should climb back to proposing by itself.",
+    "`postfiat_up` 1, state below proposing for a long time, or peers 0": "The node is stuck. Go on with the tools under \"then\" before touching anything.",
+    "`postfiat_up` 0 or `postfiat_source_up` 0 for the RPC source": "The script could not reach the node's RPC. Check the container is running (`sudo docker ps`), then go to S09."
+   },
+   "next_safe_action": "Note the state and how long it has lasted, then run log triage for the last hour. If the state is climbing (connected, syncing, tracking, full, proposing), wait and re-run the same command after two minutes; do not restart a node that is catching up.",
+   "then": [
+    {"tool": "log-triage", "why": "sorts the ERR / WRN / FTL lines of the last hours into categories, so you see whether it is a peer, consensus or ledger-store problem"},
+    {"tool": "amendment-audit", "why": "an amendment-blocked node cannot propose; this shows enabled but unsupported amendments and ones about to activate"},
+    {"tool": "dep-probe", "why": "checks the things the node needs from outside: validator list site, DNS, time sources, certificates"},
+    {"tool": "headroom-audit", "why": "shows whether the process is at a limit (file descriptors, memory, pids) that stops it from keeping up"}
+   ],
+   "do_not": "Restart the container as a first step, delete the database, or edit the config. A restart of a node that is already syncing only starts the sync again."
+  },
+  {
+   "id": "S02",
+   "symptom": "The peer count is falling",
+   "you_see": "Fewer peers than usual, peers coming and going, or a low-peers alert.",
+   "first_tool": "peer-overlay-health",
+   "first_command": "python3 peer-overlay-health/peer_overlay_health.py --samples 8 --interval 60 --out ./peer_run; echo \"exit $?\"",
+   "needs": "Permission to run `docker exec` on the validator host (admin `peers` and `server_info`), plus the public VHS for the topology. Eight samples take about eight minutes; more samples give better churn numbers.",
+   "result_means": {
+    "OK (exit 0)": "Peer count, inbound/outbound split, churn and concentration are inside the limits. The dip was short.",
+    "WARN (exit 1)": "One measure is outside its warning limit (for example many peers in one network block, high churn, or few peers). Read which check it is in the output.",
+    "CRIT (exit 2)": "Peer count or churn is at a level where the node may fall out of sync. Go on with the network checks now.",
+    "INSUFFICIENT_DATA on a check": "The window was too short for that measure. Run more samples before drawing a conclusion.",
+    "exit 3": "The tool could not read the node. Go to S01."
+   },
+   "next_safe_action": "If only outbound peers are left, check that the peer port is reachable from outside (peerport-audit from another machine). If peers drop for resource reasons, look at the network stack. Leave the peer configuration alone until two runs an hour apart agree.",
+   "then": [
+    {"tool": "netstack-audit", "why": "retransmits, listen-queue drops, conntrack table and NIC errors on the host and in the container's network namespace"},
+    {"tool": "peerport-audit", "why": "what the public peer port answers to an outside client, and whether it is reachable at all"},
+    {"tool": "dep-probe", "why": "DNS and validator-list site problems can look like peer problems"}
+   ],
+   "do_not": "Add fixed peers, change `peers_max` or open firewall ports during the incident. Note what you would change and do it in a planned window."
+  },
+  {
+   "id": "S03",
+   "symptom": "Agreement is dropping or validations are being missed",
+   "you_see": "The agreement score on the explorer or VHS falls below its usual value, or a missed-validations alert fires, while the node still says `proposing`.",
+   "first_tool": "slo-error-budget",
+   "first_command": "sudo PF_VALIDATOR_KEY=<MASTER> python3 slo-error-budget/validator_slo.py collect --docker postfiatd --out slo_run --minutes 60 --interval 60 && python3 slo-error-budget/validator_slo.py report --raw slo_run/raw.json --out slo_run; echo \"exit $?\"",
+   "needs": "Permission to run `docker exec` (admin RPC, read only) and the public VHS. The collect step samples for 60 minutes; for a first look use `--minutes 10`.",
+   "result_means": {
+    "exit 0": "No burn-rate level fired: missed validations are inside the 30-day error budget. Keep watching; no action.",
+    "exit 1": "A burn-rate or budget level fired. The report names it (PAGE-fast, PAGE-slow, TICKET, FREEZE or WATCH) and `error_budget_runbook.md` says what each one asks for.",
+    "exit 2": "Data error: VHS or the node could not be read. That is not a pass. Check VHS itself with vhs-consistency.",
+    "INSUFFICIENT_DATA for a window": "VHS has no data for that window (it has no 6 h aggregate). Use the 1 h and 24 h windows."
+   },
+   "next_safe_action": "Find when the misses started (the report's windows), then look for a cause at that time: host CPU steal or disk latency, network retransmits, a clock step, or a restart. If a FREEZE or WATCH level is shown, postpone planned maintenance.",
+   "then": [
+    {"tool": "vhs-consistency", "why": "checks that VHS itself agrees with the node's RPC and the published list, so you do not chase a reporting error"},
+    {"tool": "cpu-disk-latency", "why": "CPU steal, iowait and disk latency per hour from the history sysstat already keeps"},
+    {"tool": "netstack-audit", "why": "packet loss and retransmits that delay validations"},
+    {"tool": "log-triage", "why": "consensus and ledger warnings around the time the misses started"},
+    {"tool": "quorum-margin", "why": "how much room the network has if several validators are missing at once"}
+   ],
+   "do_not": "Restart to \"refresh\" agreement. A restart adds missed validations and uses error budget."
+  },
+  {
+   "id": "S04",
+   "symptom": "The disk is filling up",
+   "you_see": "A disk-space alert, `df` shows the data volume above its usual level, or the node logs write errors.",
+   "first_tool": "storage-audit",
+   "first_command": "sudo python3 storage-audit/validator_storage_audit.py --container postfiatd --samples 10 --interval 60 --out ./storage_audit; echo \"exit $?\"",
+   "needs": "Root on the validator host (Docker volume folders are root-only). It reads `docker inspect`, a whitelist of non-secret config keys, `server_info` and folder sizes. Ten samples take ten minutes.",
+   "result_means": {
+    "OK (exit 0)": "Free space and the projected days of headroom are above the limits; retention (`online_delete`) is working.",
+    "WARN (exit 1)": "Free space or projected headroom is under the warning limit. Plan space within days.",
+    "CRIT (exit 2)": "Free space is under the critical limit or the projection is short. Act today, with a plan.",
+    "exit 3": "The audit could not collect. Check that the container name and paths match your host."
+   },
+   "next_safe_action": "See what is growing in the report: the ledger database, the node's debug logs, or Docker's own json logs. Unbounded Docker logs are the usual surprise; container-audit shows whether log rotation is set. Removing data or changing retention is a planned change, not an incident step.",
+   "then": [
+    {"tool": "container-audit", "why": "grades the container's log rotation and current json log size, and other runtime settings"},
+    {"tool": "ledger-history", "why": "shows which ledger ranges the node holds, so you know what retention is really keeping"}
+   ],
+   "do_not": "Delete database files while the node runs, or change `online_delete` and restart during the incident."
+  },
+  {
+   "id": "S05",
+   "symptom": "Memory use keeps growing",
+   "you_see": "The container's memory climbs day after day, swap is in use, or a memory alert fires.",
+   "first_tool": "memory-trend",
+   "first_command": "python3 memory-trend/memtrend.py collect ./memtrend_run && python3 memory-trend/memtrend.py analyze ./memtrend_run; echo \"exit $?\"",
+   "needs": "The validator host with sysstat's history (`sadf`); no root. It reads history that already exists, so it answers at once.",
+   "result_means": {
+    "OK or NO_GROWTH (exit 0)": "No growth that matters, or the projected time to exhaustion is far away.",
+    "PLAN or SCHEDULE (exit 1)": "Memory is growing and runs out within the planning horizon. Pick a maintenance window.",
+    "ACT (exit 2)": "Memory is projected to run out soon. Prepare a planned restart at a good moment (see S11) instead of waiting for the kernel to kill the process.",
+    "TREND_UNCERTAIN or exit 3": "The history is too short or too noisy for a projection. Collect again tomorrow; do not read it as OK."
+   },
+   "next_safe_action": "Compare the projection with the limits the process would hit first (headroom-audit) and run the paper drill once, so the steps are known before they are needed. A planned restart in a quiet moment costs far less than an out-of-memory kill.",
+   "then": [
+    {"tool": "headroom-audit", "why": "which limit comes first: host memory, cgroup memory, swap, file descriptors, pids"},
+    {"tool": "oom-drill", "why": "a tabletop drill with a read-only pre-check for each stage of running out of memory"},
+    {"tool": "container-audit", "why": "shows whether the container has a memory limit and what its restart policy does after a kill"}
+   ],
+   "do_not": "Add swap or change memory limits on the live container in a hurry. Both are planned changes with their own risks."
+  },
+  {
+   "id": "S06",
+   "symptom": "The clock stepped or time sync looks wrong",
+   "you_see": "A time-sync alert, log lines about clock or close-time disagreement, or agreement lost right after a reboot.",
+   "first_tool": "dep-probe",
+   "first_command": "python3 dep-probe/dep_probe.py collect ./dep_snap --vl-cmd \"sudo docker exec postfiatd curl -s -m 10 localhost:5005 -d '{\\\"method\\\":\\\"validator_list_sites\\\"}'\" && python3 dep-probe/dep_probe.py audit ./dep_snap; echo \"exit $?\"",
+   "needs": "The validator host. Reads the time-sync state (chrony or timesyncd), resolvers, the validator-list site state from the node, and certificate dates of the public services.",
+   "result_means": {
+    "PASS (exit 0)": "Time sources are reachable and the clock is synchronised; the other outside dependencies are fine too.",
+    "WARN (exit 1)": "Something is degraded but working, for example few reachable time sources or a certificate close to expiry.",
+    "FAIL (exit 2)": "A dependency is broken: the clock is not synchronised, the list site cannot be reached, or DNS does not answer.",
+    "UNKNOWN (exit 3)": "A fact could not be read (a command is missing or needs more rights). Not checked is not fine."
+   },
+   "next_safe_action": "If the clock is not synchronised, find out why from the time service's own status before anything else. If the step happened at boot, the incident timeline shows its size and whether the node started before the clock was right.",
+   "then": [
+    {"tool": "incident-timeline", "why": "measures clock steps from the journal and orders them against the container start"},
+    {"tool": "slo-error-budget", "why": "shows whether validations were missed in the hour around the step"}
+   ],
+   "do_not": "Set the clock by hand on a running validator. Let the time service correct it."
+  },
+  {
+   "id": "S07",
+   "symptom": "The validator lost its UNL seat, or its score dropped",
+   "you_see": "The validator is missing from the newest Dynamic UNL, or its published score fell in the last scoring round.",
+   "first_tool": "unl-round-verify",
+   "first_command": "python3 unl-round-verify/unl_round_verify.py fetch --out unl_data && python3 unl-round-verify/unl_round_verify.py verify --data unl_data --json unl_result.json --md unl_result.md",
+   "needs": "Any machine with internet. Public data only: the published scoring rounds. No node access.",
+   "result_means": {
+    "MATCH": "The published scores and seat selection can be recomputed from the published inputs. The result is what the rules give; read which part of your score fell in `unl_result.md`.",
+    "MISMATCH": "A recomputed value differs from the published one. Keep the files; this is worth reporting to the people who run scoring, with the round number.",
+    "NOT_CHECKABLE": "The round did not publish what is needed to recompute that part. It is neither confirmed nor refuted."
+   },
+   "next_safe_action": "Look at which score part dropped (agreement, version, diversity, domain) and at the margin to the cutoff. Then check that part with its own tool. A seat is decided once per round, so there is time to find the cause before the next one.",
+   "then": [
+    {"tool": "unl-domain-audit", "why": "manifest signatures and the domain attestation file for every validator on the list, including yours"},
+    {"tool": "manifest-check", "why": "your own manifest as several endpoints see it: sequence, signing key, domain"},
+    {"tool": "vhs-consistency", "why": "whether VHS shows your validator correctly, since scoring reads from it"},
+    {"tool": "slo-error-budget", "why": "your agreement over 1 h, 24 h and 30 days, the largest part of the score"}
+   ],
+   "do_not": "Rotate keys or change the domain to \"fix\" a score. Both reset things the score depends on."
+  },
+  {
+   "id": "S08",
+   "symptom": "Consensus is slow, or fees and queues are rising",
+   "you_see": "Ledgers close slower than usual, the transaction queue fills, the open-ledger fee escalates, or `load_factor` goes up.",
+   "first_tool": "network-load",
+   "first_command": "python3 network-load/network_load_report.py sample --rpc-url http://127.0.0.1:5005 --duration 300 --interval 5 --out raw.json && python3 network-load/network_load_report.py report raw.json --out report.md",
+   "needs": "An RPC endpoint (your node's, or a public one) at a low request rate. The sample above runs for five minutes.",
+   "result_means": {
+    "no alert rule fired": "Seconds per ledger, ledger fill, queue and fee level stayed inside the default limits during the window.",
+    "`LedgerCloseSlow`": "The network, as this node sees it, is closing ledgers slowly. Check whether it is the whole network or only this node (run against a public endpoint as well).",
+    "`LedgerFillHigh`, `TxQueueSustained` or `OpenLedgerFeeEscalated`": "Real transaction load. Usually nothing to do on a validator; note the time.",
+    "`LocalLoadFactorHigh`": "This node itself is loaded. Go on with the host checks."
+   },
+   "next_safe_action": "Run the same sample against a public endpoint. If both show it, it is network-wide and there is nothing to fix on your host. If only your node shows it, check the host for CPU steal, disk latency and network loss.",
+   "then": [
+    {"tool": "fee-audit", "why": "compares fee and reserve settings and load factors between your node and a public endpoint"},
+    {"tool": "cpu-disk-latency", "why": "CPU steal, iowait and disk latency on the host"},
+    {"tool": "netstack-audit", "why": "network loss and retransmits on the host and in the container"},
+    {"tool": "quorum-margin", "why": "slow closes with few proposers can mean the network is close to its quorum"}
+   ],
+   "do_not": "Change fee voting or node size settings in response to a busy hour."
+  },
+  {
+   "id": "S09",
+   "symptom": "The validator or its host restarted unexpectedly",
+   "you_see": "Uptime is suddenly short, `StartedAt` changed, `RestartCount` went up, or the host shows a new boot.",
+   "first_tool": "incident-timeline",
+   "first_command": "python3 incident-timeline/incident_timeline.py collect --since \"YYYY-MM-DD HH:MM:SS\" --until \"YYYY-MM-DD HH:MM:SS\" --container postfiatd --docker-cmd \"sudo docker\" --out snap && python3 incident-timeline/incident_timeline.py build snap --json-out result.json --text-out timeline.txt; echo \"exit $?\"",
+   "needs": "The validator host, with rights to read the systemd journal and run `docker inspect`. Give a UTC window of about 30 minutes around the event.",
+   "result_means": {
+    "`clean_reboot`": "The host was shut down on request and came back. Find who or what asked (the first timeline lines), usually an update or the provider.",
+    "`crash_reboot`": "The host went down without a shutdown sequence: power, hypervisor or kernel. Check the provider's status page and the kernel log of the previous boot.",
+    "`container_restart`": "Only the container restarted. Docker's restart policy or an operator did it; the timeline shows which.",
+    "`oom_kill`": "The kernel killed the process for memory. Go to S05.",
+    "`UNKNOWN` (exit 3)": "The journal for the window is missing or cannot be read. Widen the window or fix the rights; do not guess."
+   },
+   "next_safe_action": "Read `timeline.txt` top to bottom, note the downtime figures and their labels (MEASURED, LOWER_BOUND, UPPER_BOUND), then find what changed on the host. Write the postmortem while the journal still holds the window.",
+   "then": [
+    {"tool": "host-drift", "why": "compares the host against a saved baseline: units, timers, scripts, compose file, container settings"},
+    {"tool": "patch-audit", "why": "shows whether automatic updates or a pending reboot can restart the host, and when"},
+    {"tool": "oom-drill", "why": "its pre-check reads the memory signals that precede a kill"},
+    {"tool": "dep-probe", "why": "after a reboot, checks that time sync and the other outside dependencies came back; a clock step shortly after boot is common (see S06)"},
+    {"tool": "container-audit", "why": "restart policy and limits that decide what happens after a crash"}
+   ],
+   "do_not": "Restart again \"to be sure\". Check first that the node came back to proposing by itself (S01)."
+  },
+  {
+   "id": "S10",
+   "symptom": "Monitoring has gone quiet",
+   "you_see": "No alerts and no \"ok\" messages for longer than usual, a dashboard that stopped updating, or an alert that should have fired and did not.",
+   "first_tool": "timer-watch",
+   "first_command": "python3 timer-watch/timer_watch_audit.py audit --prefix <prefix> --days 15 > raw.json; echo \"exit $?\"; jq -r '.timers[]|[.timer,.verdict,.ok_streak,.reasons[0]]|@tsv' raw.json",
+   "needs": "The validator host with systemd; reads `systemctl` and the journal. `<prefix>` is the name prefix of your monitoring timers. First confirm the validator itself is fine (S01).",
+   "result_means": {
+    "OK (exit 0)": "Every monitoring timer runs on schedule and its last run succeeded. The silence has another cause, for example the alert channel.",
+    "STALE, FAILING or NEVER_RUN (exit 1)": "A monitoring job is not running, or runs and fails. The `reasons` field says which and since when.",
+    "DISABLED": "The timer exists but will never fire. Someone or something disabled it.",
+    "INSUFFICIENT_DATA": "Too few runs or too short a journal to judge the gaps.",
+    "exit 2": "The audit itself could not run."
+   },
+   "next_safe_action": "For a FAILING job read its last journal lines. For a DISABLED or missing timer find out what changed. Send one test message through the alert channel by its own documented test command, if it has one.",
+   "then": [
+    {"tool": "host-drift", "why": "shows unit, timer and script files that changed against the baseline"},
+    {"tool": "dep-probe", "why": "DNS or certificate trouble can stop alerts from leaving the host"}
+   ],
+   "do_not": "Assume no alerts means no problems. Check the validator directly first."
+  },
+  {
+   "id": "S11",
+   "symptom": "A restart or reboot is planned (or looks unavoidable)",
+   "you_see": "A kernel update wants a reboot, memory is projected to run out, or the provider announced maintenance.",
+   "first_tool": "maint-window-plan",
+   "first_command": "PF_MASTER_KEY=<MASTER> python3 maint-window-plan/maint_window_plan.py collect ./mw_snap && python3 maint-window-plan/maint_window_plan.py audit ./mw_snap --outage-seconds 300; echo \"exit $?\"",
+   "needs": "The validator host and the public VHS. It reads two `server_info` samples, the agreement record, the scoring round list and the reboot flag. See the tool's README for the collect options on your host.",
+   "result_means": {
+    "GO (exit 0)": "Every check says this is an acceptable moment for an outage of the stated length.",
+    "WAIT (exit 1)": "A better moment is coming, for example a scoring round is about to close. The output says how long to wait.",
+    "NO-GO (exit 2)": "Do not take the node down now: the validator or the network is not in a state that can absorb it.",
+    "UNKNOWN (exit 3)": "An input is missing. Unknown is never GO."
+   },
+   "next_safe_action": "On GO, do the planned work with the maintenance runbook in the same folder and time the outage. On WAIT or NO-GO, postpone and run the audit again later.",
+   "then": [
+    {"tool": "patch-audit", "why": "what is pending, whether a reboot is required and whether automatic updates could do it for you at a bad time"},
+    {"tool": "quorum-margin", "why": "how many validators the network can lose right now"},
+    {"tool": "dr-inventory", "why": "a read-only inventory of what would be needed to rebuild the node if the restart goes wrong"}
+   ],
+   "do_not": "Restart on a NO-GO or UNKNOWN because the window is convenient."
+  },
+  {
+   "id": "S12",
+   "symptom": "Possible unauthorised access, or unexplained changes on the host",
+   "you_see": "Logins you do not recognise, sudo use at odd hours, a changed file, or a new listening port.",
+   "first_tool": "ssh-access-audit",
+   "first_command": "python3 ssh-access-audit/ssh_access_audit.py collect ./ssh_snap --hours 168 --sudo && python3 ssh-access-audit/ssh_access_audit.py audit ./ssh_snap --json ./ssh_result.json; echo \"exit $?\"",
+   "needs": "The validator host; `--sudo` lets it read the effective sshd settings and the auth journal. It stores key fingerprints, never keys.",
+   "result_means": {
+    "all PASS (exit 0)": "sshd settings, accepted logins, sudo use, authorised keys and listening sockets match what the checks expect.",
+    "a WARN or UNKNOWN (exit 1)": "Something is weaker than recommended or could not be read. Read the check's detail line.",
+    "a FAIL (exit 2)": "A check found something that should not be there, for example password logins allowed or a login from an unexpected source. Treat it as real until explained."
+   },
+   "next_safe_action": "If a FAIL cannot be explained in a few minutes, treat the host as compromised: follow the key rotation runbook in `manifest-check/`, from a clean machine. Save the snapshot folder first; it is your evidence.",
+   "then": [
+    {"tool": "host-drift", "why": "lists every unit, script, compose and container setting that differs from the baseline"},
+    {"tool": "peerport-audit", "why": "what the host shows to the outside, and which ports answer"},
+    {"tool": "manifest-check", "why": "your manifest sequence as the network sees it, to notice a manifest you did not publish"}
+   ],
+   "do_not": "Clean up before saving evidence, or print keys and tokens while checking them."
+  },
+  {
+   "id": "S13",
+   "symptom": "Ledger history has gaps",
+   "you_see": "`complete_ledgers` shows more than one range, or a query for an old ledger fails.",
+   "first_tool": "ledger-history",
+   "first_command": "python3 ledger-history/ledger_history_check.py run --local-url http://127.0.0.1:5005; echo \"exit $?\"",
+   "needs": "The node's RPC (headers only, rate-limited). See the README for the option that compares sampled hashes with a public node.",
+   "result_means": {
+    "PASS (exit 0)": "No gap, the parent-hash chain is intact and the sampled hashes match.",
+    "FAIL (exit 1)": "A gap in the local history, a broken link or a hash that differs from the reference node.",
+    "INCOMPLETE (exit 2)": "Not everything could be checked (for example the reference node did not answer). Nothing was contradicted, but it is not a pass."
+   },
+   "next_safe_action": "A gap older than the retention window is normal for a node that deletes old ledgers. A gap inside it means the node was away; match it against restarts (S09). A hash mismatch is serious: keep the output and ask in the operator channel before doing anything.",
+   "then": [
+    {"tool": "storage-audit", "why": "the retention settings that decide how much history the node should hold"}
+   ],
+   "do_not": "Force a history download or wipe the database to close a gap during an incident."
+  },
+  {
+   "id": "S14",
+   "symptom": "The whole network looks stalled",
+   "you_see": "No new validated ledgers anywhere (explorer, public RPC and your node agree), or many validators offline at once.",
+   "first_tool": "quorum-margin",
+   "first_command": "python3 quorum-margin/quorum_margin.py collect --out raw.jsonl && python3 quorum-margin/quorum_margin.py report raw.jsonl",
+   "needs": "Any machine with internet: a node RPC, the published validator list and VHS. About 30 requests, one per second.",
+   "result_means": {
+    "`can_fail` well above 0": "The network can lose that many more UNL validators before ledgers stop validating. A stall has another cause.",
+    "`can_fail` 0 or 1": "The network is at or next to its quorum. Any validator going away, including yours, can stop it.",
+    "INSUFFICIENT_DATA for a day": "VHS reports for that day are incomplete; the day is listed with the reason and no numbers."
+   },
+   "next_safe_action": "Keep your own validator up and proposing (S01); in a network-wide stall that is the most useful thing an operator can do. Check the operator channel before acting, and check VHS against RPC so you are not looking at a reporting outage.",
+   "then": [
+    {"tool": "vhs-consistency", "why": "tells a real stall from VHS simply being wrong or behind"},
+    {"tool": "network-load", "why": "seconds per ledger as your node and a public endpoint see them"},
+    {"tool": "amendment-audit", "why": "an amendment that just activated can block nodes on old versions across the network"}
+   ],
+   "do_not": "Restart your validator because others are down. That lowers the number of working validators further."
+  }
+ ],
+ "not_for_triage": {
+  "triage": "this guide and its test runner; it is not a diagnostic tool"
+ },
+ "uncovered_symptoms": [
+  {
+   "symptom": "The Docker daemon itself is down or hangs",
+   "why_no_tool": "every host-side tool here reads through `docker inspect` or `docker exec`, so none can look when Docker does not answer",
+   "first_look_by_hand": "`systemctl status docker --no-pager` and `journalctl -u docker --since -30min --no-pager | tail -n 50`"
+  },
+  {
+   "symptom": "The ledger database is corrupt (the node stops with a database error)",
+   "why_no_tool": "checking the store itself needs the node stopped, and nothing in this repo stops a node",
+   "first_look_by_hand": "`log-triage` for the exact error line and its first time, then `df -h` and `dmesg | tail` for disk errors; ask in the operator channel before deleting anything"
+  },
+  {
+   "symptom": "The validator token or master key may have leaked",
+   "why_no_tool": "no tool here reads keys or tokens, on purpose; `manifest-check/key_rotation_runbook.md` is a written procedure, not a check",
+   "first_look_by_hand": "`python3 manifest-check/manifest_rotation_check.py check --key <MASTER> --source public=<public RPC URL>` to see which manifest sequence the network holds, then the rotation runbook from a clean machine"
+  },
+  {
+   "symptom": "The alert channel does not deliver (Telegram, e-mail, pager)",
+   "why_no_tool": "`timer-watch` checks that the monitoring jobs run, not that their messages arrive",
+   "first_look_by_hand": "the last journal lines of the alert-sending unit, and one test message with the channel's own test command"
+  }
+ ]
+}
