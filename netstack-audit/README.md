@@ -118,12 +118,16 @@ used), `snapshot_sha256`, sample times. Each entry of `checks` has exactly these
 ## Tests
 
 ```
-python3 selftest.py     # 279 assertions on made-up counter files, no network, no real /proc
+python3 selftest.py     # 282 assertions on made-up counter files, no network, no real /proc
 python3 mutants.py      # 52 one-line faults put into a copy of the tool; each must fail the self-test
 bash crosscheck.sh SNAPSHOT RESULT   # awk redoes every rate from the raw text; jq only unpacks
 ```
 
-`selftest_output.txt` and `mutants_output.txt` are the full outputs. `run_live.sh` is the
+`selftest_output.txt` and `mutants_output.txt` are the full outputs. The two transcripts under
+`sample/` were made one commit earlier, when the self-test had 279 assertions and two mutants
+(M46, M50) were caught by a crash in the test instead of an assertion; three assertions were
+added and M46 was rewritten so that all 52 now fail on an assertion. `netstack_audit.py`,
+`thresholds.json` and `crosscheck.sh` are unchanged since the transcripts. `run_live.sh` is the
 script behind `sample/transcript-run2.txt`: hashes, container state before, tests, collect,
 build, rebuild + `cmp`, cross-check, a tamper control (three numbers changed in a copy must give
 three MISMATCH), a scan of the outputs for addresses, keys and host names, container state after.

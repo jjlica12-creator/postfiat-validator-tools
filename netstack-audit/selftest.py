@@ -403,6 +403,10 @@ f.c2["Tcp"]["InSegs"] -= 1
 expect(f, "scope.tcp_coverage", "WARN", "just under 5%")
 f.n2["eth0"]["rx_packets"] = f.n1["eth0"]["rx_packets"] + 999; f.n2["eth0"]["tx_packets"] = f.n1["eth0"]["tx_packets"]
 expect(f, "scope.tcp_coverage", "PASS", "under 1000 packets is too little to judge")
+f.c2["Tcp"]["OutSegs"] = f.c1["Tcp"]["OutSegs"] + 10; f.c2["Tcp"]["InSegs"] = f.c1["Tcp"]["InSegs"] + 10
+r = expect(f, "scope.tcp_coverage", "PASS", "20 segments in 999 packets (2%) is still too little traffic to judge")
+ok(chk(r, "scope.tcp_coverage")["value"] is None and r["metrics"]["scope_tcp_share_pct"] == round(20 * 100.0 / 999, 6),
+   "no graded value below the packet minimum; the raw share stays in metrics")
 f = Fix(); f.kind["eth0"] = "virtual"
 expect(f, "scope.tcp_coverage", "UNKNOWN", "no physical interface")
 f = Fix(); del f.c1["Tcp"]["InSegs"]; del f.c2["Tcp"]["InSegs"]
@@ -529,13 +533,17 @@ with tempfile.TemporaryDirectory() as td:
     ok(na.read_interfaces(os.path.join(td, "nowhere")) is None, "no /sys gives None")
     ok(snap["samples"][0]["netns"] == {} and snap["netns_sysctl"] == {}, "no namespace unless asked for")
     snap = na.collect(root, 5, sleep=lambda n: None, netns={"container": 4242})
-    c0 = snap["samples"][0]["netns"]["container"]
-    ok(na.parse_pairs(c0["snmp"])["Tcp"]["OutSegs"] == 8 and c0["sockstat"] is None, "namespace files read from proc/PID/net; missing one is null")
+    ok(sorted(snap["samples"][0]["netns"]) == ["container"] and sorted(snap["samples"][1]["netns"]) == ["container"],
+       "the namespace is stored under its label only: %r" % sorted(snap["samples"][0]["netns"]))
+    c0 = snap["samples"][0]["netns"].get("container") or {"sockstat": "absent"}
+    ok(na.parse_pairs(c0.get("snmp")).get("Tcp", {}).get("OutSegs") == 8 and c0.get("sockstat") is None,
+       "namespace files read from proc/PID/net; missing one is null")
     ok(snap["netns_sysctl"]["container"] == {"somaxconn": "512\n", "tcp_max_syn_backlog": None, "tcp_syncookies": None},
        "namespace settings read from proc/PID/root; unreadable ones are null")
     ok("4242" not in json.dumps(snap), "the PID is not written to the snapshot")
     r = na.build(snap, CFG)
-    ok(chk(r, "container.sysctl.somaxconn")["grade"] == "WARN" and r["namespaces"]["container"]["metrics"]["listen_drops_boot"] == 2,
+    ok(chk(r, "container.sysctl.somaxconn")["grade"] == "WARN" and
+       r["namespaces"].get("container", {}).get("metrics", {}).get("listen_drops_boot") == 2,
        "collected namespace grades")
     p = subprocess.run([sys.executable, TOOL, "collect", "--root", root, "--interval", "0.05", "--netns-pid", "4242",
                         "--netns-label", "host", "--out", os.path.join(td, "x.json")], capture_output=True, text=True)

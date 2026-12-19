@@ -9,8 +9,8 @@ ok so far  156 | conntrack
 ok so far  168 | sysctl settings
 ok so far  201 | interfaces
 ok so far  210 | sample interval
-ok so far  240 | extra namespace and coverage
-ok so far  242 | overall ranking
-ok so far  245 | parsers
-ok so far  279 | collect and command line
-selftest: 279 passed, 0 failed
+ok so far  242 | extra namespace and coverage
+ok so far  244 | overall ranking
+ok so far  247 | parsers
+ok so far  282 | collect and command line
+selftest: 282 passed, 0 failed

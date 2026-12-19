@@ -59,7 +59,7 @@ MUTANTS = [
     ("M43 coverage check never warns", "        elif share < minshare:", "        elif False:"),
     ("M44 coverage ignores the extra namespaces", "        segs = [self.tcp_segs_delta] + [o.tcp_segs_delta for o in others]", "        segs = [self.tcp_segs_delta]"),
     ("M45 coverage counts virtual interfaces", 'if r.get("kind") == "physical"]', "if True]"),
-    ("M46 coverage judged on tiny traffic", "        elif pk < minpk:", "        elif False:"),
+    ("M46 coverage judged on tiny traffic", "        elif pk < minpk:", "        elif pk < 1:"),
     ("M47 namespace graded on the host counters", "            s1 = dict((h1.get(\"netns\") or {}).get(label) or {}, monotonic_s", "            s1 = dict(h1, monotonic_s"),
     ("M48 namespace settings fall back to the host", "                self.sysctl[k] = ((snap.get(\"netns_sysctl\") or {}).get(label) or {}).get(k)", "                pass"),
     ("M49 namespace check ids not prefixed", '        self.checks.append({"id": self.prefix + cid,', '        self.checks.append({"id": cid,'),

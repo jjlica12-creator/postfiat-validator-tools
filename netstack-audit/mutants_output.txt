@@ -1,4 +1,4 @@
-unmodified tool: exit 0 | selftest: 279 passed, 0 failed
+unmodified tool: exit 0 | selftest: 282 passed, 0 failed
 KILLED   M01 missing value grades PASS | FAILED ASSERTION: missing is UNKNOWN
 KILLED   M02 FAIL limit off by one | FAILED ASSERTION: grade_high limits
 KILLED   M03 WARN limit off by one | FAILED ASSERTION: healthy fixture is PASS / exit 0
@@ -43,12 +43,12 @@ KILLED   M42 drops without packets are UNKNOWN | FAILED ASSERTION: drops on an i
 KILLED   M43 coverage check never warns | FAILED ASSERTION: 40 segments for 10000 packets and no namespace sampled: scope.tcp_coverage should be WARN, got PASS (40 TCP segments counted for 100
 KILLED   M44 coverage ignores the extra namespaces | FAILED ASSERTION: host 40 + container 8000 segments for 10000 packets is 80.4%
 KILLED   M45 coverage counts virtual interfaces | FAILED ASSERTION: no physical interface: scope.tcp_coverage should be UNKNOWN, got PASS (11500 TCP segments counted for 10000 packets on the physical 
-KILLED   M46 coverage judged on tiny traffic | by a crash, not an assertion: TypeError: '<' not supported between instances of 'NoneType' and 'int'
+KILLED   M46 coverage judged on tiny traffic | FAILED ASSERTION: 20 segments in 999 packets (2%) is still too little traffic to judge: scope.tcp_coverage should be PASS, got WARN (the TCP counters 
 KILLED   M47 namespace graded on the host counters | FAILED ASSERTION: namespace missing from the first sample is UNKNOWN
 KILLED   M48 namespace settings fall back to the host | FAILED ASSERTION: the container's own somaxconn is graded, not the host's
 KILLED   M49 namespace check ids not prefixed | FAILED ASSERTION: container retransmits graded on the container's counters (100 of 4000)
-KILLED   M50 PID written to the snapshot | by a crash, not an assertion: KeyError: 'container'
+KILLED   M50 PID written to the snapshot | FAILED ASSERTION: the namespace is stored under its label only: ['container-4242']
 KILLED   M51 namespace files read from the host path | FAILED ASSERTION: namespace files read from proc/PID/net; missing one is null
 KILLED   M52 TCP memory graded again per namespace | FAILED ASSERTION: 12 checks per extra namespace, got 14
 KILLED   M40 exit code of UNKNOWN is 0 | FAILED ASSERTION: UNKNOWN overall, exit 3
-mutants: 52 killed (2 of them by a crash), 0 survived, of 52
+mutants: 52 killed (0 of them by a crash), 0 survived, of 52
