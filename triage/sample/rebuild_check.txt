@@ -1,0 +1,15 @@
+# rebuild check: the committed tree (git archive of 3d51261) unpacked at a different path, run again, compared
+# paths outside the repo are shown as COPY and OUT
+$ (cd COPY && python3 triage/run_selftests.py run --out OUT/rebuilt.json | tail -n 1)
+OVERALL: PASS  tools=30  pass=27 fail=0 unknown=0 timeout=0 error=0 not_run=1 no_selftest=2  tests=1365  (exit 0)
+$ python3 triage/run_selftests.py compare triage/selftest_results.json OUT/rebuilt.json; echo "exit $?"
+SAME: every field matches (36 volatile fields left out of the first file, 36 of the second: generated_utc, python, platform, repo_commit, repo_dirty, duration_s_total, duration_s)
+exit 0
+$ python3 triage/run_selftests.py guide --results triage/selftest_results.json --out OUT/TRIAGE.md && cmp OUT/TRIAGE.md triage/TRIAGE.md; echo "cmp exit $?"
+cmp exit 0
+$ python3 triage/make_walkthrough.py --out OUT/W.md && cmp OUT/W.md triage/WALKTHROUGH-dec3-reboot.md; echo "cmp exit $?"
+cmp exit 0
+$ shasum -a 256 triage/selftest_results.json triage/TRIAGE.md triage/WALKTHROUGH-dec3-reboot.md
+ca8c83e9fc2033e0cba2e444437fdffafc264a129959f9ee2cca1a80f74d21f6  triage/selftest_results.json
+9124edca8222c2f8fa0f2bfcaafc2a4df2962ee5a84f8f5b53876e3279fd8f6a  triage/TRIAGE.md
+fa095f16e216e80235a28aecc3bc2e37ea7f3a08c3abb1258cfc4e48c4d6a21c  triage/WALKTHROUGH-dec3-reboot.md

@@ -1,0 +1,71 @@
+# official run, 2026-12-19T05:49:41Z, commit 3d51261aa0689a91287e65ffff8ad6c34a5d9725, files changed or untracked before the run: 0
+# machine: an operator laptop (Darwin, Python 3.13.2); not the validator host
+# the results file and the log were written to a folder outside the repo (shown here as OUT) and copied into triage/ afterwards
+$ python3 triage/run_selftests.py list
+amendment-audit        selftest_file python3 selftest.py
+container-audit        selftest_file python3 selftest.py
+cpu-disk-latency       selftest_file python3 selftest.py
+dep-probe              selftest_file python3 selftest.py
+dr-inventory           flag          python3 validator_dr_inventory.py --self-test
+fee-audit              selftest_file python3 selftest.py
+headroom-audit         subcommand    python3 headroom_audit.py selftest
+host-drift             selftest_file python3 selftest.py
+incident-timeline      selftest_file python3 selftest.py
+ledger-history         subcommand    python3 ledger_history_check.py self-test
+log-triage             none          NO_SELFTEST: no selftest.py and no selftest command or flag in validator_log_triage.py
+maint-window-plan      subcommand    python3 maint_window_plan.py selftest
+manifest-check         subcommand    python3 manifest_rotation_check.py selftest
+memory-trend           subcommand    python3 memtrend.py selftest
+netstack-audit         selftest_file python3 selftest.py
+network-load           subcommand    python3 network_load_report.py self-test
+oom-drill              subcommand    python3 oom_precheck.py selftest
+patch-audit            choice        python3 patch_audit.py selftest
+peer-overlay-health    flag          python3 peer_overlay_health.py --self-test
+peerport-audit         subcommand    python3 peerport_audit.py selftest
+prometheus-exporter    override      python3 postfiat_metrics.py --self-test postfiat_alerts.yml
+quorum-margin          subcommand    python3 quorum_margin.py selftest
+slo-error-budget       subcommand    python3 validator_slo.py selftest
+ssh-access-audit       override      python3 ssh_access_audit.py selftest $TMP/fx
+storage-audit          none          NO_SELFTEST: no selftest.py and no selftest command or flag in validator_storage_audit.py
+timer-watch            subcommand    python3 timer_watch_audit.py selftest
+triage                 selftest_file python3 selftest.py
+unl-domain-audit       override      NOT_RUN: its --self-test is a live check, not an offline one: it downloads a real validator's manifest and domain file from the public network and needs the non-standard `cryptography` package to verify signatures
+unl-round-verify       subcommand    python3 unl_round_verify.py selftest
+vhs-consistency        subcommand    python3 vhs_rpc_consistency.py self-test
+
+$ python3 triage/run_selftests.py run --out OUT/selftest_results.json --log OUT/selftests_full_output.log; echo "exit $?"
+PASS        amendment-audit        tests=13   0.16s   python3 selftest.py
+PASS        container-audit        tests=21   0.09s   python3 selftest.py
+PASS        cpu-disk-latency       tests=56   0.74s   python3 selftest.py
+PASS        dep-probe              tests=64   0.27s   python3 selftest.py
+PASS        dr-inventory           tests=11   0.08s   python3 validator_dr_inventory.py --self-test
+PASS        fee-audit              tests=181  0.11s   python3 selftest.py
+PASS        headroom-audit         tests=32   0.49s   python3 headroom_audit.py selftest
+PASS        host-drift             tests=44   3.80s   python3 selftest.py
+PASS        incident-timeline      tests=128  2.42s   python3 selftest.py
+PASS        ledger-history         tests=29   0.10s   python3 ledger_history_check.py self-test
+NO_SELFTEST log-triage             tests=-    -       no selftest.py and no selftest command or flag in validator_log_triage.py
+PASS        maint-window-plan      tests=40   0.21s   python3 maint_window_plan.py selftest
+PASS        manifest-check         tests=15   0.09s   python3 manifest_rotation_check.py selftest
+PASS        memory-trend           tests=22   0.19s   python3 memtrend.py selftest
+PASS        netstack-audit         tests=282  1.11s   python3 selftest.py
+PASS        network-load           tests=12   0.11s   python3 network_load_report.py self-test
+PASS        oom-drill              tests=35   0.31s   python3 oom_precheck.py selftest
+PASS        patch-audit            tests=23   0.36s   python3 patch_audit.py selftest
+PASS        peer-overlay-health    tests=8    0.12s   python3 peer_overlay_health.py --self-test
+PASS        peerport-audit         tests=8    0.09s   python3 peerport_audit.py selftest
+PASS        prometheus-exporter    tests=24   0.10s   python3 postfiat_metrics.py --self-test postfiat_alerts.yml
+PASS        quorum-margin          tests=16   0.31s   python3 quorum_margin.py selftest
+PASS        slo-error-budget       tests=6    0.10s   python3 validator_slo.py selftest
+PASS        ssh-access-audit       tests=67   0.39s   python3 ssh_access_audit.py selftest $TMP/fx
+NO_SELFTEST storage-audit          tests=-    -       no selftest.py and no selftest command or flag in validator_storage_audit.py
+PASS        timer-watch            tests=26   0.09s   python3 timer_watch_audit.py selftest
+PASS        triage                 tests=155  6.87s   python3 selftest.py
+NOT_RUN     unl-domain-audit       tests=-    -       its --self-test is a live check, not an offline one: it downloads a real validator's manifest and domain file from the public network and needs the non-standard `cryptography` package to verify signatures
+PASS        unl-round-verify       tests=34   0.15s   python3 unl_round_verify.py selftest
+PASS        vhs-consistency        tests=13   0.10s   python3 vhs_rpc_consistency.py self-test
+OVERALL: PASS  tools=30  pass=27 fail=0 unknown=0 timeout=0 error=0 not_run=1 no_selftest=2  tests=1365  (exit 0)
+exit 0
+
+$ git status --porcelain | wc -l     # files the run left changed or new in the repo
+0

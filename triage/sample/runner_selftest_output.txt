@@ -1,0 +1,158 @@
+$ python3 triage/selftest.py; echo "exit $?"
+PASS summary line '13/13 cases passed'
+PASS summary line 'SELFTEST PASS: 21/21 cases ok'
+PASS summary line 'SELFTEST PASS: 56 of 56 passed'
+PASS summary line 'selftest: 64 checks, 0 failed, tool 1.0.0 -> OK'
+PASS summary line 'selftest: 181 assertions, 181 ok, 0 failed (48 fixtures, 32 unit checks)'
+PASS summary line 'RESULT: 44 passed, 0 failed, 0 skipped'
+PASS summary line 'selftest: 128 checks, 128 passed, 0 failed'
+PASS summary line 'selftest: 282 passed, 0 failed'
+PASS summary line 'selftest: 32 cases, 0 failed'
+PASS summary line 'SELFTEST PASS 15/15'
+PASS summary line 'selftest: 35/35 cases passed overall=PASS'
+PASS summary line 'selftest: 6 checks passed'
+PASS summary line 'self-test: 29/29 passed'
+PASS summary line 'SELF-TEST PASS (11 checks)'
+PASS summary line 'selftest: 23 cases, 0 failed -> PASS'
+PASS summary line 'selftest: 9 checks, 2 failed'
+PASS summary line '7/9 cases passed'
+PASS summary line '5 of 8 passed'
+PASS summary line '3 passed, 4 failed'
+PASS summary line 'selftest: PASS'
+PASS summary line 'self-test: PASS (0 failed)'
+PASS summary line '  [PASS] 12 peers in one /24 -> WARN: got WARN'
+PASS summary line 'rate 3/4 of the limit'
+PASS summary line 'ratio 1/2/3 passed'
+PASS summary line ''
+PASS counts: summary line wins
+PASS counts: summary line text kept
+PASS counts: marker lines counted when there is no summary
+PASS counts: fail markers counted
+PASS counts: words that only start like a marker are not counted
+PASS counts: empty output
+PASS counts: a summary older than the last five lines is not trusted
+PASS counts: a summary on the fifth line from the end is read
+PASS counts: blank lines do not push the summary out
+PASS counts: the last summary line is the one used
+PASS grade: exit 0 with tests and no failure
+PASS grade: exit 1
+PASS grade: exit 0 but a failed test reported
+PASS grade: exit 0 and no count
+PASS grade: exit 0 and zero tests
+PASS grade: exit 2 and no count
+PASS discover: folder list (hidden folders and loose files left out)
+PASS discover: selftest.py
+PASS discover: selftest.py wins over a subcommand in the tool
+PASS discover: selftest subcommand
+PASS discover: self-test subcommand keeps its spelling
+PASS discover: --self-test flag
+PASS discover: selftest in a choices list
+PASS discover: script without a self-test
+PASS discover: reason names the script that was searched
+PASS discover: folder without scripts
+PASS discover: helper scripts are not searched
+PASS discover: first matching script in name order is used
+PASS discover: other matching scripts are listed
+PASS discover: tool scripts listed
+PASS override: command replaces selftest.py
+PASS override: setup kept
+PASS override: not_run keeps its reason
+PASS override: _ignore removes a folder
+PASS override: unknown folder is an input error
+PASS override: entry without cmd or not_run is an input error
+PASS override: cmd must be a list
+PASS override: entry must be an object
+PASS discover: missing repo folder is an input error
+PASS run: exit code 1 when something failed
+PASS run: --out is written as a file
+PASS run: status of every tool
+PASS run: tests of a passing tool
+PASS run: command as recorded
+PASS run: failing exit code recorded with its reason
+PASS run: exit 0 with failed tests is FAIL with its reason
+PASS run: crash exit code kept
+PASS run: silent exit 0 is UNKNOWN with a reason
+PASS run: timeout reason and no exit code
+PASS run: timeout stops near the limit
+PASS run: a file written into the tool folder is reported
+PASS run: a clean self-test changes no files
+PASS run: setup step ran and {tmp} reached the command
+PASS run: the temp folder's path is replaced by $TMP in the kept output
+PASS run: the temp folder is removed afterwards
+PASS run: the repo's path is replaced by <repo> in the kept output
+PASS run: output hashes do not depend on where the repo is
+PASS run: failed setup is ERROR, command not run
+PASS run: missing interpreter is ERROR
+PASS run: NOT_RUN carries its reason and no command
+PASS run: NO_SELFTEST has no command
+PASS run: proxy guard and settings reach the self-test
+PASS run: the self-test runs inside its own folder
+PASS run: net_guard recorded
+PASS run: sha256 of the self-test file
+PASS run: sha256 of the tool script
+PASS run: sha256 recorded for a tool without a self-test
+PASS run: output hash and line count
+PASS run: summary counts
+PASS run: summary test totals
+PASS run: summary overall
+PASS run: tools are in name order
+PASS run: last line of the transcript
+PASS run --only: exit 0 when all that ran passed
+PASS run: exit 3 when the worst result is UNKNOWN
+PASS run: nothing ran at all is UNKNOWN, not PASS
+PASS run: exit 1 when the worst result is ERROR
+PASS run: exit 1 when the worst result is TIMEOUT
+PASS run --only: unknown tool is a usage error
+PASS run: unreadable overrides file is exit 2
+PASS run: empty --overrides means none
+PASS list: runs nothing and shows each plan
+PASS no command: usage, exit 2
+PASS compare: only volatile fields differ -> SAME
+PASS compare: a different status is reported with tool and field
+PASS compare: a different tests_run is reported with tool and field
+PASS compare: a different selftest_entry_sha256 is reported with tool and field
+PASS compare: a different command is reported with tool and field
+PASS compare: a different output_sha256 is reported with tool and field
+PASS compare: a different summary count is reported
+PASS compare: a missing tool is reported
+PASS compare: missing file is exit 2
+PASS guide: one coverage row per tool
+PASS guide: row numbers come from the results
+PASS guide: a failing row shows its run and failed counts
+PASS guide: row hash is the first 12 of the recorded sha256
+PASS guide: tool without a self-test shows dashes and its script hash
+PASS guide: unmapped tool shows its reason
+PASS guide: totals line uses the summary fields
+PASS guide: gaps list NOT_RUN and NO_SELFTEST with reasons
+PASS guide: failed self-tests are listed
+PASS guide: a passing tool is not listed as failed or as a gap
+PASS guide: pipe characters in text are escaped
+PASS guide: symptom section shows first tool status and count
+PASS guide: uncovered symptoms are listed
+PASS guide: run facts shown
+PASS guide: with nothing failed both lists say None
+PASS guide: a repo tool that is not mapped stops the build
+PASS guide: a symptom naming an unknown first tool stops the build
+PASS guide: an unknown tool under then stops the build
+PASS guide: a tool both used and excused stops the build
+PASS guide: an excused tool that does not exist stops the build
+PASS guide: a symptom without you_see is a listed problem
+PASS guide: a symptom without first_command is a listed problem
+PASS guide: a symptom without needs is a listed problem
+PASS guide: a symptom without result_means is a listed problem
+PASS guide: a symptom without next_safe_action is a listed problem
+PASS guide: a symptom without then is a listed problem
+PASS guide: a symptom without do_not is a listed problem
+PASS guide: a repeated id stops the build
+PASS guide: first tool repeated under then stops the build
+PASS guide: an uncovered symptom without a first look stops the build
+PASS guide command: writes the same text as build_guide
+PASS guide command: a bad mapping is exit 2 and writes nothing
+PASS real repo: symptoms.json maps every tool folder and names no unknown tool
+PASS real repo: at least 25 tool folders found
+PASS real repo: every first command starts a script that exists in the first tool's folder
+PASS real repo: symptom ids are S01.. in order
+PASS real repo: every symptom explains at least three results
+PASS real repo: this folder is found with its own selftest.py
+selftest: 155 checks, 155 passed, 0 failed
+exit 0

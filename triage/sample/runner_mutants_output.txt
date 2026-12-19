@@ -1,0 +1,41 @@
+$ python3 triage/mutants.py; echo "exit $?"
+M01 a non-zero exit code is not a failure                  KILLED by 7 failed check(s), first: grade: exit 1
+M02 reported failed tests are ignored                      KILLED by 6 failed check(s), first: grade: exit 0 but a failed test reported
+M03 exit 0 without a test count passes                     KILLED by 9 failed check(s), first: grade: exit 0 and no count
+M04 summary searched in the last 50 lines                  KILLED by 1 failed check(s), first: counts: a summary older than the last five lines is not trusted
+M05 any a/b fraction is a summary                          KILLED by 1 failed check(s), first: summary line 'rate 3/4 of the limit'
+M06 'x of y passed' read the wrong way round               KILLED by 1 failed check(s), first: summary line '5 of 8 passed'
+M07 'passed, failed' total leaves out the failed ones      KILLED by 1 failed check(s), first: summary line '3 passed, 4 failed'
+M08 fail marker lines are not counted                      KILLED by 1 failed check(s), first: counts: fail markers counted
+M09 pass markers match the start of any word               KILLED by 1 failed check(s), first: counts: words that only start like a marker are not counted
+M10 helper scripts are searched for a self-test            KILLED by 3 failed check(s), first: discover: helper scripts are not searched
+M11 hidden folders are treated as tools                    KILLED by 2 failed check(s), first: discover: folder list (hidden folders and loose files left out)
+M12 selftest.py is not looked for                          KILLED by 32 failed check(s), first: discover: selftest.py
+M13 overrides for unknown folders are accepted             KILLED by 1 failed check(s), first: override: unknown folder is an input error
+M14 --self-test flags are not found                        KILLED by 2 failed check(s), first: discover: --self-test flag
+M15 selftest in a choices list is not found                KILLED by 1 failed check(s), first: discover: selftest in a choices list
+M16 a timeout is reported as FAIL                          KILLED by 5 failed check(s), first: run: status of every tool
+M17 a failed setup step is ignored                         KILLED by 6 failed check(s), first: run: status of every tool
+M18 files written by a self-test are not reported          KILLED by 2 failed check(s), first: run: a file written into the tool folder is reported
+M19 the temp folder is left behind                         KILLED by 1 failed check(s), first: run: the temp folder is removed afterwards
+M20 the proxy guard is not set                             KILLED by 1 failed check(s), first: run: proxy guard and settings reach the self-test
+M21 UNKNOWN does not change the overall result             KILLED by 1 failed check(s), first: run: exit 3 when the worst result is UNKNOWN
+M22 a run where nothing ran is PASS                        KILLED by 1 failed check(s), first: run: nothing ran at all is UNKNOWN, not PASS
+M23 TIMEOUT and ERROR do not fail the run                  KILLED by 2 failed check(s), first: run: exit 1 when the worst result is ERROR
+M24 compare ignores the status                             KILLED by 1 failed check(s), first: compare: a different status is reported with tool and field
+M25 compare ignores a missing tool                         KILLED by 1 failed check(s), first: compare: a missing tool is reported
+M26 the guide accepts a tool that is not mapped            KILLED by 2 failed check(s), first: guide: a repo tool that is not mapped stops the build
+M27 the guide accepts an unknown follow-up tool            KILLED by 1 failed check(s), first: guide: an unknown tool under then stops the build
+M28 the guide shows 0 failed for every tool                KILLED by 1 failed check(s), first: guide: a failing row shows its run and failed counts
+M29 the total counts tools, not tests                      KILLED by 2 failed check(s), first: run: summary test totals
+M30 the hash is of the file name, not the file             KILLED by 1 failed check(s), first: run: sha256 of the self-test file
+M31 --only accepts unknown tool names                      KILLED by 1 failed check(s), first: run --only: unknown tool is a usage error
+M32 NOT_RUN is reported as NO_SELFTEST                     KILLED by 5 failed check(s), first: run: status of every tool
+M33 a tool both used and excused is accepted               KILLED by 1 failed check(s), first: guide: a tool both used and excused stops the build
+M34 the guide accepts a symptom with missing fields        KILLED by 7 failed check(s), first: guide: a symptom without you_see is a listed problem
+M35 the guide command writes the file before checking      KILLED by 1 failed check(s), first: guide command: a bad mapping is exit 2 and writes nothing
+M37 absolute paths are left in the kept output             KILLED by 3 failed check(s), first: run: the temp folder's path is replaced by $TMP in the kept output
+M38 only the temp path is replaced, not the repo path      KILLED by 2 failed check(s), first: run: the repo's path is replaced by <repo> in the kept output
+M36 the self-test does not run in its own folder           KILLED by 30 failed check(s), first: run: status of every tool
+mutants: 38, killed by a failed check: 38, killed by a crash: 0, survived: 0, bad: 0
+exit 0

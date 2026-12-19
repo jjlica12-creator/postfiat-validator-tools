@@ -1,0 +1,17 @@
+$ sh triage/crosscheck.sh; echo "exit $?"
+MATCH    summary.tools: 30
+MATCH    tool folders on disk: 30
+MATCH    summary.pass: 27
+MATCH    summary.fail: 0
+MATCH    summary.not_run: 1
+MATCH    summary.no_selftest: 2
+MATCH    summary.with_selftest_run: 27
+MATCH    summary.tests_run_total: 1365
+MATCH    summary.tests_failed_total: 0
+MATCH    PASS tools with exit 0 and 0 failed: 27
+MATCH    file hashes recomputed with shasum: 39 files
+MATCH    coverage table has one row for each of 30 tools (unless a MISMATCH is listed above)
+MATCH    guide totals line holds: `tests_run_total` = 1365, `tests_failed_total` = 0
+MATCH    guide rows of PASS tools show the recorded status, tests run and failed (unless a MISMATCH is listed above)
+crosscheck: 0 mismatch(es)
+exit 0

@@ -20,8 +20,10 @@ Nothing here talks to a validator. The self-tests run on made-up fixtures.
 | `make_walkthrough.py`, `WALKTHROUGH-dec3-reboot.md` | The paper walk-through and the script that writes it from published sample data. |
 | `selftest.py` | Tests for the runner itself, on made-up repos in a temp folder. |
 | `mutants.py` | Breaks the runner in one place at a time and checks that `selftest.py` fails on each through a failed check. |
+| `crosscheck.sh` | Recounts the results file with `jq` and recomputes every recorded file hash with `shasum`; also checks the guide's rows against the results. |
 | `selftest_results.json` | Results of the run on this repo. |
-| `sample/` | Transcripts of that run, the runner's own test output, the mutant run, the rebuild check and the manifest. |
+| `sample/` | `run_transcript.txt` (the run), `selftests_full_output.log` (every self-test's output, paths replaced), `runner_selftest_output.txt`, `runner_mutants_output.txt`, `rebuild_check.txt` (same tree at another path, compared), `crosscheck_output.txt`, `container_before_after.txt`. |
+| `SHA256SUMS` | Hashes of every file in this folder. Check with `cd triage && shasum -a 256 -c SHA256SUMS`. |
 
 ## Use
 
@@ -43,6 +45,8 @@ python3 triage/run_selftests.py run --out /tmp/mine.json
 python3 triage/run_selftests.py compare triage/selftest_results.json /tmp/mine.json
 python3 triage/run_selftests.py guide --results triage/selftest_results.json --out /tmp/TRIAGE.md && cmp /tmp/TRIAGE.md triage/TRIAGE.md
 python3 triage/make_walkthrough.py --out /tmp/W.md && cmp /tmp/W.md triage/WALKTHROUGH-dec3-reboot.md
+sh triage/crosscheck.sh                                   # needs jq
+(cd triage && shasum -a 256 -c SHA256SUMS)
 ```
 
 `--out` is a file in every command. `compare` prints `SAME` when every field matches after leaving out the ones that change on every run (`generated_utc`, `python`, `platform`, `repo_commit`, `repo_dirty`, `duration_s`, `duration_s_total`); otherwise it lists each differing field with the tool's name. Statuses, test counts, commands, file hashes and the hash of each self-test's output are all compared.

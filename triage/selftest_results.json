@@ -1,0 +1,782 @@
+{
+ "generated_utc": "2026-12-19T05:50:01Z",
+ "net_guard": "proxy variables set to http://127.0.0.1:9 (closed port); not a sandbox",
+ "platform": "Darwin",
+ "python": "3.13.2",
+ "repo_commit": "3d51261aa0689a91287e65ffff8ad6c34a5d9725",
+ "repo_dirty": false,
+ "summary": {
+  "duration_s_total": 18.953,
+  "error": 0,
+  "exit_code": 0,
+  "fail": 0,
+  "no_selftest": 2,
+  "not_run": 1,
+  "overall": "PASS",
+  "pass": 27,
+  "tests_failed_total": 0,
+  "tests_run_total": 1365,
+  "timeout": 0,
+  "tools": 30,
+  "tools_that_changed_files": 0,
+  "unknown": 0,
+  "with_selftest_run": 27
+ },
+ "timeout_s": 300.0,
+ "tool": "run_selftests",
+ "tools": [
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 0.164,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 15,
+   "output_sha256": "459baf9e2eaf85584ea51eddca3c2e3a12f737a1d26fb9a469172a0ff8dd92d5",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "e2a95478c812d7eb73862d4427c878e9f2ee085015484dd45abbb1eaddd2e808",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "13/13 cases passed",
+   "tests_failed": 0,
+   "tests_run": 13,
+   "tool": "amendment-audit",
+   "tool_scripts": [
+    {
+     "file": "amendment_audit.py",
+     "sha256": "4c1eb6123d09b9d940166956870dd223befcce67822bedc5609badea674c7535"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 0.086,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 23,
+   "output_sha256": "98b6a4101e94e33f36838df97b450ec033862a9be3905f4775f7cef6dbc7a26d",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "3ebec877cc62955f5a30957c227bbf9864a27e6df50ba45f83189230ddcb8b1f",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "SELFTEST PASS: 21/21 cases ok",
+   "tests_failed": 0,
+   "tests_run": 21,
+   "tool": "container-audit",
+   "tool_scripts": [
+    {
+     "file": "pf_container_audit.py",
+     "sha256": "54c5f7a166af45a74ee23fdcf51e89639b2514cff923a79f052f539ff64b701a"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 0.742,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 57,
+   "output_sha256": "b1c2c0dbc6d8e90f4d88e1f8d4dd20717620c16e3a3b6cd669e0202e469bca14",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "2c3a4ef1789d3bbe8a70b7c017f3e9eb6554687034e9588327e42a9f66e34a56",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "SELFTEST PASS: 56 of 56 passed",
+   "tests_failed": 0,
+   "tests_run": 56,
+   "tool": "cpu-disk-latency",
+   "tool_scripts": [
+    {
+     "file": "perf_latency_report.py",
+     "sha256": "1fbbf7c100a16433cf95836da94bdf6331c33301eacf0802067b4b67781b82a5"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 0.268,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 65,
+   "output_sha256": "623e04723dd1bf3279aba7f27411c92fa3ebb1da6a23003e9fdbc13a3eab4799",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "e7e7b1c3d023a98f0152f90f5d66920627ff37326f68c584abe0bcbb69e8ed1c",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 64 checks, 0 failed, tool 1.0.0 -> OK",
+   "tests_failed": 0,
+   "tests_run": 64,
+   "tool": "dep-probe",
+   "tool_scripts": [
+    {
+     "file": "dep_probe.py",
+     "sha256": "e23401642ec99c0ab020b8d59811deeec70ba80ab5d15f5ce435f62a18ab56e4"
+    }
+   ]
+  },
+  {
+   "command": "python3 validator_dr_inventory.py --self-test",
+   "count_source": "summary_line",
+   "discovery": "flag",
+   "duration_s": 0.078,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 12,
+   "output_sha256": "5535ba8d11b43160b2d59a9345011cc124a3e17682e98949160cc48c42449f0a",
+   "reason": null,
+   "selftest_entry": "validator_dr_inventory.py",
+   "selftest_entry_sha256": "3e83650de861e2f624e548b1919ff78b79899122c57413fc113487e1d0d0bed5",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "SELF-TEST PASS (11 checks)",
+   "tests_failed": 0,
+   "tests_run": 11,
+   "tool": "dr-inventory",
+   "tool_scripts": [
+    {
+     "file": "validator_dr_inventory.py",
+     "sha256": "3e83650de861e2f624e548b1919ff78b79899122c57413fc113487e1d0d0bed5"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 0.112,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 182,
+   "output_sha256": "620640896c9150278c5599fa4b7b42541b14a59ab5d7c973036f4411d9f889fb",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "10af1fcd5050a7270614538b1654c5313fd6e60103dfb94dd7a7b85d265787c9",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 181 assertions, 181 ok, 0 failed (48 fixtures, 32 unit checks)",
+   "tests_failed": 0,
+   "tests_run": 181,
+   "tool": "fee-audit",
+   "tool_scripts": [
+    {
+     "file": "fee_audit.py",
+     "sha256": "54a4694f8af95f1b19009a04c6c454811222e87d6427a6acdc4efdac2c0f1ff3"
+    }
+   ]
+  },
+  {
+   "command": "python3 headroom_audit.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.491,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 33,
+   "output_sha256": "f9f46d167a50addf92c2ace13323c7295b07774668d00ca0a03603cf8506c62d",
+   "reason": null,
+   "selftest_entry": "headroom_audit.py",
+   "selftest_entry_sha256": "498665630f30dfa8d6418867a0ceebaf0e2d1caf4a85914539f17a82acea16a4",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 32 cases, 0 failed",
+   "tests_failed": 0,
+   "tests_run": 32,
+   "tool": "headroom-audit",
+   "tool_scripts": [
+    {
+     "file": "headroom_audit.py",
+     "sha256": "498665630f30dfa8d6418867a0ceebaf0e2d1caf4a85914539f17a82acea16a4"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 3.797,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 46,
+   "output_sha256": "32bc200e650d9d7736be4a06d81aace7f9228e7cfc8bfd879077e3bc668e676d",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "43e2fadf999c0b4018f51838ee7052dfc442744c4a3cbc4ac9bb9dcaefe07f16",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "RESULT: 44 passed, 0 failed, 0 skipped",
+   "tests_failed": 0,
+   "tests_run": 44,
+   "tool": "host-drift",
+   "tool_scripts": [
+    {
+     "file": "host_drift.py",
+     "sha256": "0500de979c450213bbb2446030e16bc078b074e317b4697ad3e3dd4e85753075"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 2.416,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 129,
+   "output_sha256": "8ac7468131cbd726038c722ee4665d14238dbeaeebe4c41183ae489f054f441a",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "2dfb4c74b6b5a63e3b47d260c5a88e1e12d246503cfec053342800fbd57d0a50",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 128 checks, 128 passed, 0 failed",
+   "tests_failed": 0,
+   "tests_run": 128,
+   "tool": "incident-timeline",
+   "tool_scripts": [
+    {
+     "file": "incident_timeline.py",
+     "sha256": "8fd7c40ba8a8eef7f88132f4dbb491cbec29b9a08a8c96a8054d75f1b671464e"
+    }
+   ]
+  },
+  {
+   "command": "python3 ledger_history_check.py self-test",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.095,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 1,
+   "output_sha256": "e910ed9d1b7205870d08d2169de80313d544d8f82ce204c3b9e5d3684378f2d7",
+   "reason": null,
+   "selftest_entry": "ledger_history_check.py",
+   "selftest_entry_sha256": "e3da62ab26ca086738965f11efdab9649a301cd3e21ced137e68c7b043bfd4c3",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "self-test: 29/29 passed",
+   "tests_failed": 0,
+   "tests_run": 29,
+   "tool": "ledger-history",
+   "tool_scripts": [
+    {
+     "file": "ledger_history_check.py",
+     "sha256": "e3da62ab26ca086738965f11efdab9649a301cd3e21ced137e68c7b043bfd4c3"
+    }
+   ]
+  },
+  {
+   "command": null,
+   "count_source": "none",
+   "discovery": "none",
+   "duration_s": null,
+   "exit_code": null,
+   "files_changed": [],
+   "output_lines": null,
+   "output_sha256": null,
+   "reason": "no selftest.py and no selftest command or flag in validator_log_triage.py",
+   "selftest_entry": null,
+   "selftest_entry_sha256": null,
+   "setup": [],
+   "status": "NO_SELFTEST",
+   "summary_line": null,
+   "tests_failed": null,
+   "tests_run": null,
+   "tool": "log-triage",
+   "tool_scripts": [
+    {
+     "file": "validator_log_triage.py",
+     "sha256": "cac8c3302bc3fd3431a43220d3f47be539bd8e315655bcf2565d58c13a7389cb"
+    }
+   ]
+  },
+  {
+   "command": "python3 maint_window_plan.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.208,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 41,
+   "output_sha256": "2b03b697f01f793695fe4418e8bc79ec492be880d2a2c4da322efcd5fb4b4253",
+   "reason": null,
+   "selftest_entry": "maint_window_plan.py",
+   "selftest_entry_sha256": "4ad6ef0bea65c4f15ac7fca348a6880efec5e8e0171a9b76f3e927fd287b558c",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 40 cases, 40 passed, 0 failed",
+   "tests_failed": 0,
+   "tests_run": 40,
+   "tool": "maint-window-plan",
+   "tool_scripts": [
+    {
+     "file": "maint_window_plan.py",
+     "sha256": "4ad6ef0bea65c4f15ac7fca348a6880efec5e8e0171a9b76f3e927fd287b558c"
+    }
+   ]
+  },
+  {
+   "command": "python3 manifest_rotation_check.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.092,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 16,
+   "output_sha256": "d673acc05224caff4b8487f207afe25a8dd50bc38930b64a8bfc21fb11021c7c",
+   "reason": null,
+   "selftest_entry": "manifest_rotation_check.py",
+   "selftest_entry_sha256": "5d99d46eebc3fd28fa481f2163c712a14528394bee5e39c5bd577cf0b99e0568",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "SELFTEST PASS 15/15",
+   "tests_failed": 0,
+   "tests_run": 15,
+   "tool": "manifest-check",
+   "tool_scripts": [
+    {
+     "file": "manifest_rotation_check.py",
+     "sha256": "5d99d46eebc3fd28fa481f2163c712a14528394bee5e39c5bd577cf0b99e0568"
+    }
+   ]
+  },
+  {
+   "command": "python3 memtrend.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.193,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 23,
+   "output_sha256": "6b3d69be7f6eb60627a7a6cd35b17df669dc60a5df9dd46fe8042a305d6b382f",
+   "reason": null,
+   "selftest_entry": "memtrend.py",
+   "selftest_entry_sha256": "2bd4cdc7fb13a2ec1898ea8f0fd8981b1a4f477a46e7e6c4aaa1730f8919dc43",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 22 checks, 0 failed -> OK",
+   "tests_failed": 0,
+   "tests_run": 22,
+   "tool": "memory-trend",
+   "tool_scripts": [
+    {
+     "file": "memtrend.py",
+     "sha256": "2bd4cdc7fb13a2ec1898ea8f0fd8981b1a4f477a46e7e6c4aaa1730f8919dc43"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 1.11,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 16,
+   "output_sha256": "045547d22f6cc83b119a07c2538b01849afb4d40c9976b031169374a2eaeb7be",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "81a7624419c6e106882c8021c97a92f032e4dd206eb0375450b98aebe2e01671",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 282 passed, 0 failed",
+   "tests_failed": 0,
+   "tests_run": 282,
+   "tool": "netstack-audit",
+   "tool_scripts": [
+    {
+     "file": "netstack_audit.py",
+     "sha256": "0d80aa132d8bcfa3555a20d8d087af175eaece54396d54496341bd557e5b61f0"
+    }
+   ]
+  },
+  {
+   "command": "python3 network_load_report.py self-test",
+   "count_source": "counted_lines",
+   "discovery": "subcommand",
+   "duration_s": 0.108,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 13,
+   "output_sha256": "966ca305663481cc0e166e2be1d67bad54ff66f8b546808742cc6eb771fb6abf",
+   "reason": null,
+   "selftest_entry": "network_load_report.py",
+   "selftest_entry_sha256": "81c1908e278b30e36753cdf6b572e176e2d93fbad81d7882dc6f39dd48b69a0c",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "SELF-TEST PASS",
+   "tests_failed": 0,
+   "tests_run": 12,
+   "tool": "network-load",
+   "tool_scripts": [
+    {
+     "file": "network_load_report.py",
+     "sha256": "81c1908e278b30e36753cdf6b572e176e2d93fbad81d7882dc6f39dd48b69a0c"
+    }
+   ]
+  },
+  {
+   "command": "python3 oom_precheck.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.313,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 36,
+   "output_sha256": "1465d93ce770b523c13746bef081f64e8b1f00e0201f084b5b7e36f4679f9820",
+   "reason": null,
+   "selftest_entry": "oom_precheck.py",
+   "selftest_entry_sha256": "a447d02398a17ddfc06c92e475de4ce38835fcd1a7eb880d2a42a00ed4294a14",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 35/35 cases passed overall=PASS",
+   "tests_failed": 0,
+   "tests_run": 35,
+   "tool": "oom-drill",
+   "tool_scripts": [
+    {
+     "file": "oom_precheck.py",
+     "sha256": "a447d02398a17ddfc06c92e475de4ce38835fcd1a7eb880d2a42a00ed4294a14"
+    }
+   ]
+  },
+  {
+   "command": "python3 patch_audit.py selftest",
+   "count_source": "summary_line",
+   "discovery": "choice",
+   "duration_s": 0.364,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 24,
+   "output_sha256": "d40a6b4a11b4f58546926cb272ac827e3405f488ebbee5f28652cda13a89903a",
+   "reason": null,
+   "selftest_entry": "patch_audit.py",
+   "selftest_entry_sha256": "2d14180e0a690821b7748bef3e96257cb5de660ab10ba73462b2c2f19b8fd5a9",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 23 cases, 0 failed -> PASS",
+   "tests_failed": 0,
+   "tests_run": 23,
+   "tool": "patch-audit",
+   "tool_scripts": [
+    {
+     "file": "patch_audit.py",
+     "sha256": "2d14180e0a690821b7748bef3e96257cb5de660ab10ba73462b2c2f19b8fd5a9"
+    }
+   ]
+  },
+  {
+   "command": "python3 peer_overlay_health.py --self-test",
+   "count_source": "counted_lines",
+   "discovery": "flag",
+   "duration_s": 0.118,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 9,
+   "output_sha256": "7d210ad4b2663f68a8e10c92a0e77bf777a80fef7181bd8f74f52cc0b381d95d",
+   "reason": null,
+   "selftest_entry": "peer_overlay_health.py",
+   "selftest_entry_sha256": "92aeae72cca4f490baf552cc90e88558641ca276d81d889c46ffc71eabd1727a",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "[PASS] no clear-text IP or key after redaction: got True",
+   "tests_failed": 0,
+   "tests_run": 8,
+   "tool": "peer-overlay-health",
+   "tool_scripts": [
+    {
+     "file": "peer_overlay_health.py",
+     "sha256": "92aeae72cca4f490baf552cc90e88558641ca276d81d889c46ffc71eabd1727a"
+    }
+   ]
+  },
+  {
+   "command": "python3 peerport_audit.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.091,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 9,
+   "output_sha256": "dea0fd42afd12c00896e7730342cf23f994bb2dcdd3449d07b419d4ae015a862",
+   "reason": null,
+   "selftest_entry": "peerport_audit.py",
+   "selftest_entry_sha256": "f8c0729979554b0e9fd8fa54ae2b9686e1164f67075c97795ee4ebd49c4bd862",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 8/8 cases passed",
+   "tests_failed": 0,
+   "tests_run": 8,
+   "tool": "peerport-audit",
+   "tool_scripts": [
+    {
+     "file": "peerport_audit.py",
+     "sha256": "f8c0729979554b0e9fd8fa54ae2b9686e1164f67075c97795ee4ebd49c4bd862"
+    }
+   ]
+  },
+  {
+   "command": "python3 postfiat_metrics.py --self-test postfiat_alerts.yml",
+   "count_source": "counted_lines",
+   "discovery": "override",
+   "duration_s": 0.101,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 26,
+   "output_sha256": "339d6eef9534113afdd949f5f94bc1d50e75c32c56b6083bdba4c5ee9ac2292c",
+   "reason": "the --self-test flag takes the alert rules file as its argument",
+   "selftest_entry": "postfiat_metrics.py",
+   "selftest_entry_sha256": "2cb539c2b635377a866d132084b865b3f5d09808cc370b35f0682cefad6bc65c",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "self-test: PASS (0 failed)",
+   "tests_failed": 0,
+   "tests_run": 24,
+   "tool": "prometheus-exporter",
+   "tool_scripts": [
+    {
+     "file": "postfiat_metrics.py",
+     "sha256": "2cb539c2b635377a866d132084b865b3f5d09808cc370b35f0682cefad6bc65c"
+    }
+   ]
+  },
+  {
+   "command": "python3 quorum_margin.py selftest",
+   "count_source": "counted_lines",
+   "discovery": "subcommand",
+   "duration_s": 0.308,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 17,
+   "output_sha256": "b97c5cdda0463f87ccdea982a24965ba3b4835cfa6f8e6895bae106e618283b6",
+   "reason": null,
+   "selftest_entry": "quorum_margin.py",
+   "selftest_entry_sha256": "d72f976592f70964b9efa949790f63db553ebd874284d74e46ca351dfe22805d",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: PASS",
+   "tests_failed": 0,
+   "tests_run": 16,
+   "tool": "quorum-margin",
+   "tool_scripts": [
+    {
+     "file": "quorum_margin.py",
+     "sha256": "d72f976592f70964b9efa949790f63db553ebd874284d74e46ca351dfe22805d"
+    }
+   ]
+  },
+  {
+   "command": "python3 validator_slo.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.101,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 1,
+   "output_sha256": "d7fb0e8f6843230136108c9b0d9b19b6a17327a334ac68784c4f3b2c8d71bb64",
+   "reason": null,
+   "selftest_entry": "validator_slo.py",
+   "selftest_entry_sha256": "e4d71503a33bbca18fb89e38d814dd56840e6dea1924c5e79d475c314fc90c16",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 6 checks passed",
+   "tests_failed": 0,
+   "tests_run": 6,
+   "tool": "slo-error-budget",
+   "tool_scripts": [
+    {
+     "file": "validator_slo.py",
+     "sha256": "e4d71503a33bbca18fb89e38d814dd56840e6dea1924c5e79d475c314fc90c16"
+    }
+   ]
+  },
+  {
+   "command": "python3 ssh_access_audit.py selftest $TMP/fx",
+   "count_source": "summary_line",
+   "discovery": "override",
+   "duration_s": 0.391,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 68,
+   "output_sha256": "98625d74f2dcefbc988c1ca41828ec9f707a8701a0ea5336906ee9313ed50bf7",
+   "reason": "the selftest command takes a folder of fixture snapshots that make_fixtures.py writes first",
+   "selftest_entry": "ssh_access_audit.py",
+   "selftest_entry_sha256": "5f67fb647167542d037633871e31158d1c73a30988e8ead9e38e4e547238cdcc",
+   "setup": [
+    "python3 make_fixtures.py $TMP/fx"
+   ],
+   "status": "PASS",
+   "summary_line": "selftest: 67 cases, 0 failed",
+   "tests_failed": 0,
+   "tests_run": 67,
+   "tool": "ssh-access-audit",
+   "tool_scripts": [
+    {
+     "file": "ssh_access_audit.py",
+     "sha256": "5f67fb647167542d037633871e31158d1c73a30988e8ead9e38e4e547238cdcc"
+    }
+   ]
+  },
+  {
+   "command": null,
+   "count_source": "none",
+   "discovery": "none",
+   "duration_s": null,
+   "exit_code": null,
+   "files_changed": [],
+   "output_lines": null,
+   "output_sha256": null,
+   "reason": "no selftest.py and no selftest command or flag in validator_storage_audit.py",
+   "selftest_entry": null,
+   "selftest_entry_sha256": null,
+   "setup": [],
+   "status": "NO_SELFTEST",
+   "summary_line": null,
+   "tests_failed": null,
+   "tests_run": null,
+   "tool": "storage-audit",
+   "tool_scripts": [
+    {
+     "file": "validator_storage_audit.py",
+     "sha256": "24dc437bed6cc39a20b6c3b30db66a6ee63e2c9451e2b635ca2676e0a812aa9e"
+    }
+   ]
+  },
+  {
+   "command": "python3 timer_watch_audit.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.093,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 27,
+   "output_sha256": "32db82ca372cc052d5539065f0834db4ffb022257cb024c42af1f72d42353a6c",
+   "reason": null,
+   "selftest_entry": "timer_watch_audit.py",
+   "selftest_entry_sha256": "76c47d7934e4ee9f8686b3c21ae9e4cfb4408fcbc7d9627439cb56d54ac0ce1d",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 26 checks, 0 failed",
+   "tests_failed": 0,
+   "tests_run": 26,
+   "tool": "timer-watch",
+   "tool_scripts": [
+    {
+     "file": "timer_watch_audit.py",
+     "sha256": "76c47d7934e4ee9f8686b3c21ae9e4cfb4408fcbc7d9627439cb56d54ac0ce1d"
+    }
+   ]
+  },
+  {
+   "command": "python3 selftest.py",
+   "count_source": "summary_line",
+   "discovery": "selftest_file",
+   "duration_s": 6.866,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 156,
+   "output_sha256": "837e4adfeb139153563f893196f813aadeb56367e1339274aef700796441c069",
+   "reason": null,
+   "selftest_entry": "selftest.py",
+   "selftest_entry_sha256": "eaac1afc1a0db766552dd98471dd965562735bd4dd7df67ec62d1f66254c5ea2",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "selftest: 155 checks, 155 passed, 0 failed",
+   "tests_failed": 0,
+   "tests_run": 155,
+   "tool": "triage",
+   "tool_scripts": [
+    {
+     "file": "run_selftests.py",
+     "sha256": "e2fc5bc349a9390c4d45071bf78819ee26fad03ccdc76634d21a222f6042e1ec"
+    }
+   ]
+  },
+  {
+   "command": null,
+   "count_source": "none",
+   "discovery": "override",
+   "duration_s": null,
+   "exit_code": null,
+   "files_changed": [],
+   "output_lines": null,
+   "output_sha256": null,
+   "reason": "its --self-test is a live check, not an offline one: it downloads a real validator's manifest and domain file from the public network and needs the non-standard `cryptography` package to verify signatures",
+   "selftest_entry": null,
+   "selftest_entry_sha256": null,
+   "setup": [],
+   "status": "NOT_RUN",
+   "summary_line": null,
+   "tests_failed": null,
+   "tests_run": null,
+   "tool": "unl-domain-audit",
+   "tool_scripts": [
+    {
+     "file": "unl_manifest_domain_audit.py",
+     "sha256": "5040e84826a6477be206f026add0ae28993c193cfd8c66b3a3682bcb2d8303c7"
+    }
+   ]
+  },
+  {
+   "command": "python3 unl_round_verify.py selftest",
+   "count_source": "summary_line",
+   "discovery": "subcommand",
+   "duration_s": 0.146,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 35,
+   "output_sha256": "9b33ebcca5444b1d0542fac2cf32421c292bfafe912f72b5268d14e7167fd2c4",
+   "reason": null,
+   "selftest_entry": "unl_round_verify.py",
+   "selftest_entry_sha256": "3ecbb3345194c9f96a24d599b2379c1857f6153d4b2bdc740b374bd469d751a7",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "34/34 passed",
+   "tests_failed": 0,
+   "tests_run": 34,
+   "tool": "unl-round-verify",
+   "tool_scripts": [
+    {
+     "file": "unl_round_verify.py",
+     "sha256": "3ecbb3345194c9f96a24d599b2379c1857f6153d4b2bdc740b374bd469d751a7"
+    }
+   ]
+  },
+  {
+   "command": "python3 vhs_rpc_consistency.py self-test",
+   "count_source": "counted_lines",
+   "discovery": "subcommand",
+   "duration_s": 0.101,
+   "exit_code": 0,
+   "files_changed": [],
+   "output_lines": 14,
+   "output_sha256": "b5a5af806e3a3bcc80bc7b5fd63ad15d986e86b12481cebc116f1d9a02a09199",
+   "reason": null,
+   "selftest_entry": "vhs_rpc_consistency.py",
+   "selftest_entry_sha256": "a3e71f40ce3ef9fc2ca46a02d6e08f7f1d7a2eafd704577561d4ca547335d7ad",
+   "setup": [],
+   "status": "PASS",
+   "summary_line": "SELF-TEST PASS",
+   "tests_failed": 0,
+   "tests_run": 13,
+   "tool": "vhs-consistency",
+   "tool_scripts": [
+    {
+     "file": "vhs_rpc_consistency.py",
+     "sha256": "a3e71f40ce3ef9fc2ca46a02d6e08f7f1d7a2eafd704577561d4ca547335d7ad"
+    }
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

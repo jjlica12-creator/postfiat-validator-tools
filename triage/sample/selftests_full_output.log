@@ -1,0 +1,1183 @@
+==============================================================================
+PASS        amendment-audit        tests=13   0.16s   python3 selftest.py
+ok   baseline_admin_view                      overall=PASS    rc=0 flagged=[] fact=ok
+ok   neg_enabled_unsupported                  overall=FAIL    rc=2 flagged=['enabled_unsupported'] fact=ok
+ok   neg_ledger_amendment_unknown_to_node     overall=FAIL    rc=2 flagged=['enabled_set_consistency', 'enabled_unsupported'] fact=ok
+ok   neg_majority_in_progress                 overall=WARN    rc=1 flagged=['majorities'] fact=ok
+ok   neg_amendment_blocked                    overall=FAIL    rc=2 flagged=['amendment_blocked'] fact=ok
+ok   neg_fetch_missing_file                   overall=UNKNOWN rc=3 flagged=['fetch'] fact=ok
+ok   neg_fetch_truncated_json                 overall=UNKNOWN rc=3 flagged=['fetch'] fact=ok
+ok   neg_fetch_rpc_error                      overall=UNKNOWN rc=3 flagged=['fetch'] fact=ok
+ok   neg_fetch_url_refused                    overall=UNKNOWN rc=3 flagged=['fetch'] fact=ok
+ok   neg_non_admin_view                       overall=WARN    rc=1 flagged=['vote_settings'] fact=ok
+ok   neg_public_disagrees                     overall=WARN    rc=1 flagged=['public_crosscheck'] fact=ok
+ok   neg_public_unreachable                   overall=WARN    rc=1 flagged=['public_crosscheck'] fact=ok
+ok   key_redaction                            overall=PASS    rc=0 flagged=[] fact=ok
+
+13/13 cases passed
+
+==============================================================================
+PASS        container-audit        tests=21   0.09s   python3 selftest.py
+input error: [Errno 2] No such file or directory: '<repo>/container-audit/fixtures/does-not-exist.json'
+ok      good.json                      rc=0 rows=15 statuses=['PASS']
+ok      bad_state.json                 state=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_restart_policy.json        restart_policy=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_log_rotation.json          log_rotation=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_memory_limit.json          memory_limit=WARN (want WARN) rc=1 other_non_pass={}
+ok      bad_cpu_limit.json             cpu_limit=WARN (want WARN) rc=1 other_non_pass={}
+ok      bad_healthcheck.json           healthcheck=WARN (want WARN) rc=1 other_non_pass={}
+ok      bad_privileged.json            privileged=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_cap_add.json               cap_add=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_network_mode.json          network_mode=WARN (want WARN) rc=1 other_non_pass={}
+ok      bad_admin_ports.json           admin_ports=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_mounts.json                mounts=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_image_pin.json             image_pin=WARN (want WARN) rc=1 other_non_pass={}
+ok      bad_restart_count.json         restart_count=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      bad_oom_killed.json            oom_killed=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      good.json --log-size 500MiB    json_log_size=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      good.json + 500MiB LogPath (stat) json_log_size=FAIL (want FAIL) rc=2 other_non_pass={}
+ok      leak: Env sentinel absent      absent in json/text/sanitized output
+ok      leak: fake n-key redacted      raw key absent; redaction marker present
+ok      leak: no Env key in sanitized dump checked --dump-sanitized
+ok      missing input file -> rc 3     rc=3
+SELFTEST PASS: 21/21 cases ok
+
+==============================================================================
+PASS        cpu-disk-latency       tests=56   0.74s   python3 selftest.py
+ok   F01 healthy-baseline                                     -> PASS exit 0
+ok   F02 high-steal [named negative control]                  -> FAIL exit 2
+ok   F03 steal-p95-warn                                       -> WARN exit 1
+ok   F04 steal-p95-exactly-at-warn-2.00                       -> WARN exit 1
+ok   F05 steal-p95-just-below-warn-1.99                       -> PASS exit 0
+ok   F06 steal-p95-exactly-at-fail-10.00                      -> FAIL exit 2
+ok   F07 steal-single-spike-max-rule                          -> WARN exit 1
+ok   F08 steal-one-bad-day-daymean-rule                       -> FAIL exit 2
+ok   F09 high-disk-await [named negative control]             -> FAIL exit 2
+ok   F10 disk-await-warn                                      -> WARN exit 1
+ok   F11 disk-await-high-only-on-loop-device-is-ignored       -> PASS exit 0
+ok   F12 sample-gap [named negative control]                  -> WARN exit 1
+ok   F13 sample-gap-one-missing-sample                        -> WARN exit 1
+ok   F14 restart-marker                                       -> WARN exit 1
+ok   F15 coverage-under-half                                  -> UNKNOWN exit 3
+ok   F16 missing-field-steal-column [named negative control]  -> UNKNOWN exit 3
+ok   F17 missing-field-await-column                           -> UNKNOWN exit 3
+ok   F18 missing-field-one-empty-steal-value                  -> UNKNOWN exit 3
+ok   F19 missing-field-one-empty-await-value                  -> UNKNOWN exit 3
+ok   F20 missing-file-queue                                   -> UNKNOWN exit 3
+ok   F21 missing-file-disk                                    -> UNKNOWN exit 3
+ok   F22 missing-file-cpu                                     -> UNKNOWN exit 3
+ok   F23 missing-ncpu                                         -> UNKNOWN exit 3
+ok   F24 only-loop-devices                                    -> UNKNOWN exit 3
+ok   F25 queue-rows-missing-for-some-times                    -> WARN exit 1
+ok   F26 queue-rows-missing-for-most-times                    -> UNKNOWN exit 3
+ok   F27 high-iowait                                          -> FAIL exit 2
+ok   F28 iowait-warn                                          -> WARN exit 1
+ok   F29 cpu-busy-fail                                        -> FAIL exit 2
+ok   F30 cpu-busy-warn                                        -> WARN exit 1
+ok   F31 load-2.0-on-2-cpus-warn                              -> WARN exit 1
+ok   F32 load-4.0-on-2-cpus-fail                              -> FAIL exit 2
+ok   F33 load-4.0-on-8-cpus-pass                              -> PASS exit 0
+ok   F34 instant-runq-spikes-with-low-load-stay-pass [from the live run] -> PASS exit 0
+ok   F35 missing-field-ldavg-1-column                         -> UNKNOWN exit 3
+ok   F36 burst-baseline-20-with-day-mean-busy-20-fail         -> FAIL exit 2
+ok   F37 burst-baseline-25-with-day-mean-busy-20-warn         -> WARN exit 1
+ok   F38 burst-baseline-40-with-day-mean-busy-20-pass         -> PASS exit 0
+ok   F39 burst-baseline-not-given-day-mean-busy-20-pass       -> PASS exit 0
+ok   F40 disk-util-fail                                       -> FAIL exit 2
+ok   F41 spike-below-p95-share-stays-pass                     -> PASS exit 0
+ok   F42 fail-outranks-unknown                                -> FAIL exit 2
+ok   F43 unknown-outranks-warn                                -> UNKNOWN exit 3
+ok   X   busiest-interval-is-the-spiked-sample
+ok   X   max-await-interval
+ok   X   gap-is-listed-with-times
+ok   X   per-day-rows-are-the-three-utc-dates
+ok   X   instant-runq-is-reported-but-not-graded
+ok   X   per-hour-has-24-rows
+ok   X   devices-ignored-listed
+ok   X   intervals-csv-one-row-per-sample
+ok   X   missing-value-is-an-empty-csv-field-not-0
+ok   X   headroom-says-cannot-tell-on-unknown
+ok   X   interval-await-is-the-slowest-real-disk
+ok   X   missing-cpu-file-is-named-in-the-detail
+ok   X   missing-snapshot-folder-exits-3
+SELFTEST PASS: 56 of 56 passed
+
+==============================================================================
+PASS        dep-probe              tests=64   0.27s   python3 selftest.py
+PASS base_all_pass                                    exit=0 non-PASS={}; 15 other checks PASS
+PASS unreachable_site_refused                         exit=2 non-PASS={"unl_site_1.cert": "UNKNOWN", "unl_site_1.connect": "FAIL", "unl_site_1.http": "UNKNOWN"}; 12 other checks PASS
+PASS unreachable_site_dns_failure                     exit=2 non-PASS={"unl_site_1.cert": "UNKNOWN", "unl_site_1.connect": "UNKNOWN", "unl_site_1.dns": "FAIL", "unl_site_1.http": "UNKNOWN"}; 11 other checks PASS
+PASS cert_expired_rejected_by_tls                     exit=2 non-PASS={"unl_site_1.cert": "FAIL", "unl_site_1.connect": "FAIL", "unl_site_1.http": "UNKNOWN"}; 12 other checks PASS
+PASS cert_end_date_in_the_past                        exit=2 non-PASS={"unl_site_1.cert": "FAIL"}; 14 other checks PASS
+PASS cert_7_days_left_boundary_fail                   exit=2 non-PASS={"unl_site_1.cert": "FAIL"}; 14 other checks PASS
+PASS cert_8_days_left_warn                            exit=1 non-PASS={"unl_site_1.cert": "WARN"}; 14 other checks PASS
+PASS cert_21_days_left_boundary_warn                  exit=1 non-PASS={"unl_site_1.cert": "WARN"}; 14 other checks PASS
+PASS cert_22_days_left_pass                           exit=0 non-PASS={}; 15 other checks PASS
+PASS cert_end_date_missing_unknown                    exit=3 non-PASS={"unl_site_1.cert": "UNKNOWN"}; 14 other checks PASS
+PASS vl_refresh_14_min_pass                           exit=0 non-PASS={}; 15 other checks PASS
+PASS vl_refresh_stale_15_min_boundary_warn            exit=1 non-PASS={"vl1.refresh": "WARN"}; 14 other checks PASS
+PASS vl_refresh_stale_59_min_warn                     exit=1 non-PASS={"vl1.refresh": "WARN"}; 14 other checks PASS
+PASS vl_refresh_stale_60_min_boundary_fail            exit=2 non-PASS={"vl1.refresh": "FAIL"}; 14 other checks PASS
+PASS vl_refresh_status_same_sequence_pass             exit=0 non-PASS={}; 15 other checks PASS
+PASS vl_refresh_status_invalid_fail                   exit=2 non-PASS={"vl1.refresh": "FAIL"}; 14 other checks PASS
+PASS vl_no_site_configured_fail                       exit=2 non-PASS={"vl.refresh": "FAIL"}; 14 other checks PASS
+PASS vl_status_missing_unknown                        exit=3 non-PASS={"vl1.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS vl_refresh_time_garbled_unknown                  exit=3 non-PASS={"vl1.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS vl_interval_zero_unknown                         exit=3 non-PASS={"vl1.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS clock_unsynchronised_fail                        exit=2 non-PASS={"time.sync": "FAIL"}; 14 other checks PASS
+PASS clock_offset_0.25s_warn                          exit=1 non-PASS={"time.sync": "WARN"}; 14 other checks PASS
+PASS clock_offset_1.5s_fail                           exit=2 non-PASS={"time.sync": "FAIL"}; 14 other checks PASS
+PASS clock_last_update_5000s_ago_warn                 exit=1 non-PASS={"time.sync": "WARN"}; 14 other checks PASS
+PASS clock_leap_line_missing_unknown                  exit=3 non-PASS={"time.sync": "UNKNOWN"}; 14 other checks PASS
+PASS clock_offset_line_missing_unknown                exit=3 non-PASS={"time.sync": "UNKNOWN"}; 14 other checks PASS
+PASS time_one_reachable_source_warn                   exit=1 non-PASS={"time.sources": "WARN"}; 14 other checks PASS
+PASS time_no_reachable_source_fail                    exit=2 non-PASS={"time.sources": "FAIL"}; 14 other checks PASS
+PASS time_sources_garbled_unknown                     exit=3 non-PASS={"time.sources": "UNKNOWN"}; 14 other checks PASS
+PASS slow_dns_800ms_warn                              exit=1 non-PASS={"unl_site_1.dns": "WARN"}; 14 other checks PASS
+PASS slow_dns_3000ms_boundary_fail                    exit=2 non-PASS={"unl_site_1.dns": "FAIL"}; 14 other checks PASS
+PASS dns_time_missing_unknown                         exit=3 non-PASS={"unl_site_1.dns": "UNKNOWN"}; 14 other checks PASS
+PASS one_resolver_warn                                exit=1 non-PASS={"dns.resolvers": "WARN"}; 14 other checks PASS
+PASS no_resolver_fail                                 exit=2 non-PASS={"dns.resolvers": "FAIL"}; 14 other checks PASS
+PASS only_stub_resolver_known_unknown                 exit=3 non-PASS={"dns.resolvers": "UNKNOWN"}; 14 other checks PASS
+PASS no_upstream_file_but_real_resolvers_in_stub_pass exit=0 non-PASS={}; 15 other checks PASS
+PASS slow_connect_2000ms_warn                         exit=1 non-PASS={"unl_site_1.connect": "WARN"}; 14 other checks PASS
+PASS slow_connect_7000ms_fail                         exit=2 non-PASS={"unl_site_1.connect": "FAIL"}; 14 other checks PASS
+PASS tls_time_missing_unknown                         exit=3 non-PASS={"unl_site_1.connect": "UNKNOWN"}; 14 other checks PASS
+PASS tcp_time_missing_unknown                         exit=3 non-PASS={"plain.connect": "UNKNOWN"}; 14 other checks PASS
+PASS http_503_fail                                    exit=2 non-PASS={"unl_site_1.http": "FAIL"}; 14 other checks PASS
+PASS http_404_warn                                    exit=1 non-PASS={"unl_site_1.http": "WARN"}; 14 other checks PASS
+PASS http_400_without_allowance_warn                  exit=1 non-PASS={"public_rpc.http": "WARN"}; 14 other checks PASS
+PASS http_no_answer_fail                              exit=2 non-PASS={"unl_site_1.http": "FAIL"}; 14 other checks PASS
+PASS http_status_missing_unknown                      exit=3 non-PASS={"unl_site_1.http": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_vl_sites                            exit=3 non-PASS={"vl.refresh": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_resolver_both                       exit=3 non-PASS={"dns.resolvers": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_chrony_tracking                     exit=3 non-PASS={"time.sync": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_chrony_sources                      exit=3 non-PASS={"time.sources": "UNKNOWN"}; 14 other checks PASS
+PASS missing_file_endpoints                           exit=3 non-PASS={"endpoints": "UNKNOWN"}; 4 other checks PASS
+PASS malformed_endpoints_json                         exit=3 non-PASS={"endpoints": "UNKNOWN"}; 4 other checks PASS
+PASS missing_file_meta                                exit=3 non-PASS={"public_rpc.cert": "UNKNOWN", "snapshot.meta": "UNKNOWN", "time.sync": "UNKNOWN", "unl_site_1.cert": "UNKNOWN", "vl1.refresh": "UNKNOWN"}; 11 other checks PASS
+PASS empty_snapshot_folder                            exit=3 non-PASS={"dns.resolvers": "UNKNOWN", "endpoints": "UNKNOWN", "snapshot.meta": "UNKNOWN", "time.sources": "UNKNOWN", "time.sync": "UNKNOWN", "vl.refresh": "UNKNOWN"}; 0 other checks PASS
+PASS order_fail_beats_unknown                         exit=2 non-PASS={"time.sources": "UNKNOWN", "unl_site_1.http": "FAIL"}; 13 other checks PASS
+PASS order_unknown_beats_warn                         exit=3 non-PASS={"time.sources": "UNKNOWN", "unl_site_1.http": "WARN"}; 13 other checks PASS
+PASS redact_ipv4_replaced                             'nameserver <ip:private#1>'
+PASS redact_clock_time_untouched                      'Ref time (UTC)  : Fri Dec 18 01:24:13 2026'
+PASS redact_ipv6_and_same_address_same_tag            'peer [<ip:private#2>]:2559 and <ip:private#1> again, <ip:private#3>'
+PASS redact_decimal_number_untouched                  'System time     : 0.000012345 seconds fast\n'
+PASS collect_closed_port_connect_fail                 closed.connect=FAIL closed.http=UNKNOWN
+PASS collect_unresolvable_name_dns_fail               noname.dns=FAIL noname.cert=UNKNOWN
+PASS collect_vl_site_and_resolvers_graded             vl1.refresh=PASS dns.resolvers=PASS
+PASS collect_stores_no_address_literal                'nameserver <ip:private#1>\nnameserver <ip:private#2>\nsearch <2 names>\n'
+PASS collect_exit_0_audit_exit_2                      collect rc=0 audit exit=2
+selftest: 64 checks, 0 failed, tool 1.0.0 -> OK
+
+==============================================================================
+PASS        dr-inventory           tests=11   0.08s   python3 validator_dr_inventory.py --self-test
+canary absent from output            PASS
+node.cfg classified secret           PASS
+secret file not hashed               PASS
+world-readable secret warned         PASS
+0640 secret not warned               PASS
+validators.txt hashed                PASS
+--secret-path file secret            PASS
+leak_scan catches token marker       PASS
+leak_scan catches node key           PASS
+leak_scan clean on sha256            PASS
+missing path -> present false        PASS
+SELF-TEST PASS (11 checks)
+
+==============================================================================
+PASS        fee-audit              tests=181  0.11s   python3 selftest.py
+ok   F01 healthy: all 29 checks PASS
+ok   F01 healthy: overall
+ok   F02 local ledger has base fee 12: local.base_fee
+ok   F02 local ledger has base fee 12: local.consistency
+ok   F02 local ledger has base fee 12: public.base_fee
+ok   F02 local ledger has base fee 12: views.settings_agree
+ok   F02 local ledger has base fee 12: overall
+ok   F03 both ledgers have reserve 20 units: local.base_fee
+ok   F03 both ledgers have reserve 20 units: local.reserve_base
+ok   F03 both ledgers have reserve 20 units: public.reserve_base
+ok   F03 both ledgers have reserve 20 units: views.settings_agree
+ok   F03 both ledgers have reserve 20 units: overall
+ok   F04 FeeSettings owner reserve differs, same ledger: local.consistency
+ok   F04 FeeSettings owner reserve differs, same ledger: local.reserve_inc
+ok   F04 FeeSettings owner reserve differs, same ledger: overall
+ok   F05 FeeSettings owner reserve differs, next ledger: local.consistency
+ok   F05 FeeSettings owner reserve differs, next ledger: local.reserve_inc
+ok   F05 FeeSettings owner reserve differs, next ledger: overall
+ok   F06 server_info base fee in XRP units is off: local.base_fee
+ok   F06 server_info base fee in XRP units is off: local.consistency
+ok   F06 server_info base fee in XRP units is off: overall
+ok   F07 fee call reports another base fee: local.consistency
+ok   F07 fee call reports another base fee: overall
+ok   F08 server_state reserve differs, next ledger: local.consistency
+ok   F08 server_state reserve differs, next ledger: local.reserve_base
+ok   F08 server_state reserve differs, next ledger: overall
+ok   F09 load factor 2x: local.load
+ok   F09 load factor 2x: public.load
+ok   F09 load factor 2x: overall
+ok   F10 load factor exactly 1000x (limit): local.load
+ok   F10 load factor exactly 1000x (limit): overall
+ok   F11 load factor 1001x: local.load
+ok   F11 load factor 1001x: overall
+ok   F12 load_base missing: local.load
+ok   F12 load_base missing: overall
+ok   F13 local open-ledger fee 2x: local.open_ledger_fee
+ok   F13 local open-ledger fee 2x: public.open_ledger_fee
+ok   F13 local open-ledger fee 2x: views.open_fee_agree
+ok   F13 local open-ledger fee 2x: overall
+ok   F14 both open-ledger fees 2x: local.open_ledger_fee
+ok   F14 both open-ledger fees 2x: public.open_ledger_fee
+ok   F14 both open-ledger fees 2x: views.open_fee_agree
+ok   F14 both open-ledger fees 2x: overall
+ok   F15 open-ledger fee exactly 1000x (limit): local.open_ledger_fee
+ok   F15 open-ledger fee exactly 1000x (limit): overall
+ok   F16 open-ledger fee 1001x: local.open_ledger_fee
+ok   F16 open-ledger fee 1001x: overall
+ok   F17 queue exactly 10% (limit): local.queue
+ok   F17 queue exactly 10% (limit): overall
+ok   F18 queue just above 10%: local.queue
+ok   F18 queue just above 10%: overall
+ok   F19 queue exactly 90% (limit): local.queue
+ok   F19 queue exactly 90% (limit): overall
+ok   F20 queue just above 90%: local.queue
+ok   F20 queue just above 90%: overall
+ok   F21 max_queue_size 0: local.queue
+ok   F21 max_queue_size 0: overall
+ok   F22 local RPC gave no answers: local.base_fee
+ok   F22 local RPC gave no answers: local.consistency
+ok   F22 local RPC gave no answers: local.fee_settings
+ok   F22 local RPC gave no answers: local.load
+ok   F22 local RPC gave no answers: local.network_id
+ok   F22 local RPC gave no answers: local.open_ledger_fee
+ok   F22 local RPC gave no answers: local.queue
+ok   F22 local RPC gave no answers: local.reserve_base
+ok   F22 local RPC gave no answers: local.reserve_inc
+ok   F22 local RPC gave no answers: local.rpc
+ok   F22 local RPC gave no answers: local.server_state
+ok   F22 local RPC gave no answers: local.validated_age
+ok   F22 local RPC gave no answers: public.base_fee
+ok   F22 local RPC gave no answers: views.build_version
+ok   F22 local RPC gave no answers: views.network_id
+ok   F22 local RPC gave no answers: views.open_fee_agree
+ok   F22 local RPC gave no answers: views.seq_gap
+ok   F22 local RPC gave no answers: views.settings_agree
+ok   F22 local RPC gave no answers: overall
+ok   F23 local unreachable and public base fee wrong: local.base_fee
+ok   F23 local unreachable and public base fee wrong: public.base_fee
+ok   F23 local unreachable and public base fee wrong: views.settings_agree
+ok   F23 local unreachable and public base fee wrong: overall
+ok   F24 no public source collected: local.base_fee
+ok   F24 no public source collected: public.base_fee
+ok   F24 no public source collected: public.rpc
+ok   F24 no public source collected: views.seq_gap
+ok   F24 no public source collected: overall
+ok   F25 only ledger_entry failed: local.base_fee
+ok   F25 only ledger_entry failed: local.consistency
+ok   F25 only ledger_entry failed: local.fee_settings
+ok   F25 only ledger_entry failed: local.load
+ok   F25 only ledger_entry failed: local.reserve_base
+ok   F25 only ledger_entry failed: local.rpc
+ok   F25 only ledger_entry failed: overall
+ok   F26 FeeSettings in the newer ...Drops form: all 29 checks PASS
+ok   F26 FeeSettings in the newer ...Drops form: overall
+ok   F27 FeeSettings ledger not validated: local.base_fee
+ok   F27 FeeSettings ledger not validated: local.fee_settings
+ok   F27 FeeSettings ledger not validated: overall
+ok   F28 ledger_entry returned another object type: local.base_fee
+ok   F28 ledger_entry returned another object type: local.fee_settings
+ok   F28 ledger_entry returned another object type: overall
+ok   F29 local node syncing: local.server_state
+ok   F29 local node syncing: overall
+ok   F30 server state missing: local.server_state
+ok   F30 server state missing: overall
+ok   F31 validated ledger age exactly 20 s (limit): local.validated_age
+ok   F31 validated ledger age exactly 20 s (limit): overall
+ok   F32 validated ledger age 21 s: local.validated_age
+ok   F32 validated ledger age 21 s: overall
+ok   F33 validated ledger age exactly 120 s (limit): local.validated_age
+ok   F33 validated ledger age exactly 120 s (limit): overall
+ok   F34 validated ledger age 121 s: local.validated_age
+ok   F34 validated ledger age 121 s: overall
+ok   F35 validated ledger age missing: local.validated_age
+ok   F35 validated ledger age missing: overall
+ok   F36 local node on another network: local.network_id
+ok   F36 local node on another network: public.network_id
+ok   F36 local node on another network: views.network_id
+ok   F36 local node on another network: overall
+ok   F37 views exactly 5 ledgers apart (limit): views.seq_gap
+ok   F37 views exactly 5 ledgers apart (limit): overall
+ok   F38 views 6 ledgers apart: views.seq_gap
+ok   F38 views 6 ledgers apart: overall
+ok   F39 views exactly 100 ledgers apart (limit): views.seq_gap
+ok   F39 views exactly 100 ledgers apart (limit): overall
+ok   F40 views 101 ledgers apart: views.seq_gap
+ok   F40 views 101 ledgers apart: overall
+ok   F41 public behind by 6 ledgers (absolute gap): views.seq_gap
+ok   F41 public behind by 6 ledgers (absolute gap): overall
+ok   F42 settings differ, views 6 ledgers apart: local.base_fee
+ok   F42 settings differ, views 6 ledgers apart: views.settings_agree
+ok   F42 settings differ, views 6 ledgers apart: overall
+ok   F43 settings differ, views exactly 5 apart: views.settings_agree
+ok   F43 settings differ, views exactly 5 apart: overall
+ok   F44 different software versions: views.build_version
+ok   F44 different software versions: overall
+ok   F45 BaseFee is not hex: local.base_fee
+ok   F45 BaseFee is not hex: local.consistency
+ok   F45 BaseFee is not hex: local.reserve_base
+ok   F45 BaseFee is not hex: views.settings_agree
+ok   F45 BaseFee is not hex: overall
+ok   F46 ReserveBase is a boolean: local.reserve_base
+ok   F46 ReserveBase is a boolean: overall
+ok   F47 reserve given as text: local.consistency
+ok   F47 reserve given as text: local.reserve_inc
+ok   F47 reserve given as text: overall
+ok   F48 public endpoint syncing and escalated: local.load
+ok   F48 public endpoint syncing and escalated: public.load
+ok   F48 public endpoint syncing and escalated: public.server_state
+ok   F48 public endpoint syncing and escalated: overall
+ok   U01 healthy result has 29 checks
+ok   U02 exit code PASS
+ok   U03 build is deterministic
+ok   U04 exit code WARN
+ok   U05 load_ratio field
+ok   U06 exit code FAIL
+ok   U07 hex base fee c reads as 12 drops
+ok   U08 exit code UNKNOWN
+ok   U09 failed methods listed
+ok   U10 queue_fill_pct field
+ok   U11 xrp_to_drops(1e-05)
+ok   U12 xrp_to_drops(10)
+ok   U13 num rejects bool / text / fraction
+ok   U14 num accepts int and digit string
+ok   U15 hexnum
+ok   U16 ratio guards zero and missing
+ok   U17 above()
+ok   U18 only four methods can be sent
+ok   U19 rpc_body refuses any other method
+ok   U20 ledger_entry asks for the FeeSettings index in the validated ledger
+ok   U21 collection drops node keys, host id, ports, peers
+ok   U22 error reply kept as an error
+ok   U23 garbage reply
+ok   U24 transport failure recorded by class name only
+ok   U25 report shows the WARN line with its number
+ok   U26 default config loads
+ok   U27 network_id check left out when not configured
+ok   U28 expected value comes from the config
+ok   U29 a source that was never collected is named as such
+ok   U30 config file overrides the defaults, the rest stays
+ok   U31 misspelled config key is rejected
+ok   U32 non-numeric expected value is rejected
+selftest: 181 assertions, 181 ok, 0 failed (48 fixtures, 32 unit checks)
+
+==============================================================================
+PASS        headroom-audit         tests=32   0.49s   python3 headroom_audit.py selftest
+PASS clean                        exit=0 target C01_open_files=PASS non-PASS={} values={"C01_open_files": {"headroom": 924, "limit": 1024, "used": 100, "used_pct": 9.77}}
+PASS fd_69pct_pass                exit=0 target C01_open_files=PASS non-PASS={} values={"C01_open_files": {"used_pct": 69.92}}
+PASS fd_70pct_warn                exit=1 target C01_open_files=WARN non-PASS={"C01_open_files": "WARN"} values={"C01_open_files": {"headroom": 307, "used_pct": 70.02}}
+PASS fd_90pct_fail                exit=2 target C01_open_files=FAIL non-PASS={"C01_open_files": "FAIL"} values={"C01_open_files": {"headroom": 102, "used_pct": 90.04}}
+PASS fd_soft_unlimited            exit=0 target C01_open_files=PASS non-PASS={} values={}
+PASS fd_count_missing             exit=1 target C01_open_files=UNKNOWN non-PASS={"C01_open_files": "UNKNOWN"} values={}
+PASS pids_limit_fail              exit=2 target C02_cgroup_pids=FAIL non-PASS={"C02_cgroup_pids": "FAIL"} values={"C02_cgroup_pids": {"headroom": 2, "limit": 32, "used": 30}}
+PASS threads_warn                 exit=1 target C03_threads=WARN non-PASS={"C03_threads": "WARN"} values={"C03_threads": {"limit": 32, "used": 24, "used_pct": 75.0}}
+PASS maps_fail                    exit=2 target C04_memory_maps=FAIL non-PASS={"C04_memory_maps": "FAIL"} values={"C04_memory_maps": {"headroom": 5530}}
+PASS mem_available_warn           exit=1 target C05_host_memory=WARN non-PASS={"C05_host_memory": "WARN"} values={"C05_host_memory": {"headroom": 1000000}}
+PASS mem_available_fail           exit=2 target C05_host_memory=FAIL non-PASS={"C05_host_memory": "FAIL"} values={}
+PASS rss_warn                     exit=1 target C06_process_rss=WARN non-PASS={"C06_process_rss": "WARN"} values={"C06_process_rss": {"used_pct": 75.0}}
+PASS rss_fail                     exit=2 target C06_process_rss=FAIL non-PASS={"C06_process_rss": "FAIL"} values={}
+PASS no_swap_pass                 exit=0 target C07_swap=PASS non-PASS={} values={}
+PASS swap_used_fail               exit=2 target C07_swap=FAIL non-PASS={"C07_swap": "FAIL"} values={"C07_swap": {"used_pct": 95.0}}
+PASS process_swapped_warn         exit=1 target C07_swap=WARN non-PASS={"C07_swap": "WARN"} values={}
+PASS cgroup_memory_warn           exit=1 target C08_cgroup_memory=WARN non-PASS={"C08_cgroup_memory": "WARN"} values={"C08_cgroup_memory": {"headroom": 700000000, "used_pct": 75.0}}
+PASS no_cgroup_limit_files        exit=0 target C08_cgroup_memory=NOT_APPLICABLE non-PASS={"C02_cgroup_pids": "NOT_APPLICABLE", "C08_cgroup_memory": "NOT_APPLICABLE"} values={}
+PASS no_cgroup_files_at_all       exit=1 target C09_oom=UNKNOWN non-PASS={"C02_cgroup_pids": "NOT_APPLICABLE", "C08_cgroup_memory": "NOT_APPLICABLE", "C09_oom": "UNKNOWN"} values={"C09_oom": {"oom_kills": null}}
+PASS oom_events_missing           exit=1 target C09_oom=UNKNOWN non-PASS={"C09_oom": "UNKNOWN"} values={"C09_oom": {"oom_kills": null, "oom_score_adj": 0}}
+PASS oom_events_no_kill_line      exit=1 target C09_oom=UNKNOWN non-PASS={"C09_oom": "UNKNOWN"} values={}
+PASS oom_events_missing_adj_pos   exit=1 target C09_oom=UNKNOWN non-PASS={"C09_oom": "UNKNOWN"} values={}
+PASS oom_kill_fail                exit=2 target C09_oom=FAIL non-PASS={"C09_oom": "FAIL"} values={"C09_oom": {"oom_kills": 2}}
+PASS oom_adj_positive_warn        exit=1 target C09_oom=WARN non-PASS={"C09_oom": "WARN"} values={"C09_oom": {"oom_score_adj": 500}}
+PASS oom_adj_negative_pass        exit=0 target C09_oom=PASS non-PASS={} values={}
+PASS conntrack_fail               exit=2 target C10_conntrack=FAIL non-PASS={"C10_conntrack": "FAIL"} values={"C10_conntrack": {"headroom": 12144}}
+PASS conntrack_not_loaded         exit=0 target C10_conntrack=NOT_APPLICABLE non-PASS={"C10_conntrack": "NOT_APPLICABLE"} values={}
+PASS system_files_warn            exit=1 target C11_system_files=WARN non-PASS={"C11_system_files": "WARN"} values={"C11_system_files": {"used_pct": 80.0}}
+PASS somaxconn_low_warn           exit=1 target C12_listen_backlog=WARN non-PASS={"C12_listen_backlog": "WARN"} values={"C12_listen_backlog": {"value": 128}}
+PASS thp_always_warn              exit=1 target C13_transparent_hugepage=WARN non-PASS={"C13_transparent_hugepage": "WARN"} values={"C13_transparent_hugepage": {"value": "always"}}
+PASS thp_garbage_unknown          exit=1 target C13_transparent_hugepage=UNKNOWN non-PASS={"C13_transparent_hugepage": "UNKNOWN"} values={}
+PASS limits_garbage_unknown       exit=1 target C11_system_files=UNKNOWN non-PASS={"C11_system_files": "UNKNOWN"} values={}
+selftest: 32 cases, 0 failed
+
+==============================================================================
+PASS        host-drift             tests=44   3.80s   python3 selftest.py
+selftest for host_drift.py (tool_version 1.0.0), 44 cases
+PASS identical_host: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["file:/etc/systemd/system/postfiat-healthcheck.service", "secret:/opt/postfiatd/.env"]; all UNCHANGED items: 43
+PASS changed_unit_file: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[sha256]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS removed_timer: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-memguard.timer": "REMOVED"}; asserted UNCHANGED ["file:/etc/systemd/system/timers.target.wants/postfiat-memguard.timer"]; all UNCHANGED items: 42
+PASS added_script: exit 1 verdict DRIFT; non-UNCHANGED {"file:/usr/local/bin/postfiat-new-helper": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS changed_image_digest: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.image_id": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS secret_permission_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/postfiatd.cfg": "CHANGED[mode]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unreadable_item: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:ok->unreadable]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unreadable_item_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:unreadable->unreadable]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unreadable_then_readable: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:unreadable->ok]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS required_file_absent_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/opt/postfiatd/docker-compose.yml": "UNKNOWN[absent-in-both]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS required_file_removed: exit 1 verdict DRIFT; non-UNCHANGED {"file:/opt/postfiatd/docker-compose.yml": "REMOVED"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS required_file_added: exit 1 verdict DRIFT; non-UNCHANGED {"file:/opt/postfiatd/docker-compose.yml": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unlistable_group: exit 2 verdict INCOMPLETE; non-UNCHANGED {"file:/usr/local/bin/postfiat-healthcheck": "UNKNOWN[group-not-listable]", "file:/usr/local/bin/postfiat-memguard": "UNKNOWN[group-not-listable]", "group:/usr/local/bin/postfiat*": "UNKNOWN[group-not-listable]"}; asserted UNCHANGED []; all UNCHANGED items: 40
+PASS unlistable_secret_dir_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED {"group:/etc/postfiat/*": "UNKNOWN[group-not-listable]"}; asserted UNCHANGED []; all UNCHANGED items: 41
+PASS docker_unavailable: exit 2 verdict INCOMPLETE; non-UNCHANGED 17 items {"UNKNOWN[state:ok->unknown]": 17}; asserted UNCHANGED ["fact:docker.server_version"]; all UNCHANGED items: 26
+PASS docker_unavailable_in_both: exit 2 verdict INCOMPLETE; non-UNCHANGED 17 items {"UNKNOWN[state:unknown->unknown]": 17}; asserted UNCHANGED []; all UNCHANGED items: 26
+PASS docker_version_unavailable: exit 2 verdict INCOMPLETE; non-UNCHANGED {"fact:docker.server_version": "UNKNOWN[state:ok->unknown]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS inspect_field_missing: exit 2 verdict INCOMPLETE; non-UNCHANGED {"fact:container.restart_policy": "UNKNOWN[state:ok->unknown]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS kernel_file_unreadable: exit 2 verdict INCOMPLETE; non-UNCHANGED {"fact:kernel.release": "UNKNOWN[state:ok->unknown]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS unit_mode_change: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[mode]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS touch_only_unit: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["file:/etc/systemd/system/postfiat-healthcheck.service"]; all UNCHANGED items: 43
+PASS secret_size_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/.env": "CHANGED[size]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS secret_mtime_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/.env": "CHANGED[mtime_ns]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS limit_secret_same_size_same_mtime: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["secret:/opt/postfiatd/.env"]; all UNCHANGED items: 43
+PASS new_secret_file_added: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/etc/postfiat/extra.env": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS secret_file_removed: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/etc/postfiat/alert.env": "REMOVED"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS container_restarted: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.restart_count": "CHANGED[value]", "fact:container.started_at": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 41
+PASS limit_env_value_change: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["fact:container.env_names"]; all UNCHANGED items: 43
+PASS env_name_added: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.env_names": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS kernel_changed: exit 1 verdict DRIFT; non-UNCHANGED {"fact:kernel.release": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS docker_version_changed: exit 1 verdict DRIFT; non-UNCHANGED {"fact:docker.server_version": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS timer_disabled: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/timers.target.wants/postfiat-memguard.timer": "REMOVED"}; asserted UNCHANGED ["file:/etc/systemd/system/postfiat-memguard.timer"]; all UNCHANGED items: 42
+PASS symlink_retarget: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/timers.target.wants/postfiat-memguard.timer": "CHANGED[link_target]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS added_unit: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-extra.service": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS added_docker_daemon_json: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/docker/daemon.json": "ADDED"}; asserted UNCHANGED []; all UNCHANGED items: 43
+PASS file_owner_change: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[uid]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS secret_group_change: exit 1 verdict DRIFT; non-UNCHANGED {"secret:/opt/postfiatd/postfiatd.cfg": "CHANGED[gid]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS mount_changed: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.mounts": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS port_binding_opened: exit 1 verdict DRIFT; non-UNCHANGED {"fact:container.port_bindings": "CHANGED[value]"}; asserted UNCHANGED []; all UNCHANGED items: 42
+PASS drift_and_unknown_together: exit 1 verdict DRIFT; non-UNCHANGED {"file:/etc/systemd/system/postfiat-healthcheck.service": "CHANGED[sha256]", "file:/usr/local/bin/postfiat-memguard": "UNKNOWN[state:ok->unreadable]"}; asserted UNCHANGED []; all UNCHANGED items: 41
+PASS secret_wins_over_hashed_glob: exit 0 verdict NO_DRIFT; non-UNCHANGED {}; asserted UNCHANGED ["secret:/opt/postfiatd/.env", "secret:/opt/postfiatd/postfiatd.cfg"]; all UNCHANGED items: 44
+PASS config_mismatch: exit 3, no result written, message: ERROR: the two snapshots were taken with different configs; take a new baseline
+PASS corrupt_snapshot: exit 3, no result written, message: ERROR: cannot load snapshot: Unterminated string starting at: line 205 column 13 (char 4625)
+PASS baseline_never_overwritten: second snapshot into the same folder: exit 3, baseline file byte-identical
+RESULT: 44 passed, 0 failed, 0 skipped
+
+==============================================================================
+PASS        incident-timeline      tests=128  2.42s   python3 selftest.py
+PASS clean: classification
+PASS clean: reboots counted
+PASS clean: host_down
+PASS clean: container_not_running
+PASS clean: shutdown_duration
+PASS clean: request_to_container_stop
+PASS clean: boot_to_network_online
+PASS clean: boot_to_container_start
+PASS clean: first monitor check gap
+PASS clean: first monitor text
+PASS clean: totals
+PASS clean: no clock correction key
+PASS clean: container_now matches
+PASS clean: events kept / entries read
+PASS clean: timeline anchored on the request
+PASS clean: timeline order
+PASS clean: no problems
+PASS clean: text names the classification
+PASS clean: deterministic JSON
+PASS crash: classification
+PASS crash: host_down is an upper bound
+PASS crash: container_not_running is an upper bound
+PASS crash: shutdown_duration UNKNOWN
+PASS crash: request_to_container_stop UNKNOWN
+PASS crash: total keeps the upper-bound label
+PASS restart: classification
+PASS restart: no reboot
+PASS restart: host_down_total is zero
+PASS restart: container_not_running
+PASS restart: total
+PASS restart: operator command recorded
+PASS restart: no oom
+PASS missing journal: classification UNKNOWN
+PASS missing journal: totals UNKNOWN
+PASS missing journal: three problems listed
+PASS missing journal: container_now UNKNOWN
+PASS missing journal: build exits 3
+PASS missing journal: text says UNKNOWN
+PASS step: step detected
+PASS step: raw host_down from wall clock
+PASS step: corrected host_down
+PASS step: raw and corrected container_not_running
+PASS step: monotonic gap ignores the step
+PASS step: monitor gap ignores the step
+PASS step: total corrected
+PASS step: step total reported
+PASS step: container_now within tolerance
+PASS step back: sign kept
+PASS step back: raw and corrected host_down
+PASS wobble: below threshold, no step
+PASS quiet: classification
+PASS quiet: totals are zero
+PASS quiet: unrelated line read but not kept
+PASS quiet: container_now cannot be matched
+PASS no return: still a clean reboot
+PASS no return: host_down measured
+PASS no return: container_not_running UNKNOWN
+PASS no return: total UNKNOWN
+PASS no return: boot_to_container_start UNKNOWN
+PASS no return: monitor gap UNKNOWN
+PASS two reboots: count
+PASS two reboots: mixed classification
+PASS two reboots: host_down parts
+PASS two reboots: host_down total
+PASS two reboots: container total
+PASS two reboots: monitor of boot 2 not used for boot 3
+PASS no monitor: gap UNKNOWN
+PASS no monitor: other metrics still measured
+PASS early monitor: first check is the one after the start
+PASS no docker: container_now UNKNOWN
+PASS no docker: problem listed
+PASS no docker: wildcard id still finds the container lines
+PASS no docker: text renders
+PASS later restart: container_now does not match
+PASS later restart: tolerance edge 5.0 s is YES
+PASS later restart: 5.1 s is NO
+PASS later restart: unparseable StartedAt is UNKNOWN
+PASS oom: classification
+PASS oom: flag set
+PASS oom: no operator command
+PASS oom: duration
+PASS stopped: classification
+PASS stopped: duration UNKNOWN
+PASS no request line: classification
+PASS no request line: shutdown_duration UNKNOWN
+PASS no request line: host_down still measured
+PASS no container stop line: upper bound from last old-boot entry
+PASS redact: IPv4
+PASS redact: IPv6
+PASS redact: MAC
+PASS redact: key fingerprint
+PASS redact: base58 key
+PASS redact: hostname
+PASS redact: container id shortened
+PASS redact: exact output
+PASS redact: version numbers survive
+PASS redact: applied to stored events
+PASS filter: unparsed lines counted
+PASS filter: entries read
+PASS filter: kept kinds
+PASS filter: other container ignored when the id is known
+PASS filter: byte-list message decoded
+PASS filter: systemd/sudo lines never count as monitoring
+PASS filter: a catch-all monitor regex still skips systemd, sudo and kernel
+PASS filter: first/last times
+PASS unit: parse_iso nanoseconds
+PASS unit: parse_iso zero time is None
+PASS unit: parse_iso junk is None
+PASS unit: iso round trip
+PASS unit: dur with a missing end
+PASS collect: exit 0
+PASS collect: files written
+PASS collect: build agrees with the direct fixture
+PASS collect: container id stored short
+PASS collect: no full container id or hostname in the snapshot
+PASS collect: meta counts
+PASS collect: journalctl failure exits 2
+PASS collect: no journal file left behind
+PASS collect: build of that snapshot is UNKNOWN
+PASS collect: a failed re-run removes the old journal files
+PASS collect: docker failure still collects the journal
+PASS collect: docker failure gives container_now UNKNOWN
+PASS collect: empty window builds to UNKNOWN
+PASS collect: empty window names the problem
+PASS collect: missing journalctl exits 2
+PASS build: exit 0 and hash line matches the file
+PASS build: text file has the timeline header
+PASS build: a damaged journal line gives UNKNOWN, not a crash
+selftest: 128 checks, 128 passed, 0 failed
+
+==============================================================================
+PASS        ledger-history         tests=29   0.10s   python3 ledger_history_check.py self-test
+self-test: 29/29 passed
+
+==============================================================================
+NO_SELFTEST log-triage             tests=-    -       no selftest.py and no selftest command or flag in validator_log_triage.py
+
+==============================================================================
+PASS        maint-window-plan      tests=40   0.21s   python3 maint_window_plan.py selftest
+PASS healthy_baseline             overall=GO exit=0 non-GO: none; other 13 checks GO
+PASS long_sample_vhs_vs_sample_1  overall=GO exit=0 non-GO: none; other 13 checks GO
+PASS no_reboot_pending            overall=GO exit=0 non-GO: none; other 13 checks GO
+PASS neg_thin_quorum              overall=WAIT exit=1 non-GO: C09=WAIT; other 12 checks GO
+PASS neg_no_quorum_spare          overall=NO-GO exit=2 non-GO: C09=NO-GO; other 12 checks GO
+PASS neg_not_proposing            overall=NO-GO exit=2 non-GO: C01=NO-GO; other 12 checks GO
+PASS neg_ledger_stale             overall=NO-GO exit=2 non-GO: C02=NO-GO; other 12 checks GO
+PASS neg_few_peers                overall=WAIT exit=1 non-GO: C03=WAIT; other 12 checks GO
+PASS neg_amendment_blocked        overall=NO-GO exit=2 non-GO: C04=NO-GO; other 12 checks GO
+PASS neg_scoring_round_close      overall=WAIT exit=1 non-GO: C11=WAIT; other 12 checks GO
+PASS neg_scoring_round_running    overall=WAIT exit=1 non-GO: C11=WAIT; other 12 checks GO
+PASS neg_scoring_round_overdue    overall=WAIT exit=1 non-GO: C11=WAIT; other 12 checks GO
+PASS neg_flag_ledger_inside       overall=WAIT exit=1 non-GO: C10=WAIT; other 12 checks GO
+PASS neg_long_outage_24h_floor    overall=WAIT exit=1 non-GO: C07=WAIT; other 12 checks GO
+PASS neg_30d_floor                overall=WAIT exit=1 non-GO: C08=WAIT; other 12 checks GO
+PASS neg_slow_ledgers             overall=WAIT exit=1 non-GO: C05=WAIT; other 12 checks GO
+PASS neg_stale_snapshot           overall=WAIT exit=1 non-GO: C10=WAIT C13=WAIT; other 11 checks GO
+PASS neg_vhs_lagging              overall=WAIT exit=1 non-GO: C13=WAIT; other 12 checks GO
+PASS neg_snapshot_from_future     overall=WAIT exit=1 non-GO: C13=WAIT; other 12 checks GO
+PASS missing_server_info_2        overall=UNKNOWN exit=3 non-GO: C01=UNKNOWN C02=UNKNOWN C03=UNKNOWN C04=UNKNOWN C05=UNKNOWN C06=UNKNOWN C07=UNKNOWN C08=UNKNOWN C09=UNKNOWN C10=UNKNOWN; other 3 checks GO
+PASS missing_server_info_1        overall=UNKNOWN exit=3 non-GO: C05=UNKNOWN C06=UNKNOWN C07=UNKNOWN C08=UNKNOWN C10=UNKNOWN C13=UNKNOWN; other 7 checks GO
+PASS missing_vhs                  overall=UNKNOWN exit=3 non-GO: C07=UNKNOWN C08=UNKNOWN C13=UNKNOWN; other 10 checks GO
+PASS missing_rounds               overall=UNKNOWN exit=3 non-GO: C11=UNKNOWN; other 12 checks GO
+PASS missing_reboot               overall=UNKNOWN exit=3 non-GO: C12=UNKNOWN; other 12 checks GO
+PASS missing_meta                 overall=UNKNOWN exit=3 non-GO: C13=UNKNOWN; other 12 checks GO
+PASS missing_state                overall=UNKNOWN exit=3 non-GO: C01=UNKNOWN; other 12 checks GO
+PASS missing_ledger_age           overall=UNKNOWN exit=3 non-GO: C02=UNKNOWN; other 12 checks GO
+PASS missing_peers                overall=UNKNOWN exit=3 non-GO: C03=UNKNOWN; other 12 checks GO
+PASS peers_is_boolean             overall=UNKNOWN exit=3 non-GO: C03=UNKNOWN; other 12 checks GO
+PASS missing_amendment_flag       overall=UNKNOWN exit=3 non-GO: C04=UNKNOWN; other 12 checks GO
+PASS too_few_sample_ledgers       overall=UNKNOWN exit=3 non-GO: C05=UNKNOWN C06=UNKNOWN C07=UNKNOWN C08=UNKNOWN C10=UNKNOWN; other 8 checks GO
+PASS missing_24h_total            overall=UNKNOWN exit=3 non-GO: C07=UNKNOWN; other 12 checks GO
+PASS missing_30d_missed           overall=UNKNOWN exit=3 non-GO: C08=UNKNOWN; other 12 checks GO
+PASS missing_proposers            overall=UNKNOWN exit=3 non-GO: C09=UNKNOWN; other 12 checks GO
+PASS missing_quorum               overall=UNKNOWN exit=3 non-GO: C09=UNKNOWN; other 12 checks GO
+PASS one_round_only               overall=UNKNOWN exit=3 non-GO: C11=UNKNOWN; other 12 checks GO
+PASS reboot_pending_not_boolean   overall=UNKNOWN exit=3 non-GO: C12=UNKNOWN; other 12 checks GO
+PASS missing_vhs_index            overall=UNKNOWN exit=3 non-GO: C13=UNKNOWN; other 12 checks GO
+PASS nogo_beats_unknown           overall=NO-GO exit=2 non-GO: C01=NO-GO C11=UNKNOWN; other 11 checks GO
+PASS unknown_beats_wait           overall=UNKNOWN exit=3 non-GO: C09=WAIT C12=UNKNOWN; other 11 checks GO
+selftest: 40 cases, 40 passed, 0 failed
+
+==============================================================================
+PASS        manifest-check         tests=15   0.09s   python3 manifest_rotation_check.py selftest
+PASS agree                          overall=PASS statuses=['OK', 'OK'] mismatches=[]
+PASS neg_seq_mismatch               overall=WARN statuses=['OK', 'OK'] mismatches=['SEQ_MISMATCH', 'EPHEMERAL_MISMATCH']
+PASS neg_seq_only_mismatch          overall=WARN statuses=['OK', 'OK'] mismatches=['SEQ_MISMATCH']
+PASS neg_domain_mismatch            overall=WARN statuses=['OK', 'OK'] mismatches=['DOMAIN_MISMATCH']
+PASS neg_unknown_key                overall=FAIL statuses=['OK', 'UNKNOWN_KEY'] mismatches=[]
+PASS neg_rpc_error_exception        overall=FAIL statuses=['OK', 'RPC_ERROR'] mismatches=[]
+PASS neg_rpc_error_status           overall=FAIL statuses=['RPC_ERROR', 'OK'] mismatches=[]
+PASS neg_rpc_error_not_json_shape   overall=FAIL statuses=['RPC_ERROR', 'OK'] mismatches=[]
+PASS neg_blob_details_disagree      overall=FAIL statuses=['INCONSISTENT', 'OK'] mismatches=[]
+PASS neg_blob_garbage               overall=FAIL statuses=['INCONSISTENT', 'OK'] mismatches=[]
+PASS neg_revoked                    overall=FAIL statuses=['REVOKED', 'OK'] mismatches=[]
+PASS neg_admin_key_mismatch         overall=FAIL statuses=['OK', 'OK'] mismatches=[]
+PASS neg_single_source              overall=WARN statuses=['OK'] mismatches=[]
+PASS leak_full_keys                 full keys absent from output=True
+PASS base58_round_trip              round_trip=True
+SELFTEST PASS 15/15
+
+==============================================================================
+PASS        memory-trend           tests=22   0.19s   python3 memtrend.py selftest
+PASS steady_growth_no_swap        status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.00 days_ram=7.29 days_ram_swap=7.29
+PASS steady_growth_with_swap      status=GROWING action=OK exit=0 segments=1 slope_mib_day=170.00 days_ram=7.29 days_ram_swap=55.48
+PASS flat                         status=NO_GROWTH action=NO_GROWTH exit=0 segments=1 projection=None
+PASS shrinking                    status=NO_GROWTH action=NO_GROWTH exit=0 segments=1 projection=None
+PASS noisy_growth                 status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.11 r2=0.9986 r2=0.9986
+PASS noise_hides_trend            status=TREND_UNCERTAIN action=TREND_UNCERTAIN exit=3 segments=1 projection=None r2=0.3602
+PASS too_few_points               status=INSUFFICIENT_DATA action=INSUFFICIENT_DATA exit=3 segments=1 projection=None
+PASS reset_after_restart          status=GROWING action=OK exit=0 segments=2 slope_mib_day=100.00 days_ram=33.98 days_ram_swap=33.98
+PASS reset_three_hours_ago        status=INSUFFICIENT_DATA action=INSUFFICIENT_DATA exit=3 segments=2 projection=None
+PASS reset_mid_hour               status=GROWING action=OK exit=0 segments=2 slope_mib_day=100.00
+PASS near_exhaustion              status=GROWING action=ACT exit=2 segments=1 slope_mib_day=170.00 days_ram=2.47 days_ram_swap=2.47
+PASS ram_full_swap_in_use         status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.00 days_ram=0.00 days_ram_swap=10.99 ram_already_full=True
+PASS snapshot_without_memtotal    status=UNKNOWN action=UNKNOWN exit=3 segments=None projection=None
+PASS snapshot_file_absent         status=UNKNOWN action=UNKNOWN exit=3 segments=None projection=None
+PASS process_and_psi_not_found    status=GROWING action=SCHEDULE exit=1 segments=1 slope_mib_day=170.00 process_rss_kb=None rss_text=True
+PASS neg_wrong_status             checker rejected it: status: got 'GROWING', want 'NO_GROWTH'
+PASS neg_wrong_slope              checker rejected it: slope_mib_day: got 170.0000, want 150.0000 +/- 1.5000
+PASS neg_wrong_segments           checker rejected it: segments: got 2, want 1
+PASS neg_projection_expected_none checker rejected it: projection: got {'days_to_ram_exhausted': 7.294895011181958, 'ram_exhausted_at': '2026-01-16T06:29Z', 'days_to_ram_plus_swap_exhausted': 55.483130065000886, 'ram_plus_swap_exhausted_at': '2026-03-05T11:00Z', 'ram_already_full': False, 'range_days_ram_plus_swap': [55.48312461504375, 55.48313551495909]}, want None
+PASS neg_wrong_days               checker rejected it: days_ram_swap: got 2.4714, want 9.0000 +/- 0.0500
+PASS sadf_parser                  rows=[(1767312600, 905648, 7, 100), (1767313800, 864004, 0, 0)] (record without memory skipped)
+PASS sadf_parser_bad_json         bad JSON raises ValueError (collect records it per file)
+selftest: 22 checks, 0 failed -> OK
+
+==============================================================================
+PASS        netstack-audit         tests=282  1.11s   python3 selftest.py
+ok so far   16 | healthy baseline
+ok so far   22 | grade helpers
+ok so far   43 | retransmits
+ok so far   59 | listen queue
+ok so far  118 | summed drop and error counters
+ok so far  134 | memory and sockets
+ok so far  147 | softnet
+ok so far  156 | conntrack
+ok so far  168 | sysctl settings
+ok so far  201 | interfaces
+ok so far  210 | sample interval
+ok so far  242 | extra namespace and coverage
+ok so far  244 | overall ranking
+ok so far  247 | parsers
+ok so far  282 | collect and command line
+selftest: 282 passed, 0 failed
+
+==============================================================================
+PASS        network-load           tests=12   0.11s   python3 network_load_report.py self-test
+[PASS] quiet network: no rule fires
+[PASS] quiet network: headroom = 32
+[PASS] quiet network: 3.0 s per ledger (wall clock p95)
+[PASS] congested network: LedgerFillHigh fires
+[PASS] congested network: TxQueueSustained fires
+[PASS] congested network: TxQueueNearFull fires
+[PASS] congested network: OpenLedgerFeeEscalated fires
+[PASS] congested network: LedgerCloseSlow fires
+[PASS] congested network: LedgerCloseStalled fires
+[PASS] congested network: LocalLoadFactorHigh fires
+[PASS] missing ledger detected: LedgerGap fires
+[PASS] single queued-tx blip below sustain count: no warn
+SELF-TEST PASS
+
+==============================================================================
+PASS        oom-drill              tests=35   0.31s   python3 oom_precheck.py selftest
+PASS  clean  rc=0 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  mem_available_12pct_warn  rc=1 checks=C01:WARN,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  mem_available_3pct_fail  rc=2 checks=C01:FAIL,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  mem_available_exactly_15pct_pass  rc=0 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  mem_warn_flag_50_makes_40pct_warn  rc=1 checks=C01:WARN,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  swap_60pct_used_warn  rc=1 checks=C01:PASS,C02:WARN,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  swap_95pct_used_fail  rc=2 checks=C01:PASS,C02:FAIL,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  swap_total_zero_warn  rc=1 checks=C01:PASS,C02:WARN,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  psi_some_12_warn  rc=1 checks=C01:PASS,C02:PASS,C03:WARN,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  psi_some_45_full_25_fail  rc=2 checks=C01:PASS,C02:PASS,C03:FAIL,C04:FAIL,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  psi_file_has_only_some_line  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:UNKNOWN,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:UNKNOWN,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  kernel_oom_kill_1_fail  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:FAIL,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:FIRED,I5:NOT_FIRED
+PASS  cgroup_oom_kill_2_fail  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:FAIL,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:FIRED,I5:NOT_FIRED
+PASS  docker_oomkilled_true_fail  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:FAIL,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:FIRED,I5:NOT_FIRED
+PASS  rss_75pct_warn  rc=1 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:WARN,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  rss_92pct_fail  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:FAIL,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  restart_count_1_warn  rc=1 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:WARN,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:FIRED
+PASS  started_20_min_before_collection_warn  rc=1 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:WARN,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:FIRED
+PASS  docker_status_exited_fail  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:FAIL,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:FIRED
+PASS  server_state_syncing_warn  rc=1 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:WARN injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:FIRED
+PASS  server_state_disconnected_fail  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:FAIL injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:FIRED
+PASS  missing_meminfo  rc=3 checks=C01:UNKNOWN,C02:UNKNOWN,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:UNKNOWN,C08:PASS,C09:PASS injects=I1:UNKNOWN,I2:UNKNOWN,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  meminfo_is_garbage_text  rc=3 checks=C01:UNKNOWN,C02:UNKNOWN,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:UNKNOWN,C08:PASS,C09:PASS injects=I1:UNKNOWN,I2:UNKNOWN,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  missing_pressure_memory  rc=3 checks=C01:PASS,C02:PASS,C03:UNKNOWN,C04:UNKNOWN,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:UNKNOWN,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  missing_vmstat  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:UNKNOWN,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:UNKNOWN,I5:NOT_FIRED
+PASS  vmstat_without_oom_kill_line  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:UNKNOWN,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:UNKNOWN,I5:NOT_FIRED
+PASS  missing_cgroup_memory_events  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:UNKNOWN,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:UNKNOWN,I5:NOT_FIRED
+PASS  missing_docker_state  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:UNKNOWN,C07:PASS,C08:UNKNOWN,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:UNKNOWN,I5:UNKNOWN
+PASS  missing_proc_status  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:UNKNOWN,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:NOT_FIRED
+PASS  missing_server_state  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:UNKNOWN injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:UNKNOWN
+PASS  missing_meta_json  rc=3 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:UNKNOWN,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:UNKNOWN
+PASS  missing_docker_state_and_cgroup_oom_kill_3  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:FAIL,C07:PASS,C08:UNKNOWN,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:FIRED,I5:UNKNOWN
+PASS  docker_oomkilled_true_and_missing_cgroup_memory_events  rc=2 checks=C01:PASS,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:FAIL,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:FIRED,I5:NOT_FIRED
+PASS  kernel_oom_kill_1_and_missing_pressure_memory  rc=2 checks=C01:PASS,C02:PASS,C03:UNKNOWN,C04:UNKNOWN,C05:FAIL,C06:PASS,C07:PASS,C08:PASS,C09:PASS injects=I1:NOT_FIRED,I2:NOT_FIRED,I3:UNKNOWN,I4:FIRED,I5:NOT_FIRED
+PASS  mem_available_12pct_and_missing_server_state  rc=3 checks=C01:WARN,C02:PASS,C03:PASS,C04:PASS,C05:PASS,C06:PASS,C07:PASS,C08:PASS,C09:UNKNOWN injects=I1:FIRED,I2:NOT_FIRED,I3:NOT_FIRED,I4:NOT_FIRED,I5:UNKNOWN
+selftest: 35/35 cases passed overall=PASS
+
+==============================================================================
+PASS        patch-audit            tests=23   0.36s   python3 patch_audit.py selftest
+PASS case clean                              exit=0 non-PASS={} all 12 other checks PASS
+PASS case reboot_pending_5d                  exit=1 non-PASS={"C01_reboot_pending": "WARN"} all 11 other checks PASS
+PASS case reboot_pending_45d                 exit=2 non-PASS={"C01_reboot_pending": "FAIL"} all 11 other checks PASS
+PASS case kernel_behind                      exit=1 non-PASS={"C02_kernel_current": "WARN"} all 11 other checks PASS
+PASS case security_updates_pending           exit=1 non-PASS={"C03_security_updates": "WARN"} all 11 other checks PASS
+PASS case package_lists_stale_72h            exit=1 non-PASS={"C05_package_lists_fresh": "WARN"} all 11 other checks PASS
+PASS case unattended_upgrades_disabled       exit=1 non-PASS={"C06_unattended_upgrades": "WARN"} all 11 other checks PASS
+PASS case upgrade_timer_disabled             exit=1 non-PASS={"C06_unattended_upgrades": "WARN"} all 11 other checks PASS
+PASS case automatic_reboot_on                exit=2 non-PASS={"C07_automatic_reboot": "FAIL"} all 11 other checks PASS
+PASS case docker_exposed_live_restore_off    exit=1 non-PASS={"C08_docker_auto_upgrade": "WARN"} all 11 other checks PASS
+PASS case docker_upgradable_live_restore_off exit=2 non-PASS={"C03_security_updates": "WARN", "C08_docker_auto_upgrade": "FAIL"} all 10 other checks PASS
+PASS case docker_upgradable_live_restore_on  exit=1 non-PASS={"C03_security_updates": "WARN"} all 11 other checks PASS
+PASS case docker_upgradable_blacklisted      exit=1 non-PASS={"C03_security_updates": "WARN"} all 11 other checks PASS
+PASS case docker_ce_origin_not_allowed       exit=0 non-PASS={} all 12 other checks PASS
+PASS case containerd_exposed_docker_requires_it exit=1 non-PASS={"C09_containerd_auto_upgrade": "WARN"} all 11 other checks PASS
+PASS case containerd_upgradable_docker_requires_it exit=2 non-PASS={"C03_security_updates": "WARN", "C09_containerd_auto_upgrade": "FAIL"} all 10 other checks PASS
+PASS case needrestart_docker_not_excluded    exit=1 non-PASS={"C10_needrestart": "WARN"} all 11 other checks PASS
+PASS case needrestart_list_only_mode         exit=0 non-PASS={} all 12 other checks PASS
+PASS case restart_policy_no                  exit=2 non-PASS={"C11_container_restart_policy": "FAIL"} all 11 other checks PASS
+PASS case restart_policy_on_failure          exit=1 non-PASS={"C11_container_restart_policy": "WARN"} all 11 other checks PASS
+PASS case unattended_log_idle_9d             exit=1 non-PASS={"C12_upgrade_activity": "WARN"} all 11 other checks PASS
+PASS case inputs_missing                     exit=1 non-PASS={"C02_kernel_current": "UNKNOWN", "C05_package_lists_fresh": "UNKNOWN", "C08_docker_auto_upgrade": "UNKNOWN", "C09_containerd_auto_upgrade": "UNKNOWN", "C11_container_restart_policy": "UNKNOWN"} all 7 other checks PASS
+PASS case live_restore_unreadable            exit=1 non-PASS={"C08_docker_auto_upgrade": "UNKNOWN"} all 11 other checks PASS
+selftest: 23 cases, 0 failed -> PASS
+
+==============================================================================
+PASS        peer-overlay-health    tests=8    0.12s   python3 peer_overlay_health.py --self-test
+peer_overlay_health 1.0.0 self-test
+  [PASS] healthy 12 peers, 2000 s window: got OK
+  [PASS] 4 peers -> CRIT: got CRIT
+  [PASS] 0 outbound -> CRIT: got CRIT
+  [PASS] all peers replaced every sample -> CRIT churn: got CRIT
+  [PASS] 30 s window -> churn INSUFFICIENT_DATA: got INSUFFICIENT_DATA
+  [PASS] 12 peers in one /24 -> WARN: got WARN
+  [PASS] ipv4-mapped IPv6 hashes like IPv4: got True
+  [PASS] no clear-text IP or key after redaction: got True
+
+==============================================================================
+PASS        peerport-audit         tests=8    0.09s   python3 peerport_audit.py selftest
+CASE PASS default_exposed.json         baseline 
+CASE PASS hardened.json                baseline 
+CASE PASS neg_private_ip.json          negative 
+CASE PASS neg_private_ip_text.json     negative 
+CASE PASS neg_tls_old.json             negative 
+CASE PASS neg_validator_key_only.json  negative 
+CASE PASS unhealthy.json               edge     
+CASE PASS unreachable.json             edge     
+selftest: 8/8 cases passed
+
+==============================================================================
+PASS        prometheus-exporter    tests=24   0.10s   python3 postfiat_metrics.py --self-test postfiat_alerts.yml
+postfiat_metrics 1.0.0 self-test on postfiat_alerts.yml (23 rules)
+  [PASS] PostfiatRpcDown: breach 0 -> FIRING, healthy 1 -> ok, absent -> NO_DATA
+  [PASS] PostfiatNotProposing: breach 5 -> FIRING, healthy 7 -> ok, absent -> NO_DATA
+  [PASS] PostfiatNotSynced: breach 3 -> FIRING, healthy 5 -> ok, absent -> NO_DATA
+  [PASS] PostfiatValidatedLedgerStaleWarn: breach 16 -> FIRING, healthy 14 -> ok, absent -> NO_DATA
+  [PASS] PostfiatValidatedLedgerStaleCrit: breach 61 -> FIRING, healthy 59 -> ok, absent -> NO_DATA
+  [PASS] PostfiatLowPeersWarn: breach 9 -> FIRING, healthy 11 -> ok, absent -> NO_DATA
+  [PASS] PostfiatLowPeersCrit: breach 4 -> FIRING, healthy 6 -> ok, absent -> NO_DATA
+  [PASS] PostfiatProposerMarginLow: breach 2 -> FIRING, healthy 4 -> ok, absent -> NO_DATA
+  [PASS] PostfiatProposersBelowQuorum: breach -1 -> FIRING, healthy 1 -> ok, absent -> NO_DATA
+  [PASS] PostfiatSlowConvergence: breach 7 -> FIRING, healthy 5 -> ok, absent -> NO_DATA
+  [PASS] PostfiatLoadFactorWarn: breach 3 -> FIRING, healthy 1 -> ok, absent -> NO_DATA
+  [PASS] PostfiatLoadFactorCrit: breach 11 -> FIRING, healthy 9 -> ok, absent -> NO_DATA
+  [PASS] PostfiatOpenLedgerFeeEscalated: breach 11 -> FIRING, healthy 9 -> ok, absent -> NO_DATA
+  [PASS] PostfiatTxQueueFillingWarn: breach 1.5 -> FIRING, healthy -0.5 -> ok, absent -> NO_DATA
+  [PASS] PostfiatTxQueueFillingCrit: breach 1.9 -> FIRING, healthy -0.1 -> ok, absent -> NO_DATA
+  [PASS] PostfiatIoLatencyHigh: breach 21 -> FIRING, healthy 19 -> ok, absent -> NO_DATA
+  [PASS] PostfiatValidatorListExpiringWarn: breach 2591999 -> FIRING, healthy 2592001 -> ok, absent -> NO_DATA
+  [PASS] PostfiatValidatorListExpiringCrit: breach 604799 -> FIRING, healthy 604801 -> ok, absent -> NO_DATA
+  [PASS] PostfiatAgreement1hLow: breach -0.01 -> FIRING, healthy 1.99 -> ok, absent -> NO_DATA
+  [PASS] PostfiatAgreement24hLow: breach -0.001 -> FIRING, healthy 1.999 -> ok, absent -> NO_DATA
+  [PASS] PostfiatAgreement24hCrit: breach -0.01 -> FIRING, healthy 1.99 -> ok, absent -> NO_DATA
+  [PASS] PostfiatVhsUnreachable: breach 0 -> FIRING, healthy 1 -> ok, absent -> NO_DATA
+  [PASS] PostfiatNotInVhs: breach 0 -> FIRING, healthy 1 -> ok, absent -> NO_DATA
+  [PASS] for-duration honoured: single breaching sample -> PENDING
+self-test: PASS (0 failed)
+
+==============================================================================
+PASS        quorum-margin          tests=16   0.31s   python3 quorum_margin.py selftest
+ok   bounds equal exhaustive search on 1212 small cases (0 wrong)
+ok   negative control: naive bound sum/k is caught (329 of 1212 wrong)
+ok   known day: avg 1.8 missing, margin -0.8
+ok   known day: below quorum between 400 and 800 ledgers
+ok   what-if: 1 can fail, 2 stops the network
+ok   no misses: full margin, zero below quorum
+ok   negative control: missing report -> INSUFFICIENT_DATA, no numbers
+ok   negative control: incomplete report -> INSUFFICIENT_DATA, no numbers
+ok   negative control: unequal totals -> INSUFFICIENT_DATA, no numbers
+ok   negative control: unfinished day -> INSUFFICIENT_DATA, no numbers
+ok   negative control: zero ledgers -> INSUFFICIENT_DATA, no numbers
+ok   negative control: silently dropped report -> INSUFFICIENT_DATA, no numbers
+ok   negative control: missed > total is rejected (2026-01-01: missed > total)
+ok   negative control: validator row lost is rejected (raw data inconsistent: 4 validator rows, 5 members, quorum 4)
+ok   negative control: days absent from VHS are listed, not skipped
+ok   grouping joins only neighbouring days with the same reason
+selftest: PASS
+
+==============================================================================
+PASS        slo-error-budget       tests=6    0.10s   python3 validator_slo.py selftest
+selftest: 6 checks passed
+
+==============================================================================
+PASS        ssh-access-audit       tests=67   0.39s   python3 ssh_access_audit.py selftest $TMP/fx
+PASS clean                                exit=0 under_test: C01=PASS C04=PASS C12=PASS | non-PASS: none | 14 other checks PASS | counts ok: {"accepted": 10, "accepted_keys": 1, "accepted_sources": 1, "auth_preauth_end": 20, "authorized_keys": 1, "failed_events": 220, "failed_sources": 40, "invalid_user": 200, "public_listen_ports": [22, 2559], "sudo_commands": 5, "throttle_dropped": 0}
+PASS root_login_yes                       exit=2 under_test: C01=FAIL | non-PASS: {"C01": "FAIL"} | 13 other checks PASS
+PASS root_login_key_only                  exit=1 under_test: C01=WARN | non-PASS: {"C01": "WARN"} | 13 other checks PASS
+PASS password_login_enabled               exit=2 under_test: C02=FAIL | non-PASS: {"C02": "FAIL"} | 13 other checks PASS
+PASS kbdinteractive_enabled               exit=1 under_test: C02=WARN | non-PASS: {"C02": "WARN"} | 13 other checks PASS
+PASS maxauthtries_at_limit                exit=0 under_test: C03=PASS | non-PASS: none | 14 other checks PASS
+PASS maxauthtries_above_limit             exit=1 under_test: C03=WARN | non-PASS: {"C03": "WARN"} | 13 other checks PASS
+PASS sshd_settings_missing                exit=1 under_test: C01=UNKNOWN C02=UNKNOWN C03=UNKNOWN | non-PASS: {"C01": "UNKNOWN", "C02": "UNKNOWN", "C03": "UNKNOWN"} | 11 other checks PASS
+PASS permitrootlogin_line_absent          exit=1 under_test: C01=UNKNOWN | non-PASS: {"C01": "UNKNOWN"} | 13 other checks PASS
+PASS kbdinteractive_line_absent           exit=1 under_test: C02=UNKNOWN | non-PASS: {"C02": "UNKNOWN"} | 13 other checks PASS
+PASS maxauthtries_line_absent             exit=1 under_test: C03=UNKNOWN | non-PASS: {"C03": "UNKNOWN"} | 13 other checks PASS
+PASS accepted_password_login              exit=2 under_test: C04=FAIL | non-PASS: {"C04": "FAIL"} | 13 other checks PASS
+PASS accepted_kbdinteractive_login        exit=2 under_test: C04=FAIL | non-PASS: {"C04": "FAIL"} | 13 other checks PASS
+PASS accepted_hostbased_login             exit=1 under_test: C04=WARN | non-PASS: {"C04": "WARN"} | 13 other checks PASS
+PASS login_with_removed_key               exit=1 under_test: C05=WARN C06=PASS | non-PASS: {"C05": "WARN"} | 13 other checks PASS
+PASS login_logged_without_fingerprint     exit=1 under_test: C05=UNKNOWN | non-PASS: {"C05": "UNKNOWN"} | 13 other checks PASS
+PASS new_key_fingerprint                  exit=2 under_test: C06=FAIL | non-PASS: {"C06": "FAIL"} | 13 other checks PASS
+PASS login_with_unknown_key               exit=2 under_test: C05=PASS C06=FAIL | non-PASS: {"C06": "FAIL"} | 13 other checks PASS
+PASS no_known_keys_list                   exit=1 under_test: C06=UNKNOWN | non-PASS: {"C06": "UNKNOWN"} | 13 other checks PASS
+PASS authorized_keys_missing              exit=1 under_test: C05=UNKNOWN C06=UNKNOWN | non-PASS: {"C05": "UNKNOWN", "C06": "UNKNOWN"} | 12 other checks PASS
+PASS authorized_keys_none_found           exit=1 under_test: C05=WARN C06=PASS | non-PASS: {"C05": "WARN"} | 13 other checks PASS
+PASS new_source_23h_ago                   exit=1 under_test: C07=WARN | non-PASS: {"C07": "WARN"} | 13 other checks PASS
+PASS source_first_seen_25h_ago            exit=0 under_test: C07=PASS | non-PASS: none | 14 other checks PASS
+PASS new_source_in_known_range            exit=0 under_test: C07=PASS | non-PASS: none | 14 other checks PASS
+PASS new_ipv6_source                      exit=1 under_test: C07=WARN | non-PASS: {"C07": "WARN"} | 13 other checks PASS
+PASS window_too_short_for_new_source      exit=1 under_test: C07=UNKNOWN | non-PASS: {"C07": "UNKNOWN"} | 13 other checks PASS
+PASS window_exactly_twice                 exit=0 under_test: C07=PASS | non-PASS: none | 14 other checks PASS
+PASS fail_rate_at_threshold               exit=1 under_test: C08=WARN | non-PASS: {"C08": "WARN"} | 13 other checks PASS
+PASS fail_rate_just_below                 exit=0 under_test: C08=PASS | non-PASS: none | 14 other checks PASS
+PASS window_length_missing                exit=1 under_test: C07=UNKNOWN C08=UNKNOWN | non-PASS: {"C07": "UNKNOWN", "C08": "UNKNOWN"} | 12 other checks PASS
+PASS five_failures_before_first_login     exit=1 under_test: C09=WARN | non-PASS: {"C09": "WARN"} | 13 other checks PASS
+PASS four_failures_before_first_login     exit=0 under_test: C09=PASS | non-PASS: none | 14 other checks PASS
+PASS failures_only_after_first_login      exit=0 under_test: C09=PASS | non-PASS: none | 14 other checks PASS
+PASS invalid_user_then_login_same_source  exit=1 under_test: C09=WARN | non-PASS: {"C09": "WARN"} | 13 other checks PASS
+PASS failed_password_valid_user_counted   exit=1 under_test: C08=PASS C09=WARN | non-PASS: {"C09": "WARN"} | 13 other checks PASS
+PASS maxstartups_throttling               exit=1 under_test: C10=WARN | non-PASS: {"C10": "WARN"} | 13 other checks PASS | counts ok: {"throttle_dropped": 27, "throttle_drops": 1, "throttle_starts": 2}
+PASS maxstartups_exit_line_only           exit=1 under_test: C10=WARN | non-PASS: {"C10": "WARN"} | 13 other checks PASS | counts ok: {"throttle_dropped": 4, "throttle_drops": 0, "throttle_starts": 0}
+PASS journal_missing                      exit=1 under_test: C04=UNKNOWN C05=UNKNOWN C07=UNKNOWN C08=UNKNOWN C09=UNKNOWN C10=UNKNOWN | non-PASS: {"C04": "UNKNOWN", "C05": "UNKNOWN", "C07": "UNKNOWN", "C08": "UNKNOWN", "C09": "UNKNOWN", "C10": "UNKNOWN"} | 8 other checks PASS
+PASS journal_empty_file                   exit=1 under_test: C04=UNKNOWN C08=UNKNOWN | non-PASS: {"C04": "UNKNOWN", "C05": "UNKNOWN", "C07": "UNKNOWN", "C08": "UNKNOWN", "C09": "UNKNOWN", "C10": "UNKNOWN"} | 8 other checks PASS
+PASS journal_no_entries_marker            exit=0 under_test: C04=PASS C08=PASS | non-PASS: none | 14 other checks PASS
+PASS journal_old_timestamp_format         exit=0 under_test: C04=PASS C07=PASS | non-PASS: none | 14 other checks PASS
+PASS no_logins_in_window                  exit=0 under_test: C04=PASS C05=PASS C07=PASS | non-PASS: none | 14 other checks PASS
+PASS sudo_user_not_in_sudoers             exit=2 under_test: C11=FAIL | non-PASS: {"C11": "FAIL"} | 13 other checks PASS
+PASS sudo_incorrect_password              exit=1 under_test: C11=WARN | non-PASS: {"C11": "WARN"} | 13 other checks PASS
+PASS sudo_password_required               exit=1 under_test: C11=WARN | non-PASS: {"C11": "WARN"} | 13 other checks PASS
+PASS sudo_journal_missing                 exit=1 under_test: C11=UNKNOWN | non-PASS: {"C11": "UNKNOWN"} | 13 other checks PASS
+PASS sudo_no_entries_marker               exit=0 under_test: C11=PASS | non-PASS: none | 14 other checks PASS
+PASS admin_port_on_all_addresses          exit=2 under_test: C12=FAIL | non-PASS: {"C12": "FAIL"} | 13 other checks PASS
+PASS admin_port_on_wildcard_star          exit=2 under_test: C12=FAIL | non-PASS: {"C12": "FAIL"} | 13 other checks PASS
+PASS extra_public_port                    exit=1 under_test: C12=WARN | non-PASS: {"C12": "WARN"} | 13 other checks PASS
+PASS admin_port_on_ipv6_loopback          exit=0 under_test: C12=PASS | non-PASS: none | 14 other checks PASS
+PASS admin_port_on_private_address        exit=2 under_test: C12=FAIL | non-PASS: {"C12": "FAIL"} | 13 other checks PASS
+PASS listeners_missing                    exit=1 under_test: C12=UNKNOWN | non-PASS: {"C12": "UNKNOWN"} | 13 other checks PASS
+PASS listeners_unparsable                 exit=1 under_test: C12=UNKNOWN | non-PASS: {"C12": "UNKNOWN"} | 13 other checks PASS
+PASS firewall_inactive                    exit=1 under_test: C13=WARN C14=UNKNOWN | non-PASS: {"C13": "WARN", "C14": "UNKNOWN"} | 12 other checks PASS
+PASS firewall_missing                     exit=1 under_test: C13=UNKNOWN C14=UNKNOWN | non-PASS: {"C13": "UNKNOWN", "C14": "UNKNOWN"} | 12 other checks PASS
+PASS firewall_no_status_line              exit=1 under_test: C13=UNKNOWN C14=UNKNOWN | non-PASS: {"C13": "UNKNOWN", "C14": "UNKNOWN"} | 12 other checks PASS
+PASS firewall_admin_port_allowed          exit=2 under_test: C13=FAIL | non-PASS: {"C13": "FAIL"} | 13 other checks PASS
+PASS firewall_extra_port_allowed          exit=1 under_test: C13=WARN | non-PASS: {"C13": "WARN"} | 13 other checks PASS
+PASS firewall_admin_port_from_one_address exit=0 under_test: C13=PASS | non-PASS: none | 14 other checks PASS
+PASS firewall_default_allow               exit=1 under_test: C13=WARN C14=WARN | non-PASS: {"C13": "WARN", "C14": "WARN"} | 12 other checks PASS
+PASS ssh_open_to_anywhere                 exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_open_to_anywhere_v6_only         exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_limit_from_anywhere              exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_app_profile_open                 exit=1 under_test: C14=WARN | non-PASS: {"C14": "WARN"} | 13 other checks PASS
+PASS ssh_denied_from_anywhere             exit=0 under_test: C14=PASS | non-PASS: none | 14 other checks PASS
+PASS ssh_on_other_port_open               exit=1 under_test: C13=WARN C14=WARN | non-PASS: {"C12": "WARN", "C13": "WARN", "C14": "WARN"} | 11 other checks PASS
+selftest: 67 cases, 0 failed
+
+==============================================================================
+NO_SELFTEST storage-audit          tests=-    -       no selftest.py and no selftest command or flag in validator_storage_audit.py
+
+==============================================================================
+PASS        timer-watch            tests=26   0.09s   python3 timer_watch_audit.py selftest
+PASS verdict t-healthy.timer                        got=OK
+PASS verdict t-healthy-daily.timer                  got=OK
+PASS verdict t-stale.timer                          got=STALE
+PASS verdict t-failing-last.timer                   got=FAILING
+PASS verdict t-failing-often.timer                  got=FAILING
+PASS verdict t-recovered.timer                      got=OK
+PASS verdict t-hole.timer                           got=OK
+PASS verdict t-disabled.timer                       got=DISABLED
+PASS verdict t-stopped.timer                        got=DISABLED
+PASS verdict t-never.timer                          got=NEVER_RUN
+PASS verdict t-once.timer                           got=INSUFFICIENT_DATA
+PASS healthy run count                              got=200
+PASS healthy longest gap                            got=300.0
+PASS allowed gap = 300 + 60 accuracy + 75 grace     got=435.0
+PASS daily interval from calendar                   got=86400
+PASS recovered failure still counted                got=1
+PASS recovered failure exit status                  got=1
+PASS old hole is reported though verdict is OK      got=1
+PASS failing-often count                            got=20
+PASS failing-last ok streak                         got=0
+PASS failing-often ok streak                        got=9
+PASS failing-often longest failure streak           got=1
+PASS disabled timers missing from list-timers       got=['t-disabled.timer', 't-stopped.timer']
+PASS exit code with problems                        got=1
+PASS exit code healthy only                         got=0
+PASS span 1w 1d 2h 3min 4.5s                        got=698584.5
+selftest: 26 checks, 0 failed
+
+==============================================================================
+PASS        triage                 tests=155  6.87s   python3 selftest.py
+PASS summary line '13/13 cases passed'
+PASS summary line 'SELFTEST PASS: 21/21 cases ok'
+PASS summary line 'SELFTEST PASS: 56 of 56 passed'
+PASS summary line 'selftest: 64 checks, 0 failed, tool 1.0.0 -> OK'
+PASS summary line 'selftest: 181 assertions, 181 ok, 0 failed (48 fixtures, 32 unit checks)'
+PASS summary line 'RESULT: 44 passed, 0 failed, 0 skipped'
+PASS summary line 'selftest: 128 checks, 128 passed, 0 failed'
+PASS summary line 'selftest: 282 passed, 0 failed'
+PASS summary line 'selftest: 32 cases, 0 failed'
+PASS summary line 'SELFTEST PASS 15/15'
+PASS summary line 'selftest: 35/35 cases passed overall=PASS'
+PASS summary line 'selftest: 6 checks passed'
+PASS summary line 'self-test: 29/29 passed'
+PASS summary line 'SELF-TEST PASS (11 checks)'
+PASS summary line 'selftest: 23 cases, 0 failed -> PASS'
+PASS summary line 'selftest: 9 checks, 2 failed'
+PASS summary line '7/9 cases passed'
+PASS summary line '5 of 8 passed'
+PASS summary line '3 passed, 4 failed'
+PASS summary line 'selftest: PASS'
+PASS summary line 'self-test: PASS (0 failed)'
+PASS summary line '  [PASS] 12 peers in one /24 -> WARN: got WARN'
+PASS summary line 'rate 3/4 of the limit'
+PASS summary line 'ratio 1/2/3 passed'
+PASS summary line ''
+PASS counts: summary line wins
+PASS counts: summary line text kept
+PASS counts: marker lines counted when there is no summary
+PASS counts: fail markers counted
+PASS counts: words that only start like a marker are not counted
+PASS counts: empty output
+PASS counts: a summary older than the last five lines is not trusted
+PASS counts: a summary on the fifth line from the end is read
+PASS counts: blank lines do not push the summary out
+PASS counts: the last summary line is the one used
+PASS grade: exit 0 with tests and no failure
+PASS grade: exit 1
+PASS grade: exit 0 but a failed test reported
+PASS grade: exit 0 and no count
+PASS grade: exit 0 and zero tests
+PASS grade: exit 2 and no count
+PASS discover: folder list (hidden folders and loose files left out)
+PASS discover: selftest.py
+PASS discover: selftest.py wins over a subcommand in the tool
+PASS discover: selftest subcommand
+PASS discover: self-test subcommand keeps its spelling
+PASS discover: --self-test flag
+PASS discover: selftest in a choices list
+PASS discover: script without a self-test
+PASS discover: reason names the script that was searched
+PASS discover: folder without scripts
+PASS discover: helper scripts are not searched
+PASS discover: first matching script in name order is used
+PASS discover: other matching scripts are listed
+PASS discover: tool scripts listed
+PASS override: command replaces selftest.py
+PASS override: setup kept
+PASS override: not_run keeps its reason
+PASS override: _ignore removes a folder
+PASS override: unknown folder is an input error
+PASS override: entry without cmd or not_run is an input error
+PASS override: cmd must be a list
+PASS override: entry must be an object
+PASS discover: missing repo folder is an input error
+PASS run: exit code 1 when something failed
+PASS run: --out is written as a file
+PASS run: status of every tool
+PASS run: tests of a passing tool
+PASS run: command as recorded
+PASS run: failing exit code recorded with its reason
+PASS run: exit 0 with failed tests is FAIL with its reason
+PASS run: crash exit code kept
+PASS run: silent exit 0 is UNKNOWN with a reason
+PASS run: timeout reason and no exit code
+PASS run: timeout stops near the limit
+PASS run: a file written into the tool folder is reported
+PASS run: a clean self-test changes no files
+PASS run: setup step ran and {tmp} reached the command
+PASS run: the temp folder's path is replaced by $TMP in the kept output
+PASS run: the temp folder is removed afterwards
+PASS run: the repo's path is replaced by <repo> in the kept output
+PASS run: output hashes do not depend on where the repo is
+PASS run: failed setup is ERROR, command not run
+PASS run: missing interpreter is ERROR
+PASS run: NOT_RUN carries its reason and no command
+PASS run: NO_SELFTEST has no command
+PASS run: proxy guard and settings reach the self-test
+PASS run: the self-test runs inside its own folder
+PASS run: net_guard recorded
+PASS run: sha256 of the self-test file
+PASS run: sha256 of the tool script
+PASS run: sha256 recorded for a tool without a self-test
+PASS run: output hash and line count
+PASS run: summary counts
+PASS run: summary test totals
+PASS run: summary overall
+PASS run: tools are in name order
+PASS run: last line of the transcript
+PASS run --only: exit 0 when all that ran passed
+PASS run: exit 3 when the worst result is UNKNOWN
+PASS run: nothing ran at all is UNKNOWN, not PASS
+PASS run: exit 1 when the worst result is ERROR
+PASS run: exit 1 when the worst result is TIMEOUT
+PASS run --only: unknown tool is a usage error
+PASS run: unreadable overrides file is exit 2
+PASS run: empty --overrides means none
+PASS list: runs nothing and shows each plan
+PASS no command: usage, exit 2
+PASS compare: only volatile fields differ -> SAME
+PASS compare: a different status is reported with tool and field
+PASS compare: a different tests_run is reported with tool and field
+PASS compare: a different selftest_entry_sha256 is reported with tool and field
+PASS compare: a different command is reported with tool and field
+PASS compare: a different output_sha256 is reported with tool and field
+PASS compare: a different summary count is reported
+PASS compare: a missing tool is reported
+PASS compare: missing file is exit 2
+PASS guide: one coverage row per tool
+PASS guide: row numbers come from the results
+PASS guide: a failing row shows its run and failed counts
+PASS guide: row hash is the first 12 of the recorded sha256
+PASS guide: tool without a self-test shows dashes and its script hash
+PASS guide: unmapped tool shows its reason
+PASS guide: totals line uses the summary fields
+PASS guide: gaps list NOT_RUN and NO_SELFTEST with reasons
+PASS guide: failed self-tests are listed
+PASS guide: a passing tool is not listed as failed or as a gap
+PASS guide: pipe characters in text are escaped
+PASS guide: symptom section shows first tool status and count
+PASS guide: uncovered symptoms are listed
+PASS guide: run facts shown
+PASS guide: with nothing failed both lists say None
+PASS guide: a repo tool that is not mapped stops the build
+PASS guide: a symptom naming an unknown first tool stops the build
+PASS guide: an unknown tool under then stops the build
+PASS guide: a tool both used and excused stops the build
+PASS guide: an excused tool that does not exist stops the build
+PASS guide: a symptom without you_see is a listed problem
+PASS guide: a symptom without first_command is a listed problem
+PASS guide: a symptom without needs is a listed problem
+PASS guide: a symptom without result_means is a listed problem
+PASS guide: a symptom without next_safe_action is a listed problem
+PASS guide: a symptom without then is a listed problem
+PASS guide: a symptom without do_not is a listed problem
+PASS guide: a repeated id stops the build
+PASS guide: first tool repeated under then stops the build
+PASS guide: an uncovered symptom without a first look stops the build
+PASS guide command: writes the same text as build_guide
+PASS guide command: a bad mapping is exit 2 and writes nothing
+PASS real repo: symptoms.json maps every tool folder and names no unknown tool
+PASS real repo: at least 25 tool folders found
+PASS real repo: every first command starts a script that exists in the first tool's folder
+PASS real repo: symptom ids are S01.. in order
+PASS real repo: every symptom explains at least three results
+PASS real repo: this folder is found with its own selftest.py
+selftest: 155 checks, 155 passed, 0 failed
+
+==============================================================================
+NOT_RUN     unl-domain-audit       tests=-    -       its --self-test is a live check, not an offline one: it downloads a real validator's manifest and domain file from the public network and needs the non-standard `cryptography` package to verify signatures
+
+==============================================================================
+PASS        unl-round-verify       tests=34   0.15s   python3 unl_round_verify.py selftest
+ok   published worked example (100, 90, 100, 40, 80) -> 90
+ok   published worked example (99, 91, 100, 55, 75) -> 90
+ok   published worked example (96, 70, 100, 62, 50) -> 83
+ok   published worked example (0, 85, 100, 40, 80) -> 25
+ok   diversity: both axes unknown -> 20
+ok   diversity: alone on both axes -> 100
+ok   diversity: lone resolved validator -> 100
+ok   diversity: half rounds up (2 of 15 share: 50 + 41.5 -> 92)
+ok   selection: gap 2 < 3 keeps incumbent
+ok   selection: gap 3 displaces incumbent
+ok   selection: score 39 is below cutoff 40
+ok   selection: open seat needs no gap
+ok   selection: ties broken by key
+ok   selection: more incumbents than seats are capped
+ok   points to flip: incumbent 80 vs challenger 82 flips at -1
+ok   key round trip
+ok   clean fixture -> every check MATCH
+ok   negative: final score +1 -> MISMATCH in score (got ['score'])
+ok   negative: diversity +1 -> MISMATCH in diversity (got ['diversity'])
+ok   negative: country count edited -> MISMATCH in evidence (got ['evidence', 'diversity', 'score'])
+ok   negative: validator removed from evidence -> MISMATCH in evidence (got ['evidence'])
+ok   negative: alternate swapped into the UNL -> MISMATCH in selection (got ['selection', 'signed_vl'])
+ok   negative: UNL order changed -> MISMATCH in selection (got ['selection'])
+ok   negative: previous UNL edited -> MISMATCH in previous (got ['previous'])
+ok   negative: one byte changed without re-hashing -> MISMATCH in hashes (got ['hashes'])
+ok   negative: signed list sequence wrong -> MISMATCH in signed_vl (got ['signed_vl'])
+ok   negative: 26th seat published, cap 25 -> MISMATCH (correct list: MATCH)
+ok   negative: validator with final score 25 seated, cutoff 40 -> MISMATCH (correct list: MATCH)
+ok   negative: challenger 2 points ahead takes a seat, gap 3 -> MISMATCH (correct list: MATCH)
+ok   negative: challenger 3 points ahead refused, gap 3 -> MISMATCH (correct list: MATCH)
+ok   evidence served as 1 instead of 1.0 -> MATCH, and the detail says so
+ok   negative: evidence score really changed (1.0 -> 0) -> MISMATCH in hashes
+ok   missing parameters -> NOT_CHECKABLE, never MATCH
+ok   negative: damaged key rejected
+34/34 passed
+
+==============================================================================
+PASS        vhs-consistency        tests=13   0.10s   python3 vhs_rpc_consistency.py self-test
+[PASS] clean validator: all comparable checks OK
+[PASS] signing key differs from live manifest -> MISMATCH
+[PASS] unl flag as string 'rpc': membership OK
+[PASS] unl flag as string 'rpc': type -> MISMATCH
+[PASS] ledger outside node history -> NOT_COMPARABLE
+[PASS] score inconsistent with missed/total -> MISMATCH
+[PASS] base_fee differs -> MISMATCH
+[PASS] domain absent in VHS row -> MISSING
+[PASS] listed validator without VHS row -> MISSING
+[PASS] server_version -> NOT_COMPARABLE
+[PASS] negative UNL member reported
+[PASS] ledger hash differs from node -> MISMATCH
+[PASS] redact: no base58 key, hex key or long base64 left
+SELF-TEST PASS

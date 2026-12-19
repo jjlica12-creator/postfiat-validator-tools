@@ -1,0 +1,10 @@
+# The validator container before and after the work in this folder. These two read-only
+# 'docker inspect' calls are the only contact with the validator host made for this work (the
+# operator's routine read-only health report also ran earlier the same hour); the self-tests ran
+# on another machine. Host name left out. Command:
+#   sudo docker inspect -f 'StartedAt={{.State.StartedAt}} RestartCount={{.RestartCount}} Status={{.State.Status}}' postfiatd
+# before: 2026-12-19T05:42:00Z
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running
+# after: 2026-12-19T05:52:18Z
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running
+# same line before and after: yes
