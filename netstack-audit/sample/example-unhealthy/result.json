@@ -1,0 +1,511 @@
+{
+ "checks": [
+  {
+   "detail": "samples are 60.000 s apart (requested 60 s), same boot",
+   "fail": null,
+   "grade": "PASS",
+   "id": "sample.interval",
+   "unit": "s",
+   "value": 60.0,
+   "warn": 20
+  },
+  {
+   "detail": "406 of 6000 sent segments were retransmissions",
+   "fail": 5.0,
+   "grade": "FAIL",
+   "id": "tcp.retrans_interval",
+   "unit": "%",
+   "value": 6.766667,
+   "warn": 1.0
+  },
+  {
+   "detail": "since boot",
+   "fail": 5.0,
+   "grade": "PASS",
+   "id": "tcp.retrans_boot",
+   "unit": "%",
+   "value": 0.239165,
+   "warn": 1.0
+  },
+  {
+   "detail": "25 dropped connection attempts (25 from a full accept queue) in the interval",
+   "fail": 10,
+   "grade": "FAIL",
+   "id": "tcp.listen_interval",
+   "unit": "per min",
+   "value": 25.0,
+   "warn": 0
+  },
+  {
+   "detail": "25 drops since boot",
+   "fail": 1000,
+   "grade": "PASS",
+   "id": "tcp.listen_boot",
+   "unit": "per day",
+   "value": 2.15987,
+   "warn": 10
+  },
+  {
+   "detail": "0 segments or requests dropped at TCP queues in the interval",
+   "fail": 10,
+   "grade": "PASS",
+   "id": "tcp.queue_drops_interval",
+   "unit": "per min",
+   "value": 0.0,
+   "warn": 0
+  },
+  {
+   "detail": "0 bad TCP segments received in the interval",
+   "fail": 10,
+   "grade": "PASS",
+   "id": "tcp.in_errors_interval",
+   "unit": "per min",
+   "value": 0.0,
+   "warn": 0
+  },
+  {
+   "detail": "2 connections aborted for lack of socket memory in the interval",
+   "fail": 0,
+   "grade": "FAIL",
+   "id": "tcp.memory_events_interval",
+   "unit": "events",
+   "value": 2,
+   "warn": 0
+  },
+  {
+   "detail": "100 pages in use, pressure starts at 59363",
+   "fail": 100,
+   "grade": "PASS",
+   "id": "tcp.mem_usage",
+   "unit": "%",
+   "value": 0.168455,
+   "warn": 70
+  },
+  {
+   "detail": "0 orphaned sockets, limit 16384",
+   "fail": 90,
+   "grade": "PASS",
+   "id": "tcp.orphans",
+   "unit": "%",
+   "value": 0.0,
+   "warn": 50
+  },
+  {
+   "detail": "12 UDP receive / send errors in the interval",
+   "fail": 60,
+   "grade": "WARN",
+   "id": "udp.errors_interval",
+   "unit": "per min",
+   "value": 12.0,
+   "warn": 0
+  },
+  {
+   "detail": "0 IP packets discarded in the interval",
+   "fail": 60,
+   "grade": "PASS",
+   "id": "ip.discards_interval",
+   "unit": "per min",
+   "value": 0.0,
+   "warn": 0
+  },
+  {
+   "detail": "softnet_stat not readable",
+   "fail": 10,
+   "grade": "UNKNOWN",
+   "id": "softnet.dropped_interval",
+   "unit": "per min",
+   "value": null,
+   "warn": 0
+  },
+  {
+   "detail": "softnet_stat not readable",
+   "fail": 600,
+   "grade": "UNKNOWN",
+   "id": "softnet.time_squeeze_interval",
+   "unit": "per min",
+   "value": null,
+   "warn": 60
+  },
+  {
+   "detail": "940 of 1000 tracked connections (higher of the two samples)",
+   "fail": 90,
+   "grade": "FAIL",
+   "id": "conntrack.usage",
+   "unit": "%",
+   "value": 94.0,
+   "warn": 70
+  },
+  {
+   "detail": "setting is 128",
+   "fail": 128,
+   "grade": "WARN",
+   "id": "sysctl.somaxconn",
+   "unit": "value",
+   "value": 128,
+   "warn": 1024
+  },
+  {
+   "detail": "setting is 256",
+   "fail": 64,
+   "grade": "PASS",
+   "id": "sysctl.tcp_max_syn_backlog",
+   "unit": "value",
+   "value": 256,
+   "warn": 128
+  },
+  {
+   "detail": "SYN cookies are off: a SYN flood can fill the backlog",
+   "fail": null,
+   "grade": "WARN",
+   "id": "sysctl.tcp_syncookies",
+   "unit": "value",
+   "value": 0,
+   "warn": null
+  },
+  {
+   "detail": "operstate is up",
+   "fail": null,
+   "grade": "PASS",
+   "id": "nic.eth0.state",
+   "unit": "operstate",
+   "value": null,
+   "warn": null
+  },
+  {
+   "detail": "0 errors (0.0000%) and 30 drops (0.3000%) in 10000 packets",
+   "fail": {
+    "drop": 1.0,
+    "error": 0.1
+   },
+   "grade": "WARN",
+   "id": "nic.eth0.interval",
+   "unit": "% (worse of errors, drops)",
+   "value": 0.3,
+   "warn": {
+    "drop": 0.01,
+    "error": 0
+   }
+  },
+  {
+   "detail": "since boot: 0 errors (0.0000%), 30 drops (0.0020%), 1510000 packets",
+   "fail": {
+    "drop": 1.0,
+    "error": 0.1
+   },
+   "grade": "PASS",
+   "id": "nic.eth0.boot",
+   "unit": "% (worse of errors, drops)",
+   "value": 0.001987,
+   "warn": {
+    "drop": 0.01,
+    "error": 0.001
+   }
+  },
+  {
+   "detail": "11500 TCP segments counted for 10000 packets on the physical interfaces",
+   "fail": null,
+   "grade": "PASS",
+   "id": "scope.tcp_coverage",
+   "unit": "% of physical packets",
+   "value": 115.0,
+   "warn": 5
+  }
+ ],
+ "checks_total": 22,
+ "counts": {
+  "FAIL": 4,
+  "PASS": 12,
+  "UNKNOWN": 2,
+  "WARN": 4
+ },
+ "exit_code": 2,
+ "interfaces": {
+  "eth0": {
+   "collisions_boot": 0,
+   "collisions_delta": 0,
+   "drop_pct_boot": 0.001987,
+   "drop_pct_interval": 0.3,
+   "drops_boot": 30,
+   "drops_delta": 30,
+   "error_pct_boot": 0.0,
+   "error_pct_interval": 0.0,
+   "errors_boot": 0,
+   "errors_delta": 0,
+   "graded": true,
+   "in_both_samples": true,
+   "kind": "physical",
+   "operstate": "up",
+   "packets_boot": 1510000,
+   "packets_delta": 10000,
+   "rx_crc_errors_boot": 0,
+   "rx_crc_errors_delta": 0,
+   "rx_dropped_boot": 30,
+   "rx_dropped_delta": 30,
+   "rx_errors_boot": 0,
+   "rx_errors_delta": 0,
+   "rx_fifo_errors_boot": 0,
+   "rx_fifo_errors_delta": 0,
+   "rx_missed_errors_boot": 0,
+   "rx_missed_errors_delta": 0,
+   "rx_packets_boot": 805000,
+   "rx_packets_delta": 5000,
+   "tx_carrier_errors_boot": 0,
+   "tx_carrier_errors_delta": 0,
+   "tx_dropped_boot": 0,
+   "tx_dropped_delta": 0,
+   "tx_errors_boot": 0,
+   "tx_errors_delta": 0,
+   "tx_packets_boot": 705000,
+   "tx_packets_delta": 5000
+  },
+  "lo": {
+   "collisions_boot": 0,
+   "collisions_delta": 0,
+   "drop_pct_boot": 0.0,
+   "drop_pct_interval": null,
+   "drops_boot": 0,
+   "drops_delta": 0,
+   "error_pct_boot": 0.0,
+   "error_pct_interval": null,
+   "errors_boot": 0,
+   "errors_delta": 0,
+   "graded": false,
+   "in_both_samples": true,
+   "kind": "loopback",
+   "operstate": "unknown",
+   "packets_boot": 1500000,
+   "packets_delta": 0,
+   "rx_crc_errors_boot": 0,
+   "rx_crc_errors_delta": 0,
+   "rx_dropped_boot": 0,
+   "rx_dropped_delta": 0,
+   "rx_errors_boot": 0,
+   "rx_errors_delta": 0,
+   "rx_fifo_errors_boot": 0,
+   "rx_fifo_errors_delta": 0,
+   "rx_missed_errors_boot": 0,
+   "rx_missed_errors_delta": 0,
+   "rx_packets_boot": 800000,
+   "rx_packets_delta": 0,
+   "tx_carrier_errors_boot": 0,
+   "tx_carrier_errors_delta": 0,
+   "tx_dropped_boot": 0,
+   "tx_dropped_delta": 0,
+   "tx_errors_boot": 0,
+   "tx_errors_delta": 0,
+   "tx_packets_boot": 700000,
+   "tx_packets_delta": 0
+  }
+ },
+ "metrics": {
+  "conntrack_checked": true,
+  "conntrack_count_first": 930,
+  "conntrack_count_peak": 940,
+  "conntrack_count_second": 940,
+  "conntrack_max": 1000,
+  "conntrack_pct": 94.0,
+  "interval_monotonic_s": 60.0,
+  "interval_off_pct": 0.0,
+  "interval_requested_s": 60,
+  "ip_InDiscards_boot": 0,
+  "ip_InDiscards_delta": 0,
+  "ip_InHdrErrors_boot": 0,
+  "ip_InHdrErrors_delta": 0,
+  "ip_OutDiscards_boot": 0,
+  "ip_OutDiscards_delta": 0,
+  "ip_OutNoRoutes_boot": 0,
+  "ip_OutNoRoutes_delta": 0,
+  "ip_missing_counters": [],
+  "ip_per_min": 0.0,
+  "ip_sum_delta": 0,
+  "listen_drops_boot": 25,
+  "listen_drops_delta": 25,
+  "listen_drops_per_day_boot": 2.15987,
+  "listen_drops_per_min": 25.0,
+  "listen_overflows_boot": 25,
+  "listen_overflows_delta": 25,
+  "namespaces_sampled": [
+   "host"
+  ],
+  "same_boot": true,
+  "scope_physical_packets_delta": 10000,
+  "scope_tcp_segments_delta": 11500,
+  "scope_tcp_share_pct": 115.0,
+  "sock_tcp_alloc": 40,
+  "sock_tcp_inuse": 10,
+  "sock_tcp_mem": 100,
+  "sock_tcp_orphan": 0,
+  "sock_tcp_tw": 2,
+  "sock_udp_inuse": 4,
+  "sock_udp_mem_pages": 0,
+  "sock_used": 211,
+  "softnet_cpus": null,
+  "softnet_dropped_boot": null,
+  "softnet_dropped_delta": null,
+  "softnet_dropped_per_min": null,
+  "softnet_time_squeeze_boot": null,
+  "softnet_time_squeeze_delta": null,
+  "softnet_time_squeeze_per_min": null,
+  "sysctl_netdev_max_backlog": 1000,
+  "sysctl_rmem_max": 4194304,
+  "sysctl_somaxconn": 128,
+  "sysctl_tcp_max_syn_backlog": 256,
+  "sysctl_tcp_syncookies": 0,
+  "sysctl_wmem_max": 4194304,
+  "tcp_abort_on_memory_boot": 2,
+  "tcp_abort_on_memory_delta": 2,
+  "tcp_in_InCsumErrors_boot": 0,
+  "tcp_in_InCsumErrors_delta": 0,
+  "tcp_in_InErrs_boot": 0,
+  "tcp_in_InErrs_delta": 0,
+  "tcp_in_missing_counters": [],
+  "tcp_in_per_min": 0.0,
+  "tcp_in_segs_delta": 5500,
+  "tcp_in_sum_delta": 0,
+  "tcp_max_orphans": 16384,
+  "tcp_mem_high_pages": 89040,
+  "tcp_mem_low_pages": 44520,
+  "tcp_mem_pct_of_pressure": 0.168455,
+  "tcp_mem_pressure_pages": 59363,
+  "tcp_memory_pressures_boot": 0,
+  "tcp_memory_pressures_delta": 0,
+  "tcp_orphans_pct_of_max": 0.0,
+  "tcp_out_segs_boot": 1006000,
+  "tcp_out_segs_delta": 6000,
+  "tcp_queue_RcvPruned_boot": 0,
+  "tcp_queue_RcvPruned_delta": 0,
+  "tcp_queue_TCPBacklogDrop_boot": 0,
+  "tcp_queue_TCPBacklogDrop_delta": 0,
+  "tcp_queue_TCPRcvQDrop_boot": 0,
+  "tcp_queue_TCPRcvQDrop_delta": 0,
+  "tcp_queue_TCPReqQFullDrop_boot": 0,
+  "tcp_queue_TCPReqQFullDrop_delta": 0,
+  "tcp_queue_missing_counters": [],
+  "tcp_queue_per_min": 0.0,
+  "tcp_queue_sum_delta": 0,
+  "tcp_retrans_pct_boot": 0.239165,
+  "tcp_retrans_pct_interval": 6.766667,
+  "tcp_retrans_segs_boot": 2406,
+  "tcp_retrans_segs_delta": 406,
+  "udp_InCsumErrors_boot": 0,
+  "udp_InCsumErrors_delta": 0,
+  "udp_InErrors_boot": 0,
+  "udp_InErrors_delta": 0,
+  "udp_RcvbufErrors_boot": 12,
+  "udp_RcvbufErrors_delta": 12,
+  "udp_SndbufErrors_boot": 0,
+  "udp_SndbufErrors_delta": 0,
+  "udp_missing_counters": [],
+  "udp_per_min": 12.0,
+  "udp_sum_delta": 12,
+  "uptime_days": 11.574769,
+  "uptime_first_s": 1000000.0,
+  "uptime_second_s": 1000060.0
+ },
+ "namespaces": {},
+ "not_pass": [
+  "tcp.retrans_interval",
+  "tcp.listen_interval",
+  "tcp.memory_events_interval",
+  "udp.errors_interval",
+  "softnet.dropped_interval",
+  "softnet.time_squeeze_interval",
+  "conntrack.usage",
+  "sysctl.somaxconn",
+  "sysctl.tcp_syncookies",
+  "nic.eth0.interval"
+ ],
+ "overall": "FAIL",
+ "sample_first_utc": "2026-01-01T00:00:00Z",
+ "sample_second_utc": "2026-01-01T00:01:00Z",
+ "snapshot_sha256": "c21c3e7d8000c5f8eae491dee4824effd1cee5369452b688052bf65006c3b25b",
+ "thresholds": {
+  "conntrack_pct": {
+   "fail": 90,
+   "warn": 70
+  },
+  "conntrack_required": true,
+  "ignore_interfaces": [
+   "lo"
+  ],
+  "interval_tolerance_pct": 20,
+  "ip_discards_per_min": {
+   "fail": 60,
+   "warn": 0
+  },
+  "listen_drops_per_day_boot": {
+   "fail": 1000,
+   "warn": 10
+  },
+  "listen_drops_per_min": {
+   "fail": 10,
+   "warn": 0
+  },
+  "min_out_segs_for_interval_rate": 100,
+  "min_packets_for_nic_rate": 100,
+  "nic_boot_drop_pct": {
+   "fail": 1.0,
+   "warn": 0.01
+  },
+  "nic_boot_error_pct": {
+   "fail": 0.1,
+   "warn": 0.001
+  },
+  "nic_drop_pct": {
+   "fail": 1.0,
+   "warn": 0.01
+  },
+  "nic_error_pct": {
+   "fail": 0.1,
+   "warn": 0
+  },
+  "orphans_pct_of_max": {
+   "fail": 90,
+   "warn": 50
+  },
+  "retrans_boot_pct": {
+   "fail": 5.0,
+   "warn": 1.0
+  },
+  "retrans_pct": {
+   "fail": 5.0,
+   "warn": 1.0
+  },
+  "scope_min_nic_packets": 1000,
+  "scope_min_tcp_share_pct": 5,
+  "softnet_dropped_per_min": {
+   "fail": 10,
+   "warn": 0
+  },
+  "softnet_squeeze_per_min": {
+   "fail": 600,
+   "warn": 60
+  },
+  "somaxconn_min": {
+   "fail": 128,
+   "warn": 1024
+  },
+  "tcp_in_errors_per_min": {
+   "fail": 10,
+   "warn": 0
+  },
+  "tcp_max_syn_backlog_min": {
+   "fail": 64,
+   "warn": 128
+  },
+  "tcp_mem_pct_of_pressure": {
+   "fail": 100,
+   "warn": 70
+  },
+  "tcp_queue_drops_per_min": {
+   "fail": 10,
+   "warn": 0
+  },
+  "udp_errors_per_min": {
+   "fail": 60,
+   "warn": 0
+  }
+ },
+ "tool": "netstack_audit",
+ "version": "1.1"
+}

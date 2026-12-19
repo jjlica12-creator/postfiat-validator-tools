@@ -1,0 +1,30 @@
+netstack_audit 1.1  samples 2026-12-19T01:33:11Z -> 2026-12-19T01:34:11Z  (60.004251 s apart)
+[PASS   ] sample.interval                            60.004251 s                  samples are 60.004 s apart (requested 60.0 s), same boot
+[PASS   ] tcp.retrans_interval                       0.0 %                        idle: only 49 segments sent in the interval, none retransmitted
+[WARN   ] tcp.retrans_boot                           1.135083 %                   since boot
+[PASS   ] tcp.listen_interval                        0.0 per min                  0 dropped connection attempts (0 from a full accept queue) in the interval
+[PASS   ] tcp.listen_boot                            0.0 per day                  0 drops since boot
+[PASS   ] tcp.queue_drops_interval                   0.0 per min                  0 segments or requests dropped at TCP queues in the interval
+[PASS   ] tcp.in_errors_interval                     0.0 per min                  0 bad TCP segments received in the interval
+[PASS   ] tcp.memory_events_interval                 0 events                     no memory-pressure events and no aborts in the interval
+[PASS   ] tcp.mem_usage                              0.0 %                        0 pages in use, pressure starts at 59363
+[PASS   ] tcp.orphans                                0.0 %                        0 orphaned sockets, limit 16384
+[PASS   ] udp.errors_interval                        0.0 per min                  0 UDP receive / send errors in the interval
+[PASS   ] ip.discards_interval                       0.0 per min                  0 IP packets discarded in the interval
+[PASS   ] softnet.dropped_interval                   0.0 per min                  0 packets dropped at the per-CPU input queue in the interval
+[PASS   ] softnet.time_squeeze_interval              0.999929 per min             1 times packet processing ran out of budget in the interval
+[PASS   ] conntrack.usage                            0.003338 %                   35 of 1048576 tracked connections (higher of the two samples)
+[PASS   ] sysctl.somaxconn                           4096 value                   setting is 4096
+[PASS   ] sysctl.tcp_max_syn_backlog                 256 value                    setting is 256
+[PASS   ] sysctl.tcp_syncookies                      1 value                      SYN cookies are on (1)
+[PASS   ] nic.bridge#1.interval                      0.0 % (worse of errors, drops) no errors and no drops in 44188 packets
+[PASS   ] nic.bridge#1.boot                          0.0 % (worse of errors, drops) since boot: 0 errors (0.0000%), 1 drops (0.0000%), 885901114 packets
+[PASS   ] nic.docker0.interval                       0.0 % (worse of errors, drops) no errors and no drops in 0 packets
+[WARN   ] nic.docker0.boot                           -                            since boot: 0 errors and 2 drops, and no packet carried
+[PASS   ] nic.ens5.state                             -                            operstate is up
+[PASS   ] nic.ens5.interval                          0.0 % (worse of errors, drops) no errors and no drops in 44393 packets
+[PASS   ] nic.ens5.boot                              0.0 % (worse of errors, drops) since boot: 0 errors (0.0000%), 0 drops (0.0000%), 895205239 packets
+[PASS   ] nic.veth#1.interval                        0.0 % (worse of errors, drops) no errors and no drops in 44183 packets
+[PASS   ] nic.veth#1.boot                            0.0 % (worse of errors, drops) since boot: 0 errors (0.0000%), 0 drops (0.0000%), 885901482 packets
+[WARN   ] scope.tcp_coverage                         0.209492 % of physical packets the TCP counters read saw 93 segments while the physical interfaces carried 44393 packets: the traffic is probably in another network namespace (a container). Collect again with --netns-pid
+OVERALL: WARN  (25 pass, 3 warn, 0 fail, 0 unknown)

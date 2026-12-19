@@ -1,0 +1,54 @@
+unmodified tool: exit 0 | selftest: 279 passed, 0 failed
+KILLED   M01 missing value grades PASS | FAILED ASSERTION: missing is UNKNOWN
+KILLED   M02 FAIL limit off by one | FAILED ASSERTION: grade_high limits
+KILLED   M03 WARN limit off by one | FAILED ASSERTION: healthy fixture is PASS / exit 0
+KILLED   M04 minimum-setting FAIL limit off by one | FAILED ASSERTION: grade_low limits
+KILLED   M05 minimum-setting WARN limit off by one | FAILED ASSERTION: grade_low limits
+KILLED   M06 backwards counter counted as zero | FAILED ASSERTION: delta
+KILLED   M07 UNKNOWN outranks FAIL | FAILED ASSERTION: FAIL outranks UNKNOWN
+KILLED   M08 retransmit rate over received segments | FAILED ASSERTION: retransmit deltas
+KILLED   M09 few-segment retransmissions graded as a rate | FAILED ASSERTION: 50 retransmissions in 99 segments: too few for a rate, not a FAIL: tcp.retrans_interval should be WARN, got FAIL (50 of 99 sent segm
+KILLED   M10 since-boot retransmits use the interval | FAILED ASSERTION: retransmit pct since boot
+KILLED   M11 per-minute rate not scaled by the interval | FAILED ASSERTION: per_min / per_day
+KILLED   M12 listen check reads overflows only | FAILED ASSERTION: one listen drop: tcp.listen_interval should be WARN, got PASS (1 dropped connection attempts (1 from a full accept queue) in the int
+KILLED   M13 listen backwards counter ignored | FAILED ASSERTION: ListenOverflows went backwards: tcp.listen_interval should be UNKNOWN, got PASS (a counter went backwards between samples)
+KILLED   M14 since-boot listen rate per second | FAILED ASSERTION: per_min / per_day
+KILLED   M15 TCPRcvQDrop left out of queue drops | FAILED ASSERTION: TCPRcvQDrop +1: tcp.queue_drops_interval should be WARN, got PASS (0 segments or requests dropped at TCP queues in the interval)
+KILLED   M16 absent counter makes the sum UNKNOWN | FAILED ASSERTION: one counter absent on this kernel: tcp.queue_drops_interval should be PASS, got UNKNOWN (none of the TcpExt counters is readable)
+KILLED   M17 backwards counter in a sum ignored | FAILED ASSERTION: RcvPruned went backwards: tcp.queue_drops_interval should be UNKNOWN, got PASS (0 segments or requests dropped at TCP queues in the 
+KILLED   M18 abort on memory only a WARN | FAILED ASSERTION: abort on memory: tcp.memory_events_interval should be FAIL, got WARN (1 connections aborted for lack of socket memory in the interva
+KILLED   M19 memory-pressure events ignored | FAILED ASSERTION: one memory-pressure event: tcp.memory_events_interval should be WARN, got PASS (no memory-pressure events and no aborts in the inter
+KILLED   M20 tcp mem compared with the high value | FAILED ASSERTION: tcp mem pct of the pressure value
+KILLED   M21 softnet columns read as decimal | FAILED ASSERTION: 11 softnet drops per minute: softnet.dropped_interval should be FAIL, got UNKNOWN (softnet_stat not readable)
+KILLED   M22 softnet dropped reads the squeeze column | FAILED ASSERTION: healthy fixture is PASS / exit 0
+KILLED   M23 softnet uses the first CPU only | FAILED ASSERTION: softnet hex columns summed over CPUs
+KILLED   M24 conntrack uses the second sample only | FAILED ASSERTION: 70% (first sample is the peak): conntrack.usage value should be 70.0, got 10.0
+KILLED   M25 missing conntrack skipped even when required | FAILED ASSERTION: conntrack files missing, required: conntrack.usage should be UNKNOWN, got ABSENT ()
+KILLED   M26 SYN cookies off accepted | FAILED ASSERTION: tcp_syncookies '0\n': sysctl.tcp_syncookies should be WARN, got PASS (SYN cookies are on (0))
+KILLED   M27 interface down accepted | FAILED ASSERTION: physical interface down: nic.eth0.state should be FAIL, got PASS (operstate is down)
+KILLED   M28 interface drops not graded | FAILED ASSERTION: 0.02% drops: nic.eth0.interval should be WARN, got PASS (0 errors (0.0000%) and 2 drops (0.0200%) in 10000 packets)
+KILLED   M29 few-packet drops pass | FAILED ASSERTION: a drop but too few packets for a rate: nic.eth0.interval should be WARN, got PASS (0 errors and 1 drops, but only 10 packets (need 1
+KILLED   M30 single backwards interface counter hidden | FAILED ASSERTION: packet counter went backwards: nic.eth0.interval should be UNKNOWN, got PASS (no errors and no drops in 4999 packets)
+KILLED   M31 tx errors not counted | FAILED ASSERTION: 11 errors in 10000 packets: nic.eth0.interval should be FAIL, got WARN (10 errors (0.1000%) and 0 drops (0.0000%) in 10000 packets)
+KILLED   M32 ignored interface still graded | FAILED ASSERTION: 22 checks for one graded interface, got 24
+KILLED   M33 nothing to grade passes silently | FAILED ASSERTION: nothing left to grade is UNKNOWN, not PASS
+KILLED   M34 reboot between samples not noticed | FAILED ASSERTION: reboot between samples: sample.interval should be UNKNOWN, got PASS (samples are 60.000 s apart (requested 60 s), same boot)
+KILLED   M35 interval tolerance ignored | FAILED ASSERTION: 20.2% off: sample.interval should be WARN, got PASS (samples are 72.100 s apart (requested 60 s), same boot)
+KILLED   M36 new interface graded without a first sample | FAILED ASSERTION: and the reason names the missing first sample
+KILLED   M37 interface names not aliased | FAILED ASSERTION: random interface names get aliases
+KILLED   M38 unreadable file read as empty text | FAILED ASSERTION: a missing file is stored as null
+KILLED   M39 orphans compared with a fixed 1000 | FAILED ASSERTION: orphans at 50%: tcp.orphans should be PASS, got FAIL (8192 orphaned sockets, limit 16384)
+KILLED   M41 idle host with retransmissions passes | FAILED ASSERTION: 50 retransmissions in 99 segments: too few for a rate, not a FAIL: tcp.retrans_interval should be WARN, got PASS (idle: only 99 segm
+KILLED   M42 drops without packets are UNKNOWN | FAILED ASSERTION: drops on an interface that never carried a packet: nic.eth0.boot should be WARN, got UNKNOWN (no packets counted or counters not rea
+KILLED   M43 coverage check never warns | FAILED ASSERTION: 40 segments for 10000 packets and no namespace sampled: scope.tcp_coverage should be WARN, got PASS (40 TCP segments counted for 100
+KILLED   M44 coverage ignores the extra namespaces | FAILED ASSERTION: host 40 + container 8000 segments for 10000 packets is 80.4%
+KILLED   M45 coverage counts virtual interfaces | FAILED ASSERTION: no physical interface: scope.tcp_coverage should be UNKNOWN, got PASS (11500 TCP segments counted for 10000 packets on the physical 
+KILLED   M46 coverage judged on tiny traffic | by a crash, not an assertion: TypeError: '<' not supported between instances of 'NoneType' and 'int'
+KILLED   M47 namespace graded on the host counters | FAILED ASSERTION: namespace missing from the first sample is UNKNOWN
+KILLED   M48 namespace settings fall back to the host | FAILED ASSERTION: the container's own somaxconn is graded, not the host's
+KILLED   M49 namespace check ids not prefixed | FAILED ASSERTION: container retransmits graded on the container's counters (100 of 4000)
+KILLED   M50 PID written to the snapshot | by a crash, not an assertion: KeyError: 'container'
+KILLED   M51 namespace files read from the host path | FAILED ASSERTION: namespace files read from proc/PID/net; missing one is null
+KILLED   M52 TCP memory graded again per namespace | FAILED ASSERTION: 12 checks per extra namespace, got 14
+KILLED   M40 exit code of UNKNOWN is 0 | FAILED ASSERTION: UNKNOWN overall, exit 3
+mutants: 52 killed (2 of them by a crash), 0 survived, of 52

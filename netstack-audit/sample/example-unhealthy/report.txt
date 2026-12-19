@@ -1,0 +1,24 @@
+netstack_audit 1.1  samples 2026-01-01T00:00:00Z -> 2026-01-01T00:01:00Z  (60.0 s apart)
+[PASS   ] sample.interval                            60.0 s                       samples are 60.000 s apart (requested 60 s), same boot
+[FAIL   ] tcp.retrans_interval                       6.766667 %                   406 of 6000 sent segments were retransmissions
+[PASS   ] tcp.retrans_boot                           0.239165 %                   since boot
+[FAIL   ] tcp.listen_interval                        25.0 per min                 25 dropped connection attempts (25 from a full accept queue) in the interval
+[PASS   ] tcp.listen_boot                            2.15987 per day              25 drops since boot
+[PASS   ] tcp.queue_drops_interval                   0.0 per min                  0 segments or requests dropped at TCP queues in the interval
+[PASS   ] tcp.in_errors_interval                     0.0 per min                  0 bad TCP segments received in the interval
+[FAIL   ] tcp.memory_events_interval                 2 events                     2 connections aborted for lack of socket memory in the interval
+[PASS   ] tcp.mem_usage                              0.168455 %                   100 pages in use, pressure starts at 59363
+[PASS   ] tcp.orphans                                0.0 %                        0 orphaned sockets, limit 16384
+[WARN   ] udp.errors_interval                        12.0 per min                 12 UDP receive / send errors in the interval
+[PASS   ] ip.discards_interval                       0.0 per min                  0 IP packets discarded in the interval
+[UNKNOWN] softnet.dropped_interval                   -                            softnet_stat not readable
+[UNKNOWN] softnet.time_squeeze_interval              -                            softnet_stat not readable
+[FAIL   ] conntrack.usage                            94.0 %                       940 of 1000 tracked connections (higher of the two samples)
+[WARN   ] sysctl.somaxconn                           128 value                    setting is 128
+[PASS   ] sysctl.tcp_max_syn_backlog                 256 value                    setting is 256
+[WARN   ] sysctl.tcp_syncookies                      0 value                      SYN cookies are off: a SYN flood can fill the backlog
+[PASS   ] nic.eth0.state                             -                            operstate is up
+[WARN   ] nic.eth0.interval                          0.3 % (worse of errors, drops) 0 errors (0.0000%) and 30 drops (0.3000%) in 10000 packets
+[PASS   ] nic.eth0.boot                              0.001987 % (worse of errors, drops) since boot: 0 errors (0.0000%), 30 drops (0.0020%), 1510000 packets
+[PASS   ] scope.tcp_coverage                         115.0 % of physical packets  11500 TCP segments counted for 10000 packets on the physical interfaces
+OVERALL: FAIL  (12 pass, 4 warn, 4 fail, 2 unknown)

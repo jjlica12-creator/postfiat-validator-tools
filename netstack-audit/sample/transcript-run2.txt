@@ -1,0 +1,166 @@
+ 01:38:56 up 15 days,  7:24,  1 user,  load average: 0.01, 0.10, 0.09
+$ date -u
+Sat Dec 19 01:38:56 UTC 2026
+exit=0
+$ python3 -V
+Python 3.12.3
+exit=0
+$ sha256sum netstack_audit.py selftest.py mutants.py crosscheck.sh run_live.sh thresholds.json
+0d80aa132d8bcfa3555a20d8d087af175eaece54396d54496341bd557e5b61f0  netstack_audit.py
+97bdd6a203a833d4c9439014991a727812adc678aba1e6446a7cf9ad8101730d  selftest.py
+a310db5515fead6e05f11f6badf4d14c9ef6fbe782b45c669c377519d2263346  mutants.py
+7c981fceaa8c115e2ca736cb9c7e3156a89792dbe837f08bbcda916ac15ef0c4  crosscheck.sh
+e0c9cc8f6fd6c93b3802daae9a9d0b002c9816feea8e0e369b24774084bc1357  run_live.sh
+fac20d2af8da538baf6fd90be02019f27e82508f597999b6d7c73d7fd04b2b43  thresholds.json
+exit=0
+## before
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+## self-test and mutants on this host (last lines)
+selftest exit=0
+selftest: 279 passed, 0 failed
+mutants exit=0
+mutants: 52 killed (2 of them by a crash), 0 survived, of 52
+## collect (reads files under /proc and /sys twice, for the host and the container's namespace; sends nothing)
+$ sudo python3 netstack_audit.py collect --interval 60 --netns-pid 1178 --netns-label container --out run/snapshot.json
+wrote run/snapshot.json (2 samples, 60.0 s apart, namespaces: host, container)
+exit=0
+## build
+$ python3 netstack_audit.py build --snapshot run/snapshot.json --config thresholds.json --out run/result.json
+netstack_audit 1.1  samples 2026-12-19T01:39:44Z -> 2026-12-19T01:40:44Z  (60.00379 s apart)
+[PASS   ] sample.interval                            60.00379 s                   samples are 60.004 s apart (requested 60.0 s), same boot
+[WARN   ] tcp.retrans_interval                       -                            1 retransmissions, but only 30 segments sent (need 100 for a rate)
+[WARN   ] tcp.retrans_boot                           1.134576 %                   since boot
+[PASS   ] tcp.listen_interval                        0.0 per min                  0 dropped connection attempts (0 from a full accept queue) in the interval
+[PASS   ] tcp.listen_boot                            0.0 per day                  0 drops since boot
+[PASS   ] tcp.queue_drops_interval                   0.0 per min                  0 segments or requests dropped at TCP queues in the interval
+[PASS   ] tcp.in_errors_interval                     0.0 per min                  0 bad TCP segments received in the interval
+[PASS   ] tcp.memory_events_interval                 0 events                     no memory-pressure events and no aborts in the interval
+[PASS   ] tcp.mem_usage                              0.417769 %                   248 pages in use, pressure starts at 59363
+[PASS   ] tcp.orphans                                0.0 %                        0 orphaned sockets, limit 16384
+[PASS   ] udp.errors_interval                        0.0 per min                  0 UDP receive / send errors in the interval
+[PASS   ] ip.discards_interval                       0.0 per min                  0 IP packets discarded in the interval
+[PASS   ] softnet.dropped_interval                   0.0 per min                  0 packets dropped at the per-CPU input queue in the interval
+[PASS   ] softnet.time_squeeze_interval              3.999747 per min             4 times packet processing ran out of budget in the interval
+[PASS   ] conntrack.usage                            0.004864 %                   51 of 1048576 tracked connections (higher of the two samples)
+[PASS   ] sysctl.somaxconn                           4096 value                   setting is 4096
+[PASS   ] sysctl.tcp_max_syn_backlog                 256 value                    setting is 256
+[PASS   ] sysctl.tcp_syncookies                      1 value                      SYN cookies are on (1)
+[PASS   ] nic.bridge#1.interval                      0.0 % (worse of errors, drops) no errors and no drops in 44506 packets
+[PASS   ] nic.bridge#1.boot                          0.0 % (worse of errors, drops) since boot: 0 errors (0.0000%), 1 drops (0.0000%), 886195517 packets
+[PASS   ] nic.docker0.interval                       0.0 % (worse of errors, drops) no errors and no drops in 0 packets
+[WARN   ] nic.docker0.boot                           -                            since boot: 0 errors and 2 drops, and no packet carried
+[PASS   ] nic.ens5.state                             -                            operstate is up
+[PASS   ] nic.ens5.interval                          0.0 % (worse of errors, drops) no errors and no drops in 44690 packets
+[PASS   ] nic.ens5.boot                              0.0 % (worse of errors, drops) since boot: 0 errors (0.0000%), 0 drops (0.0000%), 895502044 packets
+[PASS   ] nic.veth#1.interval                        0.0 % (worse of errors, drops) no errors and no drops in 44506 packets
+[PASS   ] nic.veth#1.boot                            0.0 % (worse of errors, drops) since boot: 0 errors (0.0000%), 0 drops (0.0000%), 886195885 packets
+[PASS   ] scope.tcp_coverage                         99.767286 % of physical packets 44586 TCP segments counted for 44690 packets on the physical interfaces
+[PASS   ] container.tcp.retrans_interval             0.0 %                        0 of 22249 sent segments were retransmissions
+[PASS   ] container.tcp.retrans_boot                 0.037793 %                   since boot
+[PASS   ] container.tcp.listen_interval              0.0 per min                  0 dropped connection attempts (0 from a full accept queue) in the interval
+[PASS   ] container.tcp.listen_boot                  0.0 per day                  0 drops since boot
+[PASS   ] container.tcp.queue_drops_interval         0.0 per min                  0 segments or requests dropped at TCP queues in the interval
+[PASS   ] container.tcp.in_errors_interval           0.0 per min                  0 bad TCP segments received in the interval
+[PASS   ] container.tcp.memory_events_interval       0 events                     no memory-pressure events and no aborts in the interval
+[PASS   ] container.udp.errors_interval              0.0 per min                  0 UDP receive / send errors in the interval
+[PASS   ] container.ip.discards_interval             0.0 per min                  0 IP packets discarded in the interval
+[PASS   ] container.sysctl.somaxconn                 4096 value                   setting is 4096
+[PASS   ] container.sysctl.tcp_max_syn_backlog       256 value                    setting is 256
+[PASS   ] container.sysctl.tcp_syncookies            1 value                      SYN cookies are on (1)
+OVERALL: WARN  (37 pass, 3 warn, 0 fail, 0 unknown)
+exit=1
+## rebuild from the saved snapshot: must give the same bytes
+$ cmp run/result.json run/result-rebuild.json
+exit=0
+## independent cross-check (awk recomputation from the raw counter text)
+$ bash crosscheck.sh run/snapshot.json run/result.json
+## awk recomputation from run/snapshot.json (interval 60.003790000 s, uptime 1322777.09 s)
+MATCH    interval_monotonic_s                         awk=60.003790000 tool=60.00379
+MATCH    host tcp_out_segs_delta                      awk=30 tool=30
+MATCH    host tcp_retrans_segs_delta                  awk=1 tool=1
+MATCH    host tcp_retrans_pct_interval                awk=3.333333333 tool=3.333333
+MATCH    host tcp_retrans_pct_boot                    awk=1.134575859 tool=1.134576
+MATCH    host listen_drops_per_min                    awk=0.000000000 tool=0.0
+MATCH    host listen_drops_per_day_boot               awk=0.000000000 tool=0.0
+MATCH    host tcp_queue_sum_delta                     awk=0 tool=0
+MATCH    host tcp_queue_per_min                       awk=0.000000000 tool=0.0
+MATCH    host tcp_in_sum_delta                        awk=0 tool=0
+MATCH    host tcp_in_per_min                          awk=0.000000000 tool=0.0
+MATCH    host udp_sum_delta                           awk=0 tool=0
+MATCH    host udp_per_min                             awk=0.000000000 tool=0.0
+MATCH    host ip_sum_delta                            awk=0 tool=0
+MATCH    host ip_per_min                              awk=0.000000000 tool=0.0
+MATCH    container tcp_out_segs_delta                 awk=22249 tool=22249
+MATCH    container tcp_retrans_segs_delta             awk=0 tool=0
+MATCH    container tcp_retrans_pct_interval           awk=0.000000000 tool=0.0
+MATCH    container tcp_retrans_pct_boot               awk=0.037793301 tool=0.037793
+MATCH    container listen_drops_per_min               awk=0.000000000 tool=0.0
+MATCH    container listen_drops_per_day_boot          awk=0.000000000 tool=0.0
+MATCH    container tcp_queue_sum_delta                awk=0 tool=0
+MATCH    container tcp_queue_per_min                  awk=0.000000000 tool=0.0
+MATCH    container tcp_in_sum_delta                   awk=0 tool=0
+MATCH    container tcp_in_per_min                     awk=0.000000000 tool=0.0
+MATCH    container udp_sum_delta                      awk=0 tool=0
+MATCH    container udp_per_min                        awk=0.000000000 tool=0.0
+MATCH    container ip_sum_delta                       awk=0 tool=0
+MATCH    container ip_per_min                         awk=0.000000000 tool=0.0
+MATCH    softnet_dropped_per_min                      awk=0.000000000 tool=0.0
+MATCH    softnet_time_squeeze_delta                   awk=4 tool=4
+MATCH    softnet_time_squeeze_per_min                 awk=3.999747349 tool=3.999747
+MATCH    conntrack_pct                                awk=0.004863739 tool=0.004864
+MATCH    tcp_mem_pct_of_pressure                      awk=0.417768644 tool=0.417769
+MATCH    tcp_orphans_pct_of_max                       awk=0.000000000 tool=0.0
+MATCH    bridge#1 packets_delta                       awk=44506 tool=44506
+MATCH    bridge#1 error_pct_interval                  awk=0.000000000 tool=0.0
+MATCH    bridge#1 drop_pct_interval                   awk=0.000000000 tool=0.0
+MATCH    bridge#1 error_pct_boot                      awk=0.000000000 tool=0.0
+MATCH    bridge#1 drop_pct_boot                       awk=0.000000113 tool=0.0
+MATCH    docker0 packets_delta                        awk=0 tool=0
+MATCH    ens5 packets_delta                           awk=44690 tool=44690
+MATCH    ens5 error_pct_interval                      awk=0.000000000 tool=0.0
+MATCH    ens5 drop_pct_interval                       awk=0.000000000 tool=0.0
+MATCH    ens5 error_pct_boot                          awk=0.000000000 tool=0.0
+MATCH    ens5 drop_pct_boot                           awk=0.000000000 tool=0.0
+MATCH    veth#1 packets_delta                         awk=44506 tool=44506
+MATCH    veth#1 error_pct_interval                    awk=0.000000000 tool=0.0
+MATCH    veth#1 drop_pct_interval                     awk=0.000000000 tool=0.0
+MATCH    veth#1 error_pct_boot                        awk=0.000000000 tool=0.0
+MATCH    veth#1 drop_pct_boot                         awk=0.000000000 tool=0.0
+MATCH    scope_tcp_segments_delta                     awk=44586 tool=44586
+MATCH    scope_tcp_share_pct                          awk=99.767285746 tool=99.767286
+crosscheck: 53 MATCH, 0 MISMATCH, of 53
+exit=0
+## tamper control: change 3 numbers in a copy of the result; the cross-check must report 3 MISMATCH
+MISMATCH container tcp_retrans_pct_interval           awk=0.000000000 tool=9.5
+MISMATCH softnet_time_squeeze_per_min                 awk=3.999747349 tool=77
+MISMATCH conntrack_pct                                awk=0.004863739 tool=50
+crosscheck: 50 MATCH, 3 MISMATCH, of 53
+exit=1
+## address / key / host-name scan of what the run wrote (each count must be 0; grep exits 1 when it counts 0)
+$ bash -c cat\ \'run\'/snapshot.json\ \'run\'/result.json\ \|\ grep\ -cE\ \'\(\[0-9\]\{1\,3\}\\.\)\{3\}\[0-9\]\{1\,3\}\'
+0
+exit=1
+$ bash -c cat\ \'run\'/snapshot.json\ \'run\'/result.json\ \|\ grep\ -cE\ \'n\[1-9A-HJ-NP-Za-km-z\]\{40\,\}\'
+0
+exit=1
+$ bash -c cat\ \'run\'/snapshot.json\ \'run\'/result.json\ \|\ grep\ -ciF\ -e\ \"\$\(hostname\)\"\ -e\ \"\$\(hostname\ -s\)\"
+0
+exit=1
+$ bash -c cat\ \'run\'/snapshot.json\ \'run\'/result.json\ \|\ grep\ -ciE\ \'br-\[0-9a-f\]\{6\}\|veth\[0-9a-f\]\{5\}\|\(\[0-9a-f\]\{2\}:\)\{5\}\[0-9a-f\]\{2\}\'
+0
+exit=1
+## after
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+$ diff run/before.txt run/after.txt
+exit=0
+$ sha256sum run/snapshot.json run/result.json
+b72d173bada4ee649b8311407dbae07aab7560ae634ec5d32c5b498a2048e21f  run/snapshot.json
+594ca7a11339d36950af106935ab07c7aa83b828152ae79d1fe57f866968e8e9  run/result.json
+exit=0
+$ date -u
+Sat Dec 19 01:40:46 UTC 2026
+exit=0

@@ -1,0 +1,16 @@
+ok so far   16 | healthy baseline
+ok so far   22 | grade helpers
+ok so far   43 | retransmits
+ok so far   59 | listen queue
+ok so far  118 | summed drop and error counters
+ok so far  134 | memory and sockets
+ok so far  147 | softnet
+ok so far  156 | conntrack
+ok so far  168 | sysctl settings
+ok so far  201 | interfaces
+ok so far  210 | sample interval
+ok so far  240 | extra namespace and coverage
+ok so far  242 | overall ranking
+ok so far  245 | parsers
+ok so far  279 | collect and command line
+selftest: 279 passed, 0 failed
