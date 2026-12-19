@@ -1,0 +1,14 @@
+{
+ "result": {
+  "status": "success",
+  "validator_sites": [
+   {
+    "last_refresh_status": "same_sequence",
+    "last_refresh_time": "2026-Dec-19 16:44:39.453950421 UTC",
+    "next_refresh_time": "2026-Dec-19 16:49:39.426790981 UTC",
+    "refresh_interval_min": 5,
+    "uri": "https://postfiat.org/testnet_vl.json"
+   }
+  ]
+ }
+}

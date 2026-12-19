@@ -1,0 +1,3904 @@
+{
+ "build_version": "1.0.9",
+ "calls": [
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 2,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 38,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 40,
+    "extra_paths": 4
+   },
+   "error": null,
+   "extra_paths": [
+    "result.info.git.branch",
+    "result.info.load.job_types[].in_progress",
+    "result.info.load.job_types[].job_type",
+    "result.info.load.job_types[].per_second"
+   ],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.build_version",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.server_state",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.server_state_duration_us",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 5,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.state_accounting.*.transitions",
+     "present": 5,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 5,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.state_accounting.*.duration_us",
+     "present": 5,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.complete_ledgers",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.peers",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.validated_ledger.seq",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.validated_ledger.age",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.validated_ledger.hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.validated_ledger.base_fee_xrp",
+     "present": 1,
+     "seen_types": [
+      "number"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.validated_ledger.reserve_base_xrp",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.validated_ledger.reserve_inc_xrp",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "object"
+     ],
+     "instances": 1,
+     "missing_instances": 1,
+     "optional": true,
+     "path": "result.info.closed_ledger",
+     "present": 0,
+     "seen_types": [],
+     "status": "ABSENT_OPTIONAL",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.last_close.proposers",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.last_close.converge_time_s",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.validation_quorum",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.validator_list.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.validator_list.count",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.validator_list.expiration",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.load_factor",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.io_latency_ms",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.jq_trans_overflow",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.peer_disconnects",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.peer_disconnects_resources",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.load.threads",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "array"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.load.job_types",
+     "present": 1,
+     "seen_types": [
+      "array"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.uptime",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.initial_sync_duration_us",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.time",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.network_id",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.node_size",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.git.hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.pubkey_validator",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.pubkey_node",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.hostid",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 5,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.ports[].port",
+     "present": 5,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 5,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.ports[].protocol[]",
+     "present": 5,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 1,
+     "optional": true,
+     "path": "result.info.amendment_blocked",
+     "present": 0,
+     "seen_types": [],
+     "status": "ABSENT_OPTIONAL",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "server_info",
+   "method": "server_info",
+   "params": {},
+   "sample": "samples/server_info.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 26,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 26,
+    "extra_paths": 25
+   },
+   "error": null,
+   "extra_paths": [
+    "result.state.git.branch",
+    "result.state.git.hash",
+    "result.state.initial_sync_duration_us",
+    "result.state.load.job_types[].in_progress",
+    "result.state.load.job_types[].job_type",
+    "result.state.load.job_types[].per_second",
+    "result.state.load.threads",
+    "result.state.node_size",
+    "result.state.peer_disconnects",
+    "result.state.peer_disconnects_resources",
+    "result.state.ports[].port",
+    "result.state.ports[].protocol[]",
+    "result.state.pubkey_node",
+    "result.state.pubkey_validator",
+    "result.state.state_accounting.connected.duration_us",
+    "result.state.state_accounting.connected.transitions",
+    "result.state.state_accounting.disconnected.duration_us",
+    "result.state.state_accounting.disconnected.transitions",
+    "result.state.state_accounting.full.duration_us",
+    "result.state.state_accounting.full.transitions",
+    "result.state.state_accounting.syncing.duration_us",
+    "result.state.state_accounting.syncing.transitions",
+    "result.state.state_accounting.tracking.duration_us",
+    "result.state.state_accounting.tracking.transitions",
+    "result.state.time"
+   ],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.server_state",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.build_version",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.complete_ledgers",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.peers",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.load_base",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.load_factor",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.load_factor_server",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.load_factor_fee_escalation",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.load_factor_fee_queue",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.load_factor_fee_reference",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.state.validated_ledger.seq",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.state.validated_ledger.hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.state.validated_ledger.close_time",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.state.validated_ledger.base_fee",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.state.validated_ledger.reserve_base",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.state.validated_ledger.reserve_inc",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.last_close.converge_time",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.last_close.proposers",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.validation_quorum",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.validator_list_expires",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.io_latency_ms",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.uptime",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.server_state_duration_us",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.jq_trans_overflow",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.state.network_id",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "server_state",
+   "method": "server_state",
+   "params": {},
+   "sample": "samples/server_state.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 22,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 22,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "array"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers",
+     "present": 1,
+     "seen_types": [
+      "array"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].address",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].public_key",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].version",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].uptime",
+     "present": 21,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].latency",
+     "present": 21,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 1,
+     "optional": true,
+     "path": "result.peers[].complete_ledgers",
+     "present": 20,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 1,
+     "optional": true,
+     "path": "result.peers[].ledger",
+     "present": 20,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].load",
+     "present": 21,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 21,
+     "missing_instances": 10,
+     "optional": true,
+     "path": "result.peers[].inbound",
+     "present": 11,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].protocol",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].metrics.avg_bps_recv",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].metrics.avg_bps_sent",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].metrics.total_bytes_recv",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.peers[].metrics.total_bytes_sent",
+     "present": 21,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 20,
+     "optional": true,
+     "path": "result.peers[].track",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 20,
+     "optional": true,
+     "path": "result.peers[].sanity",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 20,
+     "optional": true,
+     "path": "result.peers[].status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 1,
+     "optional": true,
+     "path": "result.peers[].network_id",
+     "present": 20,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 21,
+     "missing_instances": 18,
+     "optional": true,
+     "path": "result.peers[].server_domain",
+     "present": 3,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "object"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.cluster",
+     "present": 1,
+     "seen_types": [
+      "object"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "peers",
+   "method": "peers",
+   "params": {},
+   "sample": "samples/peers.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 17,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 17,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validation_quorum",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validator_list.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validator_list.count",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validator_list.expiration",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validator_list.validator_list_threshold",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.publisher_lists[].available",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.publisher_lists[].uri",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.publisher_lists[].seq",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.publisher_lists[].expiration",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.publisher_lists[].effective",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.publisher_lists[].version",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.publisher_lists[].pubkey_publisher",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 25,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.publisher_lists[].list[]",
+     "present": 25,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 25,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.trusted_validator_keys[]",
+     "present": 25,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 25,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.signing_keys.*",
+     "present": 25,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "array"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.local_static_keys",
+     "present": 1,
+     "seen_types": [
+      "array"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "validators",
+   "method": "validators",
+   "params": {},
+   "sample": "samples/validators.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 1,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 6,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 7,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validator_sites[].uri",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.validator_sites[].last_refresh_status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.validator_sites[].last_refresh_time",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validator_sites[].next_refresh_time",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validator_sites[].refresh_interval_min",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 1,
+     "optional": true,
+     "path": "result.validator_sites[].last_refresh_message",
+     "present": 0,
+     "seen_types": [],
+     "status": "ABSENT_OPTIONAL",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "validator_list_sites",
+   "method": "validator_list_sites",
+   "params": {},
+   "sample": "samples/validator_list_sites.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 25,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 25,
+    "extra_paths": 4
+   },
+   "error": null,
+   "extra_paths": [
+    "result.info.disputes.*.nays",
+    "result.info.disputes.*.our_vote",
+    "result.info.disputes.*.votes.*",
+    "result.info.disputes.*.yays"
+   ],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.phase",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.proposing",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.validating",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.synched",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.info.proposers",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.ledger_seq",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.close_granularity",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.close_resolution",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.previous_proposers",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.previous_mseconds",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.converge_percent",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.current_ms",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.have_time_consensus",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.our_position.propose_seq",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.our_position.previous_ledger",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.our_position.transaction_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.our_position.close_time",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 24,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.peer_positions.*.propose_seq",
+     "present": 24,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 24,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.peer_positions.*.previous_ledger",
+     "present": 24,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 24,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.peer_positions.*.transaction_hash",
+     "present": 24,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 24,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.peer_positions.*.close_time",
+     "present": 24,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 24,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.peer_positions.*.peer_id",
+     "present": 24,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 2,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.acquired[]",
+     "present": 2,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 2,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.info.close_times.*",
+     "present": 2,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "consensus_info",
+   "method": "consensus_info",
+   "params": {},
+   "sample": "samples/consensus_info.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 8,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 8,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 101,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.features.*.enabled",
+     "present": 101,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 101,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.features.*.supported",
+     "present": 101,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean",
+      "string"
+     ],
+     "instances": 101,
+     "missing_instances": 64,
+     "optional": true,
+     "path": "result.features.*.vetoed",
+     "present": 37,
+     "seen_types": [
+      "boolean",
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 101,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.features.*.name",
+     "present": 101,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 101,
+     "missing_instances": 64,
+     "optional": true,
+     "path": "result.features.*.count",
+     "present": 37,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 101,
+     "missing_instances": 64,
+     "optional": true,
+     "path": "result.features.*.threshold",
+     "present": 37,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 101,
+     "missing_instances": 64,
+     "optional": true,
+     "path": "result.features.*.validations",
+     "present": 37,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "feature",
+   "method": "feature",
+   "params": {},
+   "sample": "samples/feature.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 14,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 14,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.drops.base_fee",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.drops.minimum_fee",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.drops.open_ledger_fee",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.drops.median_fee",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.current_ledger_size",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.expected_ledger_size",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.current_queue_size",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.max_queue_size",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.levels.reference_level",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.levels.minimum_level",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.levels.open_ledger_level",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.levels.median_level",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_current_index",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "fee",
+   "method": "fee",
+   "params": {},
+   "sample": "samples/fee.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 15,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 15,
+    "extra_paths": 2
+   },
+   "error": null,
+   "extra_paths": [
+    "result.ledger.close_time_human",
+    "result.ledger.ledger_hash"
+   ],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_index",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validated",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.ledger_index",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.closed",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.close_time",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.close_time_iso",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.parent_close_time",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.close_time_resolution",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.close_flags",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.parent_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.account_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.transaction_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.total_coins",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "ledger (closed)",
+   "method": "ledger",
+   "params": {
+    "ledger_index": "closed"
+   },
+   "sample": "samples/ledger_closed_header.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 10,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 10,
+    "extra_paths": 7
+   },
+   "error": null,
+   "extra_paths": [
+    "result.ledger.close_flags",
+    "result.ledger.close_time_human",
+    "result.ledger.close_time_resolution",
+    "result.ledger.closed",
+    "result.ledger.ledger_hash",
+    "result.ledger.parent_close_time",
+    "result.ledger.transaction_hash"
+   ],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "boolean"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.validated",
+     "present": 1,
+     "seen_types": [
+      "boolean"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_index",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.ledger_index",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.close_time",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.close_time_iso",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.account_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.parent_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger.total_coins",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "ledger (validated)",
+   "method": "ledger",
+   "params": {
+    "ledger_index": "validated"
+   },
+   "sample": "samples/ledger_validated_header.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 3,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 3,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_index",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_hash",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "ledger_closed",
+   "method": "ledger_closed",
+   "params": {},
+   "sample": "samples/ledger_closed.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 2,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 2,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_current_index",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "ledger_current",
+   "method": "ledger_current",
+   "params": {},
+   "sample": "samples/ledger_current.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 25,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 25,
+    "extra_paths": 18
+   },
+   "error": null,
+   "extra_paths": [
+    "result.CachedView::hit",
+    "result.CachedView::miss",
+    "result.read_request_bundle",
+    "result.ripple::HashRouter::Entry",
+    "result.ripple::InboundLedger",
+    "result.ripple::SHAMapAccountStateLeafNode",
+    "result.ripple::SHAMapInnerNode",
+    "result.ripple::SHAMapItem",
+    "result.ripple::STAccount",
+    "result.ripple::STAmount",
+    "result.ripple::STBitString<256>",
+    "result.ripple::STBlob",
+    "result.ripple::STInteger<unsigned int>",
+    "result.ripple::STInteger<unsigned long>",
+    "result.ripple::STInteger<unsigned short>",
+    "result.ripple::STObject",
+    "result.ripple::STValidation",
+    "result.ripple::Transaction"
+   ],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.uptime",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.dbKBTotal",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.dbKBLedger",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.dbKBTransaction",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.write_load",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.read_queue",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.read_threads_running",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.read_threads_total",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.node_reads_total",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.node_reads_hit",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.node_reads_duration_us",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.node_read_bytes",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.node_writes",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.node_written_bytes",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.AL_hit_rate",
+     "present": 1,
+     "seen_types": [
+      "number"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.SLE_hit_rate",
+     "present": 1,
+     "seen_types": [
+      "number"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "number"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.ledger_hit_rate",
+     "present": 1,
+     "seen_types": [
+      "number"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.AL_size",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.treenode_cache_size",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.treenode_track_size",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.fullbelow_size",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.historical_perminute",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.ripple::Ledger",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.ripple::STTx",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "get_counts",
+   "method": "get_counts",
+   "params": {},
+   "sample": "samples/get_counts.json",
+   "status": "CHECKED"
+  },
+  {
+   "counts": {
+    "ABSENT_OPTIONAL": 0,
+    "MISSING": 0,
+    "NOT_CHECKED": 0,
+    "OK": 6,
+    "TYPE_MISMATCH": 0,
+    "UNVERIFIED_EMPTY": 0,
+    "documented": 6,
+    "extra_paths": 0
+   },
+   "error": null,
+   "extra_paths": [],
+   "fields": [
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.status",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": false,
+     "path": "result.master_key",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.ephemeral_key",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "integer"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.seq",
+     "present": 1,
+     "seen_types": [
+      "integer"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.manifest",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    },
+    {
+     "empty_parents": 0,
+     "expected": [
+      "string"
+     ],
+     "instances": 1,
+     "missing_instances": 0,
+     "optional": true,
+     "path": "result.domain",
+     "present": 1,
+     "seen_types": [
+      "string"
+     ],
+     "status": "OK",
+     "wrong_type_instances": 0
+    }
+   ],
+   "id": "validator_info",
+   "method": "validator_info",
+   "params": {},
+   "sample": "samples/validator_info.json",
+   "status": "CHECKED"
+  }
+ ],
+ "checked_at": "2026-12-19T16:47:33Z",
+ "exit_code": 0,
+ "mode": "live",
+ "reference_sha256": "25b06b80cdd0338fc9ac6e47c6f9d072f066677bce7324d6a17a68c49053f3c1",
+ "tool": "rpc_doctest",
+ "totals": {
+  "ABSENT_OPTIONAL": 3,
+  "MISSING": 0,
+  "NOT_CHECKED": 0,
+  "OK": 217,
+  "TYPE_MISMATCH": 0,
+  "UNVERIFIED_EMPTY": 0,
+  "calls": 14,
+  "calls_failed": 0,
+  "documented": 220,
+  "extra_paths": 60,
+  "methods": 13
+ },
+ "version": "1.0"
+}

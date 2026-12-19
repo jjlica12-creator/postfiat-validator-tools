@@ -1,0 +1,64 @@
+{
+ "result": {
+  "cluster": {},
+  "peers": [
+   {
+    "address": "REDACTED",
+    "complete_ledgers": "9045273 - 9045785",
+    "latency": 199,
+    "ledger": "9770CBA6415B01BDD55E3BDAB78CE562C7CA5F6AFD1B1E9232196EA839B4998A",
+    "load": 65,
+    "metrics": {
+     "avg_bps_recv": "7090",
+     "avg_bps_sent": "6448",
+     "total_bytes_recv": "355972986",
+     "total_bytes_sent": "350328939"
+    },
+    "network_id": "2025",
+    "protocol": "XRPL/2.2",
+    "public_key": "REDACTED",
+    "uptime": 57437,
+    "version": "1.0.9"
+   },
+   {
+    "address": "REDACTED",
+    "inbound": true,
+    "latency": 26,
+    "load": 0,
+    "metrics": {
+     "avg_bps_recv": "822",
+     "avg_bps_sent": "6730",
+     "total_bytes_recv": "27347551",
+     "total_bytes_sent": "1310209174"
+    },
+    "protocol": "XRPL/2.2",
+    "public_key": "REDACTED",
+    "sanity": "insane",
+    "status": "monitoring",
+    "track": "diverged",
+    "uptime": 213202,
+    "version": "xrpld-3.5.0"
+   },
+   {
+    "address": "REDACTED",
+    "complete_ledgers": "9045273 - 9045785",
+    "latency": 331,
+    "ledger": "9770CBA6415B01BDD55E3BDAB78CE562C7CA5F6AFD1B1E9232196EA839B4998A",
+    "load": 110,
+    "metrics": {
+     "avg_bps_recv": "6760",
+     "avg_bps_sent": "6778",
+     "total_bytes_recv": "1288241778",
+     "total_bytes_sent": "1322775365"
+    },
+    "network_id": "2025",
+    "protocol": "XRPL/2.2",
+    "public_key": "REDACTED",
+    "server_domain": "REDACTED",
+    "uptime": 213407,
+    "version": "1.0.9"
+   }
+  ],
+  "status": "success"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "result": {
+  "info": {
+   "build_version": "1.0.9",
+   "complete_ledgers": "9044781-9045785",
+   "git": {
+    "branch": "HEAD",
+    "hash": "32723c15e686a2088f2c83017a6ff909d93822cd"
+   },
+   "hostid": "REDACTED",
+   "initial_sync_duration_us": "39188866",
+   "io_latency_ms": 1,
+   "jq_trans_overflow": "0",
+   "last_close": {
+    "converge_time_s": 2,
+    "proposers": 24
+   },
+   "load": {
+    "job_types": [
+     {
+      "in_progress": 1,
+      "job_type": "clientRPC"
+     },
+     {
+      "job_type": "untrustedValidation",
+      "per_second": 8
+     }
+    ],
+    "threads": 4
+   },
+   "load_factor": 1,
+   "network_id": 2025,
+   "node_size": "tiny",
+   "peer_disconnects": "67",
+   "peer_disconnects_resources": "0",
+   "peers": 21,
+   "ports": [
+    {
+     "port": "REDACTED",
+     "protocol": [
+      "REDACTED"
+     ]
+    }
+   ],
+   "pubkey_node": "REDACTED",
+   "pubkey_validator": "REDACTED",
+   "server_state": "proposing",
+   "server_state_duration_us": "1377133431783",
+   "state_accounting": {
+    "connected": {
+     "duration_us": "35007720",
+     "transitions": "1"
+    },
+    "disconnected": {
+     "duration_us": "2178526",
+     "transitions": "1"
+    },
+    "full": {
+     "duration_us": "1377133431783",
+     "transitions": "1"
+    },
+    "syncing": {
+     "duration_us": "2002590",
+     "transitions": "1"
+    },
+    "tracking": {
+     "duration_us": "29",
+     "transitions": "1"
+    }
+   },
+   "time": "2026-Dec-19 16:47:32.011061 UTC",
+   "uptime": 1377173,
+   "validated_ledger": {
+    "age": 2,
+    "base_fee_xrp": 1e-05,
+    "hash": "9770CBA6415B01BDD55E3BDAB78CE562C7CA5F6AFD1B1E9232196EA839B4998A",
+    "reserve_base_xrp": 10,
+    "reserve_inc_xrp": 2,
+    "seq": 9045785
+   },
+   "validation_quorum": 17,
+   "validator_list": {
+    "count": 1,
+    "expiration": "2028-Apr-21 16:12:16.000000000 UTC",
+    "status": "active"
+   }
+  },
+  "status": "success"
+ }
+}

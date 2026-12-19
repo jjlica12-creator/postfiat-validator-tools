@@ -1,0 +1,23 @@
+Sat Dec 19 16:32:24 UTC 2026
+Python 3.12.3
+de87d4563ef8eae13d5bdc465be4acfb1879e60095960d7c0e85020ddae6d30f  rpc_doctest.py
+3363b8f2829f2d9b48edea2ebe671d33860ae262a48a5aa78319ed014b8c69f0  REFERENCE.md
+rpc_doctest 1.0  mode=live  reference sha256=3363b8f2829f2d9b
+call                    docd   ok missing mismatch optional  empty  extra
+server_info               40   38       0        0        2      0      4
+server_state              26   26       0        0        0      0     25
+peers                     22   22       0        0        0      0      0
+validators                17   17       0        0        0      0      0
+validator_list_sites       7    6       0        0        1      0      0
+consensus_info            25   25       0        0        0      0      0
+feature                    8    7       1        0        0      0      0
+fee                       14   14       0        0        0      0      0
+ledger (closed)           15   15       0        0        0      0      2
+ledger (validated)        10   10       0        0        0      0      7
+ledger_closed              3    3       0        0        0      0      0
+ledger_current             2    2       0        0        0      0      0
+get_counts                25   25       0        0        0      0     18
+validator_info             6    6       0        0        0      0      0
+MISSING  feature  result.features.*.vetoed  documented boolean or string, seen boolean/string, missing in 64 of 101, wrong type in 0
+TOTAL calls=14 methods=13 documented=220 ok=216 missing=1 type_mismatch=0 absent_optional=3 unverified_empty=0 calls_failed=0 extra_paths=56 exit=1
+exit=1

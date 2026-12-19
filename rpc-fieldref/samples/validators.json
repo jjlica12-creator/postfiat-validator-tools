@@ -1,0 +1,33 @@
+{
+ "result": {
+  "local_static_keys": [],
+  "publisher_lists": [
+   {
+    "available": true,
+    "effective": "2026-Dec-08 20:08:17.000000000 UTC",
+    "expiration": "2028-Apr-21 16:12:16.000000000 UTC",
+    "list": [
+     "nREDACTED"
+    ],
+    "pubkey_publisher": "REDACTED",
+    "seq": 33,
+    "uri": "IP-REDACTED:34906",
+    "version": 2
+   }
+  ],
+  "signing_keys": {
+   "nREDACTED-1": "nREDACTED"
+  },
+  "status": "success",
+  "trusted_validator_keys": [
+   "nREDACTED"
+  ],
+  "validation_quorum": 17,
+  "validator_list": {
+   "count": 1,
+   "expiration": "2028-Apr-21 16:12:16.000000000 UTC",
+   "status": "active",
+   "validator_list_threshold": 1
+  }
+ }
+}

@@ -1,0 +1,158 @@
+## test_parser
+PASS shipped reference parses with 0 errors
+PASS shipped reference has 14 call sections
+PASS shipped reference names 13 distinct methods
+PASS every call has a sample file and at least 2 fields
+PASS every call documents result.status
+PASS every table row that starts with a result path became a field
+PASS optional flag is read from the type cell
+PASS two types are read from the type cell
+PASS unknown type word is rejected
+PASS empty type cell is rejected
+PASS unknown type in a row is a parse error
+PASS path not starting at result is a parse error
+PASS duplicate path is a parse error
+PASS row before any Request line is a parse error
+PASS Request that is not JSON is a parse error
+PASS call without fields is a parse error
+PASS call without a Sample line is a parse error
+PASS two sections with the same name is a parse error
+PASS empty document is a parse error
+PASS a good one-call document has no errors
+## test_read_only_guard
+PASS reference naming stop is refused
+PASS reference naming connect is refused
+PASS reference naming ledger_accept is refused
+PASS reference naming log_level is refused
+PASS reference naming submit is refused
+PASS reference naming sign is refused
+PASS reference naming validation_create is refused
+PASS reference naming peer_reservations_add is refused
+PASS feature with a vetoed parameter is refused
+PASS ledger with full set is refused
+PASS server_info with a parameter is refused
+PASS request with a second params object is refused
+PASS ledger validated is allowed
+PASS plain feature is allowed
+PASS send() itself refuses a method that is not on the list
+PASS the read-only list holds 13 methods
+## test_types_and_paths
+PASS path result.s as 'string' gives OK
+PASS path result.i as 'integer' gives OK
+PASS path result.f as 'number' gives OK
+PASS path result.i as 'number' gives OK
+PASS path result.f as 'integer' gives TYPE_MISMATCH
+PASS path result.b as 'boolean' gives OK
+PASS path result.b as 'integer' gives TYPE_MISMATCH
+PASS path result.i as 'boolean' gives TYPE_MISMATCH
+PASS path result.n as 'null' gives OK
+PASS path result.n as 'string' gives TYPE_MISMATCH
+PASS path result.o as 'object' gives OK
+PASS path result.a as 'array' gives OK
+PASS path result.a as 'object' gives TYPE_MISMATCH
+PASS path result.s as 'integer or string' gives OK
+PASS path result.s as 'integer or boolean' gives TYPE_MISMATCH
+PASS path result.gone as 'string' gives MISSING
+PASS path result.gone as 'string, optional' gives ABSENT_OPTIONAL
+PASS path result.o.gone as 'string' gives MISSING
+PASS path result.gone.deeper as 'string, optional' gives ABSENT_OPTIONAL
+PASS path result.a[] as 'integer' gives OK
+PASS path result.a[] as 'string' gives TYPE_MISMATCH
+PASS path result.empty[] as 'string' gives UNVERIFIED_EMPTY
+PASS path result.emptyobj.* as 'string' gives UNVERIFIED_EMPTY
+PASS path result.list[].x as 'integer' gives OK
+PASS path result.list[].opt as 'string' gives MISSING
+PASS path result.list[].opt as 'string, optional' gives OK
+PASS path result.list[].opt as 'integer, optional' gives TYPE_MISMATCH
+PASS path result.mixed[].x as 'integer' gives TYPE_MISMATCH
+PASS path result.mixed[].x as 'integer or string' gives OK
+PASS path result.map.*.v as 'boolean' gives OK
+PASS path result.map.*.v as 'string' gives TYPE_MISMATCH
+PASS path result.map.*.gone as 'string' gives MISSING
+PASS path result.s[] as 'string' gives TYPE_MISMATCH
+PASS path result.s.* as 'string' gives TYPE_MISMATCH
+PASS path result.o[] as 'integer' gives TYPE_MISMATCH
+PASS path result.a.* as 'integer' gives TYPE_MISMATCH
+PASS path result.nested[].p[] as 'string' gives OK
+PASS path result.nested[].p[] as 'integer' gives TYPE_MISMATCH
+PASS missing-in-some count is 2 of 3
+PASS wrong-type count is 1 and seen types list both
+PASS an empty inner array is counted next to checked values
+## test_shipped_samples_and_controls
+PASS shipped samples: no missing field
+PASS shipped samples: no type mismatch
+PASS shipped samples: no failed call
+PASS shipped samples: exit code 0
+PASS shipped samples: counts add up to the documented total
+PASS shipped samples: totals count 14 calls and 13 methods
+INFO negative controls: 149 required fields removed, 194 fields retyped
+PASS removing any required field is reported as MISSING for that field
+PASS removing result.status makes each of the 14 calls CALL_FAILED
+PASS retyping any confirmed field is reported as TYPE_MISMATCH for that field
+PASS a retyped field causes no mismatch on an unrelated path
+PASS an error response marks the call CALL_FAILED with the error text
+PASS a failed call leaves its fields NOT_CHECKED and exits 1
+PASS a response that is not an object is CALL_FAILED
+PASS fields the reference does not name are listed as extra paths
+PASS two checks of the same samples give identical bytes
+PASS strict mode turns an unverifiable field into exit 1
+PASS exit code is 1 for one missing field
+PASS exit code is 1 for one type mismatch
+PASS exit code is 1 for one failed call
+## test_extra_path_matching
+PASS * in the reference matches any key
+PASS a named key does not match another key
+PASS [] must line up
+PASS a shorter path does not match a longer one
+PASS volatile keys become * and arrays get [] in leaf paths
+## test_redact_and_trim
+PASS no key-shaped text is left after redaction
+PASS no IPv4 address is left after redaction
+PASS no bracketed IPv6 address is left after redaction
+PASS host name is replaced
+PASS ports keep their shape with values replaced
+PASS a peer's protocol string is kept
+PASS key-shaped object keys are renamed
+PASS consensus peer ids are renamed
+PASS numbers survive redaction
+PASS redaction keeps every path
+PASS redaction keeps every JSON type
+PASS redacting twice changes nothing more
+PASS a saved sample is redacted on the way to disk
+PASS the sample index names the file, the call and the time
+PASS trim keeps the items that show new field names
+PASS trim counts what it dropped
+PASS trim shortens an object with volatile keys and keeps both shapes
+PASS trim leaves an object with ordinary keys alone
+PASS trim leaves a short array alone
+## test_cli_and_fake_live
+PASS paths command exits 0 and prints the totals line
+PASS paths command exits 2 on a refused method
+PASS check command exits 2 on a refused method and sends nothing
+PASS check without a source exits 2
+PASS check with two sources exits 2
+PASS unknown command exits 2
+PASS check on shipped samples exits 0
+PASS check prints a TOTAL line with missing=0 type_mismatch=0
+PASS check on a broken copy exits 1
+PASS the missing field is named in the output
+PASS the retyped field is named in the output
+PASS the TOTAL line counts 1 missing and 1 mismatch
+PASS a sample file that is gone is a failed call
+PASS live check against the fake node exits 0
+PASS exactly 14 requests were sent
+PASS every request sent is on the read-only list
+PASS live result records mode, time and build version
+PASS save-samples wrote 14 samples and an index
+PASS the samples just saved pass the check
+PASS index hashes match the saved files
+PASS a call that failed on the live side is not saved as a sample
+PASS a node that answers nothing gives 14 failed calls and exit 1
+PASS report exits 0 and writes the totals table
+PASS report lists every field that is not OK on the live side
+PASS report with a missing input exits 2
+## test_shipped_samples_are_clean
+PASS shipped samples hold no key-shaped text and no IPv4 address
+PASS shipped server_info sample has host name and keys replaced
+PASS shipped validator_info sample has every identifying value replaced
+selftest: 148 checks, 148 passed, 0 failed

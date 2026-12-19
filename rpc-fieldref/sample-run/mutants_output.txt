@@ -1,0 +1,44 @@
+M01 integer no longer accepted where number is documented              killed by a failed check (10): path result.i as 'number' gives OK
+M02 only the first documented type is accepted                         killed by a failed check (11): path result.s as 'integer or string' gives OK
+M03 true/false reported as integer                                     killed by a failed check (11): path result.b as 'boolean' gives OK
+M04 optional flag ignored when a field is missing                      killed by a failed check (11): path result.gone as 'string, optional' gives ABSENT_OPTIONAL
+M05 missing fields never reported                                      killed by a failed check (7): path result.gone as 'string' gives MISSING
+M06 type mismatches never reported                                     killed by a failed check (18): path result.f as 'integer' gives TYPE_MISMATCH
+M07 empty array reported as missing                                    killed by a failed check (4): path result.empty[] as 'string' gives UNVERIFIED_EMPTY
+M08 wrong container reported as missing                                killed by a failed check (4): path result.s[] as 'string' gives TYPE_MISMATCH
+M09 absent optional reported as OK                                     killed by a failed check (2): path result.gone as 'string, optional' gives ABSENT_OPTIONAL
+M10 unverifiable field reported as OK                                  killed by a failed check (2): path result.empty[] as 'string' gives UNVERIFIED_EMPTY
+M11 [] in a path ignored                                               killed by a failed check (23): path result.a[] as 'integer' gives OK
+M12 request parameters not checked against the list                    killed by a failed check (3): feature with a vetoed parameter is refused
+M13 every method allowed                                               killed by a failed check (14): reference naming stop is refused
+M14 send() does not re-check the list                                  killed by a failed check (1): send() itself refuses a method that is not on the list
+M15 duplicate rows accepted                                            killed by a failed check (1): duplicate path is a parse error
+M16 unknown type words accepted                                        killed by a failed check (3): unknown type word is rejected
+M17 ', optional' never sets the flag                                   killed by a failed check (12): optional flag is read from the type cell
+M18 paths outside result accepted                                      killed by a failed check (1): path not starting at result is a parse error
+M19 missing fields do not change the exit code                         killed by a failed check (2): removing any required field is reported as MISSING for that 
+M20 type mismatches do not change the exit code                        killed by a failed check (2): retyping any confirmed field is reported as TYPE_MISMATCH fo
+M21 failed calls do not change the exit code                           killed by a failed check (3): a failed call leaves its fields NOT_CHECKED and exits 1
+M22 strict mode does nothing                                           killed by a failed check (1): strict mode turns an unverifiable field into exit 1
+M23 error responses checked as if they were good                       killed by a failed check (6): removing result.status makes each of the 14 calls CALL_FAILE
+M24 IPv4 addresses not replaced                                        killed by a failed check (2): no IPv4 address is left after redaction
+M25 node keys in text not replaced                                     killed by a failed check (2): no key-shaped text is left after redaction
+M26 IPv6 addresses not replaced                                        killed by a failed check (1): no bracketed IPv6 address is left after redaction
+M27 named sensitive fields not replaced                                killed by a failed check (2): host name is replaced
+M28 port list not replaced                                             killed by a failed check (1): ports keep their shape with values replaced
+M29 key-shaped object keys not renamed                                 killed by a failed check (3): no key-shaped text is left after redaction
+M30 consensus peer ids not renamed                                     killed by a failed check (1): consensus peer ids are renamed
+M31 samples saved without redaction                                    killed by a failed check (1): a saved sample is redacted on the way to disk
+M32 trim keeps the first items instead of the ones with new fields     killed by a failed check (2): trim keeps the items that show new field names
+M33 long arrays not trimmed                                            killed by a failed check (2): trim keeps the items that show new field names
+M34 objects with ordinary keys trimmed too                             killed by a failed check (2): trim leaves an object with ordinary keys alone
+M35 * in the reference matches nothing but *                           killed by a failed check (1): * in the reference matches any key
+M36 any key matches any key                                            killed by a failed check (2): fields the reference does not name are listed as extra paths
+M37 path length not compared                                           killed by a failed check (1): a shorter path does not match a longer one
+M38 extra paths inverted                                               killed by a failed check (1): fields the reference does not name are listed as extra paths
+M39 volatile keys not shown as *                                       killed by a failed check (3): volatile keys become * and arrays get [] in leaf paths
+M40 methods total counts calls                                         killed by a failed check (1): shipped samples: totals count 14 calls and 13 methods
+M41 call without a Sample line accepted                                killed by a failed check (1): call without a Sample line is a parse error
+M42 call without fields accepted                                       killed by a failed check (1): call without fields is a parse error
+M43 failed calls are saved as samples                                  killed by a failed check (1): a call that failed on the live side is not saved as a sample
+mutants: 43 total, 43 killed by a failed check, 0 killed by a crash, 0 survived, 0 not applied

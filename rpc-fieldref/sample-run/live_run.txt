@@ -1,0 +1,129 @@
+$ date -u
+Sat Dec 19 16:47:31 UTC 2026
+exit=0
+$ python3 -V
+Python 3.12.3
+exit=0
+$ sha256sum REFERENCE.md rpc_doctest.py run_live.sh
+25b06b80cdd0338fc9ac6e47c6f9d072f066677bce7324d6a17a68c49053f3c1  REFERENCE.md
+65b8d092d536e3567ff82c81a6ce6f0d49e6b284f0207061c99d70eb6a91fbe7  rpc_doctest.py
+5de434a8a8493528badd561b05b4145222c33196eabafe30ea6ddb2c773615be  run_live.sh
+exit=0
+## before
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+## calls the reference names (nothing else can be sent)
+$ python3 rpc_doctest.py paths --reference REFERENCE.md
+server_info            server_info            params={} fields=40 optional=9 sample=samples/server_info.json
+server_state           server_state           params={} fields=26 optional=6 sample=samples/server_state.json
+peers                  peers                  params={} fields=22 optional=8 sample=samples/peers.json
+validators             validators             params={} fields=17 optional=1 sample=samples/validators.json
+validator_list_sites   validator_list_sites   params={} fields=7 optional=3 sample=samples/validator_list_sites.json
+consensus_info         consensus_info         params={} fields=25 optional=19 sample=samples/consensus_info.json
+feature                feature                params={} fields=8 optional=5 sample=samples/feature.json
+fee                    fee                    params={} fields=14 optional=0 sample=samples/fee.json
+ledger (closed)        ledger                 params={"ledger_index": "closed"} fields=15 optional=0 sample=samples/ledger_closed_header.json
+ledger (validated)     ledger                 params={"ledger_index": "validated"} fields=10 optional=0 sample=samples/ledger_validated_header.json
+ledger_closed          ledger_closed          params={} fields=3 optional=0 sample=samples/ledger_closed.json
+ledger_current         ledger_current         params={} fields=2 optional=0 sample=samples/ledger_current.json
+get_counts             get_counts             params={} fields=25 optional=2 sample=samples/get_counts.json
+validator_info         validator_info         params={} fields=6 optional=4 sample=samples/validator_info.json
+calls=14 methods=13 fields=220 errors=0
+exit=0
+## live check: 14 read-only calls, every documented field path checked on the unredacted responses
+$ python3 rpc_doctest.py check --reference REFERENCE.md --live-exec sudo\ docker\ exec\ -i\ postfiatd\ curl\ -s\ -m\ 10\ localhost:5005\ -d\ @- --save-samples run/samples --out run/live_result.json
+rpc_doctest 1.0  mode=live  reference sha256=25b06b80cdd0338f
+call                    docd   ok missing mismatch optional  empty  extra
+server_info               40   38       0        0        2      0      4
+server_state              26   26       0        0        0      0     25
+peers                     22   22       0        0        0      0      0
+validators                17   17       0        0        0      0      0
+validator_list_sites       7    6       0        0        1      0      0
+consensus_info            25   25       0        0        0      0      4
+feature                    8    8       0        0        0      0      0
+fee                       14   14       0        0        0      0      0
+ledger (closed)           15   15       0        0        0      0      2
+ledger (validated)        10   10       0        0        0      0      7
+ledger_closed              3    3       0        0        0      0      0
+ledger_current             2    2       0        0        0      0      0
+get_counts                25   25       0        0        0      0     18
+validator_info             6    6       0        0        0      0      0
+TOTAL calls=14 methods=13 documented=220 ok=217 missing=0 type_mismatch=0 absent_optional=3 unverified_empty=0 calls_failed=0 extra_paths=60 exit=0
+exit=0
+## the redacted, trimmed samples just saved, checked the same way
+$ python3 rpc_doctest.py check --reference REFERENCE.md --samples run/samples --out run/samples_result.json
+rpc_doctest 1.0  mode=samples  reference sha256=25b06b80cdd0338f
+call                    docd   ok missing mismatch optional  empty  extra
+server_info               40   38       0        0        2      0      4
+server_state              26   26       0        0        0      0     25
+peers                     22   22       0        0        0      0      0
+validators                17   17       0        0        0      0      0
+validator_list_sites       7    6       0        0        1      0      0
+consensus_info            25   25       0        0        0      0      4
+feature                    8    8       0        0        0      0      0
+fee                       14   14       0        0        0      0      0
+ledger (closed)           15   15       0        0        0      0      2
+ledger (validated)        10   10       0        0        0      0      7
+ledger_closed              3    3       0        0        0      0      0
+ledger_current             2    2       0        0        0      0      0
+get_counts                25   25       0        0        0      0     18
+validator_info             6    6       0        0        0      0      0
+TOTAL calls=14 methods=13 documented=220 ok=217 missing=0 type_mismatch=0 absent_optional=3 unverified_empty=0 calls_failed=0 extra_paths=60 exit=0
+exit=0
+## same samples again: the result must be the same bytes
+$ cmp run/samples_result.json run/samples_result_again.json
+exit=0
+## findings written from the two result files
+$ python3 rpc_doctest.py report --live run/live_result.json --samples run/samples_result.json --out run/FINDINGS.md
+wrote FINDINGS.md
+exit=0
+## negative control on the live node: a copy of the reference with one wrong type and one invented field; must exit 1 and name both
+$ diff REFERENCE.md run/REFERENCE-broken.md
+51c51,52
+< | `result.info.peers` | integer | 10 or more | Under 5: check the peer port is reachable from outside, and the `peers` call for who is left. 0: the node is isolated. |
+---
+> | `result.info.peers` | string | 10 or more | Under 5: check the peer port is reachable from outside, and the `peers` call for who is left. 0: the node is isolated. |
+> | `result.info.invented_field` | string | x | y |
+exit=1
+TYPE_MISMATCH  server_info  result.info.peers  documented string, seen integer, missing in 0 of 1, wrong type in 1
+MISSING  server_info  result.info.invented_field  documented string, seen nothing, missing in 1 of 1, wrong type in 0
+TOTAL calls=14 methods=13 documented=221 ok=211 missing=1 type_mismatch=1 absent_optional=8 unverified_empty=0 calls_failed=0 extra_paths=57 exit=1
+exit=1
+## key / address scan of everything the run wrote (each count must be 0; grep exits 1 when it counts 0 lines)
+$ bash -c cat\ \'run\'/samples/\*.json\ \'run\'/\*.json\ \'run\'/FINDINGS.md\ \|\ grep\ -cE\ \'n\[1-9A-HJ-NP-Za-km-z\]\{40\,\}\'
+0
+exit=1
+$ bash -c cat\ \'run\'/samples/\*.json\ \'run\'/\*.json\ \'run\'/FINDINGS.md\ \|\ grep\ -cE\ \'\(\[0-9\]\{1\,3\}\\.\)\{3\}\[0-9\]\{1\,3\}\'
+0
+exit=1
+$ bash -c cat\ \'run\'/samples/\*.json\ \'run\'/\*.json\ \'run\'/FINDINGS.md\ \|\ grep\ -c\ \"\$\(hostname\)\"
+0
+exit=1
+## hashes of what the run wrote
+$ bash -c cd\ \'run\'\ \&\&\ sha256sum\ live_result.json\ samples_result.json\ FINDINGS.md\ samples/\*.json
+ebcbb41dc49b30f2fbc632e4877a7454b1e6c44397f6a579681474de10ea1316  live_result.json
+20ebf3fa6d7de4023c0822e33f918fbb55ef43fb534726ffb61927dfb17b55f5  samples_result.json
+8f4c6ccb2b3335ae90fd93b9805f81e724d01061c9b804072e5dc01e72b230ab  FINDINGS.md
+686471d419804e2e395680356b32a1718602bf37e9ccf60ba2487be42cc96f5c  samples/INDEX.json
+ced8b266d163102f55b27e5358465bf6595b025dd87112d3c3bf897fb61824cc  samples/consensus_info.json
+1db2ccba767b7e32052be6054b52a05789324cd1805f866fdda04af0136305db  samples/feature.json
+dcaa73d3e7916d9041047732a3a9360f8671137affc1dd36503d10c9072c7da9  samples/fee.json
+72efecbc0111d771fde740f0abefbb06bc5157c9dc660edc2917dcd05e9ea5c9  samples/get_counts.json
+83f41d9452b27d408503fb756b30d77b4637f7f6378e5c48f358d5964d4efeab  samples/ledger_closed.json
+2d276a0f24067b24778a06323ad4187a8153c77b121c12ee38a827adb94c6bab  samples/ledger_closed_header.json
+3ab43421bc39cc8287e4bbef4ae36392923bfe24809d764f1b419839cbae6d8d  samples/ledger_current.json
+2d276a0f24067b24778a06323ad4187a8153c77b121c12ee38a827adb94c6bab  samples/ledger_validated_header.json
+40fb38fe6da03c4607e53083aafb58364dbafeea3a76650346c332e986ddd35d  samples/peers.json
+f251ba5a968125ddf9b4c55871c9b96d04c6d206efc07ba1163d990b88005934  samples/server_info.json
+f0b56e0c8bc16d47661b057a16326e6e84c275305b444284034c93adad8b53e0  samples/server_state.json
+23a464f79abec60ee0d95d99ea39fb218fd4b5e1cc89b0f257529ea27d23ddd8  samples/validator_info.json
+c2b23d7e0571a438e17a190f8143ac8dcb3a7ccd9c6345064125439148694cfc  samples/validator_list_sites.json
+190e8b77f875015c80f72ee8e5bdce6a77af135e59ba8631f25ef5c67f8c73eb  samples/validators.json
+exit=0
+## after
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+$ cmp run/before.txt run/after.txt
+exit=0

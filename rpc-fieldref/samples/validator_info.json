@@ -1,0 +1,10 @@
+{
+ "result": {
+  "domain": "REDACTED",
+  "ephemeral_key": "REDACTED",
+  "manifest": "REDACTED",
+  "master_key": "REDACTED",
+  "seq": 2,
+  "status": "success"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "result": {
+  "info": {
+   "acquired": [
+    "84118CA865C8FB02CAA23C819B4590C28788929F39E8A700692D4F84F6CCFE9D",
+    "0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "close_granularity": 10,
+   "close_resolution": 10,
+   "close_times": {
+    "851014050": 2,
+    "851014051": 22
+   },
+   "converge_percent": 20,
+   "current_ms": 1000,
+   "disputes": {
+    "7A6ED359A2550D3B136BC2C6863C0A34B0DE303C1E991E15FBCFD80121F114A8": {
+     "nays": 20,
+     "our_vote": false,
+     "votes": {
+      "02D428FBA25664E90F84B110774F865E04E4D20B": false
+     },
+     "yays": 4
+    }
+   },
+   "have_time_consensus": false,
+   "ledger_seq": 9045786,
+   "our_position": {
+    "close_time": "851014051",
+    "previous_ledger": "9770CBA6415B01BDD55E3BDAB78CE562C7CA5F6AFD1B1E9232196EA839B4998A",
+    "propose_seq": 0,
+    "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "peer_positions": {
+    "PEER-1": {
+     "close_time": "851014051",
+     "peer_id": "REDACTED",
+     "previous_ledger": "9770CBA6415B01BDD55E3BDAB78CE562C7CA5F6AFD1B1E9232196EA839B4998A",
+     "propose_seq": 0,
+     "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "phase": "establish",
+   "previous_mseconds": 2000,
+   "previous_proposers": 24,
+   "proposers": 24,
+   "proposing": true,
+   "synched": true,
+   "validating": true
+  },
+  "status": "success"
+ }
+}

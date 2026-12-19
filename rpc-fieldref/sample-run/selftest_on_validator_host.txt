@@ -1,0 +1,11 @@
+Sat Dec 19 16:48:28 UTC 2026
+Python 3.12.3
+65b8d092d536e3567ff82c81a6ce6f0d49e6b284f0207061c99d70eb6a91fbe7  rpc_doctest.py
+42cf37bf445f2ed905474835fbf591c3728323a71f2760b7950e042fd65fe928  selftest.py
+14e78168b99db668af0c95682697d419d9e914407532e17ff3dcbdeb79c07bd4  fake_rpc.py
+25b06b80cdd0338fc9ac6e47c6f9d072f066677bce7324d6a17a68c49053f3c1  REFERENCE.md
+selftest exit=0
+selftest: 148 checks, 148 passed, 0 failed
+675fd63a62b7c4c0aeb9c45d0091b9f69e6b944fedbb76a37528565a71a07723  selftest_host.txt
+host temp folder removed
+ls: cannot access '/tmp/rpcref-run': No such file or directory
