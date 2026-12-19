@@ -1,0 +1,1799 @@
+{
+ "schema": 1,
+ "cases": [
+  {
+   "name": "healthy",
+   "kind": "healthy",
+   "rules": [],
+   "base": "healthy",
+   "patch": [],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": "a validator in normal operation"
+  },
+  {
+   "name": "healthy_at_limits",
+   "kind": "healthy",
+   "rules": [],
+   "base": "healthy_at_limits",
+   "patch": [],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": "every numeric value exactly on the quiet side of its threshold; amendment_blocked sent as false; no swap; a 35-seat network"
+  },
+  {
+   "name": "not_proposing__state_full",
+   "kind": "fire",
+   "rules": [
+    "not_proposing"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state",
+     "full"
+    ]
+   ],
+   "expect_firing": [
+    "not_proposing"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "not_proposing__state_syncing",
+   "kind": "fire",
+   "rules": [
+    "not_proposing"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state",
+     "syncing"
+    ]
+   ],
+   "expect_firing": [
+    "not_proposing"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "not_proposing__state_disconnected",
+   "kind": "fire",
+   "rules": [
+    "not_proposing"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state",
+     "disconnected"
+    ]
+   ],
+   "expect_firing": [
+    "not_proposing"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "not_proposing__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "not_proposing",
+    "thin_quorum_margin"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.server_state"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "not_proposing",
+    "thin_quorum_margin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "not_proposing__state_is_number",
+   "kind": "unknown",
+   "rules": [
+    "not_proposing"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state",
+     5
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "not_proposing",
+    "thin_quorum_margin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "recent_state_change__899s",
+   "kind": "fire",
+   "rules": [
+    "recent_state_change"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state_duration_us",
+     "899000000"
+    ]
+   ],
+   "expect_firing": [
+    "recent_state_change"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "recent_state_change__900s",
+   "kind": "boundary",
+   "rules": [
+    "recent_state_change"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state_duration_us",
+     "900000000"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "recent_state_change__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "recent_state_change"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.server_state_duration_us"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "recent_state_change"
+   ],
+   "note": ""
+  },
+  {
+   "name": "recent_state_change__number_not_text",
+   "kind": "unknown",
+   "rules": [
+    "recent_state_change"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state_duration_us",
+     5
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "recent_state_change"
+   ],
+   "note": "the node sends this value as text; a bare number is not what the source sends"
+  },
+  {
+   "name": "recent_restart__3599s",
+   "kind": "fire",
+   "rules": [
+    "recent_restart"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.uptime",
+     3599
+    ]
+   ],
+   "expect_firing": [
+    "recent_restart"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "recent_restart__3600s",
+   "kind": "boundary",
+   "rules": [
+    "recent_restart"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.uptime",
+     3600
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "recent_restart__ten_minutes_after_start",
+   "kind": "fire",
+   "rules": [
+    "recent_restart",
+    "recent_state_change"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.uptime",
+     600
+    ],
+    [
+     "set",
+     "server_info.server_state_duration_us",
+     "300000000"
+    ]
+   ],
+   "expect_firing": [
+    "recent_restart",
+    "recent_state_change"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "recent_restart__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "recent_restart"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.uptime"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "recent_restart"
+   ],
+   "note": ""
+  },
+  {
+   "name": "no_validated_ledger__absent",
+   "kind": "fire",
+   "rules": [
+    "no_validated_ledger"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.validated_ledger"
+    ]
+   ],
+   "expect_firing": [
+    "no_validated_ledger"
+   ],
+   "expect_unknown": [
+    "ledger_stale"
+   ],
+   "note": ""
+  },
+  {
+   "name": "server_info__missing",
+   "kind": "unknown",
+   "rules": [
+    "not_proposing",
+    "recent_state_change",
+    "recent_restart",
+    "no_validated_ledger",
+    "ledger_stale",
+    "ledger_gap",
+    "low_peers",
+    "amendment_blocked",
+    "unl_expiry",
+    "unl_not_active",
+    "quorum_unreachable",
+    "thin_quorum_margin",
+    "slow_consensus",
+    "high_load_factor",
+    "validator_key_unset"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "amendment_blocked",
+    "high_load_factor",
+    "ledger_gap",
+    "ledger_stale",
+    "low_peers",
+    "no_validated_ledger",
+    "not_proposing",
+    "quorum_unreachable",
+    "recent_restart",
+    "recent_state_change",
+    "slow_consensus",
+    "thin_quorum_margin",
+    "unl_expiry",
+    "unl_not_active",
+    "validator_key_unset"
+   ],
+   "note": "the whole server_info call failed"
+  },
+  {
+   "name": "ledger_stale__21s",
+   "kind": "fire",
+   "rules": [
+    "ledger_stale"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validated_ledger.age",
+     21
+    ]
+   ],
+   "expect_firing": [
+    "ledger_stale"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "ledger_stale__20s",
+   "kind": "boundary",
+   "rules": [
+    "ledger_stale"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validated_ledger.age",
+     20
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "ledger_stale__age_missing",
+   "kind": "unknown",
+   "rules": [
+    "ledger_stale"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.validated_ledger.age"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "ledger_stale"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ledger_stale__age_is_text",
+   "kind": "unknown",
+   "rules": [
+    "ledger_stale"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validated_ledger.age",
+     "21"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "ledger_stale"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ledger_gap__two_ranges",
+   "kind": "fire",
+   "rules": [
+    "ledger_gap"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.complete_ledgers",
+     "9000000-9000500,9000600-9001000"
+    ]
+   ],
+   "expect_firing": [
+    "ledger_gap"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "ledger_gap__empty",
+   "kind": "fire",
+   "rules": [
+    "ledger_gap"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.complete_ledgers",
+     "empty"
+    ]
+   ],
+   "expect_firing": [
+    "ledger_gap"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "ledger_gap__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "ledger_gap"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.complete_ledgers"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "ledger_gap"
+   ],
+   "note": ""
+  },
+  {
+   "name": "low_peers__4",
+   "kind": "fire",
+   "rules": [
+    "low_peers"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.peers",
+     4
+    ]
+   ],
+   "expect_firing": [
+    "low_peers"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "low_peers__0",
+   "kind": "fire",
+   "rules": [
+    "low_peers"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.peers",
+     0
+    ]
+   ],
+   "expect_firing": [
+    "low_peers"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "low_peers__5",
+   "kind": "boundary",
+   "rules": [
+    "low_peers"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.peers",
+     5
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "low_peers__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "low_peers"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.peers"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "low_peers"
+   ],
+   "note": ""
+  },
+  {
+   "name": "low_peers__true_not_number",
+   "kind": "unknown",
+   "rules": [
+    "low_peers"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.peers",
+     true
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "low_peers"
+   ],
+   "note": ""
+  },
+  {
+   "name": "amendment_blocked__true",
+   "kind": "fire",
+   "rules": [
+    "amendment_blocked"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.amendment_blocked",
+     true
+    ]
+   ],
+   "expect_firing": [
+    "amendment_blocked"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "amendment_blocked__text_not_flag",
+   "kind": "unknown",
+   "rules": [
+    "amendment_blocked"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.amendment_blocked",
+     "yes"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "amendment_blocked"
+   ],
+   "note": ""
+  },
+  {
+   "name": "unsupported_amendment_majority__one",
+   "kind": "fire",
+   "rules": [
+    "unsupported_amendment_majority"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "feature.pending",
+     [
+      {
+       "id": "AB12CD34EF56",
+       "name": "ExampleSupported",
+       "supported": true,
+       "count": 20,
+       "threshold": 16,
+       "vetoed": false
+      },
+      {
+       "id": "FFFFFFFFFFFF",
+       "supported": false,
+       "count": 20,
+       "threshold": 16,
+       "vetoed": false
+      }
+     ]
+    ]
+   ],
+   "expect_firing": [
+    "unsupported_amendment_majority"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unsupported_amendment_majority__count_equals_threshold",
+   "kind": "fire",
+   "rules": [
+    "unsupported_amendment_majority"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "feature.pending",
+     [
+      {
+       "id": "AB12CD34EF56",
+       "name": "ExampleSupported",
+       "supported": true,
+       "count": 20,
+       "threshold": 16,
+       "vetoed": false
+      },
+      {
+       "id": "FFFFFFFFFFFF",
+       "supported": false,
+       "count": 16,
+       "threshold": 16,
+       "vetoed": false
+      }
+     ]
+    ]
+   ],
+   "expect_firing": [
+    "unsupported_amendment_majority"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unsupported_amendment_majority__one_vote_short",
+   "kind": "boundary",
+   "rules": [
+    "unsupported_amendment_majority"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "feature.pending",
+     [
+      {
+       "id": "AB12CD34EF56",
+       "name": "ExampleSupported",
+       "supported": true,
+       "count": 20,
+       "threshold": 16,
+       "vetoed": false
+      },
+      {
+       "id": "FFFFFFFFFFFF",
+       "supported": false,
+       "count": 15,
+       "threshold": 16,
+       "vetoed": false
+      }
+     ]
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unsupported_amendment_majority__feature_missing",
+   "kind": "unknown",
+   "rules": [
+    "unsupported_amendment_majority"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "feature"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "unsupported_amendment_majority"
+   ],
+   "note": ""
+  },
+  {
+   "name": "unsupported_amendment_majority__entry_without_supported",
+   "kind": "unknown",
+   "rules": [
+    "unsupported_amendment_majority"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "feature.pending",
+     [
+      {
+       "id": "FFFFFFFFFFFF",
+       "count": 20,
+       "threshold": 16
+      }
+     ]
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "unsupported_amendment_majority"
+   ],
+   "note": ""
+  },
+  {
+   "name": "unl_expiry__13_96_days",
+   "kind": "fire",
+   "rules": [
+    "unl_expiry"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validator_list.expiration",
+     "2026-Dec-15 11:00:00.000000000 UTC"
+    ]
+   ],
+   "expect_firing": [
+    "unl_expiry"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unl_expiry__already_expired",
+   "kind": "fire",
+   "rules": [
+    "unl_expiry"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validator_list.expiration",
+     "2026-Nov-30 12:00:00.000000000 UTC"
+    ]
+   ],
+   "expect_firing": [
+    "unl_expiry"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unl_expiry__14_days",
+   "kind": "boundary",
+   "rules": [
+    "unl_expiry"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validator_list.expiration",
+     "2026-Dec-15 12:00:00.000000000 UTC"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unl_expiry__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "unl_expiry"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.validator_list.expiration"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "unl_expiry"
+   ],
+   "note": ""
+  },
+  {
+   "name": "unl_expiry__date_not_understood",
+   "kind": "unknown",
+   "rules": [
+    "unl_expiry"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validator_list.expiration",
+     "soon"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "unl_expiry"
+   ],
+   "note": ""
+  },
+  {
+   "name": "unl_expiry__no_collection_time",
+   "kind": "unknown",
+   "rules": [
+    "unl_expiry"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "collected_at"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "unl_expiry"
+   ],
+   "note": ""
+  },
+  {
+   "name": "unl_not_active__expired",
+   "kind": "fire",
+   "rules": [
+    "unl_not_active"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validator_list.status",
+     "expired"
+    ]
+   ],
+   "expect_firing": [
+    "unl_not_active"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unl_not_active__unknown",
+   "kind": "fire",
+   "rules": [
+    "unl_not_active"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validator_list.status",
+     "unknown"
+    ]
+   ],
+   "expect_firing": [
+    "unl_not_active"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "unl_not_active__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "unl_not_active"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.validator_list.status"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "unl_not_active"
+   ],
+   "note": ""
+  },
+  {
+   "name": "quorum_unreachable__no_list_loaded",
+   "kind": "fire",
+   "rules": [
+    "quorum_unreachable",
+    "thin_quorum_margin"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.validation_quorum",
+     4294967295
+    ]
+   ],
+   "expect_firing": [
+    "quorum_unreachable",
+    "thin_quorum_margin"
+   ],
+   "expect_unknown": [],
+   "note": "the value a node shows when it has no usable validator list"
+  },
+  {
+   "name": "quorum_unreachable__one_short",
+   "kind": "fire",
+   "rules": [
+    "quorum_unreachable"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "validators.trusted_count",
+     16
+    ]
+   ],
+   "expect_firing": [
+    "quorum_unreachable"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "quorum_unreachable__equal",
+   "kind": "boundary",
+   "rules": [
+    "quorum_unreachable"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "validators.trusted_count",
+     17
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "quorum_unreachable__validators_missing",
+   "kind": "unknown",
+   "rules": [
+    "quorum_unreachable"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "validators"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "quorum_unreachable"
+   ],
+   "note": ""
+  },
+  {
+   "name": "quorum_unreachable__trusted_count_true_not_number",
+   "kind": "unknown",
+   "rules": [
+    "quorum_unreachable"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "validators.trusted_count",
+     true
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "quorum_unreachable"
+   ],
+   "note": "17 - true would be 16 in Python; it must be UNKNOWN"
+  },
+  {
+   "name": "thin_quorum_margin__margin_2",
+   "kind": "fire",
+   "rules": [
+    "thin_quorum_margin"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.last_close.proposers",
+     18
+    ]
+   ],
+   "expect_firing": [
+    "thin_quorum_margin"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "thin_quorum_margin__margin_3",
+   "kind": "boundary",
+   "rules": [
+    "thin_quorum_margin"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.last_close.proposers",
+     19
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "thin_quorum_margin__margin_2_self_not_counted",
+   "kind": "fire",
+   "rules": [
+    "thin_quorum_margin",
+    "not_proposing"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.last_close.proposers",
+     19
+    ],
+    [
+     "set",
+     "server_info.server_state",
+     "full"
+    ]
+   ],
+   "expect_firing": [
+    "not_proposing",
+    "thin_quorum_margin"
+   ],
+   "expect_unknown": [],
+   "note": "19 others and a node that is not proposing: 19 + 0 - 17 = 2"
+  },
+  {
+   "name": "thin_quorum_margin__proposers_missing",
+   "kind": "unknown",
+   "rules": [
+    "thin_quorum_margin"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.last_close.proposers"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "thin_quorum_margin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "slow_consensus__7s",
+   "kind": "fire",
+   "rules": [
+    "slow_consensus"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.last_close.converge_time_s",
+     7
+    ]
+   ],
+   "expect_firing": [
+    "slow_consensus"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "slow_consensus__6_5s",
+   "kind": "fire",
+   "rules": [
+    "slow_consensus"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.last_close.converge_time_s",
+     6.5
+    ]
+   ],
+   "expect_firing": [
+    "slow_consensus"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "slow_consensus__6s",
+   "kind": "boundary",
+   "rules": [
+    "slow_consensus"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.last_close.converge_time_s",
+     6
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "slow_consensus__last_close_missing",
+   "kind": "unknown",
+   "rules": [
+    "slow_consensus",
+    "thin_quorum_margin"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.last_close"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "slow_consensus",
+    "thin_quorum_margin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "high_load_factor__11",
+   "kind": "fire",
+   "rules": [
+    "high_load_factor"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.load_factor",
+     11
+    ]
+   ],
+   "expect_firing": [
+    "high_load_factor"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "high_load_factor__10",
+   "kind": "boundary",
+   "rules": [
+    "high_load_factor"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.load_factor",
+     10
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "high_load_factor__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "high_load_factor"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.load_factor"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "high_load_factor"
+   ],
+   "note": ""
+  },
+  {
+   "name": "validator_key_unset__no_key",
+   "kind": "fire",
+   "rules": [
+    "validator_key_unset"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.pubkey_validator_set",
+     false
+    ]
+   ],
+   "expect_firing": [
+    "validator_key_unset"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "validator_key_unset__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "validator_key_unset"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info.pubkey_validator_set"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "validator_key_unset"
+   ],
+   "note": ""
+  },
+  {
+   "name": "validator_key_unset__text_not_flag",
+   "kind": "unknown",
+   "rules": [
+    "validator_key_unset"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.pubkey_validator_set",
+     "none"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "validator_key_unset"
+   ],
+   "note": ""
+  },
+  {
+   "name": "agreement_1h_low__89_9",
+   "kind": "fire",
+   "rules": [
+    "agreement_1h_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "agreement.1h.missed",
+     121
+    ]
+   ],
+   "expect_firing": [
+    "agreement_1h_low"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "agreement_1h_low__90_0",
+   "kind": "boundary",
+   "rules": [
+    "agreement_1h_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "agreement.1h.missed",
+     120
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "agreement_1h_low__no_ledgers_counted",
+   "kind": "unknown",
+   "rules": [
+    "agreement_1h_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "agreement.1h.total",
+     0
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "agreement_1h_low"
+   ],
+   "note": ""
+  },
+  {
+   "name": "agreement__missing",
+   "kind": "unknown",
+   "rules": [
+    "agreement_1h_low",
+    "agreement_24h_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "agreement"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "agreement_1h_low",
+    "agreement_24h_low"
+   ],
+   "note": "the VHS request failed"
+  },
+  {
+   "name": "agreement_24h_low__98_99",
+   "kind": "fire",
+   "rules": [
+    "agreement_24h_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "agreement.24h.missed",
+     286
+    ]
+   ],
+   "expect_firing": [
+    "agreement_24h_low"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "agreement_24h_low__99_0",
+   "kind": "boundary",
+   "rules": [
+    "agreement_24h_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "agreement.24h.missed",
+     285
+    ],
+    [
+     "set",
+     "agreement.24h.total",
+     28500
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "agreement_24h_low__window_missing",
+   "kind": "unknown",
+   "rules": [
+    "agreement_24h_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "agreement.24h"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "agreement_24h_low"
+   ],
+   "note": ""
+  },
+  {
+   "name": "disk_low__14_88",
+   "kind": "fire",
+   "rules": [
+    "disk_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "host.disk.free_bytes",
+     11900000000
+    ]
+   ],
+   "expect_firing": [
+    "disk_low"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "disk_low__15_0",
+   "kind": "boundary",
+   "rules": [
+    "disk_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "host.disk.free_bytes",
+     12000000000
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "disk_low__disk_missing",
+   "kind": "unknown",
+   "rules": [
+    "disk_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "host.disk"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "disk_low"
+   ],
+   "note": ""
+  },
+  {
+   "name": "disk_low__total_zero",
+   "kind": "unknown",
+   "rules": [
+    "disk_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "host.disk.total_bytes",
+     0
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "disk_low"
+   ],
+   "note": ""
+  },
+  {
+   "name": "memory_low__9_98",
+   "kind": "fire",
+   "rules": [
+    "memory_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "host.mem.MemAvailable_kB",
+     399000
+    ]
+   ],
+   "expect_firing": [
+    "memory_low"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "memory_low__10_0",
+   "kind": "boundary",
+   "rules": [
+    "memory_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "host.mem.MemAvailable_kB",
+     400000
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "memory_low__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "memory_low"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "host.mem.MemAvailable_kB"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "memory_low"
+   ],
+   "note": ""
+  },
+  {
+   "name": "swap_high__50_13",
+   "kind": "fire",
+   "rules": [
+    "swap_high"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "host.mem.SwapFree_kB",
+     3990000
+    ]
+   ],
+   "expect_firing": [
+    "swap_high"
+   ],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "swap_high__50_0",
+   "kind": "boundary",
+   "rules": [
+    "swap_high"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "host.mem.SwapFree_kB",
+     4000000
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [],
+   "note": ""
+  },
+  {
+   "name": "swap_high__field_missing",
+   "kind": "unknown",
+   "rules": [
+    "swap_high"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "host.mem.SwapFree_kB"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "swap_high"
+   ],
+   "note": ""
+  },
+  {
+   "name": "host__missing",
+   "kind": "unknown",
+   "rules": [
+    "disk_low",
+    "memory_low",
+    "swap_high"
+   ],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "host"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "disk_low",
+    "memory_low",
+    "swap_high"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scenario__node_two_minutes_after_a_crash",
+   "kind": "scenario",
+   "rules": [],
+   "base": "healthy",
+   "patch": [
+    [
+     "set",
+     "server_info.server_state",
+     "connected"
+    ],
+    [
+     "set",
+     "server_info.server_state_duration_us",
+     "120000000"
+    ],
+    [
+     "set",
+     "server_info.uptime",
+     130
+    ],
+    [
+     "del",
+     "server_info.validated_ledger"
+    ],
+    [
+     "set",
+     "server_info.peers",
+     2
+    ],
+    [
+     "set",
+     "server_info.complete_ledgers",
+     "empty"
+    ],
+    [
+     "set",
+     "server_info.last_close",
+     {
+      "converge_time_s": 0,
+      "proposers": 0
+     }
+    ]
+   ],
+   "expect_firing": [
+    "ledger_gap",
+    "low_peers",
+    "no_validated_ledger",
+    "not_proposing",
+    "recent_restart",
+    "recent_state_change",
+    "thin_quorum_margin"
+   ],
+   "expect_unknown": [
+    "ledger_stale"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scenario__nothing_collected",
+   "kind": "scenario",
+   "rules": [],
+   "base": "healthy",
+   "patch": [
+    [
+     "del",
+     "server_info"
+    ],
+    [
+     "del",
+     "validators"
+    ],
+    [
+     "del",
+     "feature"
+    ],
+    [
+     "del",
+     "agreement"
+    ],
+    [
+     "del",
+     "host"
+    ]
+   ],
+   "expect_firing": [],
+   "expect_unknown": [
+    "agreement_1h_low",
+    "agreement_24h_low",
+    "amendment_blocked",
+    "disk_low",
+    "high_load_factor",
+    "ledger_gap",
+    "ledger_stale",
+    "low_peers",
+    "memory_low",
+    "no_validated_ledger",
+    "not_proposing",
+    "quorum_unreachable",
+    "recent_restart",
+    "recent_state_change",
+    "slow_consensus",
+    "swap_high",
+    "thin_quorum_margin",
+    "unl_expiry",
+    "unl_not_active",
+    "unsupported_amendment_majority",
+    "validator_key_unset"
+   ],
+   "note": ""
+  }
+ ]
+}

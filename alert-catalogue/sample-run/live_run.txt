@@ -1,0 +1,101 @@
+$ date -u
+Sat Dec 19 20:42:46 UTC 2026
+exit=0
+$ python3 -V
+Python 3.12.3
+exit=0
+$ sha256sum alertcat.py rules.json CATALOGUE.md run_live.sh
+abb19170b96bb655a72d47ed2a1499a97d6d4064918d89003b7b6a549fc06bb6  alertcat.py
+af7def559fe0203e853e8f332dd59b2c777a8078bba1f5f0cd31eef2e745351d  rules.json
+d103396c2cb46831520ef432ece4646353cd0da7e9f743010ec524d308a23f49  CATALOGUE.md
+002d8ad67103c7f1da244137a445ab1f44bfb295661838ddd988a7f3e589c45e  run_live.sh
+exit=0
+## before
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+## catalogue and rules agree
+$ python3 alertcat.py render --check
+render --check: /tmp/alertcat.w0sZVo/alert-catalogue/CATALOGUE.md matches /tmp/alertcat.w0sZVo/alert-catalogue/rules.json
+exit=0
+## collect: 4 read-only admin RPC calls, /proc/meminfo, statvfs, one public VHS GET
+$ python3 alertcat.py collect --live-exec sudo\ docker\ exec\ -i\ postfiatd\ curl\ -s\ -m\ 10\ localhost:5005\ -d\ @- --disk-path / --out ../run1/snapshot.json
+collect: 2026-12-19T20:42:47Z build=1.0.9 state=proposing sections=server_info,validators,feature,agreement,host errors=0
+collect: wrote ../run1/snapshot.json
+exit=0
+## evaluate every rule on the snapshot (exit 0 = nothing firing, 1 = firing, 3 = unknown only)
+$ python3 alertcat.py eval --snapshot ../run1/snapshot.json --out ../run1/result.json
+alertcat 1.0.0 eval: snapshot of 2026-12-19T20:42:47Z build=1.0.9 state=proposing
+OK       critical not_proposing                  observed="proposing"  fires when server_state is not one of ["proposing"]
+OK       warning  recent_state_change            observed=1391247.9  fires when state_duration_s is below 900 seconds
+OK       info     recent_restart                 observed=1391288  fires when uptime_s is below 3600 seconds
+OK       critical no_validated_ledger            observed=true  fires when has_validated_ledger is false
+OK       critical ledger_stale                   observed=3  fires when validated_age_s is above 20 seconds
+OK       warning  ledger_gap                     observed=1  fires when ledger_ranges is not 1 ranges
+OK       warning  low_peers                      observed=19  fires when peers is below 5 peers
+OK       critical amendment_blocked              observed=false  fires when amendment_blocked is true
+OK       critical unsupported_amendment_majority observed=0  fires when unsupported_majority is above 0 amendments
+OK       warning  unl_expiry                     observed=488.81  fires when unl_days_left is below 14 days
+OK       critical unl_not_active                 observed="active"  fires when unl_status is not "active"
+OK       critical quorum_unreachable             observed=-8  fires when quorum_excess is above 0 validators
+OK       warning  thin_quorum_margin             observed=8  fires when quorum_margin is below 3 validators
+OK       warning  slow_consensus                 observed=2  fires when converge_time_s is above 6 seconds
+OK       warning  high_load_factor               observed=1  fires when load_factor is above 10 times the base cost
+OK       critical validator_key_unset            observed=true  fires when validator_key_set is false
+OK       critical agreement_1h_low               observed=100.0  fires when agreement_1h_pct is below 90 percent
+OK       warning  agreement_24h_low              observed=100.0  fires when agreement_24h_pct is below 99 percent
+OK       warning  disk_low                       observed=73.45  fires when disk_free_pct is below 15 percent free
+OK       warning  memory_low                     observed=47.16  fires when mem_available_pct is below 10 percent available
+OK       warning  swap_high                      observed=24.83  fires when swap_used_pct is above 50 percent used
+TOTAL rules=21 firing=0 ok=21 unknown=0 disabled=0
+exit=0
+## the same evaluation again: the result must be the same bytes
+$ cmp ../run1/result.json ../run1/result_again.json
+exit=0
+## findings written from the result file
+$ python3 alertcat.py report --result ../run1/result.json --out ../run1/FINDINGS.md
+report: wrote ../run1/FINDINGS.md
+exit=0
+## cross-check: the same facts read without this tool, taken a few seconds later
+$ server_info through jq
+{"build_version":"1.0.9","server_state":"proposing","peers":19,"validation_quorum":17,"proposers":24,"list_status":"active","list_expiration":"2028-Apr-21 16:12:16.000000000 UTC","amendment_blocked":null,"complete_ledgers_ranges":1}
+$ the snapshot, same fields
+{"build_version":"1.0.9","server_state":"proposing","peers":19,"validation_quorum":17,"proposers":24,"list_status":"active","list_expiration":"2028-Apr-21 16:12:16.000000000 UTC","amendment_blocked":null,"complete_ledgers_ranges":1}
+$ trusted validators through jq, then the snapshot
+{"trusted_count":25}
+{"trusted_count":25}
+$ amendments not enabled, and those unsupported with a majority, through jq, then the snapshot
+{"pending":37,"unsupported_majority":0}
+{"pending":37,"unsupported_majority":0}
+$ memory totals from /proc/meminfo (kB), then the snapshot
+MemTotal: 3924164 kB SwapTotal: 8388604 kB 
+{"MemTotal_kB":3924164,"SwapTotal_kB":8388604}
+$ disk size in bytes from df, then the snapshot
+82086711296
+82086711296
+## control on the live snapshot: with low_peers set to fire below 1000 peers it must fire, alone, and exit 1
+FIRING   warning  low_peers                      observed=19  fires when peers is below 1000 peers
+TOTAL rules=21 firing=1 ok=20 unknown=0 disabled=0
+exit=1
+## key / address / host name scan of everything the run wrote (each count must be 0; grep exits 1 when it counts 0 lines)
+$ bash -c cat\ \'../run1\'/\*.json\ \'../run1\'/FINDINGS.md\ \|\ grep\ -cE\ \'n\[1-9A-HJ-NP-Za-km-z\]\{40\,\}\'
+0
+exit=1
+$ bash -c cat\ \'../run1\'/\*.json\ \'../run1\'/FINDINGS.md\ \|\ grep\ -cE\ \'\(\[0-9\]\{1\,3\}\\.\)\{3\}\[0-9\]\{1\,3\}\'
+0
+exit=1
+$ bash -c cat\ \'../run1\'/\*.json\ \'../run1\'/FINDINGS.md\ \|\ grep\ -c\ \"\$\(hostname\)\"
+0
+exit=1
+## hashes of what the run wrote
+$ bash -c cd\ \'../run1\'\ \&\&\ sha256sum\ snapshot.json\ result.json\ FINDINGS.md
+5126c4bd7ff591f81eff92506c912d0d5c24a747d37a0851d9fcaf613df084f7  snapshot.json
+7790e207390799cffa871416b741a959d17a93694bebde74ad08df9357a54556  result.json
+95813d867e5ac8c9e0c267727e4dd4f214a966692daf02f9ede5742c252c6780  FINDINGS.md
+exit=0
+## after
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+$ cmp ../run1/before.txt ../run1/after.txt
+exit=0

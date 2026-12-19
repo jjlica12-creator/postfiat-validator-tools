@@ -1,0 +1,86 @@
+{
+ "agreement": {
+  "1h": {
+   "incomplete": false,
+   "missed": 0,
+   "total": 1200
+  },
+  "24h": {
+   "incomplete": false,
+   "missed": 3,
+   "total": 28560
+  },
+  "30day": {
+   "incomplete": false,
+   "missed": 900,
+   "total": 855000
+  },
+  "source": "vhs"
+ },
+ "collected_at": "2026-12-01T12:00:00Z",
+ "errors": {},
+ "feature": {
+  "enabled": 2,
+  "pending": [
+   {
+    "count": 0,
+    "id": "0285B7E5E08E",
+    "name": "fixExampleRetired",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 20,
+    "id": "AB12CD34EF56",
+    "name": "ExampleSupported",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": false
+   }
+  ],
+  "total": 4
+ },
+ "host": {
+  "disk": {
+   "free_bytes": 60000000000,
+   "path": "/",
+   "total_bytes": 80000000000
+  },
+  "mem": {
+   "MemAvailable_kB": 1800000,
+   "MemTotal_kB": 4000000,
+   "SwapFree_kB": 7000000,
+   "SwapTotal_kB": 8000000
+  }
+ },
+ "schema": 1,
+ "server_info": {
+  "build_version": "1.0.9",
+  "complete_ledgers": "9000000-9001000",
+  "last_close": {
+   "converge_time_s": 2,
+   "proposers": 24
+  },
+  "load_factor": 1,
+  "peers": 21,
+  "pubkey_validator_set": true,
+  "server_state": "proposing",
+  "server_state_duration_us": "864000000000",
+  "uptime": 3599,
+  "validated_ledger": {
+   "age": 2,
+   "seq": 9001000
+  },
+  "validation_quorum": 17,
+  "validator_list": {
+   "count": 1,
+   "expiration": "2028-Apr-21 16:12:16.000000000 UTC",
+   "status": "active"
+  }
+ },
+ "validators": {
+  "publisher_lists": 1,
+  "trusted_count": 25
+ }
+}

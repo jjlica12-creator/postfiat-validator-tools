@@ -1,0 +1,550 @@
+{
+ "schema": 1,
+ "rules": [
+  {
+   "id": "not_proposing",
+   "title": "The node is not proposing",
+   "severity": "critical",
+   "metric": "server_state",
+   "op": "not_in",
+   "threshold": [
+    "proposing"
+   ],
+   "unit": "",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.server_state"
+    ],
+    "snapshot": [
+     "server_info.server_state"
+    ]
+   },
+   "rationale": "A validator that takes part in consensus reports `proposing`. Any other state (`full`, `tracking`, `syncing`, `connected`, `disconnected`) means it is not sending proposals. For a node that is deliberately not a validator, set the threshold to `[\"full\", \"proposing\"]`.",
+   "meaning": "The validator is not voting. Its agreement score falls for as long as this lasts.",
+   "first_steps": [
+    "Look at the state and how long it has lasted: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (fields `server_state`, `server_state_duration_us`, `state_accounting`).",
+    "Check whether the process came back up recently: `docker inspect -f '{{.State.Status}} {{.State.StartedAt}} restarts={{.RestartCount}}' postfiatd`.",
+    "Read the last log lines for the reason: `docker logs --tail 200 postfiatd`.",
+    "A state of `full` on a node meant to validate usually means no validator token is loaded: see `validator_key_unset`. `syncing` or `tracking` just after a start is expected for a few minutes."
+   ]
+  },
+  {
+   "id": "recent_state_change",
+   "title": "The server state changed a short time ago",
+   "severity": "warning",
+   "metric": "state_duration_s",
+   "op": "lt",
+   "threshold": 900,
+   "unit": "seconds",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.server_state_duration_us"
+    ],
+    "snapshot": [
+     "server_info.server_state_duration_us"
+    ]
+   },
+   "rationale": "A healthy validator stays in one state for days. Fifteen minutes is long enough for a node that has just started to settle and short enough to catch a node that keeps dropping out and coming back.",
+   "meaning": "The node left its previous state within the last 15 minutes: it restarted, lost sync, or lost its peers and recovered.",
+   "first_steps": [
+    "See how often each state was entered since the process started: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (field `state_accounting.*.transitions`; more than 1 for `full` means it fell out of sync and came back).",
+    "Check for a process start: `docker inspect -f '{{.State.StartedAt}} restarts={{.RestartCount}}' postfiatd`.",
+    "Look for the cause around the time of the change: `docker logs --since 30m postfiatd`."
+   ]
+  },
+  {
+   "id": "recent_restart",
+   "title": "The node process started less than an hour ago",
+   "severity": "info",
+   "metric": "uptime_s",
+   "op": "lt",
+   "threshold": 3600,
+   "unit": "seconds",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.uptime"
+    ],
+    "snapshot": [
+     "server_info.uptime"
+    ]
+   },
+   "rationale": "An hour covers the time a node needs to sync, rebuild its peer list and show a stable state. After that a restart is old news.",
+   "meaning": "The process was started within the last hour. Expected after planned maintenance, a warning sign otherwise.",
+   "first_steps": [
+    "Confirm when it started and whether Docker restarted it: `docker inspect -f '{{.State.StartedAt}} restarts={{.RestartCount}} oom={{.State.OOMKilled}}' postfiatd`.",
+    "If nobody restarted it, look for a host reboot or the kernel killing the process: `uptime` and `journalctl -k --since -2h --no-pager` (search for `Out of memory`)."
+   ]
+  },
+  {
+   "id": "no_validated_ledger",
+   "title": "The node has no validated ledger",
+   "severity": "critical",
+   "metric": "has_validated_ledger",
+   "op": "eq",
+   "threshold": false,
+   "unit": "",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.validated_ledger"
+    ],
+    "snapshot": [
+     "server_info.validated_ledger"
+    ]
+   },
+   "rationale": "`server_info` shows `validated_ledger` once the node has seen a ledger validated by a quorum of its trusted validators; before that it shows `closed_ledger` instead. There is no number to tune.",
+   "meaning": "The node does not know of any ledger the network has validated: it is still starting, cut off from the network, or does not trust enough validators.",
+   "first_steps": [
+    "Check the state and the peer count: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (fields `server_state`, `peers`, `validation_quorum`).",
+    "Check that a validator list is loaded: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validators\"}'` (fields `validator_list.status`, `trusted_validator_keys`). See `quorum_unreachable`."
+   ]
+  },
+  {
+   "id": "ledger_stale",
+   "title": "The last validated ledger is old",
+   "severity": "critical",
+   "metric": "validated_age_s",
+   "op": "gt",
+   "threshold": 20,
+   "unit": "seconds",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.validated_ledger.age"
+    ],
+    "snapshot": [
+     "server_info.validated_ledger.age"
+    ]
+   },
+   "rationale": "Ledgers close every 3 to 5 seconds, so a healthy node shows an age of 0 to 8 seconds. Twenty seconds is about five missed ledgers: more than a slow round, less than a minute of blindness.",
+   "meaning": "The node has not seen a new validated ledger for 20 seconds. Either this node is cut off or the whole network has stopped validating.",
+   "first_steps": [
+    "Find out whether it is this node or the network: compare the `validated_ledger.seq` from `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` with the public RPC, `curl -s https://rpc.testnet.postfiat.org -d '{\"method\":\"ledger_closed\"}'`.",
+    "If only this node is behind, check `peers` and `server_state` in the same `server_info` output, then see `low_peers`.",
+    "If the public RPC is stuck as well, it is a network event: check `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"consensus_info\"}'` and the operator channel, and leave the node running."
+   ]
+  },
+  {
+   "id": "ledger_gap",
+   "title": "The stored ledger history has a gap or is empty",
+   "severity": "warning",
+   "metric": "ledger_ranges",
+   "op": "ne",
+   "threshold": 1,
+   "unit": "ranges",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.complete_ledgers"
+    ],
+    "snapshot": [
+     "server_info.complete_ledgers"
+    ]
+   },
+   "rationale": "A node that has stayed in sync holds one continuous range, such as `9000000-9001000`. A comma means a hole, and `empty` means no history at all.",
+   "meaning": "The node was out of sync at some point and has not back-filled the missing ledgers, or has just started. It can still validate; history queries for the hole fail.",
+   "first_steps": [
+    "Read the ranges: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (field `complete_ledgers`).",
+    "Check when it fell out of sync: `state_accounting` in the same output, and `docker logs --since 6h postfiatd`.",
+    "A gap usually closes by itself while the node back-fills. Take the snapshot again in an hour before doing anything."
+   ]
+  },
+  {
+   "id": "low_peers",
+   "title": "Few peers",
+   "severity": "warning",
+   "metric": "peers",
+   "op": "lt",
+   "threshold": 5,
+   "unit": "peers",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.peers"
+    ],
+    "snapshot": [
+     "server_info.peers"
+    ]
+   },
+   "rationale": "A validator needs several independent peers so that one of them failing does not cut it off. Below five, the loss of two or three peers leaves it alone. Raise the threshold on a network where a node normally has many more.",
+   "meaning": "The node is connected to fewer than five peers and is at risk of missing proposals and validations.",
+   "first_steps": [
+    "List the peers and their state: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"peers\"}'`.",
+    "Check that the peer port is listening: `ss -ltn`.",
+    "Check outbound connectivity from the host: `curl -s -o /dev/null -w '%{http_code}\\n' https://postfiat.org/testnet_vl.json`.",
+    "Look for refused or dropped connections: `docker logs --since 30m postfiatd` (search for `Peer` and `Overlay`)."
+   ]
+  },
+  {
+   "id": "amendment_blocked",
+   "title": "The node is amendment blocked",
+   "severity": "critical",
+   "metric": "amendment_blocked",
+   "op": "eq",
+   "threshold": true,
+   "unit": "",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.amendment_blocked"
+    ],
+    "snapshot": [
+     "server_info.amendment_blocked"
+    ]
+   },
+   "rationale": "The field appears, as `true`, only when the network has enabled an amendment this build does not know. Its absence means not blocked. There is no number to tune.",
+   "meaning": "The node no longer understands the network's rules. It stops validating and cannot recover without a newer build.",
+   "first_steps": [
+    "Confirm it: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (fields `amendment_blocked`, `build_version`).",
+    "Find the amendment the build does not support: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"feature\"}'` (entries with `\"enabled\": true` and `\"supported\": false`).",
+    "Find out which release supports it (release notes, operator channel) and plan the upgrade. The upgrade is a change to the node: do it as planned maintenance, not as a first step."
+   ]
+  },
+  {
+   "id": "unsupported_amendment_majority",
+   "title": "An amendment this build does not support has a majority",
+   "severity": "critical",
+   "metric": "unsupported_majority",
+   "op": "gt",
+   "threshold": 0,
+   "unit": "amendments",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"feature\"}'",
+    "fields": [
+     "result.features.*.supported",
+     "result.features.*.count",
+     "result.features.*.threshold",
+     "result.features.*.enabled"
+    ],
+    "snapshot": [
+     "feature.pending"
+    ]
+   },
+   "rationale": "An amendment whose yes votes (`count`) reach `threshold` is enabled after it has held the majority for two weeks. One such amendment that the build does not support is enough: the node will become amendment blocked when it activates.",
+   "meaning": "The countdown to `amendment_blocked` is running. There are at most two weeks to upgrade.",
+   "first_steps": [
+    "List the amendments concerned: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"feature\"}'` (entries with `\"enabled\": false`, `\"supported\": false` and `count` at or above `threshold`).",
+    "Check the running version against the newest release: `build_version` in `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'`.",
+    "Plan the upgrade inside the two weeks. Take the snapshot daily until then: if `count` drops below `threshold` the countdown starts again from zero."
+   ]
+  },
+  {
+   "id": "unl_expiry",
+   "title": "The validator list expires soon",
+   "severity": "warning",
+   "metric": "unl_days_left",
+   "op": "lt",
+   "threshold": 14,
+   "unit": "days",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.validator_list.expiration"
+    ],
+    "snapshot": [
+     "server_info.validator_list.expiration",
+     "collected_at"
+    ]
+   },
+   "rationale": "When the list expires and no newer one has arrived, the node trusts nobody and stops validating. Two weeks leaves time to find out why no fresh list was fetched; lists are normally re-published long before they expire.",
+   "meaning": "The list of trusted validators the node holds is close to its expiry date, so the node is not receiving newer lists or the publisher has not issued one.",
+   "first_steps": [
+    "Read the expiry and sequence of the list: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validators\"}'` (field `publisher_lists[].expiration` and `seq`).",
+    "Check that the node still fetches the list: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validator_list_sites\"}'` (fields `last_refresh_status`, `last_refresh_time`).",
+    "Compare with the published list: `curl -s https://postfiat.org/testnet_vl.json`. If the published list has the same expiry, it is the publisher's to renew: report it in the operator channel."
+   ]
+  },
+  {
+   "id": "unl_not_active",
+   "title": "The validator list is not active",
+   "severity": "critical",
+   "metric": "unl_status",
+   "op": "ne",
+   "threshold": "active",
+   "unit": "",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.validator_list.status"
+    ],
+    "snapshot": [
+     "server_info.validator_list.status"
+    ]
+   },
+   "rationale": "`active` is the only state in which the node uses its list. `expired` and `unknown` both mean it has no usable list.",
+   "meaning": "The node has no usable list of trusted validators and cannot validate.",
+   "first_steps": [
+    "Read the status and the lists: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validators\"}'` (fields `validator_list.status`, `publisher_lists[].available`).",
+    "Check the fetches: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validator_list_sites\"}'` (field `last_refresh_status`; anything other than `accepted` or `same_sequence` is the reason).",
+    "Check that the host can reach the list site: `curl -s -o /dev/null -w '%{http_code}\\n' https://postfiat.org/testnet_vl.json`."
+   ]
+  },
+  {
+   "id": "quorum_unreachable",
+   "title": "The quorum is larger than the number of trusted validators",
+   "severity": "critical",
+   "metric": "quorum_excess",
+   "op": "gt",
+   "threshold": 0,
+   "unit": "validators",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validators\"}'",
+    "fields": [
+     "result.info.validation_quorum (server_info)",
+     "result.trusted_validator_keys (validators)"
+    ],
+    "snapshot": [
+     "server_info.validation_quorum",
+     "validators.trusted_count"
+    ]
+   },
+   "rationale": "A node with no usable validator list sets its quorum to an impossible value (4294967295), so no ledger can ever count as validated. Any quorum above the number of trusted validators has the same effect.",
+   "meaning": "The node cannot validate anything, whatever the rest of the network does. This goes with `unl_not_active` or an empty trusted list.",
+   "first_steps": [
+    "Read both numbers: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validators\"}'` (fields `validation_quorum`, `trusted_validator_keys`).",
+    "Follow `unl_not_active`: the cause is almost always a list that was not loaded or has expired."
+   ]
+  },
+  {
+   "id": "thin_quorum_margin",
+   "title": "Few proposers above the quorum",
+   "severity": "warning",
+   "metric": "quorum_margin",
+   "op": "lt",
+   "threshold": 3,
+   "unit": "validators",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.last_close.proposers",
+     "result.info.validation_quorum",
+     "result.info.server_state"
+    ],
+    "snapshot": [
+     "server_info.last_close.proposers",
+     "server_info.validation_quorum",
+     "server_info.server_state"
+    ]
+   },
+   "rationale": "`proposers` counts the other validators seen in the last round; this node counts as one more when it is proposing. The margin is that total minus the quorum. Below three, the loss of three more validators stops the network. On a small network, lower the threshold.",
+   "meaning": "The network is close to losing its quorum, or this node hears too few of the other validators.",
+   "first_steps": [
+    "Compare over a few rounds: run `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` three times, ten seconds apart (fields `last_close.proposers`, `validation_quorum`).",
+    "See which validators the node hears: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"consensus_info\"}'` (field `peer_positions`).",
+    "If `peers` is low as well, it is this node's view: see `low_peers`. Otherwise it is a network condition: report it in the operator channel."
+   ]
+  },
+  {
+   "id": "slow_consensus",
+   "title": "The last consensus round was slow",
+   "severity": "warning",
+   "metric": "converge_time_s",
+   "op": "gt",
+   "threshold": 6,
+   "unit": "seconds",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.last_close.converge_time_s"
+    ],
+    "snapshot": [
+     "server_info.last_close.converge_time_s"
+    ]
+   },
+   "rationale": "Rounds normally converge in 2 to 4 seconds. More than 6 seconds in a single snapshot may be one slow round; if it shows in several snapshots in a row, validators disagree or messages arrive late.",
+   "meaning": "Consensus is taking longer than usual, either across the network or as seen from this node.",
+   "first_steps": [
+    "Take three more readings ten seconds apart: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (field `last_close.converge_time_s`).",
+    "Look for disputed transactions and late validators: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"consensus_info\"}'`.",
+    "Check the host is not short of CPU or disk: `uptime` and `docker stats --no-stream postfiatd`."
+   ]
+  },
+  {
+   "id": "high_load_factor",
+   "title": "The load factor is raised",
+   "severity": "warning",
+   "metric": "load_factor",
+   "op": "gt",
+   "threshold": 10,
+   "unit": "times the base cost",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.load_factor"
+    ],
+    "snapshot": [
+     "server_info.load_factor"
+    ]
+   },
+   "rationale": "`load_factor` is 1 on an idle node and multiplies the transaction cost when the node or the network is busy. Short rises to 2 or 3 are normal under traffic; above 10 the node is asking ten times the normal cost.",
+   "meaning": "The node is overloaded itself (the `load_factor_local` part) or the network's open ledger is full (the `load_factor_fee_escalation` part).",
+   "first_steps": [
+    "See which part is raised: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (field `load_factor`; `load_factor_local`, `load_factor_net` and `load_factor_fee_escalation` are shown when raised; `load.job_types` shows waiting jobs).",
+    "Check the transaction queue: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"fee\"}'`.",
+    "If it is local load, check the host: `uptime`, `free -m` and `docker stats --no-stream postfiatd`."
+   ]
+  },
+  {
+   "id": "validator_key_unset",
+   "title": "No validator key is loaded",
+   "severity": "critical",
+   "metric": "validator_key_set",
+   "op": "eq",
+   "threshold": false,
+   "unit": "",
+   "source": {
+    "command": "docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'",
+    "fields": [
+     "result.info.pubkey_validator"
+    ],
+    "snapshot": [
+     "server_info.pubkey_validator_set"
+    ]
+   },
+   "rationale": "`pubkey_validator` is the text `none` on a node running without a validator token. The snapshot stores only whether a key is set, never the key.",
+   "meaning": "The node runs as an ordinary server and does not validate. Expected for a stock node; on a validator it means the token was not read at start.",
+   "first_steps": [
+    "Confirm it: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (field `pubkey_validator`) and `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"validator_info\"}'` (an error here means no validator key).",
+    "Check the start-up log for the reason: `docker logs postfiatd 2>&1 | head -n 100`.",
+    "Fixing it means changing the node's configuration: plan it, do not improvise. Switch this rule off in the config for a node that is not meant to validate."
+   ]
+  },
+  {
+   "id": "agreement_1h_low",
+   "title": "Agreement over the last hour is low",
+   "severity": "critical",
+   "metric": "agreement_1h_pct",
+   "op": "lt",
+   "threshold": 90,
+   "unit": "percent",
+   "source": {
+    "command": "curl -s https://vhs.testnet.postfiat.org/v1/network/validator/YOUR_MASTER_PUBLIC_KEY",
+    "fields": [
+     "agreement_1h.missed",
+     "agreement_1h.total"
+    ],
+    "snapshot": [
+     "agreement.1h.missed",
+     "agreement.1h.total"
+    ]
+   },
+   "rationale": "The validator history service counts, per validator, the validated ledgers it signed and the ones it missed. One hour is about 1,200 ledgers; missing more than one in ten of them is an outage in progress, not noise.",
+   "meaning": "The validator has missed more than 10% of the last hour's ledgers as seen by the network.",
+   "first_steps": [
+    "Check the node now: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (fields `server_state`, `validated_ledger.age`, `peers`).",
+    "Read the figures yourself: `curl -s https://vhs.testnet.postfiat.org/v1/network/validator/YOUR_MASTER_PUBLIC_KEY` (fields `agreement_1h`, `agreement_24h`).",
+    "If the node looks healthy but the score is low, check the clock: `timedatectl`. A wrong clock makes validations arrive too late to count."
+   ]
+  },
+  {
+   "id": "agreement_24h_low",
+   "title": "Agreement over the last 24 hours is low",
+   "severity": "warning",
+   "metric": "agreement_24h_pct",
+   "op": "lt",
+   "threshold": 99,
+   "unit": "percent",
+   "source": {
+    "command": "curl -s https://vhs.testnet.postfiat.org/v1/network/validator/YOUR_MASTER_PUBLIC_KEY",
+    "fields": [
+     "agreement_24h.missed",
+     "agreement_24h.total"
+    ],
+    "snapshot": [
+     "agreement.24h.missed",
+     "agreement.24h.total"
+    ]
+   },
+   "rationale": "A day is about 28,500 ledgers, so 99% allows roughly 285 missed ledgers, or about 15 minutes. A healthy validator sits above 99.9%; a short planned restart costs under 0.1%.",
+   "meaning": "The validator missed more than 1% of the last day's ledgers. Scores like this, repeated, put a place on the trusted list at risk.",
+   "first_steps": [
+    "Read the figures and the daily reports: `curl -s https://vhs.testnet.postfiat.org/v1/network/validator/YOUR_MASTER_PUBLIC_KEY` and the same address with `/reports` added.",
+    "Line the misses up with restarts and state changes: `docker exec postfiatd curl -s localhost:5005 -d '{\"method\":\"server_info\"}'` (field `state_accounting`) and `docker inspect -f '{{.State.StartedAt}} restarts={{.RestartCount}}' postfiatd`.",
+    "Look for errors in that period: `docker logs --since 24h postfiatd 2>&1 | grep -c -e ERR -e FTL`."
+   ]
+  },
+  {
+   "id": "disk_low",
+   "title": "Little free disk space",
+   "severity": "warning",
+   "metric": "disk_free_pct",
+   "op": "lt",
+   "threshold": 15,
+   "unit": "percent free",
+   "source": {
+    "command": "df -h /",
+    "fields": [
+     "statvfs: f_bavail, f_blocks, f_frsize"
+    ],
+    "snapshot": [
+     "host.disk.free_bytes",
+     "host.disk.total_bytes"
+    ]
+   },
+   "rationale": "The node stops when it cannot write its databases. At 15% free there is time to act; the right figure depends on disk size and on how much history the node keeps (`online_delete`), so set it per host.",
+   "meaning": "The file system that holds the node's data is close to full.",
+   "first_steps": [
+    "See which file system is filling: `df -h`.",
+    "See what takes the space: `docker system df` and `du -xh --max-depth=2 /var/lib/docker | sort -h | tail -n 15` (needs root to read).",
+    "Check the container's log size: `docker inspect -f '{{.LogPath}}' postfiatd`, then `du -h` on that path."
+   ]
+  },
+  {
+   "id": "memory_low",
+   "title": "Little memory available",
+   "severity": "warning",
+   "metric": "mem_available_pct",
+   "op": "lt",
+   "threshold": 10,
+   "unit": "percent available",
+   "source": {
+    "command": "grep -e MemTotal -e MemAvailable /proc/meminfo",
+    "fields": [
+     "MemAvailable",
+     "MemTotal"
+    ],
+    "snapshot": [
+     "host.mem.MemAvailable_kB",
+     "host.mem.MemTotal_kB"
+    ]
+   },
+   "rationale": "`MemAvailable` is the kernel's estimate of what can be given to programs without swapping. Under 10% the host is one burst away from swapping heavily or from the kernel killing the largest process, which is the node.",
+   "meaning": "The host is short of memory: the node will slow down as it is pushed into swap, or be killed if there is none left.",
+   "first_steps": [
+    "See the totals: `free -m`.",
+    "See what uses it: `docker stats --no-stream postfiatd` and `ps -eo pid,rss,comm --sort=-rss | head -n 8`.",
+    "Check whether the kernel has already killed something: `journalctl -k --since -24h --no-pager` (search for `Out of memory`)."
+   ]
+  },
+  {
+   "id": "swap_high",
+   "title": "More than half of the swap space is in use",
+   "severity": "warning",
+   "metric": "swap_used_pct",
+   "op": "gt",
+   "threshold": 50,
+   "unit": "percent used",
+   "source": {
+    "command": "grep -e SwapTotal -e SwapFree /proc/meminfo",
+    "fields": [
+     "SwapTotal",
+     "SwapFree"
+    ],
+    "snapshot": [
+     "host.mem.SwapTotal_kB",
+     "host.mem.SwapFree_kB"
+    ]
+   },
+   "rationale": "Swap is the reserve behind `memory_low`. Half used means the reserve is going and the node's pages are being read back from disk, which slows consensus. A host with no swap reports 0 and never fires.",
+   "meaning": "The host has been short of memory for a while and the reserve is half gone.",
+   "first_steps": [
+    "See the totals and the devices: `free -m` and `swapon --show`.",
+    "See how much of the node itself is swapped out: `grep VmSwap /proc/$(docker inspect -f '{{.State.Pid}}' postfiatd)/status`.",
+    "Check whether swapping is active right now (the `si` and `so` columns): `vmstat 5 3`."
+   ]
+  }
+ ]
+}

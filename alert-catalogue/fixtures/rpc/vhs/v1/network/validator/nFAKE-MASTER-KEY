@@ -1,0 +1,25 @@
+{
+ "agreement_1h": {
+  "incomplete": false,
+  "missed": 0,
+  "score": "1.00000",
+  "total": 1190
+ },
+ "agreement_24h": {
+  "incomplete": false,
+  "missed": 2,
+  "score": "0.99993",
+  "total": 28560
+ },
+ "agreement_30day": {
+  "incomplete": false,
+  "missed": 800,
+  "score": "0.99906",
+  "total": 855000
+ },
+ "chain": "test",
+ "domain": "example.invalid",
+ "result": "success",
+ "signing_key": "nFAKE-SIGNING-KEY",
+ "validation_public_key": "nFAKE-MASTER-KEY"
+}

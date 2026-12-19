@@ -1,0 +1,44 @@
+{
+ "result": {
+  "info": {
+   "build_version": "1.0.9",
+   "complete_ledgers": "500-900",
+   "hostid": "FAKE-HOST-ID",
+   "io_latency_ms": 1,
+   "last_close": {
+    "converge_time_s": 3,
+    "proposers": 24
+   },
+   "load_factor": 1,
+   "network_id": 2025,
+   "peers": 18,
+   "ports": [
+    {
+     "port": "2559",
+     "protocol": [
+      "peer"
+     ]
+    }
+   ],
+   "pubkey_node": "nFAKE-NODE-KEY",
+   "pubkey_validator": "nFAKE-SIGNING-KEY",
+   "server_state": "proposing",
+   "server_state_duration_us": "7200000000",
+   "time": "2026-Dec-01 12:00:00.000000 UTC",
+   "uptime": 7300,
+   "validated_ledger": {
+    "age": 3,
+    "base_fee_xrp": 1e-05,
+    "hash": "FAKE-LEDGER-HASH",
+    "seq": 900
+   },
+   "validation_quorum": 17,
+   "validator_list": {
+    "count": 1,
+    "expiration": "2028-Apr-21 16:12:16.000000000 UTC",
+    "status": "active"
+   }
+  },
+  "status": "success"
+ }
+}

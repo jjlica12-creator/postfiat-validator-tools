@@ -1,0 +1,366 @@
+{
+ "agreement": {
+  "1h": {
+   "incomplete": false,
+   "missed": 0,
+   "total": 1191
+  },
+  "24h": {
+   "incomplete": false,
+   "missed": 0,
+   "total": 28564
+  },
+  "30day": {
+   "incomplete": false,
+   "missed": 893,
+   "total": 855236
+  },
+  "source": "vhs"
+ },
+ "collected_at": "2026-12-19T20:42:47Z",
+ "errors": {},
+ "feature": {
+  "enabled": 64,
+  "pending": [
+   {
+    "count": 0,
+    "id": "0285B7E5E08E",
+    "name": "fixNFTokenDirV1",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "07D43DCE529B",
+    "name": "Escrow",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "08DE7D960821",
+    "name": "PayChan",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "138B968F2582",
+    "name": "TokenEscrow",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "1562511F573A",
+    "name": "CryptoConditions",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "1D3463A5891F",
+    "name": "fix1528",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "213D9785EF1C",
+    "name": "PF_ValidatorVoteTracking",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "2BF037D90E1B",
+    "name": "fixXChainRewardRounding",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "3012E8230864",
+    "name": "FlowCross",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "32B8614321F7",
+    "name": "fixTokenEscrowV1",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "36799EA497B1",
+    "name": "fixNFTokenNegOffer",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "3C43D9A973AA",
+    "name": "NonFungibleTokensV1",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "41765F664A8D",
+    "name": "fixDirectoryLimit",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "42426C4D4F10",
+    "name": "FeeEscalation",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "42EEA5E28A97",
+    "name": "fix1373",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "4C97EBA92603",
+    "name": "MultiSign",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "532651B4FD58",
+    "name": "TickSize",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "565B90CA1AB2",
+    "name": "LendingProtocol",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "56857392BEAD",
+    "name": "PF_AccountExclusion",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "5E9586DB3D76",
+    "name": "fixAMMClawbackRounding",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "6143A27B71F7",
+    "name": "fixIncludeKeyletFields",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "677E401A423E",
+    "name": "PermissionedDEX",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "6781F8368C47",
+    "name": "TrustSetAuth",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "6C9221118661",
+    "name": "fix1512",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "81BD2619B6B3",
+    "name": "SingleAssetVault",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "86E83A7D2ECE",
+    "name": "CryptoConditionsSuite",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "950AE2EA4654",
+    "name": "MPTokensV1",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "A730EB18A9D4",
+    "name": "PermissionedDomains",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "AB8D932A5F33",
+    "name": "fixMPTDeliveredAmount",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "B4D44CC3111A",
+    "name": "fix1201",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "B9E739B8296B",
+    "name": "fix1523",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "C98D98EE9616",
+    "name": "XChainBridge",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "CC5ABAE4F3EC",
+    "name": "SortedDirectories",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "D3456A862DC0",
+    "name": "fixPayChanCancelAfter",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   },
+   {
+    "count": 0,
+    "id": "DC9CA96AEA1D",
+    "name": "EnforceInvariants",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "E2E6F2866106",
+    "name": "fix1368",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": "Obsolete"
+   },
+   {
+    "count": 0,
+    "id": "FF2D1E13CF6D",
+    "name": "fixPriceOracleOrder",
+    "supported": true,
+    "threshold": 16,
+    "vetoed": true
+   }
+  ],
+  "total": 101
+ },
+ "host": {
+  "disk": {
+   "free_bytes": 60289908736,
+   "path": "/",
+   "total_bytes": 82086711296
+  },
+  "mem": {
+   "MemAvailable_kB": 1850472,
+   "MemTotal_kB": 3924164,
+   "SwapFree_kB": 6306028,
+   "SwapTotal_kB": 8388604
+  }
+ },
+ "schema": 1,
+ "server_info": {
+  "build_version": "1.0.9",
+  "complete_ledgers": "9049901-9050452",
+  "last_close": {
+   "converge_time_s": 2,
+   "proposers": 24
+  },
+  "load_factor": 1,
+  "peers": 19,
+  "pubkey_validator_set": true,
+  "server_state": "proposing",
+  "server_state_duration_us": "1391247860701",
+  "uptime": 1391288,
+  "validated_ledger": {
+   "age": 3,
+   "seq": 9050452
+  },
+  "validation_quorum": 17,
+  "validator_list": {
+   "count": 1,
+   "expiration": "2028-Apr-21 16:12:16.000000000 UTC",
+   "status": "active"
+  }
+ },
+ "validators": {
+  "publisher_lists": 1,
+  "trusted_count": 25
+ }
+}

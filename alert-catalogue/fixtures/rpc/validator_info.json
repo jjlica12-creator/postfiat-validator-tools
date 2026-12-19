@@ -1,0 +1,10 @@
+{
+ "result": {
+  "domain": "example.invalid",
+  "ephemeral_key": "nFAKE-SIGNING-KEY",
+  "manifest": "FAKE-MANIFEST",
+  "master_key": "nFAKE-MASTER-KEY",
+  "seq": 1,
+  "status": "success"
+ }
+}

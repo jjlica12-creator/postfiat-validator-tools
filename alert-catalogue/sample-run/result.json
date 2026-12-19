@@ -1,0 +1,255 @@
+{
+ "build_version": "1.0.9",
+ "collect_errors": {},
+ "collected_at": "2026-12-19T20:42:47Z",
+ "config": false,
+ "results": [
+  {
+   "id": "not_proposing",
+   "metric": "server_state",
+   "observed": "proposing",
+   "op": "not_in",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": [
+    "proposing"
+   ],
+   "unit": "",
+   "why": ""
+  },
+  {
+   "id": "recent_state_change",
+   "metric": "state_duration_s",
+   "observed": 1391247.9,
+   "op": "lt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 900,
+   "unit": "seconds",
+   "why": ""
+  },
+  {
+   "id": "recent_restart",
+   "metric": "uptime_s",
+   "observed": 1391288,
+   "op": "lt",
+   "severity": "info",
+   "state": "OK",
+   "threshold": 3600,
+   "unit": "seconds",
+   "why": ""
+  },
+  {
+   "id": "no_validated_ledger",
+   "metric": "has_validated_ledger",
+   "observed": true,
+   "op": "eq",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": false,
+   "unit": "",
+   "why": ""
+  },
+  {
+   "id": "ledger_stale",
+   "metric": "validated_age_s",
+   "observed": 3,
+   "op": "gt",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": 20,
+   "unit": "seconds",
+   "why": ""
+  },
+  {
+   "id": "ledger_gap",
+   "metric": "ledger_ranges",
+   "observed": 1,
+   "op": "ne",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 1,
+   "unit": "ranges",
+   "why": ""
+  },
+  {
+   "id": "low_peers",
+   "metric": "peers",
+   "observed": 19,
+   "op": "lt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 5,
+   "unit": "peers",
+   "why": ""
+  },
+  {
+   "id": "amendment_blocked",
+   "metric": "amendment_blocked",
+   "observed": false,
+   "op": "eq",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": true,
+   "unit": "",
+   "why": ""
+  },
+  {
+   "id": "unsupported_amendment_majority",
+   "metric": "unsupported_majority",
+   "observed": 0,
+   "op": "gt",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": 0,
+   "unit": "amendments",
+   "why": ""
+  },
+  {
+   "id": "unl_expiry",
+   "metric": "unl_days_left",
+   "observed": 488.81,
+   "op": "lt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 14,
+   "unit": "days",
+   "why": ""
+  },
+  {
+   "id": "unl_not_active",
+   "metric": "unl_status",
+   "observed": "active",
+   "op": "ne",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": "active",
+   "unit": "",
+   "why": ""
+  },
+  {
+   "id": "quorum_unreachable",
+   "metric": "quorum_excess",
+   "observed": -8,
+   "op": "gt",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": 0,
+   "unit": "validators",
+   "why": ""
+  },
+  {
+   "id": "thin_quorum_margin",
+   "metric": "quorum_margin",
+   "observed": 8,
+   "op": "lt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 3,
+   "unit": "validators",
+   "why": ""
+  },
+  {
+   "id": "slow_consensus",
+   "metric": "converge_time_s",
+   "observed": 2,
+   "op": "gt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 6,
+   "unit": "seconds",
+   "why": ""
+  },
+  {
+   "id": "high_load_factor",
+   "metric": "load_factor",
+   "observed": 1,
+   "op": "gt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 10,
+   "unit": "times the base cost",
+   "why": ""
+  },
+  {
+   "id": "validator_key_unset",
+   "metric": "validator_key_set",
+   "observed": true,
+   "op": "eq",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": false,
+   "unit": "",
+   "why": ""
+  },
+  {
+   "id": "agreement_1h_low",
+   "metric": "agreement_1h_pct",
+   "observed": 100.0,
+   "op": "lt",
+   "severity": "critical",
+   "state": "OK",
+   "threshold": 90,
+   "unit": "percent",
+   "why": ""
+  },
+  {
+   "id": "agreement_24h_low",
+   "metric": "agreement_24h_pct",
+   "observed": 100.0,
+   "op": "lt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 99,
+   "unit": "percent",
+   "why": ""
+  },
+  {
+   "id": "disk_low",
+   "metric": "disk_free_pct",
+   "observed": 73.45,
+   "op": "lt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 15,
+   "unit": "percent free",
+   "why": ""
+  },
+  {
+   "id": "memory_low",
+   "metric": "mem_available_pct",
+   "observed": 47.16,
+   "op": "lt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 10,
+   "unit": "percent available",
+   "why": ""
+  },
+  {
+   "id": "swap_high",
+   "metric": "swap_used_pct",
+   "observed": 24.83,
+   "op": "gt",
+   "severity": "warning",
+   "state": "OK",
+   "threshold": 50,
+   "unit": "percent used",
+   "why": ""
+  }
+ ],
+ "rules_sha256": "af7def559fe0203e853e8f332dd59b2c777a8078bba1f5f0cd31eef2e745351d",
+ "server_state": "proposing",
+ "snapshot_sha256": "5126c4bd7ff591f81eff92506c912d0d5c24a747d37a0851d9fcaf613df084f7",
+ "summary": {
+  "disabled": 0,
+  "firing": 0,
+  "firing_ids": [],
+  "ok": 21,
+  "rules": 21,
+  "unknown": 0,
+  "unknown_ids": []
+ },
+ "tool": "alertcat",
+ "version": "1.0.0"
+}

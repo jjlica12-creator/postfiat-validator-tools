@@ -1,0 +1,63 @@
+baseline (no change): exit=0 SELFTEST checks=469 pass=469 fail=0
+M01 killed (20 failed checks, first: case healthy_at_limits                  kind=healthy  firing=agreement): lt fires at the threshold
+M02 killed (146 failed checks, first: case healthy                            kind=healthy  firing=unsupport): gt fires at the threshold
+M03 killed (155 failed checks, first: case healthy                            kind=healthy  firing=amendment): eq inverted
+M04 killed (149 failed checks, first: case healthy                            kind=healthy  firing=ledger_ga): ne inverted
+M05 killed (149 failed checks, first: case healthy                            kind=healthy  firing=not_propo): not_in inverted
+M06 killed (158 failed checks, first: case healthy                            kind=healthy  firing=agreement): FIRING and OK swapped
+M07 killed (108 failed checks, first: case not_proposing__field_missing       kind=unknown  firing=- unknown): missing source reported OK
+M08 killed (1 failed checks, first: unit: a threshold that cannot be compared with the value gives UNKNOWN): values that cannot be compared reported OK
+M09 killed (1 failed checks, first: config: a switched-off rule is DISABLED, not OK): disabled rules still evaluated
+M10 killed (2 failed checks, first: case quorum_unreachable__trusted_count_true_not_number kind=unknown  f): true accepted as a number in a snapshot
+M11 killed (2 failed checks, first: config: true as a numeric threshold is refused (exit 2, nothing evalua): true accepted as a number in a threshold
+M12 killed (3 failed checks, first: case validator_key_unset__text_not_flag kind=unknown  firing=- unknown): text accepted where a flag is expected
+M13 killed (2 failed checks, first: case not_proposing__state_is_number     kind=unknown  firing=not_propo): number accepted where text is expected
+M14 killed (11 failed checks, first: case recent_state_change__899s          kind=fire     firing=- unknown): state duration read as milliseconds
+M15 killed (10 failed checks, first: case no_validated_ledger__absent        kind=fire     firing=- unknown): validated ledger always present
+M16 killed (6 failed checks, first: case ledger_gap__empty                  kind=fire     firing=- unknown): empty history counted as one range
+M17 killed (3 failed checks, first: case ledger_gap__two_ranges             kind=fire     firing=- unknown): ranges split on the wrong character
+M18 killed (148 failed checks, first: case healthy                            kind=healthy  firing=amendment): absent amendment_blocked read as blocked
+M19 killed (3 failed checks, first: case amendment_blocked__text_not_flag   kind=unknown  firing=- unknown): amendment_blocked text accepted
+M20 killed (146 failed checks, first: case healthy                            kind=healthy  firing=unsupport): supported amendments counted
+M21 killed (3 failed checks, first: case unsupported_amendment_majority__count_equals_threshold kind=fire ): majority needs one vote more
+M22 killed (3 failed checks, first: case unsupported_amendment_majority__entry_without_supported kind=unkn): entry without `supported` skipped
+M23 killed (4 failed checks, first: case unl_expiry__13_96_days             kind=fire     firing=- unknown): days left counted in hours
+M24 killed (143 failed checks, first: case healthy                            kind=healthy  firing=quorum_un): quorum excess adds instead of subtracts
+M25 killed (5 failed checks, first: case healthy_at_limits                  kind=healthy  firing=thin_quor): own vote never counted
+M26 killed (2 failed checks, first: case thin_quorum_margin__margin_2_self_not_counted kind=fire     firin): own vote always counted
+M27 killed (152 failed checks, first: case healthy                            kind=healthy  firing=agreement): agreement is the missed share
+M28 killed (16 failed checks, first: case healthy_at_limits                  kind=healthy  firing=agreement): 24h rule reads the 1h window
+M29 killed (152 failed checks, first: case healthy                            kind=healthy  firing=disk_low,): percent not scaled
+M30 killed (9 failed checks, first: case healthy_at_limits                  kind=healthy  firing=memory_lo): memory rule reads free swap
+M31 killed (149 failed checks, first: case healthy                            kind=healthy  firing=swap_high): swap rule reports free instead of used
+M32 killed (3 failed checks, first: case healthy_at_limits                  kind=healthy  firing=- unknown): no swap is UNKNOWN instead of 0
+M33 killed (6 failed checks, first: config: low_peers threshold 30 makes a 21-peer node fire, and nothing ): exit 0 while firing
+M34 killed (3 failed checks, first: collect: their rules are UNKNOWN and the exit code is 3  [['agreement_): exit 0 while unknown
+M35 killed (1 failed checks, first: config: unknown key is refused (exit 2, nothing evaluated)): any override key accepted
+M36 killed (4 failed checks, first: config: low_peers threshold 30 makes a 21-peer node fire, and nothing ): overrides not applied
+M37 killed (3 failed checks, first: config: text threshold for a numeric rule is refused (exit 2, nothing ): override threshold type not checked
+M38 killed (1 failed checks, first: bad input: rules with a duplicate id exit 2): duplicate rule ids accepted
+M39 killed (1 failed checks, first: bad input: rules with an unknown severity exit 2): unknown severity accepted in rules
+M40 killed (1 failed checks, first: bad input: rules with an empty first_steps exit 2): empty first_steps accepted
+M41 killed (80 failed checks, first: control: expecting silence for not_proposing__state_full is reported): replay passes when only one set matches
+M42 killed (33 failed checks, first: control: expecting nothing unknown for not_proposing__field_missing is): replay ignores the unknown set
+M43 killed (57 failed checks, first: control: removing the firing cases of not_proposing fails coverage): replay coverage never lacking
+M44 killed (15 failed checks, first: control: removing the boundary cases of recent_state_change fails cove): replay coverage skips boundary cases
+M45 killed (1 failed checks, first: control: a case list with one healthy snapshot fails coverage): one healthy snapshot is enough
+M46 killed (1 failed checks, first: render --check: fails after a rule is edited  [render --check: /var/fo): render --check always matches
+M47 killed (6 failed checks, first: collect: a request for `stop` cannot be built): any method can be requested
+M48 killed (4 failed checks, first: collect: from files gives the expected snapshot): host id copied into the snapshot
+M49 killed (6 failed checks, first: collect: from files gives the expected snapshot): node key copied into the snapshot
+M50 killed (1 failed checks, first: collect: pubkey_validator `none` is recorded as no key, and the rule f): `none` read as a key being set
+M51 killed (3 failed checks, first: collect: from files gives the expected snapshot): full feature id kept
+M52 killed (2 failed checks, first: collect: from files gives the expected snapshot): enabled amendments listed as pending
+M53 killed (3 failed checks, first: collect: from files gives the expected snapshot): trusted validators counted from the wrong list
+M54 killed (2 failed checks, first: collect: through a command and a VHS address gives the same snapshot  ): VHS address built without the key
+M55 killed (1 failed checks, first: collect: failed sources are listed under errors and left out  [['agree): failed sources not recorded
+M56 killed (4 failed checks, first: collect: from files gives the expected snapshot): MemAvailable taken from MemFree
+M57 killed (1 failed checks, first: collect: statvfs of a real path gives a total and a smaller free figur): free disk space is the total
+M58 killed (1 failed checks, first: result: records the hashes of the rules and the snapshot): result omits the snapshot hash
+M59 killed (1 failed checks, first: report: one row per rule, firing rows first): report sorts OK first
+M60 killed (5 failed checks, first: collect: their rules are UNKNOWN and the exit code is 3  [['agreement_): summary counts unknown as ok
+MUTANTS total=60 killed=60 by_crash=0 survived=0 not_found=0
+exit=0

@@ -1,0 +1,74 @@
+{
+ "result": {
+  "publisher_lists": [
+   {
+    "available": true,
+    "expiration": "2028-Apr-21 16:12:16.000000000 UTC",
+    "list": [
+     "nFAKE-LISTED-0",
+     "nFAKE-LISTED-1",
+     "nFAKE-LISTED-2",
+     "nFAKE-LISTED-3",
+     "nFAKE-LISTED-4",
+     "nFAKE-LISTED-5",
+     "nFAKE-LISTED-6",
+     "nFAKE-LISTED-7",
+     "nFAKE-LISTED-8",
+     "nFAKE-LISTED-9",
+     "nFAKE-LISTED-10",
+     "nFAKE-LISTED-11",
+     "nFAKE-LISTED-12",
+     "nFAKE-LISTED-13",
+     "nFAKE-LISTED-14",
+     "nFAKE-LISTED-15",
+     "nFAKE-LISTED-16",
+     "nFAKE-LISTED-17",
+     "nFAKE-LISTED-18",
+     "nFAKE-LISTED-19",
+     "nFAKE-LISTED-20",
+     "nFAKE-LISTED-21",
+     "nFAKE-LISTED-22",
+     "nFAKE-LISTED-23",
+     "nFAKE-LISTED-24"
+    ],
+    "pubkey_publisher": "FAKE-PUBLISHER-KEY",
+    "seq": 33,
+    "uri": "https://example.invalid/vl.json",
+    "version": 2
+   }
+  ],
+  "status": "success",
+  "trusted_validator_keys": [
+   "nFAKE-TRUSTED-0",
+   "nFAKE-TRUSTED-1",
+   "nFAKE-TRUSTED-2",
+   "nFAKE-TRUSTED-3",
+   "nFAKE-TRUSTED-4",
+   "nFAKE-TRUSTED-5",
+   "nFAKE-TRUSTED-6",
+   "nFAKE-TRUSTED-7",
+   "nFAKE-TRUSTED-8",
+   "nFAKE-TRUSTED-9",
+   "nFAKE-TRUSTED-10",
+   "nFAKE-TRUSTED-11",
+   "nFAKE-TRUSTED-12",
+   "nFAKE-TRUSTED-13",
+   "nFAKE-TRUSTED-14",
+   "nFAKE-TRUSTED-15",
+   "nFAKE-TRUSTED-16",
+   "nFAKE-TRUSTED-17",
+   "nFAKE-TRUSTED-18",
+   "nFAKE-TRUSTED-19",
+   "nFAKE-TRUSTED-20",
+   "nFAKE-TRUSTED-21",
+   "nFAKE-TRUSTED-22",
+   "nFAKE-TRUSTED-23",
+   "nFAKE-TRUSTED-24"
+  ],
+  "validation_quorum": 17,
+  "validator_list": {
+   "count": 1,
+   "status": "active"
+  }
+ }
+}

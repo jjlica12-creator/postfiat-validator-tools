@@ -1,0 +1,30 @@
+{
+ "result": {
+  "features": {
+   "AAAA000000000000FAKEFEATUREID0001": {
+    "enabled": true,
+    "name": "ExampleEnabled",
+    "supported": true
+   },
+   "BBBB000000000000FAKEFEATUREID0002": {
+    "count": 20,
+    "enabled": false,
+    "name": "ExampleVoting",
+    "supported": true,
+    "threshold": 16,
+    "validations": 25,
+    "vetoed": false
+   },
+   "CCCC000000000000FAKEFEATUREID0003": {
+    "count": 0,
+    "enabled": false,
+    "name": "ExampleRetired",
+    "supported": true,
+    "threshold": 16,
+    "validations": 25,
+    "vetoed": "Obsolete"
+   }
+  },
+  "status": "success"
+ }
+}
