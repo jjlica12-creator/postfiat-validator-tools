@@ -1,0 +1,136 @@
+== start
+$ date -u
+Sun Dec 20 16:42:45 UTC 2026
+exit=0
+== tool files
+$ sha256sum statecheck.py states.json REFERENCE.md run_live.sh
+82bd8d3d211bfea24e38459b90fa06bd2af5e7cda3069017620db160d4391029  statecheck.py
+128d200d1ce29e881d2384682bbd2be4a462388a306bf30f02d63ab41c4f4701  states.json
+c444a46bacb8dd6ae949d618de8a73e88c346e81bc3329393214bcffebaa7a8c  REFERENCE.md
+bc78eac41aa796d7ad8a6eb7f5b438157bab7df81f21c7215d3a4be30446439f  run_live.sh
+exit=0
+== container state before
+$ sudo docker inspect -f "StartedAt=.. RestartCount=.. Status=.. Pid=.." postfiatd
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+== read server_info once (admin RPC inside the container, read-only method)
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"server_info"}' > raw_server_info.json
+exit=0
+$ python3 statecheck.py extract raw_server_info.json > server_info_extract.json
+exit=0
+$ cat server_info_extract.json
+{
+ "info": {
+  "build_version": "1.0.9",
+  "initial_sync_duration_us": "39188866",
+  "server_state": "proposing",
+  "server_state_duration_us": "1463247489814",
+  "state_accounting": {
+   "connected": {
+    "duration_us": "35007720",
+    "transitions": "1"
+   },
+   "disconnected": {
+    "duration_us": "2178526",
+    "transitions": "1"
+   },
+   "full": {
+    "duration_us": "1463247489814",
+    "transitions": "1"
+   },
+   "syncing": {
+    "duration_us": "2002590",
+    "transitions": "1"
+   },
+   "tracking": {
+    "duration_us": "29",
+    "transitions": "1"
+   }
+  },
+  "time": "2026-Dec-20 16:42:46.069004 UTC",
+  "uptime": 1463287
+ }
+}
+exit=0
+== copy of the current log (read-only)
+$ sudo docker exec postfiatd cat /var/log/postfiatd/debug.log > snap.log
+exit=0
+$ wc -l snap.log
+83960 snap.log
+exit=0
+$ head -c 30 snap.log
+2026-Dec-20 15:00:03.121517627exit=0
+
+== check
+$ python3 statecheck.py check server_info_extract.json --log snap.log --json result.json > report.txt; cat report.txt
+statecheck: build=1.0.9 server_state=proposing role=validator
+accounted time 1463286.678679 s (16.9 days); uptime 1463287 s
+mode          transitions             duration_s    share_%
+disconnected            1               2.178526     0.0001
+connected               1              35.007720     0.0024
+syncing                 1               2.002590     0.0001
+tracking                1               0.000029     0.0000
+full                    1         1463247.489814    99.9973
+first full after: 39.188866 s
+current stretch: 1463247.489814 s in full
+exits from full: 0; disconnects after start: 0
+last left proposing: in full without a break for 16.9 days; no exit from the proposer role in the log (2037 rounds, 102.7 min)
+log: 83960 lines, 2037 consensus mode lines, 0 exits from proposing {}, 0 returns
+[OK     ] accounting_complete      5 modes, 10 figures
+[OK     ] current_state            proposing
+[OK     ] initial_sync             first full after 39.1889 s
+[OK     ] full_exits               0 exits, 0 per day
+[OK     ] full_share               100.000000 % of the time since the first full; 0 s outside full
+[OK     ] disconnects              0 after the start, 0 per day
+[OK     ] figures_consistent       durations add up to 1463286.679 s, uptime 1463287 s
+[OK     ] proposing_exits_in_log   0 exits from proposing in 2037 rounds
+OVERALL: OK
+exit=0
+== cross-check with jq and grep (computed from the reply and the log, not by the tool)
+$ jq '[.info.state_accounting[].duration_us | tonumber] | add / 1000000' server_info_extract.json
+total_s: independent=1463286.678679 tool=1463286.678679 MATCH
+$ jq '.info.state_accounting.full.transitions | tonumber' server_info_extract.json
+full_transitions: independent=1 tool=1 MATCH
+$ jq '(.info.state_accounting.full.duration_us | tonumber) * 100 / (([.info.state_accounting[].duration_us | tonumber] | add) - (.info.initial_sync_duration_us | tonumber))' server_info_extract.json   (tool rounds to 6 places)
+full_share_after_sync_pct: independent=100 tool=100.0 MATCH
+$ jq '(.info.initial_sync_duration_us | tonumber) / 1000000' server_info_extract.json
+initial_sync_s: independent=39.188866 tool=39.188866 MATCH
+$ jq '(.info.server_state_duration_us | tonumber) / 1000000' server_info_extract.json
+current_stretch_s: independent=1463247.489814 tool=1463247.489814 MATCH
+$ jq '(.info.state_accounting.disconnected.transitions | tonumber) - 1' server_info_extract.json
+disconnects_after_start: independent=0 tool=0 MATCH
+$ jq '(.info.state_accounting.connected.duration_us | tonumber) * 100 / ([.info.state_accounting[].duration_us | tonumber] | add)' server_info_extract.json   (tool rounds to 4 places)
+connected_share_pct: independent=0.0024 tool=0.0024 MATCH
+$ grep -c -F 'LedgerConsensus:NFO Consensus mode change before=' snap.log
+log_mode_lines: independent=2037 tool=2037 MATCH
+$ grep -F 'Consensus mode change before=proposing' snap.log | grep -c -v -F 'after=proposing'
+log_exits: independent=0 tool=0 MATCH
+$ wc -l < snap.log
+log_lines: independent=83960 tool=83960 MATCH
+$ grep -c -F 'STATE->' snap.log   (changes of mode written to this log file)
+0
+cross-check mismatches=0
+== control: the cross-check must report a changed figure
+full_transitions: independent=1 tool=2 MISMATCH
+control mismatches=1 (expected 1)
+== keys and addresses in the files meant for publishing (count of lines per file)
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}|\br[1-9A-HJ-NP-Za-km-z]{24,34}\b' server_info_extract.json report.txt result.json
+server_info_extract.json:0
+report.txt:0
+result.json:0
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}' raw_server_info.json   (control: the raw reply does hold keys)
+1
+== container state after
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+$ cmp state_before.txt state_after.txt
+exit=0
+== output files
+$ sha256sum server_info_extract.json report.txt result.json
+7ff9159f90732f4d4207ff1c71d5d38d44e9722bf1fe42eec221359e377a59b0  server_info_extract.json
+72d9b391afbeefbc97bac6544d88ce0c6875152140286722362ad5190805d447  report.txt
+c186ca2084040d4ff7501c6d3aef831185ba78e83d7dc454d723ea2eaca62c9b  result.json
+exit=0
+== end
+$ date -u
+Sun Dec 20 16:42:46 UTC 2026
+exit=0
+SUMMARY check_exit=0 crosscheck_mismatches=0 control_mismatches=1 run_dir=run-20261220T164245Z

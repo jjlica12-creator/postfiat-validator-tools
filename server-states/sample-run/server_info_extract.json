@@ -1,0 +1,32 @@
+{
+ "info": {
+  "build_version": "1.0.9",
+  "initial_sync_duration_us": "39188866",
+  "server_state": "proposing",
+  "server_state_duration_us": "1463247489814",
+  "state_accounting": {
+   "connected": {
+    "duration_us": "35007720",
+    "transitions": "1"
+   },
+   "disconnected": {
+    "duration_us": "2178526",
+    "transitions": "1"
+   },
+   "full": {
+    "duration_us": "1463247489814",
+    "transitions": "1"
+   },
+   "syncing": {
+    "duration_us": "2002590",
+    "transitions": "1"
+   },
+   "tracking": {
+    "duration_us": "29",
+    "transitions": "1"
+   }
+  },
+  "time": "2026-Dec-20 16:42:46.069004 UTC",
+  "uptime": 1463287
+ }
+}

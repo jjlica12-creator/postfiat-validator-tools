@@ -1,0 +1,41 @@
+$ for p in <the 6 cited files>; do gh api "repos/postfiatorg/postfiatd/contents/$p?ref=32723c15e686a2088f2c83017a6ff909d93822cd" -H "Accept: application/vnd.github.raw" > "src-109/$p"; done
+$ python3 statecheck.py refs --source-dir src-109
+MATCH    acct_add_time            src/xrpld/app/misc/NetworkOPs.cpp:4853
+MATCH    acct_class               src/xrpld/app/misc/NetworkOPs.cpp:143
+MATCH    acct_count               src/xrpld/app/misc/NetworkOPs.cpp:4845
+MATCH    acct_initial_sync        src/xrpld/app/misc/NetworkOPs.cpp:4849
+MATCH    acct_start_count         src/xrpld/app/misc/NetworkOPs.cpp:166
+MATCH    amendment_blocked        src/xrpld/app/misc/NetworkOPs.cpp:1843
+MATCH    blocked_cap              src/xrpld/app/misc/NetworkOPs.cpp:2560
+MATCH    bow_out                  src/xrpld/consensus/Consensus.h:1820
+MATCH    consensus_mode_enum      src/xrpld/consensus/ConsensusTypes.h:61
+MATCH    expired_list             src/xrpld/app/consensus/RCLConsensus.cpp:1040
+MATCH    fresh_ledger_to_syncing  src/xrpld/app/misc/NetworkOPs.cpp:2551
+MATCH    full_condition           src/xrpld/app/misc/NetworkOPs.cpp:2213
+MATCH    heartbeat_recheck        src/xrpld/app/misc/NetworkOPs.cpp:1091
+MATCH    json_current_added       src/xrpld/app/misc/NetworkOPs.cpp:4866
+MATCH    json_initial_sync        src/xrpld/app/misc/NetworkOPs.cpp:4880
+MATCH    json_state_duration      src/xrpld/app/misc/NetworkOPs.cpp:4878
+MATCH    label_proposing          src/xrpld/app/misc/NetworkOPs.cpp:1176
+MATCH    label_validating         src/xrpld/app/misc/NetworkOPs.cpp:1179
+MATCH    lost_previous_ledger     src/xrpld/app/misc/NetworkOPs.cpp:2065
+MATCH    min_peers                src/xrpld/app/misc/NetworkOPs.cpp:1050
+MATCH    min_peers_default        src/xrpld/core/Config.h:165
+MATCH    mode_change_log_line     src/xrpld/app/consensus/RCLConsensus.cpp:937
+MATCH    mode_enum                src/xrpld/app/misc/NetworkOPs.h:68
+MATCH    mode_names               src/xrpld/app/misc/NetworkOPs.cpp:872
+MATCH    old_ledger_to_connected  src/xrpld/app/misc/NetworkOPs.cpp:2556
+MATCH    propose_condition        src/xrpld/app/consensus/RCLConsensus.cpp:1067
+MATCH    state_log_line           src/xrpld/app/misc/NetworkOPs.cpp:2570
+MATCH    to_connected             src/xrpld/app/misc/NetworkOPs.cpp:1079
+MATCH    to_disconnected          src/xrpld/app/misc/NetworkOPs.cpp:1054
+MATCH    to_full                  src/xrpld/app/misc/NetworkOPs.cpp:2215
+MATCH    to_tracking              src/xrpld/app/misc/NetworkOPs.cpp:2201
+MATCH    unl_blocked              src/xrpld/app/misc/NetworkOPs.cpp:1874
+MATCH    validating_flag          src/xrpld/app/consensus/RCLConsensus.cpp:1026
+MATCH    view_change              src/xrpld/app/misc/NetworkOPs.cpp:2227
+MATCH    wrong_ledger             src/xrpld/app/misc/NetworkOPs.cpp:1975
+MATCH    wrong_ledger_mode        src/xrpld/consensus/Consensus.h:1113
+MATCH    wrong_ledger_warn        src/xrpld/app/misc/NetworkOPs.cpp:1968
+refs=37 mismatches=0 unused=0 undefined=0
+exit=0

@@ -1,0 +1,22 @@
+statecheck: build=1.0.9 server_state=proposing role=validator
+accounted time 1463286.678679 s (16.9 days); uptime 1463287 s
+mode          transitions             duration_s    share_%
+disconnected            1               2.178526     0.0001
+connected               1              35.007720     0.0024
+syncing                 1               2.002590     0.0001
+tracking                1               0.000029     0.0000
+full                    1         1463247.489814    99.9973
+first full after: 39.188866 s
+current stretch: 1463247.489814 s in full
+exits from full: 0; disconnects after start: 0
+last left proposing: in full without a break for 16.9 days; no exit from the proposer role in the log (2037 rounds, 102.7 min)
+log: 83960 lines, 2037 consensus mode lines, 0 exits from proposing {}, 0 returns
+[OK     ] accounting_complete      5 modes, 10 figures
+[OK     ] current_state            proposing
+[OK     ] initial_sync             first full after 39.1889 s
+[OK     ] full_exits               0 exits, 0 per day
+[OK     ] full_share               100.000000 % of the time since the first full; 0 s outside full
+[OK     ] disconnects              0 after the start, 0 per day
+[OK     ] figures_consistent       durations add up to 1463286.679 s, uptime 1463287 s
+[OK     ] proposing_exits_in_log   0 exits from proposing in 2037 rounds
+OVERALL: OK

@@ -1,0 +1,172 @@
+{
+  "title": "Server states of a Post Fiat validator and how to read state_accounting",
+  "source": {
+    "repo": "postfiatorg/postfiatd",
+    "tag": "v1.0.9",
+    "commit": "32723c15e686a2088f2c83017a6ff909d93822cd"
+  },
+  "refs": {
+    "mode_enum": {"file": "src/xrpld/app/misc/NetworkOPs.h", "line": 68, "expect": "enum class OperatingMode {"},
+    "mode_names": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 872, "expect": "{\"disconnected\", \"connected\", \"syncing\", \"tracking\", \"full\"}};"},
+    "acct_class": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 143, "expect": "class StateAccounting"},
+    "acct_start_count": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 166, "expect": ".transitions = 1;"},
+    "min_peers": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1050, "expect": "if (numPeers < minPeerCount_)"},
+    "min_peers_default": {"file": "src/xrpld/core/Config.h", "line": 165, "expect": "std::size_t NETWORK_QUORUM = 1;"},
+    "to_disconnected": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1054, "expect": "setMode(OperatingMode::DISCONNECTED);"},
+    "to_connected": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1079, "expect": "setMode(OperatingMode::CONNECTED);"},
+    "heartbeat_recheck": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1091, "expect": "setMode(OperatingMode::SYNCING);"},
+    "label_proposing": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1176, "expect": "return \"proposing\";"},
+    "label_validating": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1179, "expect": "return \"validating\";"},
+    "amendment_blocked": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1843, "expect": "setMode(OperatingMode::CONNECTED);"},
+    "unl_blocked": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1874, "expect": "setMode(OperatingMode::CONNECTED);"},
+    "wrong_ledger_warn": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1968, "expect": "JLOG(m_journal.warn()) << \"We are not running on the consensus ledger\";"},
+    "wrong_ledger": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 1975, "expect": "setMode(OperatingMode::CONNECTED);"},
+    "lost_previous_ledger": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2065, "expect": "setMode(OperatingMode::TRACKING);"},
+    "to_tracking": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2201, "expect": "setMode(OperatingMode::TRACKING);"},
+    "full_condition": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2213, "expect": "2 * current->info().closeTimeResolution))"},
+    "to_full": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2215, "expect": "setMode(OperatingMode::FULL);"},
+    "view_change": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2227, "expect": "setMode(OperatingMode::CONNECTED);"},
+    "fresh_ledger_to_syncing": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2551, "expect": "if (app_.getLedgerMaster().getValidatedLedgerAge() < 1min)"},
+    "old_ledger_to_connected": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2556, "expect": "if (app_.getLedgerMaster().getValidatedLedgerAge() >= 1min)"},
+    "blocked_cap": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2560, "expect": "if ((om > OperatingMode::CONNECTED) && isBlocked())"},
+    "state_log_line": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 2570, "expect": "JLOG(m_journal.info()) << \"STATE->\" << strOperatingMode();"},
+    "acct_count": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 4845, "expect": "++counters_[static_cast<std::size_t>(om)].transitions;"},
+    "acct_initial_sync": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 4849, "expect": "initialSyncUs_ = std::chrono::duration_cast<std::chrono::microseconds>("},
+    "acct_add_time": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 4853, "expect": "counters_[static_cast<std::size_t>(mode_)].dur +="},
+    "json_current_added": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 4866, "expect": "counters[static_cast<std::size_t>(mode)].dur += current;"},
+    "json_state_duration": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 4878, "expect": "obj[jss::server_state_duration_us] = std::to_string(current.count());"},
+    "json_initial_sync": {"file": "src/xrpld/app/misc/NetworkOPs.cpp", "line": 4880, "expect": "obj[jss::initial_sync_duration_us] = std::to_string(initialSync);"},
+    "consensus_mode_enum": {"file": "src/xrpld/consensus/ConsensusTypes.h", "line": 61, "expect": "enum class ConsensusMode {"},
+    "wrong_ledger_mode": {"file": "src/xrpld/consensus/Consensus.h", "line": 1113, "expect": "mode_.set(ConsensusMode::wrongLedger, adaptor_);"},
+    "bow_out": {"file": "src/xrpld/consensus/Consensus.h", "line": 1820, "expect": "mode_.set(ConsensusMode::observing, adaptor_);"},
+    "mode_change_log_line": {"file": "src/xrpld/app/consensus/RCLConsensus.cpp", "line": 937, "expect": "JLOG(j_.info()) << \"Consensus mode change before=\" << to_string(before)"},
+    "validating_flag": {"file": "src/xrpld/app/consensus/RCLConsensus.cpp", "line": 1026, "expect": "validating_ = validatorKeys_.keys &&"},
+    "expired_list": {"file": "src/xrpld/app/consensus/RCLConsensus.cpp", "line": 1040, "expect": "validating_ = false;"},
+    "propose_condition": {"file": "src/xrpld/app/consensus/RCLConsensus.cpp", "line": 1067, "expect": "return validating_ && synced;"}
+  },
+  "states": [
+    {
+      "name": "disconnected",
+      "kind": "mode",
+      "short": "Fewer peers than the node requires.",
+      "meaning": "The node has fewer peers than its minimum (network_quorum, 1 unless the operator set it). It does not take part in consensus rounds at all until peers return.",
+      "entered_when": "At every start, and later whenever the peer count falls below the minimum.",
+      "refs": ["min_peers", "to_disconnected", "min_peers_default"],
+      "operator": "Normal for the first seconds after a start. Later it means the host lost its network or every peer at once: check the network path and the peer port before anything else."
+    },
+    {
+      "name": "connected",
+      "kind": "mode",
+      "short": "Has peers, but no validated ledger from the last minute.",
+      "meaning": "The node has enough peers, but the newest validated ledger it knows is at least one minute old (or it has none yet). It is collecting what it needs to follow the network.",
+      "entered_when": "From disconnected when peers are back; from tracking or full when the node finds it is not on the network's ledger; and whenever the node is amendment blocked or its validator list has expired, because both cap the mode at connected.",
+      "refs": ["to_connected", "old_ledger_to_connected", "blocked_cap", "wrong_ledger", "view_change", "amendment_blocked", "unl_blocked"],
+      "operator": "Normal for up to a few minutes after a start. A node that stays here is not receiving validated ledgers: check the validator list (expiry, site reachable), the clock, and whether the node is amendment blocked."
+    },
+    {
+      "name": "syncing",
+      "kind": "mode",
+      "short": "Has a validated ledger from the last minute, not yet in step.",
+      "meaning": "Same position as connected, except that the newest validated ledger is less than one minute old. The node sees the network's current ledgers but its own latest closed ledger does not match yet. The node swaps between connected and syncing on this one-minute test alone.",
+      "entered_when": "Whenever the node would be in connected and its newest validated ledger is under one minute old.",
+      "refs": ["fresh_ledger_to_syncing", "heartbeat_recheck"],
+      "operator": "Normal for seconds after a start or after a brief slip. Minutes in syncing mean the node cannot catch up: look at disk latency, CPU, memory and the node's load factor."
+    },
+    {
+      "name": "tracking",
+      "kind": "mode",
+      "short": "Agrees with the network; current ledger not confirmed fresh yet.",
+      "meaning": "The node believes its ledger chain matches the network's. It is one step from full.",
+      "entered_when": "From connected or syncing at the end of a round, once the node no longer needs a ledger from the network. Also from full, when the node finds it does not hold the ledger before the one it is working on.",
+      "refs": ["to_tracking", "lost_previous_ledger"],
+      "operator": "Usually passes in well under a second on the way to full. A node that sits in tracking is following the network with a delay."
+    },
+    {
+      "name": "full",
+      "kind": "mode",
+      "short": "In step with the network.",
+      "meaning": "The node holds the current ledger and that ledger's parent closed recently (within two close-time steps). A node without a validator key stays here. A validator shows this label only when it is neither proposing nor validating.",
+      "entered_when": "From connected or tracking at the end of a round, when the parent of the node's current ledger closed less than two close-time resolution steps ago.",
+      "refs": ["full_condition", "to_full"],
+      "operator": "The healthy end state for a node that is not a validator. On a validator, a lasting plain \"full\" means it is not signing: check that the validator token is loaded and that the node is not blocked."
+    },
+    {
+      "name": "validating",
+      "kind": "label",
+      "short": "Full, signs validations, but does not propose in this round.",
+      "meaning": "Not a separate mode. An admin connection sees this label when the mode is full, the node signs validations, and its consensus mode is not proposing (it is observing, or it has just switched to the right ledger).",
+      "entered_when": "For a round or so after reaching full, and after the node bowed out of a round it was proposing in.",
+      "refs": ["label_validating", "validating_flag", "bow_out"],
+      "operator": "Fine for a few rounds. A validator that stays in validating is counted by other nodes as a validator that does not propose: read the consensus lines in the log for the reason."
+    },
+    {
+      "name": "proposing",
+      "kind": "label",
+      "short": "Full, and taking part in consensus as a proposer.",
+      "meaning": "Not a separate mode. An admin connection sees this label when the mode is full and the node entered the round as a proposer, which needs a validator key, a node that is not blocked, a validator list that has not expired, and full mode at the start of the round.",
+      "entered_when": "At the start of each round in which those conditions hold.",
+      "refs": ["label_proposing", "propose_condition", "expired_list"],
+      "operator": "The healthy end state for a validator."
+    }
+  ],
+  "transitions": [
+    {"from": "(start)", "to": "disconnected", "normal": true, "cause": "Every start begins here. The counter for disconnected starts at 1 for this reason.", "refs": ["acct_start_count"]},
+    {"from": "disconnected", "to": "connected or syncing", "normal": true, "cause": "The peer count reached the minimum.", "refs": ["to_connected"]},
+    {"from": "connected", "to": "syncing", "normal": true, "cause": "A validated ledger under one minute old arrived.", "refs": ["fresh_ledger_to_syncing"]},
+    {"from": "syncing", "to": "connected", "normal": false, "cause": "The newest validated ledger became a minute old: validated ledgers stopped arriving.", "refs": ["old_ledger_to_connected"]},
+    {"from": "connected or syncing", "to": "tracking", "normal": true, "cause": "End of a round in which the node no longer needs a ledger from the network.", "refs": ["to_tracking"]},
+    {"from": "connected or tracking", "to": "full", "normal": true, "cause": "End of a round; the parent of the current ledger closed within two close-time steps.", "refs": ["full_condition", "to_full"]},
+    {"from": "full or tracking", "to": "connected or syncing", "normal": false, "cause": "The node found that most of the network is on a different ledger (log: \"We are not running on the consensus ledger\"), or its view of the previous ledger changed during a round.", "refs": ["wrong_ledger_warn", "wrong_ledger", "view_change"]},
+    {"from": "full", "to": "tracking", "normal": false, "cause": "At the start of a round the node did not hold the ledger before its current one (log: \"Don't have LCL, going to tracking\").", "refs": ["lost_previous_ledger"]},
+    {"from": "any", "to": "disconnected", "normal": false, "cause": "The peer count fell below the minimum (log: \"Node count (N) has fallen below required minimum\").", "refs": ["min_peers", "to_disconnected"]},
+    {"from": "tracking or full", "to": "connected", "normal": false, "cause": "The node became amendment blocked or its validator list expired. It cannot rise above connected until that is fixed.", "refs": ["amendment_blocked", "unl_blocked", "blocked_cap"]},
+    {"from": "proposing", "to": "validating (label only)", "normal": false, "cause": "The node stayed full but left the proposer role for a round: it bowed out, or it was on the wrong ledger and switched. state_accounting does not count this; the log line \"Consensus mode change before=proposing, after=...\" does.", "refs": ["bow_out", "wrong_ledger_mode", "mode_change_log_line"]}
+  ],
+  "fields": [
+    {"field": "server_state", "meaning": "The current mode. On an admin connection a full node shows proposing or validating instead of full when those apply.", "refs": ["label_proposing", "label_validating"]},
+    {"field": "state_accounting.<mode>.transitions", "meaning": "How many times the node entered that mode since the process started. Text holding a whole number. disconnected starts at 1.", "refs": ["acct_count", "acct_start_count"]},
+    {"field": "state_accounting.<mode>.duration_us", "meaning": "Microseconds spent in that mode since the process started, including the current stretch up to the moment of the call. Text holding a whole number.", "refs": ["acct_add_time", "json_current_added"]},
+    {"field": "server_state_duration_us", "meaning": "Microseconds since the node last changed mode. Proposing and validating are labels on full, so this is the time since the node last entered full, not the time it has been proposing.", "refs": ["json_state_duration"]},
+    {"field": "initial_sync_duration_us", "meaning": "Microseconds from process start to the first time the node reached full. Absent until then.", "refs": ["acct_initial_sync", "json_initial_sync"]},
+    {"field": "uptime", "meaning": "Whole seconds since the process started. It should equal the five durations added together, give or take a second.", "refs": []}
+  ],
+  "accounting_notes": [
+    {"text": "There are five counted modes. proposing and validating are not among them: both are counted as full.", "refs": ["mode_enum", "mode_names"]},
+    {"text": "All counters restart from zero when the process restarts. Nothing is kept across restarts.", "refs": ["acct_class"]},
+    {"text": "The node writes \"STATE->\" with the new mode to its log at every change of mode, at info level.", "refs": ["state_log_line"]},
+    {"text": "A node that leaves full has also stopped proposing. A node can stop proposing without leaving full (the consensus modes are proposing, observing, wrongLedger and switchedLedger); only the log shows that.", "refs": ["consensus_mode_enum", "mode_change_log_line"]},
+    {"text": "The counters are exact, not sampled: every change of mode is counted when it happens.", "refs": ["acct_count"]},
+    {"text": "Each stretch is rounded down to a whole microsecond when it is added, and the time to the first full is measured separately. The durations before the first full can therefore add up to a few microseconds less than initial_sync_duration_us (1 microsecond less on the example node).", "refs": ["acct_add_time", "acct_initial_sync"]}
+  ],
+  "limits": {
+    "not_full_fail_s": 300,
+    "initial_sync_ok_s": 600,
+    "never_full_fail_s": 1800,
+    "per_day_ok": "0.1",
+    "per_day_warn": "2",
+    "full_share_ok_pct": "99.9",
+    "full_share_warn_pct": "99",
+    "uptime_tolerance_s": 5,
+    "log_exits_fail_over": 5
+  },
+  "rules": [
+    {"id": "accounting_complete", "what": "state_accounting is present, with a duration and a transition count for each of the five modes.", "ok": "all ten figures are whole numbers", "warn": "", "fail": "", "unknown": "anything is missing or not a whole number; every other rule is then UNKNOWN too", "why": "Nothing below can be computed without it."},
+    {"id": "current_state", "what": "The state the node reports now.", "ok": "proposing (with --role node: full, validating or proposing)", "warn": "validating or full on a validator; any other state held for at most {not_full_fail_s} s", "fail": "disconnected, connected, syncing or tracking for more than {not_full_fail_s} s", "unknown": "a state name this reference does not list", "why": "A validator earns its place by proposing. Short stays in the lower modes happen at every start."},
+    {"id": "initial_sync", "what": "Time from process start to the first full.", "ok": "at most {initial_sync_ok_s} s", "warn": "longer than {initial_sync_ok_s} s; or not reached yet and the node has been up at most {never_full_fail_s} s", "fail": "not reached and the node has been up more than {never_full_fail_s} s", "unknown": "", "why": "A node with a healthy database and network reaches full within a few minutes."},
+    {"id": "full_exits", "what": "Times the node left full since the start, per day (counting at least one day).", "ok": "at most {per_day_ok} per day", "warn": "more than {per_day_ok} and at most {per_day_warn} per day", "fail": "more than {per_day_warn} per day", "unknown": "", "why": "Every exit from full is a stretch in which a validator did not propose."},
+    {"id": "full_share", "what": "Share of the time since the first full that the node spent in full.", "ok": "at least {full_share_ok_pct} %", "warn": "at least {full_share_warn_pct} % and under {full_share_ok_pct} %", "fail": "under {full_share_warn_pct} %", "unknown": "the node has not reached full yet", "why": "Counts how long the exits lasted, not only how many there were."},
+    {"id": "disconnects", "what": "Times the node fell below its peer minimum after the start, per day (counting at least one day).", "ok": "at most {per_day_ok} per day", "warn": "more than {per_day_ok} and at most {per_day_warn} per day", "fail": "more than {per_day_warn} per day", "unknown": "", "why": "Losing every peer points at the host's network, not at the node."},
+    {"id": "figures_consistent", "what": "The figures agree with each other.", "ok": "the five durations add up to uptime within {uptime_tolerance_s} s; the current stretch is not longer than the total for its mode; the counts fit the current mode", "warn": "any of these does not hold", "fail": "", "unknown": "", "why": "A mismatch means the input was edited, cut, or comes from a build that counts differently; the other grades should not be trusted then."},
+    {"id": "proposing_exits_in_log", "what": "Only with --log: rounds in the log in which the node left the proposer role.", "ok": "none", "warn": "1 to {log_exits_fail_over} in the file", "fail": "more than {log_exits_fail_over} in the file", "unknown": "the file has no consensus mode lines", "why": "This is the only place where leaving the proposer role without leaving full is visible."}
+  ],
+  "example": {
+    "note": "One validator on postfiatd 1.0.9, read on 2026-12-20 after 16.9 days of uptime. Each mode was entered exactly once.",
+    "rows": [
+      ["disconnected", "1", "2.179 s"],
+      ["connected", "1", "35.008 s"],
+      ["syncing", "1", "2.003 s"],
+      ["tracking", "1", "0.000029 s"],
+      ["full", "1", "the rest (16.9 days)"]
+    ]
+  }
+}

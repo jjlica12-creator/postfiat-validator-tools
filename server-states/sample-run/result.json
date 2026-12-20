@@ -1,0 +1,105 @@
+{
+ "figures": {
+  "build_version": "1.0.9",
+  "current_stretch_s": 1463247.489814,
+  "disconnects_after_start": 0,
+  "disconnects_per_day": 0.0,
+  "duration_s": {
+   "connected": 35.00772,
+   "disconnected": 2.178526,
+   "full": 1463247.489814,
+   "syncing": 2.00259,
+   "tracking": 2.9e-05
+  },
+  "full_exits": 0,
+  "full_exits_per_day": 0.0,
+  "full_share_after_sync_pct": 100.0,
+  "initial_sync_s": 39.188866,
+  "log": {
+   "entries": 0,
+   "exits": 0,
+   "exits_to": {},
+   "first_stamp": "2026-Dec-20 15:00:03",
+   "last_exit_stamp": null,
+   "last_stamp": "2026-Dec-20 16:42:46",
+   "lines": 83960,
+   "mode_lines": 2037,
+   "since_last_exit_s": null,
+   "span_s": 6163
+  },
+  "mode": "full",
+  "outside_full_after_sync_s": 0.0,
+  "role": "validator",
+  "server_state": "proposing",
+  "share_pct": {
+   "connected": 0.0024,
+   "disconnected": 0.0001,
+   "full": 99.9973,
+   "syncing": 0.0001,
+   "tracking": 0.0
+  },
+  "total_s": 1463286.678679,
+  "transitions": {
+   "connected": 1,
+   "disconnected": 1,
+   "full": 1,
+   "syncing": 1,
+   "tracking": 1
+  },
+  "uptime_s": 1463287
+ },
+ "limits": {
+  "full_share_ok_pct": "99.9",
+  "full_share_warn_pct": "99",
+  "initial_sync_ok_s": 600,
+  "log_exits_fail_over": 5,
+  "never_full_fail_s": 1800,
+  "not_full_fail_s": 300,
+  "per_day_ok": "0.1",
+  "per_day_warn": "2",
+  "uptime_tolerance_s": 5
+ },
+ "overall": "OK",
+ "rules": [
+  {
+   "detail": "5 modes, 10 figures",
+   "grade": "OK",
+   "id": "accounting_complete"
+  },
+  {
+   "detail": "proposing",
+   "grade": "OK",
+   "id": "current_state"
+  },
+  {
+   "detail": "first full after 39.1889 s",
+   "grade": "OK",
+   "id": "initial_sync"
+  },
+  {
+   "detail": "0 exits, 0 per day",
+   "grade": "OK",
+   "id": "full_exits"
+  },
+  {
+   "detail": "100.000000 % of the time since the first full; 0 s outside full",
+   "grade": "OK",
+   "id": "full_share"
+  },
+  {
+   "detail": "0 after the start, 0 per day",
+   "grade": "OK",
+   "id": "disconnects"
+  },
+  {
+   "detail": "durations add up to 1463286.679 s, uptime 1463287 s",
+   "grade": "OK",
+   "id": "figures_consistent"
+  },
+  {
+   "detail": "0 exits from proposing in 2037 rounds",
+   "grade": "OK",
+   "id": "proposing_exits_in_log"
+  }
+ ]
+}
