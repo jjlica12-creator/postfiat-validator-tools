@@ -1,0 +1,43 @@
+log field guide check  tool 1.0.0  guide 1.0.0
+input sha256 02c9537dbf26a608fb46805408bf9eb89158305a1d1ee3ab0f0d4e7e9b4d759b
+window  2026-Dec-20 15:00:03.121517627 UTC  ->  2026-Dec-20 16:14:43.999276240 UTC
+lines   total=59632 parsed=59632 unparsed=0
+coverage  matched=59632 undocumented=0 coverage_pct=100.0 (minimum 99.0) coverage_ok=True
+ledgers  count=1480 first=9072227 last=9073706 distinct=1480 (minimum for rates 20)
+severity  NFO=59632
+types  documented=31 seen=20
+grade          type                  count per_ledger expected     partition:severity
+OK             consensus_time         1480     1.0000 0.9..1.1     NetworkOPs:NFO
+OK             entering               1480     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             mode_change            1480     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             on_accept              1480     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             val_vote              35520    24.0000 17..25       Validations:NFO
+OK             heartbeat              4479     3.0264 2..5         NetworkOPs:NFO
+OK             proposers              1520     1.0270 1..2         LedgerConsensus:NFO
+OK             converge               1480     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             cnf_val                1480     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             advancing              1480     1.0000 1..1         LedgerMaster:NFO
+OK             we_closed              1480     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             time_votes             3265     2.2061 1..4         LedgerConsensus:NFO
+OK             close_offset           1480     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             position_change          24     0.0162 0..0.2       LedgerConsensus:NFO
+OK             no_change                65     0.0439 0..0.2       LedgerConsensus:NFO
+OK             tx_not_ct                23     0.0155 0..0.2       LedgerConsensus:NFO
+NO_EXPECTATION built_old                 0          - -            LedgerConsensus:NFO
+NO_EXPECTATION ledger_request          938          - -            Protocol:NFO
+NO_EXPECTATION txdb_space              448          - -            SQLiteDatabaseImp:NFO
+NO_EXPECTATION excl_fetch               15          - -            ValidatorExclusionManager:NFO
+NO_EXPECTATION excl_update              15          - -            ValidatorExclusionManager:NFO
+NO_EXPECTATION peer_protocol             0          - -            Peer:NFO
+NO_EXPECTATION peer_pubkey               0          - -            Peer:NFO
+NO_EXPECTATION peer_features             0          - -            Peer:NFO
+NO_EXPECTATION peer_failed               0          - -            Peer:WRN
+NO_EXPECTATION peer_io_error             0          - -            Peer:WRN
+NO_EXPECTATION manifest_batch            0          - -            Protocol:WRN
+NO_EXPECTATION manifest_discard          0          - -            Protocol:WRN
+NO_EXPECTATION slow_job                  0          - -            LoadMonitor:NFO
+NO_EXPECTATION slow_job_warn             0          - -            LoadMonitor:WRN
+NO_EXPECTATION slow_lookup               0          - -            Validations:WRN
+undocumented templates=0 (top 0 shown)
+not_ok=none
+OVERALL: PASS

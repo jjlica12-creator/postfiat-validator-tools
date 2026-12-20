@@ -1,0 +1,468 @@
+{
+ "guide_version": "1.0.0",
+ "node": "postfiatd 1.0.9",
+ "source_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+ "ledger_marker": "advancing",
+ "intro": "This guide explains the lines a healthy Post Fiat validator (postfiatd 1.0.9, default log level) writes to `debug.log` while it takes part in consensus, so that an operator can read their own log and notice when something is missing. Each line type below says what the line means, how often to expect it, and what its absence or excess suggests. `logguide.py check` counts the same line types in a real log and compares the counts with the ranges given here.",
+ "line_format": "Every line starts with a UTC timestamp, then `Partition:SEVERITY`, then the message, for example `2026-Dec-20 15:00:04.123313233 UTC LedgerMaster:NFO Advancing accepted ledger to 9072227 with >= 17 validations`. The partition names the part of the node that wrote the line. The severity is one of TRC, DBG, NFO, WRN, ERR, FTL. A healthy validator at the default level writes almost only NFO lines; every WRN, ERR or FTL line deserves a look, and the checker lists any line type that this guide does not cover.",
+ "notes": [
+  "Source links point at commit `0085a1ff885d6a446369cf73a4430f75af22be55` of the public `postfiatorg/postfiatd` repository, the head of its default branch when the guide was written. The running build was 1.0.9; line numbers can differ between builds, the message texts are what the patterns match.",
+  "The ranges are for a network that closes a ledger about every 3 seconds with a trusted list of 25 validators and a quorum of 17. They are data in `types.json`, not code.",
+  "Rates are counts divided by the number of `advancing` lines in the same file, so a short file cut in the middle of a round gives rough rates. The checker reports rates as UNKNOWN below 20 ledgers unless told otherwise.",
+  "A line type that is not listed here is not necessarily a problem. Run `logguide.py check` and read the list of undocumented lines; WRN, ERR and FTL lines show up there.",
+  "The line types were collected from two files of one validator on 20 December 2026: the current `debug.log` and the 9 hours before it (476,335 lines). Quieter or busier nodes, other log levels and other builds will show lines that are not listed."
+ ],
+ "types": [
+  {
+   "id": "consensus_time",
+   "partition": "NetworkOPs",
+   "severity": "NFO",
+   "pattern": "Consensus time for #\\d+ with LCL [0-9A-F]{64}$",
+   "example": "Consensus time for #9072228 with LCL A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+   "meaning": "The next round starts: the index of the ledger being built and the hash of the last closed ledger it builds on.",
+   "source": "[`NetworkOPs.cpp` line 2054](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/misc/NetworkOPs.cpp#L2054)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round.",
+   "missing": "The node is not starting rounds (not synced).",
+   "excess": "Not expected."
+  },
+  {
+   "id": "entering",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "Entering consensus process, (validating|watching), synced=(yes|no)$",
+   "example": "Entering consensus process, validating, synced=yes",
+   "meaning": "How the node enters the round. A healthy validator says `validating, synced=yes`; `watching` or `synced=no` means it will not validate this round.",
+   "source": "[`RCLConsensus.cpp` line 1048](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L1048)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round.",
+   "missing": "The node is not starting rounds.",
+   "excess": "Not expected."
+  },
+  {
+   "id": "mode_change",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "Consensus mode change before=\\w+, after=\\w+$",
+   "example": "Consensus mode change before=proposing, after=proposing",
+   "meaning": "The consensus mode at the start of the round. `proposing` to `proposing` is the healthy case; any other pair (for example `wrongLedger` or `observing`) is worth a look.",
+   "source": "[`RCLConsensus.cpp` line 937](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L937)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round, even when the mode stays the same.",
+   "missing": "The node is not starting rounds.",
+   "excess": "The mode is changing inside rounds: the node keeps losing and regaining its place."
+  },
+  {
+   "id": "on_accept",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "ConsensusLogger onAccept: duration \\d+\\.\\d{3}s\\. ",
+   "example": "ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1, seq: 9072227. number of peer proposals,previous proposers: 0,23. ",
+   "meaning": "A summary of accepting the round's result and opening the next one: the previous ledger and how many validators proposed in the round that just ended.",
+   "source": "[`RCLConsensus.cpp` line 461](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L461)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round while validating.",
+   "missing": "The node is not validating.",
+   "excess": "Not expected."
+  },
+  {
+   "id": "val_vote",
+   "partition": "Validations",
+   "severity": "NFO",
+   "pattern": "RCLValidations: Recording vote with (master|signing) key: \\S+ -> Account: \\S+$",
+   "example": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCOUNT>",
+   "meaning": "A current validation from a trusted validator arrived and was recorded for validator vote tracking. One line per trusted validator per ledger; the key and account identify the validator that sent it.",
+   "source": "[`RCLValidations.cpp` line 211](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLValidations.cpp#L211)",
+   "per_ledger": [
+    17,
+    25
+   ],
+   "cadence": "One per trusted validator that validated the ledger. The checked range is the quorum (17) to the size of the trusted list (25) on the Post Fiat testnet when this guide was written; change it in `types.json` if the list changes.",
+   "missing": "Validations from trusted validators are not reaching the node: look at peers and at the validator list.",
+   "excess": "The trusted list has grown beyond the range written in `types.json`."
+  },
+  {
+   "id": "heartbeat",
+   "partition": "NetworkOPs",
+   "severity": "NFO",
+   "pattern": "ConsensusLogger Heartbeat Timer: duration \\d+\\.\\d{3}s\\. ",
+   "example": "ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase establish. ...",
+   "meaning": "A summary of one tick of the node's consensus timer: the mode (`proposing` on a healthy validator), the phase of the round, and what the tick did. The node writes it only while it is validating.",
+   "source": "[`NetworkOPs.cpp` line 1038](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/misc/NetworkOPs.cpp#L1038), written out by [`RCLConsensus.cpp` line 1143](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L1143)",
+   "per_ledger": [
+    2,
+    5
+   ],
+   "cadence": "About three per ledger on a network that closes a ledger every 3 seconds (the timer runs once a second).",
+   "missing": "The node is not validating (it is syncing, or it has no validator key loaded), or the process is stalled.",
+   "excess": "Rounds are taking much longer than usual, so more timer ticks fall into each ledger."
+  },
+  {
+   "id": "proposers",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "Proposers:\\d+ nw:\\d+ thrV:\\d+ thrC:\\d+$",
+   "example": "Proposers:23 nw:50 thrV:12 thrC:18",
+   "meaning": "Close-time voting for the round: how many other validators' proposals the node holds, the weight needed (`nw`, per cent), and how many participants are needed to keep a close time in the vote (`thrV`) and to declare agreement on it (`thrC`). Participants are the proposers plus this node when it is proposing.",
+   "source": "[`Consensus.h` line 1600](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/consensus/Consensus.h#L1600)",
+   "per_ledger": [
+    1,
+    2
+   ],
+   "cadence": "Once per round, and again when the node has to update its position within a round.",
+   "missing": "The node is not taking part in consensus rounds.",
+   "excess": "Rounds need several attempts to agree; look at `position_change` and `tx_not_ct` too."
+  },
+  {
+   "id": "converge",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "Converge cutoff \\(\\d+ participants\\)$",
+   "example": "Converge cutoff (23 participants)",
+   "meaning": "The round reached agreement on both the transaction set and the close time, and the node moves on to build the ledger. The number is the count of other validators' proposals it held.",
+   "source": "[`Consensus.h` line 1414](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/consensus/Consensus.h#L1414)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round.",
+   "missing": "Rounds are not reaching agreement on this node.",
+   "excess": "Not expected; it would mean more rounds than validated ledgers."
+  },
+  {
+   "id": "cnf_val",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "CNF Val [0-9A-F]{64}$",
+   "example": "CNF Val A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+   "meaning": "The node built the new ledger and sent its own validation for it. The value is the hash of that ledger.",
+   "source": "[`RCLConsensus.cpp` line 605](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L605)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round on a validator that is validating.",
+   "missing": "The node is not sending validations: this is the line to look for first when agreement drops.",
+   "excess": "Not expected."
+  },
+  {
+   "id": "advancing",
+   "partition": "LedgerMaster",
+   "severity": "NFO",
+   "pattern": "Advancing accepted ledger to \\d+ with >= \\d+ validations$",
+   "example": "Advancing accepted ledger to 9072227 with >= 17 validations",
+   "meaning": "A ledger became fully validated on this node: enough trusted validations arrived. The first number is the ledger index, the second the quorum. The checker counts ledgers by this line.",
+   "source": "[`LedgerMaster.cpp` line 985](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/ledger/detail/LedgerMaster.cpp#L985)",
+   "per_ledger": [
+    1,
+    1
+   ],
+   "cadence": "Once per validated ledger, by definition.",
+   "missing": "Ledgers are not being validated: the network has stalled or the node is cut off.",
+   "excess": "Not possible; the other rates are measured against this line."
+  },
+  {
+   "id": "we_closed",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "We closed at \\d+$",
+   "example": "We closed at 851094002",
+   "meaning": "The close time this node proposed for the ledger, in seconds since 1 January 2000 UTC.",
+   "source": "[`RCLConsensus.cpp` line 712](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L712)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round while proposing.",
+   "missing": "The node is not proposing, or the round failed.",
+   "excess": "Not expected."
+  },
+  {
+   "id": "time_votes",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "\\d+ time votes for \\d+$",
+   "example": "18 time votes for 851094001",
+   "meaning": "How many other validators proposed each close time. One line per distinct close time, so several lines mean the validators' clocks did not all land on the same second.",
+   "source": "[`RCLConsensus.cpp` line 717](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L717)",
+   "per_ledger": [
+    1,
+    4
+   ],
+   "cadence": "One to a few per round.",
+   "missing": "No other validator's close time was seen: the node is isolated.",
+   "excess": "Validators disagree widely about the time; compare with `close_offset`."
+  },
+  {
+   "id": "close_offset",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "Our close offset is estimated at -?\\d+ \\(\\d+\\)$",
+   "example": "Our close offset is estimated at -1 (24)",
+   "meaning": "The median difference, in seconds, between this node's close time and the other validators', and in brackets how many close times were counted including its own. Values of -1, 0 or 1 are normal.",
+   "source": "[`RCLConsensus.cpp` line 724](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLConsensus.cpp#L724)",
+   "per_ledger": [
+    0.9,
+    1.1
+   ],
+   "cadence": "Once per round while proposing.",
+   "missing": "The node is not proposing, or the round failed.",
+   "excess": "Not expected. A large value in the line itself points at this host's clock."
+  },
+  {
+   "id": "position_change",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "Position change: CTime \\d+, tx [0-9A-F]{64}$",
+   "example": "Position change: CTime 851094000, tx A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
+   "meaning": "The node changed its proposal during a round: a new close time, a new transaction set, or both.",
+   "source": "[`Consensus.h` line 1658](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/consensus/Consensus.h#L1658)",
+   "per_ledger": [
+    0,
+    0.2
+   ],
+   "cadence": "Occasional. Most rounds have none.",
+   "missing": "Nothing to do: none is the calm case.",
+   "excess": "Validators often start rounds with different transactions or close times: look at network load and at clocks."
+  },
+  {
+   "id": "no_change",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "No change \\((YES|NO)\\) on [0-9A-F]{64} : weight -?\\d+, percent \\d+, round\\(s\\) with this vote: \\d+$",
+   "example": "No change (NO) on A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1 : weight 50, percent 40, round(s) with this vote: 1",
+   "meaning": "Validators disagreed about including one transaction, and this node kept its vote (YES to include, NO to leave out). `weight` is the share voting yes, in per cent.",
+   "source": "[`DisputedTx.h` line 324](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/consensus/DisputedTx.h#L324)",
+   "per_ledger": [
+    0,
+    0.2
+   ],
+   "cadence": "Occasional: only in rounds with a disputed transaction.",
+   "missing": "Nothing to do: none is the calm case.",
+   "excess": "Many disputed transactions: transactions are reaching validators at different times."
+  },
+  {
+   "id": "tx_not_ct",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "We have TX consensus but not CT consensus$",
+   "example": "We have TX consensus but not CT consensus",
+   "meaning": "The validators agree on the transactions but not yet on the close time, so the round goes on a little longer.",
+   "source": "[`Consensus.h` line 1409](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/consensus/Consensus.h#L1409)",
+   "per_ledger": [
+    0,
+    0.2
+   ],
+   "cadence": "Occasional.",
+   "missing": "Nothing to do: none is the calm case.",
+   "excess": "Validators' clocks disagree; check this host's clock first."
+  },
+  {
+   "id": "built_old",
+   "partition": "LedgerConsensus",
+   "severity": "NFO",
+   "pattern": "Consensus built old ledger: \\d+ <= \\d+$",
+   "example": "Consensus built old ledger: 9065001 <= 9065001",
+   "meaning": "The ledger this node just built is not newer than the newest ledger it already knows to be validated: the network finished that ledger before the node did. The first number is the ledger built, the second the newest validated one.",
+   "source": "[`LedgerMaster.cpp` line 1124](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/ledger/detail/LedgerMaster.cpp#L1124)",
+   "per_ledger": null,
+   "cadence": "Rare (4 in 10,718 ledgers in the sample this guide was built from).",
+   "missing": "Nothing to do.",
+   "excess": "The node is regularly a step behind the network: look at CPU, disk and network delay."
+  },
+  {
+   "id": "ledger_request",
+   "partition": "Protocol",
+   "severity": "NFO",
+   "pattern": "\\[\\d+\\] processLedgerRequest: Got request for \\d+ nodes at depth \\d+, return \\d+ nodes$",
+   "example": "[7108] processLedgerRequest: Got request for 1 nodes at depth 1, return 17 nodes",
+   "meaning": "A peer asked this node for pieces of a ledger and got them. The number in brackets is the peer's id on this node.",
+   "source": "[`PeerImp.cpp` line 3611](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L3611)",
+   "per_ledger": null,
+   "cadence": "Depends on what peers ask for; bursts are normal when a peer is catching up.",
+   "missing": "Nothing to do.",
+   "excess": "A peer is syncing from this node. It costs some disk reads and upload."
+  },
+  {
+   "id": "txdb_space",
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO",
+   "pattern": "Transaction DB pathname: .*; file size: \\d+ bytes; SQLite page size: \\d+ bytes; Free pages: \\d+; Free space: \\d+ bytes; Note that this does not take into account available disk space\\.$",
+   "example": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 1499136 bytes; SQLite page size: 4096 bytes; Free pages: 4294966928; Free space: 17592184537088 bytes; Note that this does not take into account available disk space.",
+   "meaning": "A routine check of how much the transaction database can still grow inside SQLite's own page limit. It says nothing about free disk space.",
+   "source": "[`Node.cpp` line 1343](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/rdb/backend/detail/Node.cpp#L1343)",
+   "per_ledger": null,
+   "cadence": "Periodic, not tied to ledgers (about one line every 10 seconds in the sample this guide was built from).",
+   "missing": "Nothing to do.",
+   "excess": "Nothing to do; look only at `file size`, which should stay small on a node that deletes old ledgers."
+  },
+  {
+   "id": "excl_fetch",
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO",
+   "pattern": "RemoteExclusionListFetcher: Successfully fetched and verified from https?://\\S+$",
+   "example": "RemoteExclusionListFetcher: Successfully fetched and verified from https://postfiat.org/exclusions.json",
+   "meaning": "The node downloaded the published exclusion list and its signature checked out.",
+   "source": "[`RemoteExclusionListFetcher.cpp` line 317](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/misc/RemoteExclusionListFetcher.cpp#L317)",
+   "per_ledger": null,
+   "cadence": "Periodic (every 5 minutes in the sample this guide was built from).",
+   "missing": "The node cannot reach the site that publishes the list, or the list fails its check: look for WRN or ERR lines from the same partition.",
+   "excess": "Nothing to do."
+  },
+  {
+   "id": "excl_update",
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO",
+   "pattern": "RemoteExclusionListFetcher: All sources accessible, updating exclusions$",
+   "example": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "meaning": "Every configured source of the exclusion list answered, so the node applies the result.",
+   "source": "[`RemoteExclusionListFetcher.cpp` line 388](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/misc/RemoteExclusionListFetcher.cpp#L388)",
+   "per_ledger": null,
+   "cadence": "Follows `excl_fetch`.",
+   "missing": "At least one source did not answer.",
+   "excess": "Nothing to do."
+  },
+  {
+   "id": "peer_protocol",
+   "partition": "Peer",
+   "severity": "NFO",
+   "pattern": "\\[\\d+\\] Protocol: \\S+$",
+   "example": "[7421] Protocol: XRPL/2.2",
+   "meaning": "A new peer connection was set up; this is the protocol version agreed with it. The number in brackets is the peer's id on this node.",
+   "source": "[`PeerImp.cpp` line 805](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L805)",
+   "per_ledger": null,
+   "cadence": "Once per new peer connection, together with `peer_pubkey` and `peer_features`.",
+   "missing": "Nothing to do: no new peers connected in the period.",
+   "excess": "Peers connect and drop again and again: look at the WRN lines of the `Peer` partition."
+  },
+  {
+   "id": "peer_pubkey",
+   "partition": "Peer",
+   "severity": "NFO",
+   "pattern": "\\[\\d+\\] Public Key: \\S+$",
+   "example": "[7421] Public Key: <KEY>",
+   "meaning": "The node public key of the peer that just connected.",
+   "source": "[`PeerImp.cpp` line 806](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L806)",
+   "per_ledger": null,
+   "cadence": "Once per new peer connection.",
+   "missing": "Nothing to do.",
+   "excess": "See `peer_protocol`."
+  },
+  {
+   "id": "peer_features",
+   "partition": "Peer",
+   "severity": "NFO",
+   "pattern": "\\[\\d+\\] compression enabled (true|false) vp reduce-relay base squelch enabled (true|false) tx reduce-relay enabled (true|false) on \\S+ \\d+$",
+   "example": "[7421] compression enabled false vp reduce-relay base squelch enabled false tx reduce-relay enabled false on <IP>:2559 7421",
+   "meaning": "The optional features agreed for a new peer connection (compression and the two relay-reduction features), the peer's address and its id.",
+   "source": "[`PeerImp.cpp` line 124](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L124)",
+   "per_ledger": null,
+   "cadence": "Once per new peer connection.",
+   "missing": "Nothing to do.",
+   "excess": "See `peer_protocol`."
+  },
+  {
+   "id": "peer_failed",
+   "partition": "Peer",
+   "severity": "WRN",
+   "pattern": "\\[\\d+\\] \\S+ failed: .+$",
+   "example": "[7421] <IP>:2559 failed: Ping Timeout",
+   "meaning": "The node closed a peer connection for the reason given. `Ping Timeout` means the peer stopped answering pings.",
+   "source": "[`PeerImp.cpp` line 633](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L633)",
+   "per_ledger": null,
+   "cadence": "Occasional (2 in 9 hours in the sample).",
+   "missing": "Nothing to do.",
+   "excess": "Many at the same time point at this host's network; a few spread over a day are peers going away."
+  },
+  {
+   "id": "peer_io_error",
+   "partition": "Peer",
+   "severity": "WRN",
+   "pattern": "\\[\\d+\\] on(Read|Write)Message from \\S+ at \\S+: .+$",
+   "example": "[7421] onReadMessage from <KEY> at <IP>:2559: stream truncated",
+   "meaning": "Reading from or writing to a peer failed with the error given (for example `stream truncated` or `Connection reset by peer`), and the connection was closed.",
+   "source": "[`PeerImp.cpp` line 639](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L639)",
+   "per_ledger": null,
+   "cadence": "Occasional (2 in 9 hours in the sample).",
+   "missing": "Nothing to do.",
+   "excess": "Many at the same time point at this host's network."
+  },
+  {
+   "id": "manifest_batch",
+   "partition": "Protocol",
+   "severity": "WRN",
+   "pattern": "\\[\\d+\\] Large manifest batch: \\d+ from \\S+ \\S+$",
+   "example": "[7421] Large manifest batch: 142 from <IP>:2559 <KEY>",
+   "meaning": "A peer sent more than 100 validator manifests in one message. The node notes it and carries on.",
+   "source": "[`PeerImp.cpp` line 1141](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L1141)",
+   "per_ledger": null,
+   "cadence": "Occasional, usually right after a peer connects.",
+   "missing": "Nothing to do.",
+   "excess": "One peer doing this repeatedly is misbehaving; the node's own resource limits deal with it."
+  },
+  {
+   "id": "manifest_discard",
+   "partition": "Protocol",
+   "severity": "WRN",
+   "pattern": "\\[\\d+\\] Discarding oversized legacy manifest dump: wire=\\d+ plain=\\d+ from \\S+ \\S+$",
+   "example": "[7421] Discarding oversized legacy manifest dump: wire=1048576 plain=2097152 from <IP>:2559 <KEY>",
+   "meaning": "A peer sent an oversized dump of manifests in the old format; the node throws it away instead of processing it.",
+   "source": "[`PeerImp.cpp` line 955](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/overlay/detail/PeerImp.cpp#L955)",
+   "per_ledger": null,
+   "cadence": "Rare.",
+   "missing": "Nothing to do.",
+   "excess": "See `manifest_batch`."
+  },
+  {
+   "id": "slow_job",
+   "partition": "LoadMonitor",
+   "severity": "NFO",
+   "pattern": "Job: \\S+ run: \\d+ms wait: \\d+ms$",
+   "example": "Job: sweep run: 0ms wait: 612ms",
+   "meaning": "One job in the node's work queue took more than 500 ms from being queued to finishing. `run` is the time it ran, `wait` the time it waited for a free worker.",
+   "source": "[`LoadMonitor.cpp` line 113](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/core/detail/LoadMonitor.cpp#L113)",
+   "per_ledger": null,
+   "cadence": "Rare on a host with spare CPU (3 in 9 hours in the sample).",
+   "missing": "Nothing to do.",
+   "excess": "The host is short of CPU or disk speed; compare the times with host load."
+  },
+  {
+   "id": "slow_job_warn",
+   "partition": "LoadMonitor",
+   "severity": "WRN",
+   "pattern": "Job: \\S+ run: \\d+ms wait: \\d+ms$",
+   "example": "Job: sweep run: 0ms wait: 1240ms",
+   "meaning": "The same as `slow_job`, for a job that took more than 1 second; the node writes it as a warning.",
+   "source": "[`LoadMonitor.cpp` line 113](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/core/detail/LoadMonitor.cpp#L113)",
+   "per_ledger": null,
+   "cadence": "Should not appear on a healthy host (none in the sample; documented from the source).",
+   "missing": "Nothing to do.",
+   "excess": "The host is overloaded."
+  },
+  {
+   "id": "slow_lookup",
+   "partition": "Validations",
+   "severity": "WRN",
+   "pattern": "getLedgerByHash took \\d+ ms$",
+   "example": "getLedgerByHash took 31 ms",
+   "meaning": "While handling a validation the node looked up a ledger by its hash and the lookup was slower than its limit.",
+   "source": "[`RCLValidations.cpp` line 132](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/app/consensus/RCLValidations.cpp#L132), message from [`PerfLog.h` line 203](https://github.com/postfiatorg/postfiatd/blob/0085a1ff885d6a446369cf73a4430f75af22be55/src/xrpld/perflog/PerfLog.h#L203)",
+   "per_ledger": null,
+   "cadence": "Rare (1 in 9 hours in the sample).",
+   "missing": "Nothing to do.",
+   "excess": "Slow disk or a busy node; compare with `slow_job`."
+  }
+ ]
+}

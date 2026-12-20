@@ -1,0 +1,107 @@
+== start
+$ date -u
+Sun Dec 20 16:14:46 UTC 2026
+exit=0
+== tool files
+$ sha256sum logguide.py types.json GUIDE.md run_live.sh
+ff648d1672d505bfbf39b978e84f8e2e6e747bca85991ef49c093172f872ada6  logguide.py
+afdb8af1400ce68f2e3ebbc0c985735e0452aa4a3e48e0004033f87281111db8  types.json
+c02a40ea19d8e2eb8b4a3b4c8b7cd3bda57136a1a96cca1a65ca4433e958b380  GUIDE.md
+21c612883fe18e002ef806ca26c7b2b6eccfb31c81bad6d2afab5b484b3d216b  run_live.sh
+exit=0
+== node build
+build_version=1.0.9 server_state=proposing validated_seq=9073706
+== container state before
+$ sudo docker inspect -f "StartedAt=.. RestartCount=.. Status=.. Pid=.." postfiatd
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+== snapshot (read-only copy of the log)
+$ sudo docker exec postfiatd cat /var/log/postfiatd/debug.log-20261220-150001 > snap.log
+exit=0
+$ wc -l snap.log
+476335 snap.log
+exit=0
+$ sha256sum snap.log
+85c3b1f13565d9c77f0ce100a753fd20589cd345fdc8e9933a52ea8f35fc2dcf  snap.log
+exit=0
+== check
+$ python3 logguide.py check snap.log --json result.json > report.txt; cat report.txt
+log field guide check  tool 1.0.0  guide 1.0.0
+input sha256 85c3b1f13565d9c77f0ce100a753fd20589cd345fdc8e9933a52ea8f35fc2dcf
+window  2026-Dec-20 06:00:02.835569716 UTC  ->  2026-Dec-20 15:00:02.204558096 UTC
+lines   total=476335 parsed=476335 unparsed=0
+coverage  matched=476335 undocumented=0 coverage_pct=100.0 (minimum 99.0) coverage_ok=True
+ledgers  count=10718 first=9061509 last=9072226 distinct=10718 (minimum for rates 20)
+severity  NFO=476327 WRN=8
+types  documented=31 seen=30
+grade          type                  count per_ledger expected     partition:severity
+OK             consensus_time        10718     1.0000 0.9..1.1     NetworkOPs:NFO
+OK             entering              10718     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             mode_change           10718     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             on_accept             10718     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             val_vote             257239    24.0007 17..25       Validations:NFO
+OK             heartbeat             32380     3.0211 2..5         NetworkOPs:NFO
+OK             proposers             10943     1.0210 1..2         LedgerConsensus:NFO
+OK             converge              10718     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             cnf_val               10718     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             advancing             10718     1.0000 1..1         LedgerMaster:NFO
+OK             we_closed             10718     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             time_votes            22833     2.1303 1..4         LedgerConsensus:NFO
+OK             close_offset          10718     1.0000 0.9..1.1     LedgerConsensus:NFO
+OK             position_change         339     0.0316 0..0.2       LedgerConsensus:NFO
+OK             no_change               520     0.0485 0..0.2       LedgerConsensus:NFO
+OK             tx_not_ct               106     0.0099 0..0.2       LedgerConsensus:NFO
+NO_EXPECTATION built_old                 4          - -            LedgerConsensus:NFO
+NO_EXPECTATION ledger_request        52028          - -            Protocol:NFO
+NO_EXPECTATION txdb_space             3239          - -            SQLiteDatabaseImp:NFO
+NO_EXPECTATION excl_fetch              108          - -            ValidatorExclusionManager:NFO
+NO_EXPECTATION excl_update             108          - -            ValidatorExclusionManager:NFO
+NO_EXPECTATION peer_protocol             5          - -            Peer:NFO
+NO_EXPECTATION peer_pubkey               5          - -            Peer:NFO
+NO_EXPECTATION peer_features             5          - -            Peer:NFO
+NO_EXPECTATION peer_failed               2          - -            Peer:WRN
+NO_EXPECTATION peer_io_error             2          - -            Peer:WRN
+NO_EXPECTATION manifest_batch            2          - -            Protocol:WRN
+NO_EXPECTATION manifest_discard          1          - -            Protocol:WRN
+NO_EXPECTATION slow_job                  3          - -            LoadMonitor:NFO
+NO_EXPECTATION slow_job_warn             0          - -            LoadMonitor:WRN
+NO_EXPECTATION slow_lookup               1          - -            Validations:WRN
+undocumented templates=0 (top 0 shown)
+not_ok=none
+OVERALL: PASS
+exit=0
+== cross-check with grep (independent of the tool's patterns: fixed strings)
+$ grep -c -F -- 'LedgerMaster:NFO Advancing accepted ledger to ' snap.log  -> grep=10718 tool(advancing)=10718 MATCH
+$ grep -c -F -- 'Validations:NFO RCLValidations: Recording vote with ' snap.log  -> grep=257239 tool(val_vote)=257239 MATCH
+$ grep -c -F -- 'LedgerConsensus:NFO CNF Val ' snap.log  -> grep=10718 tool(cnf_val)=10718 MATCH
+$ grep -c -F -- ' time votes for ' snap.log  -> grep=22833 tool(time_votes)=22833 MATCH
+$ grep -c -F -- 'NetworkOPs:NFO ConsensusLogger Heartbeat Timer: ' snap.log  -> grep=32380 tool(heartbeat)=32380 MATCH
+$ grep -c -F -- 'NetworkOPs:NFO Consensus time for #' snap.log  -> grep=10718 tool(consensus_time)=10718 MATCH
+$ wc -l < snap.log  -> wc=476335 tool(lines_total)=476335 MATCH
+cross-check mismatches=0
+== control: the cross-check must report a changed count
+$ grep -c -F -- 'LedgerMaster:NFO Advancing accepted ledger to ' snap.log  -> grep=10718 tool(advancing)=10719 MISMATCH
+control mismatches=1 (expected 1)
+== masked excerpt of two rounds
+exit=0
+$ wc -l excerpt_two_rounds.log
+80 excerpt_two_rounds.log
+exit=0
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}|\br[1-9A-HJ-NP-Za-km-z]{24,34}\b' excerpt_two_rounds.log report.txt result.json   (count of lines holding a key or an account address)
+excerpt_two_rounds.log:0
+report.txt:0
+result.json:0
+== container state after
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+$ cmp state_before.txt state_after.txt
+exit=0
+== output files
+$ sha256sum result.json report.txt excerpt_two_rounds.log
+413dde847d93123f73ce07f5fc8f3062958377b682853366385361c4e1670c58  result.json
+c61d9244315e40428ed0f73ce02de829751973b1c017ea17da320808b026e2b4  report.txt
+2d6ce99b732e7c431fca9ef073077de5cab4d10974dde9f3d61d5eeea478aa63  excerpt_two_rounds.log
+exit=0
+== end
+$ date -u
+Sun Dec 20 16:14:50 UTC 2026
+exit=0
+SUMMARY check_exit=0 crosscheck_mismatches=0 control_mismatches=1 run_dir=run-20261220T161446Z

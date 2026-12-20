@@ -1,0 +1,506 @@
+{
+ "cases": [
+  {
+   "name": "healthy_two_rounds",
+   "file": "healthy_two_rounds.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 0,
+   "overall": "PASS",
+   "lines": [
+    62,
+    62,
+    0,
+    62,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {},
+   "top_undocumented": [],
+   "note": "Two complete rounds, 17 validation lines each (the low end of the range)."
+  },
+  {
+   "name": "undocumented_line (negative control)",
+   "file": "undocumented_line.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 1,
+   "overall": "ATTENTION",
+   "lines": [
+    63,
+    63,
+    0,
+    62,
+    1
+   ],
+   "ledgers": 2,
+   "coverage_pct": 98.4127,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {},
+   "top_undocumented": [
+    [
+     1,
+     "LedgerConsensus:WRN Brand new message <N> from peer <N>"
+    ]
+   ],
+   "note": "The healthy file plus one line of a type the guide does not list. Coverage 62 of 63 falls below the 99 per cent minimum."
+  },
+  {
+   "name": "undocumented_line, minimum coverage 98",
+   "file": "undocumented_line.log",
+   "args": [
+    "--min-ledgers",
+    "1",
+    "--min-coverage",
+    "98"
+   ],
+   "exit": 0,
+   "overall": "PASS",
+   "lines": [
+    63,
+    63,
+    0,
+    62,
+    1
+   ],
+   "ledgers": 2,
+   "coverage_pct": 98.4127,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {},
+   "top_undocumented": [
+    [
+     1,
+     "LedgerConsensus:WRN Brand new message <N> from peer <N>"
+    ]
+   ],
+   "note": "Same file; with the minimum lowered to 98 the result is PASS, so the coverage rule alone decided the case above."
+  },
+  {
+   "name": "missing_cnf_val (negative control)",
+   "file": "missing_cnf_val.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 1,
+   "overall": "ATTENTION",
+   "lines": [
+    60,
+    60,
+    0,
+    60,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {
+    "cnf_val": "ABSENT"
+   },
+   "top_undocumented": [],
+   "note": "The healthy file without its two CNF Val lines: an expected line type is missing."
+  },
+  {
+   "name": "excess_disputes",
+   "file": "excess_disputes.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 1,
+   "overall": "ATTENTION",
+   "lines": [
+    65,
+    65,
+    0,
+    65,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2,
+    "no_change": 3
+   },
+   "default_grade": "OK",
+   "grades": {
+    "no_change": "HIGH"
+   },
+   "top_undocumented": [],
+   "note": "Three No change lines in two ledgers: 1.5 per ledger against a range of 0 to 0.2."
+  },
+  {
+   "name": "low_votes",
+   "file": "low_votes.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 1,
+   "overall": "ATTENTION",
+   "lines": [
+    55,
+    55,
+    0,
+    55,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 27,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {
+    "val_vote": "LOW"
+   },
+   "top_undocumented": [],
+   "note": "Round 2 has 10 validation lines instead of 17: 13.5 per ledger against a range of 17 to 25."
+  },
+  {
+   "name": "time_votes_at_limit",
+   "file": "time_votes_at_limit.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 0,
+   "overall": "PASS",
+   "lines": [
+    68,
+    68,
+    0,
+    68,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 8,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {},
+   "top_undocumented": [],
+   "note": "Exactly 4 time-vote lines per ledger, the top of the range: still OK."
+  },
+  {
+   "name": "time_votes_over_limit",
+   "file": "time_votes_over_limit.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 1,
+   "overall": "ATTENTION",
+   "lines": [
+    69,
+    69,
+    0,
+    69,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 9,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {
+    "time_votes": "HIGH"
+   },
+   "top_undocumented": [],
+   "note": "One more time-vote line: 4.5 per ledger."
+  },
+  {
+   "name": "no_ledgers",
+   "file": "no_ledgers.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 2,
+   "overall": "UNKNOWN",
+   "lines": [
+    6,
+    6,
+    0,
+    6,
+    0
+   ],
+   "ledgers": 0,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6
+   },
+   "default_grade": "UNKNOWN",
+   "grades": {},
+   "top_undocumented": [],
+   "note": "Only heartbeat lines: no validated ledger to measure rates against."
+  },
+  {
+   "name": "default minimum of 20 ledgers",
+   "file": "healthy_two_rounds.log",
+   "args": [],
+   "exit": 2,
+   "overall": "UNKNOWN",
+   "lines": [
+    62,
+    62,
+    0,
+    62,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "UNKNOWN",
+   "grades": {},
+   "top_undocumented": [],
+   "note": "The healthy file without --min-ledgers: 2 ledgers are fewer than 20, so no rate is graded."
+  },
+  {
+   "name": "empty",
+   "file": "empty.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 2,
+   "overall": "UNKNOWN",
+   "lines": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ledgers": 0,
+   "coverage_pct": null,
+   "counts": {},
+   "default_grade": "UNKNOWN",
+   "grades": {},
+   "top_undocumented": [],
+   "note": "An empty file."
+  },
+  {
+   "name": "unparsed_line",
+   "file": "unparsed_line.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 0,
+   "overall": "PASS",
+   "lines": [
+    63,
+    62,
+    1,
+    62,
+    0
+   ],
+   "ledgers": 2,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 6,
+    "val_vote": 34,
+    "proposers": 2,
+    "converge": 2,
+    "cnf_val": 2,
+    "advancing": 2,
+    "we_closed": 2,
+    "time_votes": 2,
+    "close_offset": 2,
+    "consensus_time": 2,
+    "entering": 2,
+    "mode_change": 2,
+    "on_accept": 2
+   },
+   "default_grade": "OK",
+   "grades": {},
+   "top_undocumented": [],
+   "note": "The healthy file plus one line without a timestamp: counted as unparsed, not as undocumented."
+  },
+  {
+   "name": "rare_types",
+   "file": "rare_types.log",
+   "args": [
+    "--min-ledgers",
+    "1"
+   ],
+   "exit": 0,
+   "overall": "PASS",
+   "lines": [
+    327,
+    327,
+    0,
+    327,
+    0
+   ],
+   "ledgers": 10,
+   "coverage_pct": 100.0,
+   "counts": {
+    "heartbeat": 30,
+    "val_vote": 170,
+    "proposers": 10,
+    "converge": 10,
+    "cnf_val": 10,
+    "advancing": 10,
+    "we_closed": 10,
+    "time_votes": 10,
+    "close_offset": 10,
+    "consensus_time": 10,
+    "entering": 10,
+    "mode_change": 10,
+    "on_accept": 10,
+    "position_change": 1,
+    "tx_not_ct": 1,
+    "built_old": 1,
+    "ledger_request": 1,
+    "txdb_space": 1,
+    "excl_fetch": 1,
+    "excl_update": 1,
+    "peer_protocol": 1,
+    "peer_pubkey": 1,
+    "peer_features": 1,
+    "peer_failed": 1,
+    "peer_io_error": 1,
+    "manifest_batch": 1,
+    "manifest_discard": 1,
+    "slow_job": 1,
+    "slow_job_warn": 1,
+    "slow_lookup": 1
+   },
+   "default_grade": "OK",
+   "grades": {},
+   "top_undocumented": [],
+   "note": "The healthy file five times (10 ledger lines, 2 distinct ledger numbers) plus one line of each of 17 less common types. Every type except no_change is present."
+  }
+ ]
+}

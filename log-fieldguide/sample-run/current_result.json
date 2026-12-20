@@ -1,0 +1,358 @@
+{
+ "by_severity": {
+  "NFO": 59632
+ },
+ "coverage_ok": true,
+ "coverage_pct": 100.0,
+ "documented_types": 31,
+ "first_timestamp": "2026-Dec-20 15:00:03.121517627",
+ "guide_version": "1.0.0",
+ "input_sha256": "02c9537dbf26a608fb46805408bf9eb89158305a1d1ee3ab0f0d4e7e9b4d759b",
+ "last_timestamp": "2026-Dec-20 16:14:43.999276240",
+ "ledger_seq_distinct": 1480,
+ "ledger_seq_first": 9072227,
+ "ledger_seq_last": 9073706,
+ "ledgers": 1480,
+ "lines_matched": 59632,
+ "lines_parsed": 59632,
+ "lines_total": 59632,
+ "lines_undocumented": 0,
+ "lines_unparsed": 0,
+ "min_coverage_pct": 99.0,
+ "min_ledgers": 20,
+ "not_ok": [],
+ "overall": "PASS",
+ "tool_version": "1.0.0",
+ "top_undocumented": [],
+ "types": [
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "consensus_time",
+   "partition": "NetworkOPs",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "entering",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "mode_change",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "on_accept",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 35520,
+   "expected_per_ledger": [
+    17,
+    25
+   ],
+   "grade": "OK",
+   "id": "val_vote",
+   "partition": "Validations",
+   "per_ledger": 24.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 4479,
+   "expected_per_ledger": [
+    2,
+    5
+   ],
+   "grade": "OK",
+   "id": "heartbeat",
+   "partition": "NetworkOPs",
+   "per_ledger": 3.0264,
+   "severity": "NFO"
+  },
+  {
+   "count": 1520,
+   "expected_per_ledger": [
+    1,
+    2
+   ],
+   "grade": "OK",
+   "id": "proposers",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.027,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "converge",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "cnf_val",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    1,
+    1
+   ],
+   "grade": "OK",
+   "id": "advancing",
+   "partition": "LedgerMaster",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "we_closed",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 3265,
+   "expected_per_ledger": [
+    1,
+    4
+   ],
+   "grade": "OK",
+   "id": "time_votes",
+   "partition": "LedgerConsensus",
+   "per_ledger": 2.2061,
+   "severity": "NFO"
+  },
+  {
+   "count": 1480,
+   "expected_per_ledger": [
+    0.9,
+    1.1
+   ],
+   "grade": "OK",
+   "id": "close_offset",
+   "partition": "LedgerConsensus",
+   "per_ledger": 1.0,
+   "severity": "NFO"
+  },
+  {
+   "count": 24,
+   "expected_per_ledger": [
+    0,
+    0.2
+   ],
+   "grade": "OK",
+   "id": "position_change",
+   "partition": "LedgerConsensus",
+   "per_ledger": 0.0162,
+   "severity": "NFO"
+  },
+  {
+   "count": 65,
+   "expected_per_ledger": [
+    0,
+    0.2
+   ],
+   "grade": "OK",
+   "id": "no_change",
+   "partition": "LedgerConsensus",
+   "per_ledger": 0.0439,
+   "severity": "NFO"
+  },
+  {
+   "count": 23,
+   "expected_per_ledger": [
+    0,
+    0.2
+   ],
+   "grade": "OK",
+   "id": "tx_not_ct",
+   "partition": "LedgerConsensus",
+   "per_ledger": 0.0155,
+   "severity": "NFO"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "built_old",
+   "partition": "LedgerConsensus",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 938,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "ledger_request",
+   "partition": "Protocol",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 448,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "txdb_space",
+   "partition": "SQLiteDatabaseImp",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 15,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "excl_fetch",
+   "partition": "ValidatorExclusionManager",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 15,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "excl_update",
+   "partition": "ValidatorExclusionManager",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "peer_protocol",
+   "partition": "Peer",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "peer_pubkey",
+   "partition": "Peer",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "peer_features",
+   "partition": "Peer",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "peer_failed",
+   "partition": "Peer",
+   "per_ledger": null,
+   "severity": "WRN"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "peer_io_error",
+   "partition": "Peer",
+   "per_ledger": null,
+   "severity": "WRN"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "manifest_batch",
+   "partition": "Protocol",
+   "per_ledger": null,
+   "severity": "WRN"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "manifest_discard",
+   "partition": "Protocol",
+   "per_ledger": null,
+   "severity": "WRN"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "slow_job",
+   "partition": "LoadMonitor",
+   "per_ledger": null,
+   "severity": "NFO"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "slow_job_warn",
+   "partition": "LoadMonitor",
+   "per_ledger": null,
+   "severity": "WRN"
+  },
+  {
+   "count": 0,
+   "expected_per_ledger": null,
+   "grade": "NO_EXPECTATION",
+   "id": "slow_lookup",
+   "partition": "Validations",
+   "per_ledger": null,
+   "severity": "WRN"
+  }
+ ],
+ "types_seen": 20,
+ "undocumented_templates": 0
+}

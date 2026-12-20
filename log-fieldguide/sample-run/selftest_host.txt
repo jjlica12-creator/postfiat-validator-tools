@@ -1,0 +1,25 @@
+$ date -u; python3 --version; python3 selftest.py
+Sun Dec 20 16:14:42 UTC 2026
+Python 3.12.3
+PASS  case healthy_two_rounds  exit=0 overall=PASS lines=[62, 62, 0, 62, 0] ledgers=2 coverage=100.0 not_default={}
+PASS  case undocumented_line (negative control)  exit=1 overall=ATTENTION lines=[63, 63, 0, 62, 1] ledgers=2 coverage=98.4127 not_default={}
+PASS  case undocumented_line, minimum coverage 98  exit=0 overall=PASS lines=[63, 63, 0, 62, 1] ledgers=2 coverage=98.4127 not_default={}
+PASS  case missing_cnf_val (negative control)  exit=1 overall=ATTENTION lines=[60, 60, 0, 60, 0] ledgers=2 coverage=100.0 not_default={"cnf_val": "ABSENT"}
+PASS  case excess_disputes  exit=1 overall=ATTENTION lines=[65, 65, 0, 65, 0] ledgers=2 coverage=100.0 not_default={"no_change": "HIGH"}
+PASS  case low_votes  exit=1 overall=ATTENTION lines=[55, 55, 0, 55, 0] ledgers=2 coverage=100.0 not_default={"val_vote": "LOW"}
+PASS  case time_votes_at_limit  exit=0 overall=PASS lines=[68, 68, 0, 68, 0] ledgers=2 coverage=100.0 not_default={}
+PASS  case time_votes_over_limit  exit=1 overall=ATTENTION lines=[69, 69, 0, 69, 0] ledgers=2 coverage=100.0 not_default={"time_votes": "HIGH"}
+PASS  case no_ledgers  exit=2 overall=UNKNOWN lines=[6, 6, 0, 6, 0] ledgers=0 coverage=100.0 not_default={}
+PASS  case default minimum of 20 ledgers  exit=2 overall=UNKNOWN lines=[62, 62, 0, 62, 0] ledgers=2 coverage=100.0 not_default={}
+PASS  case empty  exit=2 overall=UNKNOWN lines=[0, 0, 0, 0, 0] ledgers=0 coverage=None not_default={}
+PASS  case unparsed_line  exit=0 overall=PASS lines=[63, 62, 1, 62, 0] ledgers=2 coverage=100.0 not_default={}
+PASS  case rare_types  exit=0 overall=PASS lines=[327, 327, 0, 327, 0] ledgers=10 coverage=100.0 not_default={}
+PASS  control: a wrong expected count, grade, exit code or line total is reported
+PASS  data: each of the 31 examples matches its own type only
+PASS  guide: GUIDE.md equals the generated text and has a section per type
+PASS  masking: key, account and address are replaced in report, JSON and excerpt
+PASS  excerpt: one round of the healthy file is 31 lines
+PASS  stdin: reading from standard input gives the same result
+PASS  errors: a bad range, a duplicate id and a missing log give exit 3 with a message
+selftest: 20 of 20 checks passed
+exit=0
