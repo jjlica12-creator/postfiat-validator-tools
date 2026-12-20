@@ -1,0 +1,65 @@
+{
+ "info": {
+  "build_version": "1.0.9",
+  "io_latency_ms": 1,
+  "jq_trans_overflow": "0",
+  "load": {
+   "job_types": [
+    {
+     "in_progress": 1,
+     "job_type": "clientRPC"
+    },
+    {
+     "job_type": "untrustedValidation",
+     "peak_time": 1,
+     "per_second": 6
+    },
+    {
+     "job_type": "ledgerRequest",
+     "per_second": 1
+    },
+    {
+     "job_type": "untrustedProposal",
+     "per_second": 3
+    },
+    {
+     "job_type": "ledgerData",
+     "per_second": 2
+    },
+    {
+     "job_type": "advanceLedger",
+     "per_second": 1
+    },
+    {
+     "job_type": "trustedValidation",
+     "per_second": 4
+    },
+    {
+     "job_type": "trustedProposal",
+     "per_second": 6
+    },
+    {
+     "job_type": "peerCommand",
+     "per_second": 385
+    },
+    {
+     "job_type": "SyncReadNode",
+     "per_second": 3
+    },
+    {
+     "job_type": "AsyncReadNode",
+     "per_second": 1
+    },
+    {
+     "job_type": "WriteNode",
+     "per_second": 5
+    }
+   ],
+   "threads": 4
+  },
+  "load_factor": 1,
+  "server_state": "proposing",
+  "time": "2026-Dec-20 20:43:47.550266 UTC",
+  "uptime": 1477749
+ }
+}

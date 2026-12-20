@@ -1,0 +1,98 @@
+{
+ "figures": {
+  "flag_differs": [],
+  "in_progress_total": 1,
+  "io_latency_ms": 1,
+  "jq_trans_overflow": 0,
+  "listed": 12,
+  "load_factor": 1,
+  "log": {
+   "abort_lines": 0,
+   "fee_raise_lines": 0,
+   "io_latency_lines": 0,
+   "io_latency_max_ms": 0,
+   "lines": 284661,
+   "slow_by_job": {},
+   "slow_nfo": 0,
+   "slow_worst_job": null,
+   "slow_worst_ms": 0,
+   "slow_wrn": 0,
+   "stall_fatal": 0,
+   "stall_lines": 0,
+   "stall_max_s": 0
+  },
+  "over_target": [],
+  "threads": 4,
+  "unknown": [],
+  "waiting_max": 0,
+  "waiting_total": 0
+ },
+ "overall": "OK",
+ "rules": [
+  {
+   "detail": "12 job types listed, 4 worker threads",
+   "grade": "OK",
+   "rule": "reply"
+  },
+  {
+   "detail": "every listed type is in the reference",
+   "grade": "OK",
+   "rule": "unknown_job_types"
+  },
+  {
+   "detail": "no listed type is above its latency target",
+   "grade": "OK",
+   "rule": "over_target"
+  },
+  {
+   "detail": "the node's over_target flags agree with the reference's targets",
+   "grade": "OK",
+   "rule": "flag_matches"
+  },
+  {
+   "detail": "0 jobs waiting in all, at most 0 of one type (WARN from 50, HIGH from 500)",
+   "grade": "OK",
+   "rule": "waiting"
+  },
+  {
+   "detail": "running jobs are within the documented limits",
+   "grade": "OK",
+   "rule": "limits"
+  },
+  {
+   "detail": "load_factor is 1 (normal)",
+   "grade": "OK",
+   "rule": "load_factor"
+  },
+  {
+   "detail": "io_latency_ms 1 (the node itself warns from 500)",
+   "grade": "OK",
+   "rule": "io_latency"
+  },
+  {
+   "detail": "no transaction dropped for a full queue since start",
+   "grade": "OK",
+   "rule": "tx_overflow"
+  },
+  {
+   "detail": "0 slow-job lines over 1 s (WRN), 0 between 0.5 and 1 s (NFO) (HIGH from 10 WRN lines)",
+   "grade": "OK",
+   "rule": "slow_jobs"
+  },
+  {
+   "detail": "no 'Server stalled' line",
+   "grade": "OK",
+   "rule": "stalls"
+  },
+  {
+   "detail": "0 'Raising local fee (JQ overload)' lines",
+   "grade": "OK",
+   "rule": "fee_raise_lines"
+  },
+  {
+   "detail": "0 'io_service latency' lines, highest 0 ms",
+   "grade": "OK",
+   "rule": "io_latency_lines"
+  }
+ ]
+}

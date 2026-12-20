@@ -1,0 +1,179 @@
+== start
+$ date -u
+Sun Dec 20 20:43:47 UTC 2026
+exit=0
+== tool files
+$ sha256sum jqload.py jobs.json REFERENCE.md run_live.sh
+a3e8bba176ecc9ac423fa9cb99ecb66cca4ba0cecbb01fbe1dd870f5806fe545  jqload.py
+be3c5debc42734e0306b8ca7bedb9cadcf2bccc1873544f8bacf20c78d0a4255  jobs.json
+64fb2a3a2ffabae3b5d47dc5c99952d861c5a2b5a543034b6187d514161333db  REFERENCE.md
+6a840b893da5fb553fab99d6b70d89176923d42cd1d08930d91d77fcfdc56913  run_live.sh
+exit=0
+== container state before
+$ sudo docker inspect -f "StartedAt=.. RestartCount=.. Status=.. Pid=.." postfiatd
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+== read server_info once (admin RPC inside the container, read-only method)
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"server_info"}' > raw_server_info.json
+exit=0
+$ python3 jqload.py extract raw_server_info.json > server_info_extract.json
+exit=0
+$ cat server_info_extract.json
+{
+ "info": {
+  "build_version": "1.0.9",
+  "io_latency_ms": 1,
+  "jq_trans_overflow": "0",
+  "load": {
+   "job_types": [
+    {
+     "in_progress": 1,
+     "job_type": "clientRPC"
+    },
+    {
+     "job_type": "untrustedValidation",
+     "peak_time": 1,
+     "per_second": 6
+    },
+    {
+     "job_type": "ledgerRequest",
+     "per_second": 1
+    },
+    {
+     "job_type": "untrustedProposal",
+     "per_second": 3
+    },
+    {
+     "job_type": "ledgerData",
+     "per_second": 2
+    },
+    {
+     "job_type": "advanceLedger",
+     "per_second": 1
+    },
+    {
+     "job_type": "trustedValidation",
+     "per_second": 4
+    },
+    {
+     "job_type": "trustedProposal",
+     "per_second": 6
+    },
+    {
+     "job_type": "peerCommand",
+     "per_second": 385
+    },
+    {
+     "job_type": "SyncReadNode",
+     "per_second": 3
+    },
+    {
+     "job_type": "AsyncReadNode",
+     "per_second": 1
+    },
+    {
+     "job_type": "WriteNode",
+     "per_second": 5
+    }
+   ],
+   "threads": 4
+  },
+  "load_factor": 1,
+  "server_state": "proposing",
+  "time": "2026-Dec-20 20:43:47.550266 UTC",
+  "uptime": 1477749
+ }
+}
+exit=0
+== one copy of the current log (read-only)
+$ sudo docker exec postfiatd cat /var/log/postfiatd/debug.log > snap.log
+exit=0
+$ wc -l snap.log
+284661 snap.log
+exit=0
+$ head -n 1 snap.log | cut -c1-35; tail -n 1 snap.log | cut -c1-35
+2026-Dec-20 15:00:03.121517627 UTC 
+2026-Dec-20 20:43:47.622566842 UTC 
+== check
+$ python3 jqload.py check server_info_extract.json --log snap.log --json result.json > report.txt; cat report.txt
+reply              OK       12 job types listed, 4 worker threads
+unknown_job_types  OK       every listed type is in the reference
+over_target        OK       no listed type is above its latency target
+flag_matches       OK       the node's over_target flags agree with the reference's targets
+waiting            OK       0 jobs waiting in all, at most 0 of one type (WARN from 50, HIGH from 500)
+limits             OK       running jobs are within the documented limits
+load_factor        OK       load_factor is 1 (normal)
+io_latency         OK       io_latency_ms 1 (the node itself warns from 500)
+tx_overflow        OK       no transaction dropped for a full queue since start
+slow_jobs          OK       0 slow-job lines over 1 s (WRN), 0 between 0.5 and 1 s (NFO) (HIGH from 10 WRN lines)
+stalls             OK       no 'Server stalled' line
+fee_raise_lines    OK       0 'Raising local fee (JQ overload)' lines
+io_latency_lines   OK       0 'io_service latency' lines, highest 0 ms
+OVERALL: OK
+exit=0
+== slow-job lines found in the log (job names and times only)
+$ grep -E ' UTC LoadMonitor:(NFO|WRN) Job: ' snap.log | cut -d' ' -f1-3,5- | head -n 20
+== cross-check with jq and grep (computed from the reply and the log, not by the tool)
+$ jq '.info.load.job_types | length' server_info_extract.json
+listed: independent=12 tool=12 MATCH
+$ jq '.info.load.threads' server_info_extract.json
+threads: independent=4 tool=4 MATCH
+$ jq '[.info.load.job_types[] | .waiting // 0] | add // 0' server_info_extract.json
+waiting_total: independent=0 tool=0 MATCH
+$ jq '[.info.load.job_types[] | .in_progress // 0] | add // 0' server_info_extract.json
+in_progress_total: independent=1 tool=1 MATCH
+$ jq '[.info.load.job_types[] | select(.over_target == true)] | length' server_info_extract.json
+over_target_flags: independent=0 tool=0 MATCH
+$ jq '.info.load_factor' server_info_extract.json
+load_factor: independent=1 tool=1 MATCH
+$ jq '.info.io_latency_ms' server_info_extract.json
+io_latency_ms: independent=1 tool=1 MATCH
+$ jq '.info.jq_trans_overflow | tonumber' server_info_extract.json
+jq_trans_overflow: independent=0 tool=0 MATCH
+$ jq --slurpfile names <(jq '[.job_types[].name]' jobs.json) '[.info.load.job_types[] | .job_type] | inside($names[0])' server_info_extract.json   (every listed type is in jobs.json)
+all_types_known: independent=true tool=true MATCH
+$ wc -l < snap.log
+log_lines: independent=284661 tool=284661 MATCH
+$ grep -c -E ' UTC LoadMonitor:NFO Job: .* run: [0-9]+ms wait: [0-9]+ms$' snap.log
+slow_nfo: independent=0 tool=0 MATCH
+$ grep -c -E ' UTC LoadMonitor:WRN Job: .* run: [0-9]+ms wait: [0-9]+ms$' snap.log
+slow_wrn: independent=0 tool=0 MATCH
+$ grep -c -F 'Server stalled for' snap.log
+stall_lines: independent=0 tool=0 MATCH
+$ grep -c -F 'Raising local fee (JQ overload)' snap.log
+fee_raise_lines: independent=0 tool=0 MATCH
+$ grep -c -F 'io_service latency = ' snap.log
+io_latency_lines: independent=0 tool=0 MATCH
+cross-check mismatches=0
+== control: the cross-check must report a changed figure
+listed: independent=12 tool=13 MISMATCH
+control mismatches=1 (expected 1)
+== keys and addresses in the files that are kept (count of lines per file)
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}|\br[1-9A-HJ-NP-Za-km-z]{24,34}\b|[0-9]{1,3}(\.[0-9]{1,3}){3}' server_info_extract.json report.txt result.json
+server_info_extract.json:0
+report.txt:0
+result.json:0
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}' raw_server_info.json   (control: the raw reply does hold keys)
+1
+== container state after
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+$ cmp state_before.txt state_after.txt
+exit=0
+== output files
+$ sha256sum server_info_extract.json report.txt result.json
+1088b906465fb781fc1c566fda8a28b8df4319162b1d8a25b6db478e8c4bc8b8  server_info_extract.json
+b3c289e28757a2a4289d9b88fe18642b986e7c63f49ee96ecb3e56eef75399ca  report.txt
+0bc8ac6a6409ecf9432a3b4f351ef0382df5439a7c4fb0c3e383af165f32e66a  result.json
+exit=0
+== raw reply and log copy deleted
+$ ls
+report.txt
+result.json
+server_info_extract.json
+state_after.txt
+state_before.txt
+exit=0
+== end
+$ date -u
+Sun Dec 20 20:43:48 UTC 2026
+exit=0
+SUMMARY check_exit=0 crosscheck_mismatches=0 control_mismatches=1 run_dir=run-20261220T204347Z

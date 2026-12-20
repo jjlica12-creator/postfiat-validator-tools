@@ -1,0 +1,14 @@
+reply              OK       12 job types listed, 4 worker threads
+unknown_job_types  OK       every listed type is in the reference
+over_target        OK       no listed type is above its latency target
+flag_matches       OK       the node's over_target flags agree with the reference's targets
+waiting            OK       0 jobs waiting in all, at most 0 of one type (WARN from 50, HIGH from 500)
+limits             OK       running jobs are within the documented limits
+load_factor        OK       load_factor is 1 (normal)
+io_latency         OK       io_latency_ms 1 (the node itself warns from 500)
+tx_overflow        OK       no transaction dropped for a full queue since start
+slow_jobs          OK       0 slow-job lines over 1 s (WRN), 3 between 0.5 and 1 s (NFO); slowest: sweep, 833 ms (HIGH from 10 WRN lines)
+stalls             OK       no 'Server stalled' line
+fee_raise_lines    OK       0 'Raising local fee (JQ overload)' lines
+io_latency_lines   OK       0 'io_service latency' lines, highest 0 ms
+OVERALL: OK
