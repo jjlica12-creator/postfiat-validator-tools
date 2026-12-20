@@ -1,0 +1,45 @@
+{
+ "collected_at": "2027-01-15T08:00:00Z",
+ "collected_epoch": 1800000000.0,
+ "host": {
+  "chrony": {
+   "available": false,
+   "reason": "chronyc is not installed"
+  },
+  "clocksource": {
+   "available": [
+    "tsc",
+    "kvm-clock",
+    "hpet",
+    "acpi_pm"
+   ],
+   "current": "tsc"
+  },
+  "kernel": {
+   "adjtimex_return": 0,
+   "esterror_us": 3,
+   "freq_ppm": 5.9,
+   "maxerror_us": 8000,
+   "status": 0,
+   "tai": 37,
+   "unsync": false
+  },
+  "services": [
+   {
+    "active": true,
+    "id": "systemd-timesyncd.service"
+   }
+  ],
+  "timedatectl": {
+   "LocalRTC": "no",
+   "NTP": "yes",
+   "NTPSynchronized": "yes",
+   "Timezone": "Etc/UTC"
+  }
+ },
+ "node": {
+  "available": false,
+  "reason": "node not asked (no --live-exec)"
+ },
+ "schema": "clocksync.snapshot.v1"
+}

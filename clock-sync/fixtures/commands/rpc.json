@@ -1,0 +1,4 @@
+{"validated_seq": 9000100,
+ "server_info": {"status": "success", "info": {"build_version": "1.0.9", "server_state": "proposing", "time": "2027-Jan-15 08:00:00.120000 UTC",
+  "hostid": "EXAMPLE", "pubkey_node": "n9ExampleNotARealKey", "pubkey_validator": "nHExampleNotARealKey", "peers": 19,
+  "validated_ledger": {"age": 2, "seq": 9000100, "hash": "ABCD", "base_fee_xrp": 1e-05}}}}

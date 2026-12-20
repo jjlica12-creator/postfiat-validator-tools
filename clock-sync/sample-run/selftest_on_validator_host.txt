@@ -1,0 +1,221 @@
+PASS thresholds: every rule has a metric and every metric a rule
+PASS thresholds: every WARN and FAIL a rule can grade has a decision row
+PASS thresholds: FAIL is never easier to reach than WARN on numeric rules
+PASS thresholds rejected: unknown op
+PASS thresholds rejected: number given as text
+PASS thresholds rejected: true given as a number
+PASS thresholds rejected: number where true/false is needed
+PASS thresholds rejected: empty `in` list
+PASS thresholds rejected: rule with neither level
+PASS thresholds rejected: duplicate rule id
+PASS thresholds rejected: rule without a metric
+PASS thresholds rejected: rule without `why`
+PASS thresholds rejected: bad `requires`
+PASS thresholds rejected: decision naming an unknown rule
+PASS thresholds rejected: decision on state OK
+PASS thresholds rejected: decision with empty when
+PASS thresholds rejected: decision without read-only checks
+PASS thresholds rejected: duplicate decision id
+PASS thresholds rejected: unknown rule in all_ok
+PASS thresholds rejected: wrong schema
+PASS thresholds rejected: `chronyc makestep` listed as a read-only check
+PASS thresholds rejected: `systemctl restart chrony` listed as a read-only check
+PASS thresholds rejected: `systemctl enable --now chrony` listed as a read-only check
+PASS thresholds rejected: `timedatectl set-ntp true` listed as a read-only check
+PASS thresholds rejected: `apt install chrony` listed as a read-only check
+PASS thresholds rejected: `systemctl stop ntp` listed as a read-only check
+PASS thresholds: a status command is accepted as a read-only check
+PASS runbook: RUNBOOK.md is what render produces
+PASS runbook: render --check exits 0
+PASS runbook: a changed threshold changes the document
+PASS runbook: every host-changing step carries the operator-decision label
+PASS runbook: every rule id is in the signals and thresholds tables
+PASS runbook: every decision row is a heading
+PASS runbook: no placeholder left
+PASS runbook: template with a placeholder twice is rejected
+PASS runbook: outside section 5, no list item names a changing command without the label
+PASS replay: all 106 cases grade as written by hand
+PASS replay: case names are unique
+PASS replay: base_states list every rule
+PASS coverage: every rule has OK, UNKNOWN, each level, N/A where it applies, both sides of each number; every decision row is reached
+PASS grade: same snapshot, same bytes
+PASS grade: a snapshot with another schema is bad input
+PASS control: without rule sync_service_count the replay fails
+PASS control: without rule kernel_unsync the replay fails
+PASS control: without rule kernel_max_error_ms the replay fails
+PASS control: without rule chrony_leap_status the replay fails
+PASS control: without rule chrony_abs_offset_ms the replay fails
+PASS control: without rule chrony_root_distance_ms the replay fails
+PASS control: without rule chrony_ref_age_s the replay fails
+PASS control: without rule chrony_reachable_sources the replay fails
+PASS control: without rule chrony_stratum the replay fails
+PASS control: without rule node_vs_host_clock_ms the replay fails
+PASS control: without rule close_time_offset_s the replay fails
+PASS control: without rule close_time_ahead_s the replay fails
+PASS control: without rule validated_close_lag_s the replay fails
+PASS control: without rule no_consensus_time_pct the replay fails
+PASS control: without rule clocksource the replay fails
+PASS control: without the warn level of sync_service_count the replay fails
+PASS control: without the fail level of sync_service_count the replay fails
+PASS control: without the warn level of kernel_max_error_ms the replay fails
+PASS control: without the fail level of kernel_max_error_ms the replay fails
+PASS control: without the warn level of chrony_leap_status the replay fails
+PASS control: without the fail level of chrony_leap_status the replay fails
+PASS control: without the warn level of chrony_abs_offset_ms the replay fails
+PASS control: without the fail level of chrony_abs_offset_ms the replay fails
+PASS control: without the warn level of chrony_root_distance_ms the replay fails
+PASS control: without the fail level of chrony_root_distance_ms the replay fails
+PASS control: without the warn level of chrony_ref_age_s the replay fails
+PASS control: without the fail level of chrony_ref_age_s the replay fails
+PASS control: without the warn level of chrony_reachable_sources the replay fails
+PASS control: without the fail level of chrony_reachable_sources the replay fails
+PASS control: without the warn level of chrony_stratum the replay fails
+PASS control: without the fail level of chrony_stratum the replay fails
+PASS control: without the warn level of node_vs_host_clock_ms the replay fails
+PASS control: without the fail level of node_vs_host_clock_ms the replay fails
+PASS control: without the warn level of close_time_ahead_s the replay fails
+PASS control: without the fail level of close_time_ahead_s the replay fails
+PASS control: without the warn level of validated_close_lag_s the replay fails
+PASS control: without the fail level of validated_close_lag_s the replay fails
+PASS control: without the warn level of no_consensus_time_pct the replay fails
+PASS control: without the fail level of no_consensus_time_pct the replay fails
+PASS control: sync_service_count warn moved from 2 to 3 makes the replay fail
+PASS control: sync_service_count warn moved from 2 to 1 makes the replay fail
+PASS control: sync_service_count fail moved from 0 to 1 makes the replay fail
+PASS control: sync_service_count fail moved from 0 to -1 makes the replay fail
+PASS control: kernel_max_error_ms warn moved from 100 to 101 makes the replay fail
+PASS control: kernel_max_error_ms warn moved from 100 to 99 makes the replay fail
+PASS control: kernel_max_error_ms fail moved from 1000 to 1001 makes the replay fail
+PASS control: kernel_max_error_ms fail moved from 1000 to 999 makes the replay fail
+PASS control: chrony_abs_offset_ms warn moved from 100 to 101 makes the replay fail
+PASS control: chrony_abs_offset_ms warn moved from 100 to 99 makes the replay fail
+PASS control: chrony_abs_offset_ms fail moved from 1000 to 1001 makes the replay fail
+PASS control: chrony_abs_offset_ms fail moved from 1000 to 999 makes the replay fail
+PASS control: chrony_root_distance_ms warn moved from 250 to 251 makes the replay fail
+PASS control: chrony_root_distance_ms warn moved from 250 to 249 makes the replay fail
+PASS control: chrony_root_distance_ms fail moved from 1500 to 1501 makes the replay fail
+PASS control: chrony_root_distance_ms fail moved from 1500 to 1499 makes the replay fail
+PASS control: chrony_ref_age_s warn moved from 2100 to 2101 makes the replay fail
+PASS control: chrony_ref_age_s warn moved from 2100 to 2099 makes the replay fail
+PASS control: chrony_ref_age_s fail moved from 7200 to 7201 makes the replay fail
+PASS control: chrony_ref_age_s fail moved from 7200 to 7199 makes the replay fail
+PASS control: chrony_reachable_sources warn moved from 1 to 2 makes the replay fail
+PASS control: chrony_reachable_sources warn moved from 1 to 0 makes the replay fail
+PASS control: chrony_reachable_sources fail moved from 0 to 1 makes the replay fail
+PASS control: chrony_reachable_sources fail moved from 0 to -1 makes the replay fail
+PASS control: chrony_stratum warn moved from 10 to 11 makes the replay fail
+PASS control: chrony_stratum warn moved from 10 to 9 makes the replay fail
+PASS control: chrony_stratum fail moved from 16 to 17 makes the replay fail
+PASS control: chrony_stratum fail moved from 16 to 15 makes the replay fail
+PASS control: node_vs_host_clock_ms warn moved from 500 to 501 makes the replay fail
+PASS control: node_vs_host_clock_ms warn moved from 500 to 499 makes the replay fail
+PASS control: node_vs_host_clock_ms fail moved from 2000 to 2001 makes the replay fail
+PASS control: node_vs_host_clock_ms fail moved from 2000 to 1999 makes the replay fail
+PASS control: close_time_offset_s fail moved from 60 to 61 makes the replay fail
+PASS control: close_time_offset_s fail moved from 60 to 59 makes the replay fail
+PASS control: close_time_ahead_s warn moved from 10 to 11 makes the replay fail
+PASS control: close_time_ahead_s warn moved from 10 to 9 makes the replay fail
+PASS control: close_time_ahead_s fail moved from 30 to 31 makes the replay fail
+PASS control: close_time_ahead_s fail moved from 30 to 29 makes the replay fail
+PASS control: validated_close_lag_s warn moved from 20 to 21 makes the replay fail
+PASS control: validated_close_lag_s warn moved from 20 to 19 makes the replay fail
+PASS control: validated_close_lag_s fail moved from 60 to 61 makes the replay fail
+PASS control: validated_close_lag_s fail moved from 60 to 59 makes the replay fail
+PASS control: no_consensus_time_pct warn moved from 10 to 11 makes the replay fail
+PASS control: no_consensus_time_pct warn moved from 10 to 9 makes the replay fail
+PASS control: no_consensus_time_pct fail moved from 50 to 51 makes the replay fail
+PASS control: no_consensus_time_pct fail moved from 50 to 49 makes the replay fail
+PASS control: without decision row D00 the replay fails
+PASS control: without decision row D01 the replay fails
+PASS control: without decision row D02 the replay fails
+PASS control: without decision row D03 the replay fails
+PASS control: without decision row D04 the replay fails
+PASS control: without decision row D05 the replay fails
+PASS control: without decision row D06 the replay fails
+PASS control: without decision row D07 the replay fails
+PASS control: without decision row D08 the replay fails
+PASS control: without decision row D09 the replay fails
+PASS control: without decision row D10 the replay fails
+PASS control: without decision row D11 the replay fails
+PASS control: without decision row D12 the replay fails
+PASS control: D09 without its all_ok condition makes the replay fail
+PASS control: some cases grade sync_service_count as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports sync_service_count as lacking
+PASS control: some cases grade kernel_unsync as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports kernel_unsync as lacking
+PASS control: some cases grade kernel_max_error_ms as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports kernel_max_error_ms as lacking
+PASS control: some cases grade chrony_leap_status as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports chrony_leap_status as lacking
+PASS control: some cases grade chrony_abs_offset_ms as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports chrony_abs_offset_ms as lacking
+PASS control: some cases grade chrony_root_distance_ms as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports chrony_root_distance_ms as lacking
+PASS control: some cases grade chrony_ref_age_s as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports chrony_ref_age_s as lacking
+PASS control: some cases grade chrony_reachable_sources as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports chrony_reachable_sources as lacking
+PASS control: some cases grade chrony_stratum as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports chrony_stratum as lacking
+PASS control: some cases grade node_vs_host_clock_ms as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports node_vs_host_clock_ms as lacking
+PASS control: some cases grade close_time_offset_s as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports close_time_offset_s as lacking
+PASS control: some cases grade close_time_ahead_s as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports close_time_ahead_s as lacking
+PASS control: some cases grade validated_close_lag_s as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports validated_close_lag_s as lacking
+PASS control: some cases grade no_consensus_time_pct as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports no_consensus_time_pct as lacking
+PASS control: some cases grade clocksource as WARN, FAIL or UNKNOWN
+PASS control: without those cases, coverage reports clocksource as lacking
+PASS control: without the two cases at exactly 100 ms, coverage asks for one
+PASS control: without the 99 ms case, coverage asks for one on the safe side
+PASS control: without the case at exactly 1 reachable source, coverage asks for it and for the safe side of 0
+PASS control: without the unreadable-clocksource cases, coverage asks for an UNKNOWN case
+PASS control: a case that makes grading crash is reported as a failed case
+PASS control: a rule level with no decision row is reported
+PASS control: a case with a wrong expected exit code fails the replay
+PASS control: a case with a wrong expected decision fails the replay
+PASS control: a case with a wrong expected state fails the replay
+PASS config: a lowered warn value makes the healthy snapshot WARN on that rule only
+PASS config: the op is kept
+PASS config rejected: unknown rule
+PASS config rejected: unknown key
+PASS config rejected: level the rule does not have
+PASS config rejected: top-level key
+PASS config rejected: text where a number is needed
+PASS collect: one service listed once although it answers to two names; services that are not installed are left out
+PASS collect: kernel flag read from the status bits (0x2001 has no unsync bit)
+PASS collect: tracking fields land in the right places
+PASS collect: reach is read as octal (377 -> 255) and unreachable rows stay
+PASS collect: source offset and error come from the right columns
+PASS collect: no source name, reference id or address is stored
+PASS collect: clocksource and timedatectl stored
+PASS collect: only the two read-only methods are sent, ledger with ledger_index only
+PASS collect: 20 ledger headers, newest first, flag kept
+PASS collect: server_info reduced to the fields used; no keys, hashes or peers kept
+PASS collect: call times recorded around server_info
+PASS collect: the collected snapshot grades with 1 of 20 ledgers flagged = 5 %, everything OK
+PASS collect: close_time_offset is taken from validated_ledger; -100 sent as unsigned grades FAIL with 100 observed
+PASS collect: status 0x40 is the unsync bit; maxerror 16 s grades FAIL
+PASS collect: no chronyc -> chrony rules N/A; no --live-exec -> node rules N/A
+PASS collect: adjtimex error and unreadable clocksource -> UNKNOWN, not OK
+PASS collect: chronyc present but failing -> chrony rules UNKNOWN; failed RPC -> node rules UNKNOWN
+PASS collect: tracking output with the wrong number of fields -> chrony rules UNKNOWN
+PASS collect: tracking read but sources failed -> all six chrony rules UNKNOWN, none graded on half the data
+PASS collect: a method outside the read-only list is refused before anything is sent
+PASS collect: ledger with any parameter but ledger_index is refused
+PASS collect: server_info with parameters is refused
+PASS collect: every command it runs is one of four read-only ones
+PASS parse: node time with and without fraction
+PASS cli: grade on the healthy base prints 15 rule lines and a TOTAL line, exit 0
+PASS cli: the result file holds the same summary
+PASS cli: FAIL and WARN -> exit 2, both decision rows printed with the operator label on changing steps
+PASS cli: no changing command is printed as a read-only check
+PASS cli: --config with stratum warn at 4 -> exit 1 and row D12
+PASS cli: unreadable snapshot -> exit 4
+PASS cli: unreadable config -> exit 4
+PASS cli: --ledgers 0 -> exit 4
+PASS cli: replay prints its total and exits 0
+TOTAL checks=220 passed=220 failed=0

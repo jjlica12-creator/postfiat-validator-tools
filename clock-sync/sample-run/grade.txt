@@ -1,0 +1,16 @@
+OK      sync_service_count         observed=1 services  warn >= 2  fail <= 0
+OK      kernel_unsync              observed=false true/false  warn -  fail is true
+OK      kernel_max_error_ms        observed=5.502 ms  warn >= 100  fail >= 1000
+OK      chrony_leap_status         observed=Normal text  warn is "Insert second" or "Delete second"  fail is "Not synchronised"
+OK      chrony_abs_offset_ms       observed=0.000438 ms  warn >= 100  fail >= 1000
+OK      chrony_root_distance_ms    observed=0.513239 ms  warn >= 250  fail >= 1500
+OK      chrony_ref_age_s           observed=27.5 s  warn >= 2100  fail >= 7200
+OK      chrony_reachable_sources   observed=4 sources  warn <= 1  fail <= 0
+OK      chrony_stratum             observed=4 stratum  warn >= 10  fail >= 16
+OK      node_vs_host_clock_ms      observed=33.8 ms  warn >= 500  fail >= 2000
+OK      close_time_offset_s        observed=0 s  warn -  fail >= 60
+OK      close_time_ahead_s         observed=-2.0 s  warn >= 10  fail >= 30
+OK      validated_close_lag_s      observed=2.0 s  warn >= 20  fail >= 60
+OK      no_consensus_time_pct      observed=0.0 %  warn >= 10  fail >= 50
+OK      clocksource                observed=tsc text  warn is "hpet" or "acpi_pm" or "pit" or "jiffies" or "refined-jiffies"  fail -
+TOTAL rules=15 OK=15 WARN=0 FAIL=0 UNKNOWN=0 N/A=0 decisions=0 worst=OK exit=0

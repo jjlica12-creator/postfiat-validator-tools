@@ -1,0 +1,119 @@
+$ date -u
+Sun Dec 20 01:48:31 UTC 2026
+exit=0
+$ python3 -V
+Python 3.12.3
+exit=0
+$ sha256sum clocksync.py thresholds.json runbook.tmpl.md RUNBOOK.md run_live.sh
+2b611869fc9221da5b1464855edc6799e38b4250786841c60c5e03ad57d3ccc2  clocksync.py
+a9da6e373e9eadfe8e122132511a0bc1f440018a5f624eec99965177c2c248f9  thresholds.json
+e55952429ff95486f98e84504e9a9b53d2a36ecba34a1ff6d3f4f325494f3fea  runbook.tmpl.md
+d1be6cd7629c47f98fbaccc7a14df7f581c0ce0f76234e63541cb21049c25872  RUNBOOK.md
+145ae938ba122f78eaea0e7314ed450440e1d10c23ffa838b65a1ddcbe8345d5  run_live.sh
+exit=0
+## before
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+$ node build and state
+build=1.0.9 state=proposing validated_seq=9056519
+$ time service state before (active state, and when it entered it)
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-09 06:46:09 UTC
+## runbook and thresholds agree
+$ python3 clocksync.py render --check
+RUNBOOK.md matches thresholds.json and the template
+exit=0
+## collect: systemctl show, adjtimex (read), timedatectl show, /sys clocksource, chronyc tracking + sources, server_info + 20 ledger headers
+$ python3 clocksync.py collect --live-exec sudo\ docker\ exec\ -i\ postfiatd\ curl\ -s\ -m\ 10\ localhost:5005\ -d\ @- --ledgers 20 --out run-live/snapshot.json
+snapshot written: run-live/snapshot.json (services=1 chrony=True node=True ledgers=20)
+exit=0
+## grade the snapshot (exit 0 = all OK, 1 = WARN, 2 = FAIL, 3 = UNKNOWN only)
+$ python3 clocksync.py grade --snapshot run-live/snapshot.json --out run-live/result.json
+OK      sync_service_count         observed=1 services  warn >= 2  fail <= 0
+OK      kernel_unsync              observed=false true/false  warn -  fail is true
+OK      kernel_max_error_ms        observed=5.502 ms  warn >= 100  fail >= 1000
+OK      chrony_leap_status         observed=Normal text  warn is "Insert second" or "Delete second"  fail is "Not synchronised"
+OK      chrony_abs_offset_ms       observed=0.000438 ms  warn >= 100  fail >= 1000
+OK      chrony_root_distance_ms    observed=0.513239 ms  warn >= 250  fail >= 1500
+OK      chrony_ref_age_s           observed=27.5 s  warn >= 2100  fail >= 7200
+OK      chrony_reachable_sources   observed=4 sources  warn <= 1  fail <= 0
+OK      chrony_stratum             observed=4 stratum  warn >= 10  fail >= 16
+OK      node_vs_host_clock_ms      observed=33.8 ms  warn >= 500  fail >= 2000
+OK      close_time_offset_s        observed=0 s  warn -  fail >= 60
+OK      close_time_ahead_s         observed=-2.0 s  warn >= 10  fail >= 30
+OK      validated_close_lag_s      observed=2.0 s  warn >= 20  fail >= 60
+OK      no_consensus_time_pct      observed=0.0 %  warn >= 10  fail >= 50
+OK      clocksource                observed=tsc text  warn is "hpet" or "acpi_pm" or "pit" or "jiffies" or "refined-jiffies"  fail -
+TOTAL rules=15 OK=15 WARN=0 FAIL=0 UNKNOWN=0 N/A=0 decisions=0 worst=OK exit=0
+exit=0
+## the same grading again: the result must be the same bytes
+$ cmp run-live/result.json run-live/result_again.json
+exit=0
+## cross-check: the same facts read without this tool, a few seconds later
+$ chronyc tracking (reference id and name removed)
+Stratum         : 4
+Ref time (UTC)  : Sun Dec 20 01:48:04 2026
+System time     : 0.000000434 seconds fast of NTP time
+Last offset     : +0.000001698 seconds
+RMS offset      : 0.000003593 seconds
+Frequency       : 5.448 ppm slow
+Residual freq   : +0.001 ppm
+Skew            : 0.083 ppm
+Root delay      : 0.000302284 seconds
+Root dispersion : 0.000364173 seconds
+Update interval : 16.3 seconds
+Leap status     : Normal
+$ the snapshot, same fields
+{"stratum":4,"system_offset_s":-4.38E-7,"root_delay_s":0.000302284,"root_dispersion_s":0.000362097,"leap_status":"Normal"}
+$ chronyc sources: rows, and rows with a non-zero reach (third and sixth csv fields are name and reach)
+rows=9 reachable=4
+rows=9 reachable=4
+$ timedatectl show -p NTPSynchronized, then the snapshot
+NTPSynchronized=yes
+NTPSynchronized=yes kernel_unsync=false adjtimex_return=0 tai=37
+$ clocksource, then the snapshot
+tsc
+tsc
+$ host clock and container clock, read one after the other (nanoseconds)
+2026-12-20T01:48:33.740275564
+2026-12-20T01:48:33.807296699
+$ snapshot: node time, call sent and received (unix seconds)
+node_time=2026-Dec-20 01:48:31.878289 UTC sent=1797731311.803537 received=1797731311.885521
+$ ledger headers in the snapshot: count, sequence range, close-time flags seen, seconds between first and last close
+count=20 seq=9056500..9056519 flags=[0] resolution=[10] span_s=59
+$ newest ledger through jq: close_flags and close_time_resolution
+{"close_flags":0,"close_time_resolution":10}
+## control on the live snapshot: with the offset warn value set to 0 ms it must grade WARN on that rule alone, print row D04, exit 1
+WARN    chrony_abs_offset_ms       observed=0.000438 ms  warn >= 0  fail >= 1000
+DECISION D04: Offset or error bound is large
+  OPERATOR DECISION, NOT DONE HERE: Wait for the slew, or step the clock (`chronyc makestep`). A step under a running validator moves its close-time votes at once; for more than a few seconds of error, prefer a planned maintenance window.
+TOTAL rules=15 OK=14 WARN=1 FAIL=0 UNKNOWN=0 N/A=0 decisions=1 worst=WARN exit=1
+exit=1
+## key / address / host name scan of everything the run wrote (each count must be 0; grep exits 1 when it counts 0 lines)
+$ bash -c cat\ \'run-live\'/\*.json\ \'run-live\'/grade.txt\ \|\ grep\ -cE\ \'n\[1-9A-HJ-NP-Za-km-z\]\{40\,\}\'
+0
+exit=1
+$ bash -c cat\ \'run-live\'/\*.json\ \'run-live\'/grade.txt\ \|\ grep\ -cE\ \'\(\[0-9\]\{1\,3\}\\.\)\{3\}\[0-9\]\{1\,3\}\|\[0-9a-f\]\{1\,4\}\(:\[0-9a-f\]\{0\,4\}\)\{3\,\}\'
+0
+exit=1
+$ bash -c cat\ \'run-live\'/\*.json\ \'run-live\'/grade.txt\ \|\ grep\ -c\ \"\$\(hostname\)\"
+0
+exit=1
+## hashes of what the run wrote
+$ bash -c cd\ \'run-live\'\ \&\&\ sha256sum\ snapshot.json\ result.json\ grade.txt
+1af3d8902cd311f2377104d7c2b3173ce48af940f55d8b2dfd7af3214f2605d9  snapshot.json
+a8e08137d8bc32d06bb8a7027ddd6dd3f3da1661ad849276553070efb3cb0d81  result.json
+4b51cc40c0624469b91b9131ef5cb6ad2226f8846078b44366dac15170d4b90e  grade.txt
+exit=0
+## after
+$ time service state after
+ActiveState=active
+ActiveEnterTimestamp=Wed 2026-12-09 06:46:09 UTC
+$ cmp run-live/chrony_before.txt run-live/chrony_after.txt
+exit=0
+$ sudo docker inspect -f \{\{.State.Status\}\}\ started=\{\{.State.StartedAt\}\}\ restarts=\{\{.RestartCount\}\} postfiatd
+running started=2026-12-03T18:14:35.702681874Z restarts=0
+exit=0
+$ cmp run-live/before.txt run-live/after.txt
+exit=0

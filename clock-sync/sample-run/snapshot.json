@@ -1,0 +1,300 @@
+{
+ "collected_at": "2026-12-20T01:48:31Z",
+ "collected_epoch": 1797731311.716373,
+ "host": {
+  "chrony": {
+   "available": true,
+   "sources": [
+    {
+     "error_s": 0.000556243,
+     "last_rx_s": 26,
+     "mode": "^",
+     "offset_s": 2.7249e-05,
+     "poll": 4,
+     "reach": 255,
+     "state": "*",
+     "stratum": 3
+    },
+    {
+     "error_s": 0.008224104,
+     "last_rx_s": 932506,
+     "mode": "^",
+     "offset_s": 0.000261843,
+     "poll": 6,
+     "reach": 0,
+     "state": "?",
+     "stratum": 2
+    },
+    {
+     "error_s": 0.008499007,
+     "last_rx_s": 932507,
+     "mode": "^",
+     "offset_s": -0.000120649,
+     "poll": 6,
+     "reach": 0,
+     "state": "?",
+     "stratum": 2
+    },
+    {
+     "error_s": 0.011796523,
+     "last_rx_s": 205,
+     "mode": "^",
+     "offset_s": -0.002869181,
+     "poll": 8,
+     "reach": 255,
+     "state": "-",
+     "stratum": 2
+    },
+    {
+     "error_s": 0.005653858,
+     "last_rx_s": 932506,
+     "mode": "^",
+     "offset_s": 7.4415e-05,
+     "poll": 6,
+     "reach": 0,
+     "state": "?",
+     "stratum": 2
+    },
+    {
+     "error_s": 0.009783211,
+     "last_rx_s": 74,
+     "mode": "^",
+     "offset_s": -0.000521965,
+     "poll": 8,
+     "reach": 255,
+     "state": "-",
+     "stratum": 3
+    },
+    {
+     "error_s": 0.002144583,
+     "last_rx_s": 204,
+     "mode": "^",
+     "offset_s": 4.0988e-05,
+     "poll": 8,
+     "reach": 255,
+     "state": "-",
+     "stratum": 2
+    },
+    {
+     "error_s": 0.001228069,
+     "last_rx_s": 932505,
+     "mode": "^",
+     "offset_s": -6.027e-05,
+     "poll": 6,
+     "reach": 0,
+     "state": "?",
+     "stratum": 2
+    },
+    {
+     "error_s": 0.010103781,
+     "last_rx_s": 932505,
+     "mode": "^",
+     "offset_s": -0.000468455,
+     "poll": 6,
+     "reach": 0,
+     "state": "?",
+     "stratum": 3
+    }
+   ],
+   "tracking": {
+    "freq_ppm": -5.448,
+    "last_offset_s": 1.698e-06,
+    "leap_status": "Normal",
+    "ref_time_epoch": 1797731284.203272,
+    "rms_offset_s": 3.593e-06,
+    "root_delay_s": 0.000302284,
+    "root_dispersion_s": 0.000362097,
+    "skew_ppm": 0.083,
+    "stratum": 4,
+    "system_offset_s": -4.38e-07,
+    "update_interval_s": 16.3
+   }
+  },
+  "clocksource": {
+   "available": [
+    "tsc",
+    "kvm-clock",
+    "hpet",
+    "acpi_pm"
+   ],
+   "current": "tsc"
+  },
+  "kernel": {
+   "adjtimex_return": 0,
+   "esterror_us": 5,
+   "freq_ppm": 5.446,
+   "maxerror_us": 5502,
+   "status": 0,
+   "tai": 37,
+   "unsync": false
+  },
+  "services": [
+   {
+    "active": true,
+    "id": "chrony.service"
+   }
+  ],
+  "timedatectl": {
+   "LocalRTC": "no",
+   "NTP": "yes",
+   "NTPSynchronized": "yes",
+   "Timezone": "Etc/UTC"
+  }
+ },
+ "node": {
+  "available": true,
+  "ledgers": [
+   {
+    "close_flags": 0,
+    "close_time": 851046510,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046503,
+    "seq": 9056519
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046503,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046502,
+    "seq": 9056518
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046502,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046501,
+    "seq": 9056517
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046501,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046500,
+    "seq": 9056516
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046500,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046492,
+    "seq": 9056515
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046492,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046491,
+    "seq": 9056514
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046491,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046490,
+    "seq": 9056513
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046490,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046482,
+    "seq": 9056512
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046482,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046481,
+    "seq": 9056511
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046481,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046480,
+    "seq": 9056510
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046480,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046473,
+    "seq": 9056509
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046473,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046472,
+    "seq": 9056508
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046472,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046471,
+    "seq": 9056507
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046471,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046470,
+    "seq": 9056506
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046470,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046462,
+    "seq": 9056505
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046462,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046461,
+    "seq": 9056504
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046461,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046460,
+    "seq": 9056503
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046460,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046452,
+    "seq": 9056502
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046452,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046451,
+    "seq": 9056501
+   },
+   {
+    "close_flags": 0,
+    "close_time": 851046451,
+    "close_time_resolution": 10,
+    "parent_close_time": 851046450,
+    "seq": 9056500
+   }
+  ],
+  "newest_read_epoch": 1797731311.964926,
+  "rpc_received_epoch": 1797731311.885521,
+  "rpc_sent_epoch": 1797731311.803537,
+  "server_info": {
+   "build_version": "1.0.9",
+   "server_state": "proposing",
+   "time": "2026-Dec-20 01:48:31.878289 UTC",
+   "validated_age": 2,
+   "validated_seq": 9056519
+  }
+ },
+ "schema": "clocksync.snapshot.v1"
+}

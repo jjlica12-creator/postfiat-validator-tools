@@ -1,0 +1,7 @@
+Timezone=Etc/UTC
+LocalRTC=no
+CanNTP=yes
+NTP=yes
+NTPSynchronized=yes
+TimeUSec=Fri 2027-01-15 08:00:00 UTC
+RTCTimeUSec=Fri 2027-01-15 08:00:00 UTC

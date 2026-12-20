@@ -1,0 +1,244 @@
+{
+ "decisions": [],
+ "rules": [
+  {
+   "fail": {
+    "op": "le",
+    "value": 0
+   },
+   "id": "sync_service_count",
+   "observed": 1,
+   "reason": "",
+   "state": "OK",
+   "unit": "services",
+   "warn": {
+    "op": "ge",
+    "value": 2
+   }
+  },
+  {
+   "fail": {
+    "op": "eq",
+    "value": true
+   },
+   "id": "kernel_unsync",
+   "observed": false,
+   "reason": "",
+   "state": "OK",
+   "unit": "true/false",
+   "warn": null
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 1000
+   },
+   "id": "kernel_max_error_ms",
+   "observed": 5.502,
+   "reason": "",
+   "state": "OK",
+   "unit": "ms",
+   "warn": {
+    "op": "ge",
+    "value": 100
+   }
+  },
+  {
+   "fail": {
+    "op": "in",
+    "value": [
+     "Not synchronised"
+    ]
+   },
+   "id": "chrony_leap_status",
+   "observed": "Normal",
+   "reason": "",
+   "state": "OK",
+   "unit": "text",
+   "warn": {
+    "op": "in",
+    "value": [
+     "Insert second",
+     "Delete second"
+    ]
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 1000
+   },
+   "id": "chrony_abs_offset_ms",
+   "observed": 0.000438,
+   "reason": "",
+   "state": "OK",
+   "unit": "ms",
+   "warn": {
+    "op": "ge",
+    "value": 100
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 1500
+   },
+   "id": "chrony_root_distance_ms",
+   "observed": 0.513239,
+   "reason": "",
+   "state": "OK",
+   "unit": "ms",
+   "warn": {
+    "op": "ge",
+    "value": 250
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 7200
+   },
+   "id": "chrony_ref_age_s",
+   "observed": 27.5,
+   "reason": "",
+   "state": "OK",
+   "unit": "s",
+   "warn": {
+    "op": "ge",
+    "value": 2100
+   }
+  },
+  {
+   "fail": {
+    "op": "le",
+    "value": 0
+   },
+   "id": "chrony_reachable_sources",
+   "observed": 4,
+   "reason": "",
+   "state": "OK",
+   "unit": "sources",
+   "warn": {
+    "op": "le",
+    "value": 1
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 16
+   },
+   "id": "chrony_stratum",
+   "observed": 4,
+   "reason": "",
+   "state": "OK",
+   "unit": "stratum",
+   "warn": {
+    "op": "ge",
+    "value": 10
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 2000
+   },
+   "id": "node_vs_host_clock_ms",
+   "observed": 33.8,
+   "reason": "",
+   "state": "OK",
+   "unit": "ms",
+   "warn": {
+    "op": "ge",
+    "value": 500
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 60
+   },
+   "id": "close_time_offset_s",
+   "observed": 0,
+   "reason": "",
+   "state": "OK",
+   "unit": "s",
+   "warn": null
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 30
+   },
+   "id": "close_time_ahead_s",
+   "observed": -2.0,
+   "reason": "",
+   "state": "OK",
+   "unit": "s",
+   "warn": {
+    "op": "ge",
+    "value": 10
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 60
+   },
+   "id": "validated_close_lag_s",
+   "observed": 2.0,
+   "reason": "",
+   "state": "OK",
+   "unit": "s",
+   "warn": {
+    "op": "ge",
+    "value": 20
+   }
+  },
+  {
+   "fail": {
+    "op": "ge",
+    "value": 50
+   },
+   "id": "no_consensus_time_pct",
+   "observed": 0.0,
+   "reason": "",
+   "state": "OK",
+   "unit": "%",
+   "warn": {
+    "op": "ge",
+    "value": 10
+   }
+  },
+  {
+   "fail": null,
+   "id": "clocksource",
+   "observed": "tsc",
+   "reason": "",
+   "state": "OK",
+   "unit": "text",
+   "warn": {
+    "op": "in",
+    "value": [
+     "hpet",
+     "acpi_pm",
+     "pit",
+     "jiffies",
+     "refined-jiffies"
+    ]
+   }
+  }
+ ],
+ "schema": "clocksync.result.v1",
+ "snapshot_collected_at": "2026-12-20T01:48:31Z",
+ "summary": {
+  "FAIL": 0,
+  "N/A": 0,
+  "OK": 15,
+  "UNKNOWN": 0,
+  "WARN": 0,
+  "exit_code": 0,
+  "rules": 15,
+  "worst": "OK"
+ }
+}
