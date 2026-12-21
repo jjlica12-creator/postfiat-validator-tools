@@ -1,0 +1,10 @@
+$ python3 nunl.py table 25
+disabled  counting  quorum  can still drop out
+       0        25      17  8
+       1        24      17  7
+       2        23      16  7
+       3        22      16  6
+       4        21      16  5
+       5        20      16  4
+       6        19      16  3
+       7        18      16  2

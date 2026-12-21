@@ -1,0 +1,8 @@
+Negative UNL status: WARN
+  input     OK   bundle is well formed
+  node_copy OK   validators call and ledger object list the same 1 key(s)
+  disabled  WARN 1 validator(s) disabled: k_e7f457f8c2e3 since ledger 9060352 (24555 ledgers, 20.6 h estimated)
+  pending   OK   no change is waiting; next flag ledger 9084928 in 21 ledgers, about 1 min
+  cap       OK   1 of at most 7 UNL validators are disabled
+  quorum    OK   quorum 17 as the rule gives for 24 of 25 validators counting; 7 more can drop out (without the Negative UNL: quorum 17 of 25)
+  own_key   OK   own key k_f328493b933d is on the UNL and neither disabled nor about to be

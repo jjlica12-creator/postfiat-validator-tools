@@ -1,0 +1,70 @@
+{
+ "figures": {
+  "disabled": [
+   {
+    "first_ledger_sequence": 9060352,
+    "flag_periods": 95,
+    "key": "k_e7f457f8c2e3",
+    "ledgers": 24555,
+    "on_unl": true,
+    "seconds": 74187,
+    "time": "estimated"
+   }
+  ],
+  "disabled_count": 1,
+  "disabled_on_unl": 1,
+  "effective_unl": 24,
+  "ledgers_to_flag": 21,
+  "margin": 7,
+  "max_listed": 7,
+  "next_flag_ledger": 9084928,
+  "own": "k_f328493b933d",
+  "quorum_expected": 17,
+  "quorum_reported": 17,
+  "quorum_validators_call": 17,
+  "quorum_without_negative_unl": 17,
+  "seconds_per_ledger": 3.021,
+  "to_disable": null,
+  "to_reenable": null,
+  "unl_size": 25,
+  "validated_seq": 9084907
+ },
+ "overall": "WARN",
+ "rules": [
+  [
+   "input",
+   "OK",
+   "bundle is well formed"
+  ],
+  [
+   "node_copy",
+   "OK",
+   "validators call and ledger object list the same 1 key(s)"
+  ],
+  [
+   "disabled",
+   "WARN",
+   "1 validator(s) disabled: k_e7f457f8c2e3 since ledger 9060352 (24555 ledgers, 20.6 h estimated)"
+  ],
+  [
+   "pending",
+   "OK",
+   "no change is waiting; next flag ledger 9084928 in 21 ledgers, about 1 min"
+  ],
+  [
+   "cap",
+   "OK",
+   "1 of at most 7 UNL validators are disabled"
+  ],
+  [
+   "quorum",
+   "OK",
+   "quorum 17 as the rule gives for 24 of 25 validators counting; 7 more can drop out (without the Negative UNL: quorum 17 of 25)"
+  ],
+  [
+   "own_key",
+   "OK",
+   "own key k_f328493b933d is on the UNL and neither disabled nor about to be"
+  ]
+ ]
+}

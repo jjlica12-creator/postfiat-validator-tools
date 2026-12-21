@@ -1,0 +1,58 @@
+{
+ "format": "nunl-bundle-1",
+ "headers": {
+  "9084672": 851131682,
+  "9084907": 851132392
+ },
+ "lists": {
+  "available": [
+   true
+  ],
+  "threshold": 1
+ },
+ "negative_rpc": [
+  "k_e7f457f8c2e3"
+ ],
+ "nunl_object": {
+  "disabled": [
+   {
+    "first_ledger_sequence": 9060352,
+    "key": "k_e7f457f8c2e3"
+   }
+  ],
+  "to_disable": null,
+  "to_reenable": null
+ },
+ "nunl_object_seq": 9084907,
+ "own": "k_f328493b933d",
+ "server_info_quorum": 17,
+ "trusted": [
+  "k_0132ddbeab5e",
+  "k_08ca53d3806c",
+  "k_09046beca674",
+  "k_1b9e218c8b35",
+  "k_378c55145894",
+  "k_4d76b302be71",
+  "k_54cd7223e67d",
+  "k_599929c594b8",
+  "k_5ad3045596b6",
+  "k_796874b765d2",
+  "k_90e48b6ef001",
+  "k_97f724036386",
+  "k_a5dfa6f54473",
+  "k_a9698858a002",
+  "k_ad2af94e528d",
+  "k_d2ef9949c785",
+  "k_dc4d46c65065",
+  "k_e573aaed6f52",
+  "k_e57d37ce2b7b",
+  "k_e7f457f8c2e3",
+  "k_e87b18143b6f",
+  "k_ec15197d4fe0",
+  "k_ec5600a0c4e9",
+  "k_f328493b933d",
+  "k_f8f79ab91de3"
+ ],
+ "validated_seq": 9084907,
+ "validators_quorum": 17
+}

@@ -1,0 +1,70 @@
+PASS case empty                                      overall=OK   exit=0 grades=all-OK disabled_count=0 effective_unl=25 ledgers_to_flag=92 margin=8 max_listed=7 next_flag_ledger=1000192 quorum_expected=17 quorum_without_negative_unl=17 seconds_per_ledger=3.0 unl_size=25
+PASS case empty_object_present                       overall=OK   exit=0 grades=all-OK disabled_count=0 effective_unl=25
+PASS case one_disabled_other                         overall=WARN exit=1 grades=disabled:WARN disabled_count=1 disabled_on_unl=1 effective_unl=24 margin=7 quorum_expected=17
+PASS case one_disabled_measured                      overall=WARN exit=1 grades=disabled:WARN seconds_per_ledger=4.0
+PASS case measured_beats_estimate                    overall=WARN exit=1 grades=disabled:WARN 
+PASS case estimate_rounds_half_up                    overall=WARN exit=1 grades=disabled:WARN seconds_per_ledger=0.625
+PASS case own_disabled                               overall=FAIL exit=2 grades=disabled:WARN,own_key:FAIL 
+PASS case own_to_disable                             overall=FAIL exit=2 grades=pending:WARN,own_key:FAIL effective_unl=25 to_disable="k_000000000001" to_reenable=null
+PASS case other_to_disable                           overall=WARN exit=1 grades=pending:WARN to_disable="k_000000000007"
+PASS case own_to_reenable                            overall=WARN exit=1 grades=disabled:WARN,own_key:WARN to_reenable="k_000000000001"
+PASS case other_to_reenable                          overall=WARN exit=1 grades=disabled:WARN to_reenable="k_000000000005"
+PASS case both_pending                               overall=WARN exit=1 grades=disabled:WARN,pending:WARN to_disable="k_000000000006" to_reenable="k_000000000005"
+PASS case two_disabled                               overall=WARN exit=1 grades=disabled:WARN disabled_count=2 effective_unl=23 margin=7 quorum_expected=16
+PASS case two_disabled_quorum_17                     overall=WARN exit=1 grades=disabled:WARN,quorum:WARN margin=6 quorum_expected=16 quorum_reported=17
+PASS case six_disabled_floor_16                      overall=WARN exit=1 grades=disabled:WARN disabled_on_unl=6 effective_unl=19 margin=3 quorum_expected=16
+PASS case six_disabled_paper_15                      overall=WARN exit=1 grades=disabled:WARN,quorum:WARN margin=4 quorum_expected=16
+PASS case seven_disabled_cap                         overall=WARN exit=1 grades=disabled:WARN,cap:WARN disabled_on_unl=7 effective_unl=18 margin=2 max_listed=7 quorum_expected=16
+PASS case quorum_above_counting                      overall=FAIL exit=2 grades=disabled:WARN,cap:WARN,quorum:FAIL margin=-1
+PASS case quorum_equals_counting                     overall=WARN exit=1 grades=disabled:WARN,cap:WARN,quorum:WARN margin=0
+PASS case list_unavailable                           overall=FAIL exit=2 grades=quorum:FAIL margin=null quorum_expected=null
+PASS case one_of_two_lists_unavailable_threshold_2   overall=FAIL exit=2 grades=quorum:FAIL 
+PASS case one_of_three_lists_unavailable_threshold_2 overall=OK   exit=0 grades=all-OK quorum_expected=17
+PASS case two_of_three_lists_unavailable_threshold_1 overall=FAIL exit=2 grades=quorum:FAIL 
+PASS case no_lists                                   overall=OK   exit=0 grades=all-OK quorum_expected=17
+PASS case quorum_calls_differ                        overall=WARN exit=1 grades=quorum:WARN 
+PASS case node_copy_differs                          overall=WARN exit=1 grades=node_copy:WARN,disabled:WARN disabled_on_unl=1 effective_unl=25 margin=8 quorum_expected=17
+PASS case disabled_off_unl                           overall=WARN exit=1 grades=disabled:WARN disabled_count=1 disabled_on_unl=0 effective_unl=25 quorum_expected=17
+PASS case own_not_on_unl                             overall=OK   exit=0 grades=all-OK 
+PASS case own_none                                   overall=OK   exit=0 grades=all-OK 
+PASS case own_missing_field                          overall=OK   exit=0 grades=all-OK 
+PASS case at_flag_ledger                             overall=OK   exit=0 grades=all-OK ledgers_to_flag=256 next_flag_ledger=1000448
+PASS case voting_ledger                              overall=OK   exit=0 grades=all-OK ledgers_to_flag=1 next_flag_ledger=1000192
+PASS case disabled_at_this_flag_ledger               overall=WARN exit=1 grades=disabled:WARN 
+PASS case no_headers                                 overall=WARN exit=1 grades=disabled:WARN seconds_per_ledger=null
+PASS case only_validated_header                      overall=WARN exit=1 grades=disabled:WARN seconds_per_ledger=null
+PASS case header_without_validated                   overall=WARN exit=1 grades=disabled:WARN seconds_per_ledger=null
+PASS case unl_of_5                                   overall=OK   exit=0 grades=all-OK margin=1 max_listed=2 quorum_expected=4 unl_size=5
+PASS case unl_of_5_one_disabled                      overall=WARN exit=1 grades=disabled:WARN margin=1 max_listed=2 quorum_expected=3 quorum_without_negative_unl=4
+PASS case unl_of_4_cap_1                             overall=WARN exit=1 grades=disabled:WARN,cap:WARN margin=0 max_listed=1 quorum_expected=3
+PASS case not_an_object                              overall=FAIL exit=2 grades=input:FAIL 
+PASS case wrong_format                               overall=FAIL exit=2 grades=input:FAIL 
+PASS case seq_zero                                   overall=FAIL exit=2 grades=input:FAIL 
+PASS case seq_bool                                   overall=FAIL exit=2 grades=input:FAIL 
+PASS case seq_text                                   overall=FAIL exit=2 grades=input:FAIL 
+PASS case quorum_negative                            overall=FAIL exit=2 grades=input:FAIL 
+PASS case quorum_missing                             overall=FAIL exit=2 grades=input:FAIL 
+PASS case trusted_empty                              overall=FAIL exit=2 grades=input:FAIL 
+PASS case trusted_twice                              overall=FAIL exit=2 grades=input:FAIL 
+PASS case trusted_bad_id                             overall=FAIL exit=2 grades=input:FAIL 
+PASS case negative_not_list                          overall=FAIL exit=2 grades=input:FAIL 
+PASS case lists_missing                              overall=FAIL exit=2 grades=input:FAIL 
+PASS case lists_not_bool                             overall=FAIL exit=2 grades=input:FAIL 
+PASS case threshold_zero                             overall=FAIL exit=2 grades=input:FAIL 
+PASS case threshold_above_lists                      overall=FAIL exit=2 grades=input:FAIL 
+PASS case own_bad_id                                 overall=FAIL exit=2 grades=input:FAIL 
+PASS case headers_not_object                         overall=FAIL exit=2 grades=input:FAIL 
+PASS case header_key_text                            overall=FAIL exit=2 grades=input:FAIL 
+PASS case header_after_validated                     overall=FAIL exit=2 grades=input:FAIL 
+PASS case header_time_negative                       overall=FAIL exit=2 grades=input:FAIL 
+PASS case header_times_backwards                     overall=FAIL exit=2 grades=input:FAIL 
+PASS case object_not_dict                            overall=FAIL exit=2 grades=input:FAIL 
+PASS case disabled_without_key                       overall=FAIL exit=2 grades=input:FAIL 
+PASS case first_not_flag_ledger                      overall=FAIL exit=2 grades=input:FAIL 
+PASS case first_after_validated                      overall=FAIL exit=2 grades=input:FAIL 
+PASS case first_bool                                 overall=FAIL exit=2 grades=input:FAIL 
+PASS case disabled_twice                             overall=FAIL exit=2 grades=input:FAIL 
+PASS case to_disable_already_disabled                overall=FAIL exit=2 grades=input:FAIL 
+PASS case to_reenable_not_disabled                   overall=FAIL exit=2 grades=input:FAIL 
+PASS case to_disable_bad_id                          overall=FAIL exit=2 grades=input:FAIL 
+SELFTEST cases=69 checks=708 failed=0 PASS

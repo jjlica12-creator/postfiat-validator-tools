@@ -1,0 +1,229 @@
+{
+ "refs": {
+  "apply_first_seq": {
+   "expect": "newNUnl.back().setFieldU32(sfFirstLedgerSequence, seq());",
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 805
+  },
+  "apply_on_flag": {
+   "expect": "if (built->isFlagLedger() && built->rules().enabled(featureNegativeUNL))",
+   "file": "src/xrpld/app/ledger/detail/BuildLedger.cpp",
+   "line": 50
+  },
+  "apply_reenable": {
+   "expect": "sle->getFieldVL(sfValidatorToReEnable))",
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 794
+  },
+  "cap_check": {
+   "expect": "std::ceil(unl.size() * negativeUNLMaxListed));",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 256
+  },
+  "cap_compare": {
+   "expect": "bool const result = negativeListed < maxNegativeListed;",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 263
+  },
+  "choose_by_hash": {
+   "expect": "if ((candidates[j] ^ randomPad) < (txNodeID ^ randomPad))",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 155
+  },
+  "disable_candidate": {
+   "expect": "if (canAdd && score < negativeUNLLowWaterMark &&",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 282
+  },
+  "disable_not_new": {
+   "expect": "!negUnl.count(nodeId) && !newValidators_.count(nodeId))",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 283
+  },
+  "effective_unl": {
+   "expect": "--effectiveUnlSize;",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 2096
+  },
+  "filter_used": {
+   "expect": "auto validations = app_.validators().negativeUNLFilter(",
+   "file": "src/xrpld/app/ledger/detail/LedgerMaster.cpp",
+   "line": 249
+  },
+  "flag_interval": {
+   "expect": "FLAG_LEDGER_INTERVAL = 256",
+   "file": "src/xrpld/app/ledger/Ledger.h",
+   "line": 426
+  },
+  "high_water_mark": {
+   "expect": "FLAG_LEDGER_INTERVAL * 80 / 100;",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.h",
+   "line": 63
+  },
+  "is_flag_ledger": {
+   "expect": "return info_.seq % FLAG_LEDGER_INTERVAL == 0;",
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 972
+  },
+  "is_voting_ledger": {
+   "expect": "return (info_.seq + 1) % FLAG_LEDGER_INTERVAL == 0;",
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 977
+  },
+  "local_must_validate": {
+   "expect": "if (myValidationCount < negativeUNLMinLocalValsToVote)",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 221
+  },
+  "local_vote_needs_more": {
+   "expect": "myValidationCount > negativeUNLMinLocalValsToVote &&",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 231
+  },
+  "low_water_mark": {
+   "expect": "FLAG_LEDGER_INTERVAL * 50 / 100;",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.h",
+   "line": 57
+  },
+  "max_listed": {
+   "expect": "negativeUNLMaxListed = 0.25;",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.h",
+   "line": 78
+  },
+  "min_local_vals": {
+   "expect": "FLAG_LEDGER_INTERVAL * 90 / 100;",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.h",
+   "line": 69
+  },
+  "namespace_byte": {
+   "expect": "NEGATIVE_UNL = 'N',",
+   "file": "src/libxrpl/protocol/Indexes.cpp",
+   "line": 83
+  },
+  "new_validator_purge": {
+   "expect": "if (seq - i->second > newValidatorDisableSkip)",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 346
+  },
+  "new_validator_skip": {
+   "expect": "newValidatorDisableSkip = FLAG_LEDGER_INTERVAL * 2;",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.h",
+   "line": 74
+  },
+  "new_validators_noted": {
+   "expect": "nUnlVote_.newValidators(prevLgr.seq() + 1, nowTrusted);",
+   "file": "src/xrpld/app/consensus/RCLConsensus.cpp",
+   "line": 1064
+  },
+  "node_copy_set": {
+   "expect": "app_.validators().setNegativeUNL(prevLedger->negativeUNL());",
+   "file": "src/xrpld/app/misc/NetworkOPs.cpp",
+   "line": 2083
+  },
+  "object_index": {
+   "expect": "ltNEGATIVE_UNL, indexHash(LedgerNameSpace::NEGATIVE_UNL)};",
+   "file": "src/libxrpl/protocol/Indexes.cpp",
+   "line": 235
+  },
+  "one_disable_per_flag": {
+   "expect": "addTx(seq, nidToKeyMap.at(n), ToDisable, initialSet);",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 95
+  },
+  "one_reenable_per_flag": {
+   "expect": "addTx(seq, nidToKeyMap.at(n), ToReEnable, initialSet);",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 105
+  },
+  "pending_counted": {
+   "expect": "negUnlKeys.insert(*negUnlToDisable);",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 65
+  },
+  "quorum_call": {
+   "expect": "quorum_ = calculateQuorum(unlSize, effectiveUnlSize, seenSize);",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 2109
+  },
+  "quorum_lists_unavailable": {
+   "expect": "if (unavailable >= errorThreshold)",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 1894
+  },
+  "quorum_override": {
+   "expect": "return *minimumQuorum_;",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 1856
+  },
+  "quorum_rule": {
+   "expect": "std::ceil(effectiveUnlSize * 0.67f), std::ceil(unlSize * 0.6f)));",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 1934
+  },
+  "quorum_unreachable": {
+   "expect": "return std::numeric_limits<std::size_t>::max();",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 1895
+  },
+  "reenable_candidate": {
+   "expect": "if (score > negativeUNLHighWaterMark && negUnl.count(nodeId))",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 292
+  },
+  "reenable_off_unl": {
+   "expect": "if (!unl.count(n))",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 313
+  },
+  "rpc_field": {
+   "expect": "Json::Value& jNegativeUNL = (res[jss::NegativeUNL] = Json::arrayValue);",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 1765
+  },
+  "score_counts_validations": {
+   "expect": "++scoreTable[v->getNodeID()];",
+   "file": "src/xrpld/app/misc/NegativeUNLVote.cpp",
+   "line": 210
+  },
+  "tx_not_already_listed": {
+   "expect": "N-UNL: applyUNLModify, ToDisable already in negative UNL",
+   "file": "src/xrpld/app/tx/detail/Change.cpp",
+   "line": 510
+  },
+  "tx_one_to_disable": {
+   "expect": "N-UNL: applyUNLModify, already has ToDisable",
+   "file": "src/xrpld/app/tx/detail/Change.cpp",
+   "line": 491
+  },
+  "tx_only_on_flag": {
+   "expect": "if (!isFlagLedger(view().seq()))",
+   "file": "src/xrpld/app/tx/detail/Change.cpp",
+   "line": 427
+  },
+  "tx_sets_to_disable": {
+   "expect": "negUnlObject->setFieldVL(sfValidatorToDisable, validator);",
+   "file": "src/xrpld/app/tx/detail/Change.cpp",
+   "line": 514
+  },
+  "validations_filtered": {
+   "expect": "return negativeUNL_.count(*masterKey);",
+   "file": "src/xrpld/app/misc/detail/ValidatorList.cpp",
+   "line": 2180
+  },
+  "vote_call": {
+   "expect": "nUnlVote_.doVoting(",
+   "file": "src/xrpld/app/consensus/RCLConsensus.cpp",
+   "line": 385
+  },
+  "vote_on_voting_ledger": {
+   "expect": "prevLedger->isVotingLedger() &&",
+   "file": "src/xrpld/app/consensus/RCLConsensus.cpp",
+   "line": 379
+  }
+ },
+ "source": {
+  "commit": "32723c15e686a2088f2c83017a6ff909d93822cd",
+  "repo": "postfiatorg/postfiatd",
+  "tag": "v1.0.9"
+ }
+}

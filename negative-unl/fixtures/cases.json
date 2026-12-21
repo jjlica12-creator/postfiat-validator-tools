@@ -1,0 +1,5852 @@
+[
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "disabled_count": 0,
+    "effective_unl": 25,
+    "ledgers_to_flag": 92,
+    "margin": 8,
+    "max_listed": 7,
+    "next_flag_ledger": 1000192,
+    "quorum_expected": 17,
+    "quorum_without_negative_unl": 17,
+    "seconds_per_ledger": 3.0,
+    "unl_size": 25
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {
+    "disabled": [
+     "the Negative UNL is empty"
+    ],
+    "own_key": [
+     "neither disabled nor about to be"
+    ],
+    "pending": [
+     "no change is waiting; next flag ledger 1000192 in 92 ledgers, about 4 min"
+    ]
+   }
+  },
+  "name": "empty",
+  "why": "negative control: nothing on the Negative UNL, own key on the UNL"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "disabled_count": 0,
+    "effective_unl": 25
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {}
+  },
+  "name": "empty_object_present",
+  "why": "an object with an empty list reads the same as no object"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "flag_periods": 4,
+      "key": "k_000000000005",
+      "ledgers": 1188,
+      "on_unl": true,
+      "seconds": 3564,
+      "time": "estimated"
+     }
+    ],
+    "disabled_count": 1,
+    "disabled_on_unl": 1,
+    "effective_unl": 24,
+    "margin": 7,
+    "quorum_expected": 17
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "1 validator(s) disabled: k_000000000005 since ledger 998912 (1188 ledgers, 59 min estimated)"
+    ],
+    "quorum": [
+     "quorum 17 as the rule gives for 24 of 25 validators counting; 7 more can drop out"
+    ]
+   }
+  },
+  "name": "one_disabled_other",
+  "why": "another validator is disabled; 24 count, quorum stays 17, time estimated from 3 s ledgers"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "998912": 799995740
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "flag_periods": 4,
+      "key": "k_000000000005",
+      "ledgers": 1188,
+      "on_unl": true,
+      "seconds": 4752,
+      "time": "measured"
+     }
+    ],
+    "seconds_per_ledger": 4.0
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "(1188 ledgers, 1.3 h measured)"
+    ]
+   }
+  },
+  "name": "one_disabled_measured",
+  "why": "the header of the first disabled ledger is there: 4 s ledgers, time measured not estimated"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "998912": 799990000,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "flag_periods": 4,
+      "key": "k_000000000005",
+      "ledgers": 1188,
+      "on_unl": true,
+      "seconds": 10492,
+      "time": "measured"
+     }
+    ]
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "measured_beats_estimate",
+  "why": "measured time is used even when the pace over all headers would give another figure"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000092": 800000487,
+    "1000100": 800000492
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "flag_periods": 4,
+      "key": "k_000000000005",
+      "ledgers": 1188,
+      "on_unl": true,
+      "seconds": 743,
+      "time": "estimated"
+     }
+    ],
+    "seconds_per_ledger": 0.625
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "estimate_rounds_half_up",
+  "why": "1188 ledgers at 5 s per 8 ledgers is 742.5 s: rounded up to 743"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "998912": 799996893
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "(1188 ledgers, 59 min measured)"
+    ]
+   }
+  },
+  "name": "measured_59_min",
+  "why": "3599 s is still shown in minutes"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "998912": 799996892
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "(1188 ledgers, 1.0 h measured)"
+    ]
+   }
+  },
+  "name": "measured_exactly_1h",
+  "why": "boundary: 3600 s is shown as 1.0 h"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "998912": 799827693
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "(1188 ledgers, 48.0 h measured)"
+    ]
+   }
+  },
+  "name": "measured_under_2_days",
+  "why": "172799 s is still shown in hours"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "998912": 799827692
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "(1188 ledgers, 2.0 days measured)"
+    ]
+   }
+  },
+  "name": "measured_exactly_2_days",
+  "why": "boundary: 172800 s is shown as 2.0 days"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999100": 799996000,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "flag_periods": 4,
+      "key": "k_000000000005",
+      "ledgers": 1188,
+      "on_unl": true,
+      "seconds": 5336,
+      "time": "estimated"
+     }
+    ],
+    "seconds_per_ledger": 4.492
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "estimate_uses_oldest_header",
+  "why": "three headers: the pace is taken over the whole stretch (4 s), not the newest part (3 s)"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "998912": 799996000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "flag_periods": 4,
+      "key": "k_000000000005",
+      "ledgers": 1188,
+      "on_unl": true,
+      "seconds": null,
+      "time": "unknown"
+     }
+    ]
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "first_header_without_validated",
+  "why": "the header of the first disabled ledger alone gives no time"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000099": 800000492,
+    "1000100": 800000492
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "seconds_per_ledger": 0.0
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {}
+  },
+  "name": "headers_same_close_time",
+  "why": "two ledgers with the same close time are accepted (pace 0)"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000001"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000001"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "FAIL",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "FAIL",
+   "text": {
+    "own_key": [
+     "own key k_000000000001 is on the Negative UNL since ledger 998912"
+    ]
+   }
+  },
+  "name": "own_disabled",
+  "why": "the operator's own key is on the Negative UNL"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [],
+    "to_disable": "k_000000000001",
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {
+    "effective_unl": 25,
+    "to_disable": "k_000000000001",
+    "to_reenable": null
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "FAIL",
+    "pending": "WARN",
+    "quorum": "OK"
+   },
+   "overall": "FAIL",
+   "text": {
+    "own_key": [
+     "own key k_000000000001 will be disabled at flag ledger 1000192 (in 92 ledgers, about 4 min)"
+    ]
+   }
+  },
+  "name": "own_to_disable",
+  "why": "the own key is waiting to be disabled at the next flag ledger"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [],
+    "to_disable": "k_000000000007",
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "to_disable": "k_000000000007"
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "WARN",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "pending": [
+     "k_000000000007 will be disabled at flag ledger 1000192 (in 92 ledgers, about 4 min)"
+    ]
+   }
+  },
+  "name": "other_to_disable",
+  "why": "another validator is waiting to be disabled"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000001"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000001"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": "k_000000000001"
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "to_reenable": "k_000000000001"
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "WARN",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "own_key": [
+     "is disabled and will be re-enabled at flag ledger 1000192"
+    ],
+    "pending": [
+     "k_000000000001 will be re-enabled at flag ledger 1000192"
+    ]
+   }
+  },
+  "name": "own_to_reenable",
+  "why": "the own key is disabled and its re-enable is waiting: WARN, not FAIL"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": "k_000000000005"
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "to_reenable": "k_000000000005"
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "other_to_reenable",
+  "why": "another validator's re-enable is waiting: pending is OK"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": "k_000000000006",
+    "to_reenable": "k_000000000005"
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "to_disable": "k_000000000006",
+    "to_reenable": "k_000000000005"
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "WARN",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "pending": [
+     "k_000000000006 will be disabled at flag ledger 1000192",
+     "; k_000000000005 will be re-enabled at the same ledger"
+    ]
+   }
+  },
+  "name": "both_pending",
+  "why": "one validator leaves and another enters at the same flag ledger"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005",
+    "k_000000000006"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 999168,
+      "key": "k_000000000006"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 16,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 16
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled_count": 2,
+    "effective_unl": 23,
+    "margin": 7,
+    "quorum_expected": 16
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "2 validator(s) disabled: k_000000000005 since ledger 998912",
+     "; k_000000000006 since ledger 999168 (932 ledgers"
+    ]
+   }
+  },
+  "name": "two_disabled",
+  "why": "23 count: ceil(23 x 0.67) = 16, quorum drops to 16"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005",
+    "k_000000000006"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 999168,
+      "key": "k_000000000006"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "margin": 6,
+    "quorum_expected": 16,
+    "quorum_reported": 17
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "WARN"
+   },
+   "overall": "WARN",
+   "text": {
+    "quorum": [
+     "node reports quorum 17, the rule gives 16 for 23 of 25 validators counting"
+    ]
+   }
+  },
+  "name": "two_disabled_quorum_17",
+  "why": "negative control: the node reports 17 where the rule gives 16"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000006"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000007"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000008"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000009"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000a"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 16,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 16
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled_on_unl": 6,
+    "effective_unl": 19,
+    "margin": 3,
+    "quorum_expected": 16
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "cap": [
+     "6 of at most 7 UNL validators are disabled"
+    ]
+   }
+  },
+  "name": "six_disabled_floor_16",
+  "why": "19 count: 0.67 gives 13 but the 60 % floor of 25 is 16 in 32-bit float (15 on paper)"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000006"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000007"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000008"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000009"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000a"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 15,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 15
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "margin": 4,
+    "quorum_expected": 16
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "WARN"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "six_disabled_paper_15",
+  "why": "negative control: quorum 15 (the on-paper floor) does not match the node's rule"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000006"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000007"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000008"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000009"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000a"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000b"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 16,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 16
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled_on_unl": 7,
+    "effective_unl": 18,
+    "margin": 2,
+    "max_listed": 7,
+    "quorum_expected": 16
+   },
+   "grades": {
+    "cap": "WARN",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "cap": [
+     "7 of at most 7 UNL validators are disabled: no further validator can be disabled"
+    ]
+   }
+  },
+  "name": "seven_disabled_cap",
+  "why": "7 of 25 is the cap (ceil of 25 %): no further validator can be disabled"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000006"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000007"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000008"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000009"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000a"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000b"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 19,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 19
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {
+    "margin": -1
+   },
+   "grades": {
+    "cap": "WARN",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "quorum": [
+     "quorum 19 is more than the 18 validators that count"
+    ]
+   }
+  },
+  "name": "quorum_above_counting",
+  "why": "quorum 19 with 18 validators counting cannot be reached"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000006"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000007"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000008"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000009"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000a"
+     },
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_00000000000b"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 18,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 18
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "margin": 0
+   },
+   "grades": {
+    "cap": "WARN",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "WARN"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "quorum_equals_counting",
+  "why": "boundary: quorum 18 with 18 counting can be reached, but is not what the rule gives"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     false
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 18446744073709551615,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 18446744073709551615
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {
+    "margin": null,
+    "quorum_expected": null
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "quorum": [
+     "1 of 1 validator list(s) unavailable"
+    ]
+   }
+  },
+  "name": "list_unavailable",
+  "why": "the only validator list is unavailable: the node sets an unreachable quorum"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true,
+     false
+    ],
+    "threshold": 2
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {}
+  },
+  "name": "one_of_two_lists_unavailable_threshold_2",
+  "why": "2 lists, threshold 2: error threshold is min(2, 2-2+1) = 1, one missing list is enough"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true,
+     false,
+     true
+    ],
+    "threshold": 2
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "quorum_expected": 17
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {}
+  },
+  "name": "one_of_three_lists_unavailable_threshold_2",
+  "why": "3 lists, threshold 2: error threshold is min(2, 3-2+1) = 2, one missing list is tolerated"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     false,
+     true,
+     false
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {}
+  },
+  "name": "two_of_three_lists_unavailable_threshold_1",
+  "why": "3 lists, threshold 1: error threshold is min(1, 3) = 1"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "quorum_expected": 17
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {}
+  },
+  "name": "no_lists",
+  "why": "a node with only locally configured validators has no lists to lose"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 16
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "WARN"
+   },
+   "overall": "WARN",
+   "text": {
+    "quorum": [
+     "server_info reports quorum 17, validators call 16"
+    ]
+   }
+  },
+  "name": "quorum_calls_differ",
+  "why": "server_info and validators report different quorums (read in different ledgers)"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled_on_unl": 1,
+    "effective_unl": 25,
+    "margin": 8,
+    "quorum_expected": 17
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "WARN",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "node_copy": [
+     "validators call lists 0 key(s), ledger object 1"
+    ]
+   }
+  },
+  "name": "node_copy_differs",
+  "why": "the ledger object lists a key the node's working copy does not yet"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000006"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled_on_unl": 1,
+    "effective_unl": 24
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "WARN",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "node_copy_other_key",
+  "why": "same number of keys on both sides but not the same key"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000063"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000063"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled_count": 1,
+    "disabled_on_unl": 0,
+    "effective_unl": 25,
+    "quorum_expected": 17
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "cap": [
+     "0 of at most 7"
+    ],
+    "disabled": [
+     "Not on this node's UNL any more (will be removed at a flag ledger): k_000000000063"
+    ]
+   }
+  },
+  "name": "disabled_off_unl",
+  "why": "a disabled key is no longer on the UNL: it does not lower the count and takes no slot"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000063",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {
+    "own_key": [
+     "is not on this node's UNL"
+    ]
+   }
+  },
+  "name": "own_not_on_unl",
+  "why": "the own key is not on the UNL: the Negative UNL does not concern it"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": null,
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {
+    "own_key": [
+     "no own validator key given"
+    ]
+   }
+  },
+  "name": "own_none",
+  "why": "no own key (a node that is not a validator)"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {},
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {
+    "own_key": [
+     "no own validator key given"
+    ]
+   }
+  },
+  "name": "own_missing_field",
+  "why": "the own field may be left out"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000192": 800000768,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000192,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "ledgers_to_flag": 256,
+    "next_flag_ledger": 1000448
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {
+    "pending": [
+     "next flag ledger 1000448 in 256 ledgers, about 12 min"
+    ]
+   }
+  },
+  "name": "at_flag_ledger",
+  "why": "the validated ledger is a flag ledger: the next one is 256 ledgers away"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000191": 800000765,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000191,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "ledgers_to_flag": 1,
+    "next_flag_ledger": 1000192
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {}
+  },
+  "name": "voting_ledger",
+  "why": "the validated ledger is the one before a flag ledger"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000192": 800000768,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 1000192,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000192,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 1000192,
+      "flag_periods": 0,
+      "key": "k_000000000005",
+      "ledgers": 0,
+      "on_unl": true,
+      "seconds": 0,
+      "time": "measured"
+     }
+    ]
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "disabled_at_this_flag_ledger",
+  "why": "boundary: disabled in the validated ledger itself, 0 ledgers ago"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {},
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "flag_periods": 4,
+      "key": "k_000000000005",
+      "ledgers": 1188,
+      "on_unl": true,
+      "seconds": null,
+      "time": "unknown"
+     }
+    ],
+    "seconds_per_ledger": null
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {
+    "disabled": [
+     "(1188 ledgers, unknown time unknown)"
+    ],
+    "pending": [
+     "next flag ledger 1000192 in 92 ledgers"
+    ]
+   }
+  },
+  "name": "no_headers",
+  "why": "without ledger headers there is no time, only ledger counts"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "seconds_per_ledger": null
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "only_validated_header",
+  "why": "one header gives no pace"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "seconds_per_ledger": null
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "header_without_validated",
+  "why": "an older header alone gives no pace either"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 4,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 4
+  },
+  "expect": {
+   "exit": 0,
+   "figures": {
+    "margin": 1,
+    "max_listed": 2,
+    "quorum_expected": 4,
+    "unl_size": 5
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "OK",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "OK",
+   "text": {}
+  },
+  "name": "unl_of_5",
+  "why": "5 validators: quorum ceil(3.35) = 4, at most 2 can be disabled"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 3,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 3
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "margin": 1,
+    "max_listed": 2,
+    "quorum_expected": 3,
+    "quorum_without_negative_unl": 4
+   },
+   "grades": {
+    "cap": "OK",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "unl_of_5_one_disabled",
+  "why": "4 count: max(ceil(2.68), ceil(3.0)) = 3"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000004"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000004"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 3,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 3
+  },
+  "expect": {
+   "exit": 1,
+   "figures": {
+    "margin": 0,
+    "max_listed": 1,
+    "quorum_expected": 3
+   },
+   "grades": {
+    "cap": "WARN",
+    "disabled": "WARN",
+    "input": "OK",
+    "node_copy": "OK",
+    "own_key": "OK",
+    "pending": "OK",
+    "quorum": "OK"
+   },
+   "overall": "WARN",
+   "text": {}
+  },
+  "name": "unl_of_4_cap_1",
+  "why": "4 validators: the cap is 1, one disabled reaches it; 3 count and all 3 are needed"
+ },
+ {
+  "bundle": [
+   1,
+   2
+  ],
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "not a nunl-bundle-1 file"
+    ]
+   }
+  },
+  "name": "not_an_object",
+  "why": "the bundle is a list"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-2",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "not a nunl-bundle-1 file"
+    ]
+   }
+  },
+  "name": "wrong_format",
+  "why": "another format label"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 0,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "validated_seq is not a whole number from 1"
+    ]
+   }
+  },
+  "name": "seq_zero",
+  "why": "validated_seq 0"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": true,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "validated_seq is not a whole number"
+    ]
+   }
+  },
+  "name": "seq_bool",
+  "why": "validated_seq true"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": "1000100",
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "validated_seq is not a whole number"
+    ]
+   }
+  },
+  "name": "seq_text",
+  "why": "validated_seq as text"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": -1,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "server_info_quorum is not a whole number"
+    ]
+   }
+  },
+  "name": "quorum_negative",
+  "why": "negative quorum"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "validators_quorum is not a whole number"
+    ]
+   }
+  },
+  "name": "quorum_missing",
+  "why": "validators quorum missing"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "trusted is empty"
+    ]
+   }
+  },
+  "name": "trusted_empty",
+  "why": "no UNL at all"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000001"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "trusted lists a key twice"
+    ]
+   }
+  },
+  "name": "trusted_twice",
+  "why": "a key twice in trusted"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "ED00"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "trusted is not a list of key ids"
+    ]
+   }
+  },
+  "name": "trusted_bad_id",
+  "why": "a full-looking key instead of an id"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": {},
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "negative_rpc is not a list of key ids"
+    ]
+   }
+  },
+  "name": "negative_not_list",
+  "why": "negative_rpc is an object"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "lists is malformed"
+    ]
+   }
+  },
+  "name": "lists_missing",
+  "why": "no lists field"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     "yes"
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "lists is malformed"
+    ]
+   }
+  },
+  "name": "lists_not_bool",
+  "why": "availability as text"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 0
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "lists.threshold is not a whole number from 1"
+    ]
+   }
+  },
+  "name": "threshold_zero",
+  "why": "list threshold 0"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 2
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "lists.threshold is larger than the number of lists"
+    ]
+   }
+  },
+  "name": "threshold_above_lists",
+  "why": "threshold 2 with one list"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "me",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "own is not a key id"
+    ]
+   }
+  },
+  "name": "own_bad_id",
+  "why": "own key not an id"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": [],
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "headers is not an object"
+    ]
+   }
+  },
+  "name": "headers_not_object",
+  "why": "headers as a list"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "abc": 1
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "headers has a key that is not a ledger sequence"
+    ]
+   }
+  },
+  "name": "header_key_text",
+  "why": "a header key that is no sequence"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "0": 1
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "headers has a key that is not a ledger sequence"
+    ]
+   }
+  },
+  "name": "header_key_zero",
+  "why": "ledger 0 does not exist"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "0999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "headers has a key that is not a ledger sequence"
+    ]
+   }
+  },
+  "name": "header_key_leading_zero",
+  "why": "a sequence written with a leading zero"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000101": 800000495
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "headers holds a ledger after the validated ledger"
+    ]
+   }
+  },
+  "name": "header_after_validated",
+  "why": "a header newer than the validated ledger"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "999936": -5
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "close time of ledger 999936 is not a whole number"
+    ]
+   }
+  },
+  "name": "header_time_negative",
+  "why": "negative close time"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000000,
+    "999936": 800000492
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": null,
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "headers: close times go backwards"
+    ]
+   }
+  },
+  "name": "header_times_backwards",
+  "why": "a later ledger closing earlier"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": [],
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "nunl_object is malformed"
+    ]
+   }
+  },
+  "name": "object_not_dict",
+  "why": "nunl_object as a list"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "nunl_object.disabled has an entry without a key id"
+    ]
+   }
+  },
+  "name": "disabled_without_key",
+  "why": "a disabled entry without key"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998913,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "first_ledger_sequence 998913 is not a flag ledger"
+    ]
+   }
+  },
+  "name": "first_not_flag_ledger",
+  "why": "FirstLedgerSequence one after a flag ledger"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [
+    "k_000000000005"
+   ],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 1000192,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "first_ledger_sequence 1000192 is after the validated ledger"
+    ]
+   }
+  },
+  "name": "first_after_validated",
+  "why": "FirstLedgerSequence in the future"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": true,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "first_ledger_sequence is not a whole number"
+    ]
+   }
+  },
+  "name": "first_bool",
+  "why": "FirstLedgerSequence true"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     },
+     {
+      "first_ledger_sequence": 999168,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "nunl_object.disabled lists a key twice"
+    ]
+   }
+  },
+  "name": "disabled_twice",
+  "why": "the same key disabled twice"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": "k_000000000005",
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "to_disable is already disabled"
+    ]
+   }
+  },
+  "name": "to_disable_already_disabled",
+  "why": "ToDisable names a key that is already disabled"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [
+     {
+      "first_ledger_sequence": 998912,
+      "key": "k_000000000005"
+     }
+    ],
+    "to_disable": null,
+    "to_reenable": "k_000000000006"
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "to_reenable is not disabled"
+    ]
+   }
+  },
+  "name": "to_reenable_not_disabled",
+  "why": "ToReEnable names a key that is not disabled"
+ },
+ {
+  "bundle": {
+   "format": "nunl-bundle-1",
+   "headers": {
+    "1000100": 800000492,
+    "999936": 800000000
+   },
+   "lists": {
+    "available": [
+     true
+    ],
+    "threshold": 1
+   },
+   "negative_rpc": [],
+   "nunl_object": {
+    "disabled": [],
+    "to_disable": 7,
+    "to_reenable": null
+   },
+   "nunl_object_seq": 1000100,
+   "own": "k_000000000001",
+   "server_info_quorum": 17,
+   "trusted": [
+    "k_000000000001",
+    "k_000000000002",
+    "k_000000000003",
+    "k_000000000004",
+    "k_000000000005",
+    "k_000000000006",
+    "k_000000000007",
+    "k_000000000008",
+    "k_000000000009",
+    "k_00000000000a",
+    "k_00000000000b",
+    "k_00000000000c",
+    "k_00000000000d",
+    "k_00000000000e",
+    "k_00000000000f",
+    "k_000000000010",
+    "k_000000000011",
+    "k_000000000012",
+    "k_000000000013",
+    "k_000000000014",
+    "k_000000000015",
+    "k_000000000016",
+    "k_000000000017",
+    "k_000000000018",
+    "k_000000000019"
+   ],
+   "validated_seq": 1000100,
+   "validators_quorum": 17
+  },
+  "expect": {
+   "exit": 2,
+   "figures": {},
+   "grades": {
+    "input": "FAIL"
+   },
+   "overall": "FAIL",
+   "text": {
+    "input": [
+     "nunl_object.to_disable is not a key id"
+    ]
+   }
+  },
+  "name": "to_disable_bad_id",
+  "why": "ToDisable is not an id"
+ }
+]

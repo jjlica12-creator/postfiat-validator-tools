@@ -1,0 +1,176 @@
+== start
+$ date -u
+Mon Dec 21 01:39:55 UTC 2026
+exit=0
+== tool files
+$ sha256sum nunl.py refs.json RUNBOOK.md run_live.sh
+17dccccf158a83b344920891a882ba5fb2306d5a4782b33309d52943d5438b9d  nunl.py
+e3d31c8f89c96becd90a9afc394b71111768226ddcb4be0d3f082f9fa0beb3b0  refs.json
+7757946616f6a574a716ea626d531dc77fd064ff6f0f48f08cc135d073e02592  RUNBOOK.md
+7046cb60d5dc30d8db13a4f4d11acdba9f87f084ed101611248a6fd9ae64dabb  run_live.sh
+exit=0
+== container state before
+$ sudo docker inspect -f "StartedAt=.. RestartCount=.. Status=.. Pid=.." postfiatd
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+== read-only calls (admin RPC inside the container)
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"server_info"}' > raw_server_info.json
+exit=0
+validated ledger: 9084907
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"validators"}' > raw_validators.json
+exit=0
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"ledger_entry","params":[{"index":"2E8A59AA9D3B5B186B0B9E0F62E6C02587CA74A4D778938E957B6357D364B244","ledger_index":9084907}]}' > raw_nunl.json
+exit=0
+oldest ledger in the newest range the node holds: 9084205
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"ledger","params":[{"ledger_index":9084907}]}' > raw_header_9084907.json
+exit=0
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"ledger","params":[{"ledger_index":9084672}]}' > raw_header_9084672.json
+exit=0
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"ledger","params":[{"ledger_index":9084205}]}' > raw_header_9084205.json
+exit=0
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"ledger","params":[{"ledger_index":9060352}]}' > raw_header_9060352.json
+exit=0
+== extract (keys become short ids) and check
+$ python3 nunl.py extract --validators raw_validators.json --server-info raw_server_info.json --nunl raw_nunl.json --header raw_header_9084907.json --header raw_header_9084672.json --header raw_header_9084205.json --header raw_header_9060352.json > bundle.json
+exit=0
+$ cat bundle.json
+{
+ "format": "nunl-bundle-1",
+ "headers": {
+  "9084672": 851131682,
+  "9084907": 851132392
+ },
+ "lists": {
+  "available": [
+   true
+  ],
+  "threshold": 1
+ },
+ "negative_rpc": [
+  "k_e7f457f8c2e3"
+ ],
+ "nunl_object": {
+  "disabled": [
+   {
+    "first_ledger_sequence": 9060352,
+    "key": "k_e7f457f8c2e3"
+   }
+  ],
+  "to_disable": null,
+  "to_reenable": null
+ },
+ "nunl_object_seq": 9084907,
+ "own": "k_f328493b933d",
+ "server_info_quorum": 17,
+ "trusted": [
+  "k_0132ddbeab5e",
+  "k_08ca53d3806c",
+  "k_09046beca674",
+  "k_1b9e218c8b35",
+  "k_378c55145894",
+  "k_4d76b302be71",
+  "k_54cd7223e67d",
+  "k_599929c594b8",
+  "k_5ad3045596b6",
+  "k_796874b765d2",
+  "k_90e48b6ef001",
+  "k_97f724036386",
+  "k_a5dfa6f54473",
+  "k_a9698858a002",
+  "k_ad2af94e528d",
+  "k_d2ef9949c785",
+  "k_dc4d46c65065",
+  "k_e573aaed6f52",
+  "k_e57d37ce2b7b",
+  "k_e7f457f8c2e3",
+  "k_e87b18143b6f",
+  "k_ec15197d4fe0",
+  "k_ec5600a0c4e9",
+  "k_f328493b933d",
+  "k_f8f79ab91de3"
+ ],
+ "validated_seq": 9084907,
+ "validators_quorum": 17
+}
+exit=0
+$ python3 nunl.py check bundle.json --json result.json > report.txt; cat report.txt
+Negative UNL status: WARN
+  input     OK   bundle is well formed
+  node_copy OK   validators call and ledger object list the same 1 key(s)
+  disabled  WARN 1 validator(s) disabled: k_e7f457f8c2e3 since ledger 9060352 (24555 ledgers, 20.6 h estimated)
+  pending   OK   no change is waiting; next flag ledger 9084928 in 21 ledgers, about 1 min
+  cap       OK   1 of at most 7 UNL validators are disabled
+  quorum    OK   quorum 17 as the rule gives for 24 of 25 validators counting; 7 more can drop out (without the Negative UNL: quorum 17 of 25)
+  own_key   OK   own key k_f328493b933d is on the UNL and neither disabled nor about to be
+exit=1
+== cross-check with jq on the raw replies (not computed by the tool)
+$ jq '.result.trusted_validator_keys | length' raw_validators.json
+unl_size: independent=25 tool=25 MATCH
+$ jq '.result.NegativeUNL // [] | length' raw_validators.json
+negative_in_validators_call: independent=1 tool=1 MATCH
+$ jq '.result.node.DisabledValidators // [] | length' raw_nunl.json
+disabled_in_ledger_object: independent=1 tool=1 MATCH
+$ jq '.result.node.DisabledValidators[0].DisabledValidator.FirstLedgerSequence' raw_nunl.json
+first_ledger_sequence: independent=9060352 tool=9060352 MATCH
+$ echo $((9084907 - 9060352))
+ledgers_disabled: independent=24555 tool=24555 MATCH
+$ echo $((9060352 % 256))   (0 = a flag ledger)
+0
+$ jq -r '.result.error' raw_header_9060352.json   (the node no longer holds ledger 9060352, so the time is an estimate)
+lgrNotFound
+$ jq -r '.result.info.complete_ledgers' raw_server_info.json
+9084205-9084907
+$ jq '.result.ledger.close_time' raw_header_9084907.json raw_header_9084672.json   -> 851132392 851131682
+$ jq -n '(9084907 - 9060352) * (851132392 - 851131682) / (9084907 - 9084672) | round'   (ledgers disabled x mean seconds per ledger since ledger 9084672, the oldest header read)
+seconds_disabled_estimate: independent=74187 tool=74187 MATCH
+time_is_marked: independent=estimated tool=estimated MATCH
+$ echo $((256 - 9084907 % 256))
+ledgers_to_flag: independent=21 tool=21 MATCH
+$ jq '.result.info.validation_quorum' raw_server_info.json
+quorum_server_info: independent=17 tool=17 MATCH
+$ jq '.result.validation_quorum' raw_validators.json
+quorum_validators_call: independent=17 tool=17 MATCH
+$ jq '(.result.trusted_validator_keys - (.result.NegativeUNL // [])) | length' raw_validators.json
+counting_validators: independent=24 tool=24 MATCH
+$ jq -n '[(24 * 0.67 | ceil), (25 * 0.6 | ceil)] | max'   (plain decimal arithmetic)
+quorum_by_rule: independent=17 tool=17 MATCH
+$ jq -n --slurpfile i raw_server_info.json --slurpfile v raw_validators.json '$i[0].result.info.pubkey_validator as $me | ($v[0].result.NegativeUNL // []) | index($me) != null'
+own_key_disabled: independent=false tool=false MATCH
+$ jq -n --slurpfile i raw_server_info.json --slurpfile v raw_validators.json '$i[0].result.info.pubkey_validator as $me | $v[0].result.trusted_validator_keys | index($me) != null'   (own key on the UNL)
+true
+$ jq -r '[.result.node | has("ValidatorToDisable"), has("ValidatorToReEnable")] | map(tostring) | join(",")' raw_nunl.json   (pending ToDisable, ToReEnable)
+pending: independent=false,false tool=false,false MATCH
+cross-check mismatches=0
+== control: the cross-check must report a changed figure
+unl_size: independent=25 tool=26 MISMATCH
+control mismatches=1 (expected 1)
+== full keys and addresses in the files that are kept (count of lines per file)
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}|\b(ED|02|03)[0-9A-F]{64}\b|[0-9]{1,3}(\.[0-9]{1,3}){3}' bundle.json report.txt result.json
+bundle.json:0
+report.txt:0
+result.json:0
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}|\b(ED|02|03)[0-9A-F]{64}\b|[0-9]{1,3}(\.[0-9]{1,3}){3}' raw_validators.json raw_nunl.json   (control: the raw replies do hold keys)
+raw_validators.json:1
+raw_nunl.json:1
+== container state after
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178
+$ cmp state_before.txt state_after.txt
+exit=0
+== output files
+$ sha256sum bundle.json report.txt result.json
+2e40070e636523dee473dada10f01584ec5616e7a8ea3a707496c1009f5c643d  bundle.json
+5329f8712cffcbd14a925add3b391aa8b97e8817234ed61046d5b5d27fab3ce1  report.txt
+b415d05cc0fd37a53d817d063bde1e41d2af709a504b7db3044a4bfe6cf058ad  result.json
+exit=0
+== raw replies deleted
+$ ls
+bundle.json
+report.txt
+result.json
+state_after.txt
+state_before.txt
+exit=0
+== end
+$ date -u
+Mon Dec 21 01:39:55 UTC 2026
+exit=0
+SUMMARY check_exit=1 crosscheck_mismatches=0 control_mismatches=1 run_dir=run-20261221T013955Z
