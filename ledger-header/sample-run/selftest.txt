@@ -1,0 +1,69 @@
+PASS syn_ok                         exit 0 all rules OK
+PASS syn_resolution_walk            exit 0 all rules OK
+PASS syn_no_agreement               exit 0 all rules OK
+PASS syn_no_agreement_twice         exit 0 all rules OK
+PASS syn_no_agreement_before_8      exit 0 all rules OK
+PASS syn_top_of_list                exit 0 all rules OK
+PASS syn_coarser_to_top             exit 0 all rules OK
+PASS syn_top_no_agreement_before_8  exit 0 all rules OK
+PASS syn_step_missed_finer          exit 2 resolution_step=FAIL
+PASS syn_step_early_finer           exit 2 resolution_step=FAIL
+PASS syn_step_no_coarser            exit 2 resolution_step=FAIL
+PASS syn_step_skips_one             exit 2 resolution_step=FAIL
+PASS syn_step_coarser_no_cause      exit 2 resolution_step=FAIL
+PASS syn_resolution_not_allowed     exit 2 resolution_step=FAIL,resolution_value=FAIL
+PASS syn_close_off_grid             exit 2 close_time=FAIL
+PASS syn_close_grid_not_later       exit 2 close_time=FAIL
+PASS syn_no_agreement_wrong_time    exit 2 close_time=FAIL
+PASS syn_no_agreement_on_grid       exit 2 close_time=FAIL
+PASS syn_close_zero                 exit 1 close_time=WARN,display=PART
+PASS syn_coins_rise                 exit 2 total_coins=FAIL
+PASS syn_coins_fall                 exit 0 all rules OK
+PASS syn_bad_parent_hash            exit 2 parent_hash=FAIL
+PASS syn_bad_parent_close_time      exit 2 parent_close_time=FAIL
+PASS syn_gap                        exit 1 continuity=WARN,parent_close_time=PART,parent_hash=PART,resolution_step=PART,total_coins=PART
+PASS syn_unavailable                exit 1 availability=WARN
+PASS syn_flag_unknown_bit           exit 1 close_flags=WARN
+PASS syn_flag_3                     exit 1 close_flags=WARN
+PASS syn_display_iso_wrong          exit 2 display=FAIL
+PASS syn_display_human_wrong        exit 2 display=FAIL
+PASS syn_display_estimated_extra    exit 2 display=FAIL
+PASS syn_display_estimated_missing  exit 2 display=FAIL
+PASS syn_display_partly_missing     exit 1 display=PART
+PASS syn_bare_headers               exit 1 display=SKIP,validated=SKIP
+PASS syn_not_validated              exit 1 validated=WARN
+PASS syn_single                     exit 1 continuity=SKIP,parent_close_time=SKIP,parent_hash=SKIP,resolution_step=SKIP,total_coins=SKIP
+PASS syn_upper_bounds               exit 0 all rules OK
+PASS real_40_ok                     exit 0 all rules OK
+PASS real_tamper_total_coins        exit 2 hash=FAIL,total_coins=FAIL
+PASS real_tamper_parent_hash        exit 2 hash=FAIL,parent_hash=FAIL
+PASS real_tamper_transaction_hash   exit 2 hash=FAIL
+PASS real_tamper_account_hash       exit 2 hash=FAIL
+PASS real_tamper_ledger_hash        exit 2 hash=FAIL,parent_hash=FAIL
+PASS real_tamper_parent_close_time  exit 2 hash=FAIL,parent_close_time=FAIL
+PASS real_tamper_close_time         exit 2 close_time=FAIL,display=FAIL,hash=FAIL,parent_close_time=FAIL
+PASS real_tamper_resolution         exit 2 hash=FAIL,resolution_step=FAIL
+PASS real_tamper_close_flags        exit 2 display=FAIL,hash=FAIL,resolution_step=FAIL
+PASS real_tamper_ledger_index       exit 2 continuity=WARN,hash=FAIL,parent_close_time=PART,parent_hash=PART,resolution_step=PART,total_coins=PART
+PASS bad_empty_file                 stderr: no ledger header in the input
+PASS bad_only_comments              stderr: no ledger header in the input
+PASS bad_only_errors                stderr: no ledger header in the input
+PASS bad_json                       stderr: line 2: not valid JSON
+PASS bad_array                      stderr: line 1: not a JSON object
+PASS bad_missing_field              stderr: line 2: field account_hash is missing
+PASS bad_missing_number             stderr: line 2: field close_flags is missing
+PASS bad_lowercase_hash             stderr: line 1: parent_hash is not 64 upper-case hex digits
+PASS bad_short_hash                 stderr: line 1: account_hash is not 64 upper-case hex digits
+PASS bad_long_hash                  stderr: line 1: account_hash is not 64 upper-case hex digits
+PASS bad_negative_time              stderr: line 1: close_time -1 is outside 0..4294967295
+PASS bad_time_too_large             stderr: line 1: close_time 4294967296 is outside 0..4294967295
+PASS bad_bool_flags                 stderr: line 1: close_flags is not a number
+PASS bad_float_coins                stderr: line 1: total_coins is not a whole number
+PASS bad_coins_too_large            stderr: line 1: total_coins 18446744073709551616 is outside 0..18446744073709551615
+PASS bad_resolution_too_large       stderr: line 1: close_time_resolution 256 is outside 0..255
+PASS bad_ledger_zero                stderr: line 1: ledger_index 0 is outside 1..4294967295
+PASS bad_duplicate                  stderr: line 3: ledger_index 1002 does not come after 1002
+PASS bad_descending                 stderr: line 2: ledger_index 1001 does not come after 1002
+PASS bad_no_ledger                  stderr: line 1: reply has no ledger object
+PASS bad_result_type                stderr: line 1: result is not an object
+self-test: 68 cases, 68 passed; 2098 checks, 0 failed

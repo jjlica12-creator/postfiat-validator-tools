@@ -1,0 +1,118 @@
+== start
+$ date -u
+Mon Dec 21 05:42:09 UTC 2026
+exit=0
+== tool files
+$ sha256sum ledgerhdr.py fields.json run_live.sh
+d08f0afd31f528d9b98c3768856817e692a1937aca6bddf06d3612856ab6674c  ledgerhdr.py
+44eac54a885e64a6a4a9ff9edf81e4701b4a27f02c25d5c414f70337046f8c93  fields.json
+40c0e52bd2758dfae40111399118b00b621c541eb535ed535b807058ee10e034  run_live.sh
+exit=0
+== container state before (settings_sha256 is a hash of the container's Config, HostConfig and Mounts sorted by path; the settings themselves are not printed)
+$ sudo docker inspect postfiatd | jq -S -c '.[0] | {Config, HostConfig, Mounts: (.Mounts | sort_by(.Destination))}' | sha256sum
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178 Image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+settings_sha256=0982cc7544364fa3e00593fccedd9fd66fe874b4c74c98a6768eed9a6c72325b
+== range the node reports (only this one field of server_info is read)
+$ sudo docker exec postfiatd curl -s localhost:5005 -d '{"method":"server_info"}' | jq -r .result.info.complete_ledgers
+9088813-9089711
+newest range: 9088813 to 9089711 (899 ledgers)
+== read every header in that range (one docker exec, one 'ledger' call per ledger, headers only)
+$ sudo docker exec postfiatd sh -c 'i=9088813; while [ $i -le 9089711 ]; do curl -s localhost:5005 -d "{\"method\":\"ledger\",\"params\":[{\"ledger_index\":$i}]}"; echo; i=$((i+1)); done' > raw_headers.jsonl
+exit=0 seconds=8
+$ wc -l raw_headers.jsonl
+2698 raw_headers.jsonl
+exit=0
+== check
+$ python3 ledgerhdr.py check raw_headers.jsonl --json result.json > report.txt; cat report.txt
+ledger header check: 899 headers, ledgers 9088813 to 9089711
+[OK  ] hash              899 of 899 pass  (ledger_hash recomputed from the header fields)
+[OK  ] parent_hash       898 of 898 pass  (parent_hash equals the ledger_hash of the ledger before)
+[OK  ] parent_close_time 898 of 898 pass  (parent_close_time equals the close_time of the ledger before)
+[OK  ] close_time        899 of 899 pass  (close_time follows the close-time rule)
+[OK  ] resolution_value  899 of 899 pass  (close_time_resolution is one of the allowed values)
+[OK  ] resolution_step   898 of 898 pass  (close_time_resolution follows the step rule)
+[OK  ] total_coins       898 of 898 pass  (total_coins does not rise)
+[OK  ] close_flags       899 of 899 pass  (close_flags has only known bits)
+[OK  ] display           899 of 899 pass  (display fields match the header numbers)
+[OK  ] validated         899 of 899 pass  (every ledger was marked validated)
+[OK  ] continuity        898 of 898 pass  (no ledger missing between neighbours in the file)
+[OK  ] availability      899 of 899 served  (every requested ledger was served)
+close_time: on the resolution grid 273 (30.37 %), parent + 1 s 626 (69.63 %), no agreement 0 (0.00 %), zero 0, rule broken 0
+close_time minus parent_close_time (s: ledgers): 1: 626, 7: 82, 8: 189, 9: 2
+longest run of parent + 1 s: 3 ledgers
+close_time_resolution (s: ledgers): 10: 899
+ledgers with transactions: 166, empty: 733, total_coins fell in 166 ledgers by 1982 drops
+close_time span: 2729 s over 898 steps, mean 3.039 s per ledger
+OVERALL: OK (exit 0)
+exit=0
+$ python3 ledgerhdr.py extract raw_headers.jsonl > headers.jsonl
+exit=0
+$ python3 ledgerhdr.py check headers.jsonl | tail -n 1   (the extracted file must give the same verdict)
+OVERALL: OK (exit 0)
+== ledgers inside the reported range that the node did not serve
+not served: 0
+== lines about missing ledger data that the node logged since this run started (2026-Dec-21 05:42:09 UTC)
+$ sudo docker exec postfiatd grep -E 'NodeFamily:ERR Missing node|have state data root' /var/log/postfiatd/debug.log | awk -v d=2026-Dec-21 -v t=05:42:09 '$1 == d && $2 >= t' | wc -l
+0
+== cross-check (computed from raw_headers.jsonl with grep, jq, the shell and openssl, not by the tool)
+$ grep -c '"status":"success"' raw_headers.jsonl
+headers: independent=899 tool=899 MATCH
+$ grep -c '"error":"lgrNotFound"' raw_headers.jsonl
+not_served: independent=0 tool=0 MATCH
+$ ... | jq -c 'select(.close_time % .close_time_resolution == 0 and .close_time > .parent_close_time)' | wc -l
+on_grid: independent=273 tool=273 MATCH
+$ ... | jq -c 'select(.close_time == .parent_close_time + 1 and .close_time % .close_time_resolution != 0)' | wc -l
+parent_plus_1: independent=626 tool=626 MATCH
+$ ... | jq -c 'select(.close_flags != 0)' | wc -l
+close_flags_not_zero: independent=0 tool=0 MATCH
+$ ... | jq -r .close_time_resolution | grep -c '^10$'
+resolution_10: independent=899 tool=899 MATCH
+$ ... | jq -r .transaction_hash | grep -c -v '^0*$'
+with_transactions: independent=166 tool=166 MATCH
+$ echo $(( 99999999964006344 - 99999999964004362 ))   (total_coins of the first header minus the last, 64-bit shell arithmetic)
+drops_burned: independent=1982 tool=1982 MATCH
+$ ... | jq -r .total_coins | uniq | wc -l   (distinct runs of total_coins, minus 1)
+coins_fell: independent=166 tool=166 MATCH
+$ echo $(( 851146930 - 851144201 ))   (close_time of the last header minus the first)
+span_s: independent=2729 tool=2729 MATCH
+$ ... | jq -s '[range(1; length) as $i | select(.[$i].parent_hash != .[$i-1].ledger_hash)] | length'
+broken_links: independent=0 tool=0 MATCH
+$ ... | jq -s '[range(1; length) as $i | select(.[$i].parent_close_time != .[$i-1].close_time)] | length'
+broken_time_links: independent=0 tool=0 MATCH
+$ date -u -d @$(( 851146930 + 946684800 )) +%Y-%m-%dT%H:%M:%SZ   (close_time of the last header as a date, against the node's own text)
+last_close_time_iso: independent=2026-12-21T05:42:10Z node=2026-12-21T05:42:10Z MATCH
+== every ledger hash again with printf, xxd and openssl (no Python)
+$ for each header: printf '4C575200%08X%016X%s%s%s%08X%08X%02X%02X' index coins parent_hash transaction_hash account_hash parent_close_time close_time resolution flags | xxd -r -p | openssl dgst -sha512 -binary | xxd -p -c 64 | head -c 64
+openssl: 899 hashes equal the node's ledger_hash, 0 differ
+hashes_matching: independent=899 tool=899 MATCH
+$ python3 ledgerhdr.py hash raw_headers.jsonl | cut -d' ' -f1,2 | cmp - openssl_hashes.txt   (the tool's hashes against openssl's, line by line)
+exit=0
+cross-check mismatches=0
+== controls: a changed figure and a changed header must be reported
+on_grid: independent=273 tool=274 MISMATCH
+openssl hash of ledger 9088813 with one more drop: differs from the node's ledger_hash (as it must)
+control findings=2 (expected 2)
+== keys, addresses and IP addresses in the output files (count of matching lines per file)
+$ grep -c -E '\bn[1-9A-HJ-NP-Za-km-z]{40,}|\br[1-9A-HJ-NP-Za-km-z]{24,34}\b|[0-9]{1,3}(\.[0-9]{1,3}){3}' raw_headers.jsonl headers.jsonl report.txt result.json openssl_hashes.txt
+raw_headers.jsonl:0
+headers.jsonl:0
+report.txt:0
+result.json:0
+openssl_hashes.txt:0
+== container state after
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 Status=running Pid=1178 Image=sha256:cc139becfe5033fe9dadcbe94124a030d8d0c4c31de50ea01b18ba0bb638d97e
+settings_sha256=0982cc7544364fa3e00593fccedd9fd66fe874b4c74c98a6768eed9a6c72325b
+$ cmp state_before.txt state_after.txt
+exit=0
+== output files
+$ sha256sum headers.jsonl report.txt result.json openssl_hashes.txt
+2dc7462825c504c3485f2ac8614464d8b964647f6c88be6348ac9d7c4542dfed  headers.jsonl
+ac4acd806fd071738dca76c8c5f25d1e05d1f68450bd081f181d47ebeaf82756  report.txt
+3f7480c686f6280fe0b61d0052070fe9070e4f9c8fa454af811684151120394a  result.json
+6a50f4674852b82b958d5e0e51e82df5ea4e836b3fc277f685b22a2d4cf37cde  openssl_hashes.txt
+exit=0
+== end
+$ date -u
+Mon Dec 21 05:42:25 UTC 2026
+exit=0
+SUMMARY check_exit=0 crosscheck_mismatches=0 control_findings=2 state_unchanged=yes not_served=0 log_missing_lines=0 run_dir=run-20261221T054209Z

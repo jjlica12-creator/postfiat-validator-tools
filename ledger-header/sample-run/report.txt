@@ -1,0 +1,20 @@
+ledger header check: 899 headers, ledgers 9088813 to 9089711
+[OK  ] hash              899 of 899 pass  (ledger_hash recomputed from the header fields)
+[OK  ] parent_hash       898 of 898 pass  (parent_hash equals the ledger_hash of the ledger before)
+[OK  ] parent_close_time 898 of 898 pass  (parent_close_time equals the close_time of the ledger before)
+[OK  ] close_time        899 of 899 pass  (close_time follows the close-time rule)
+[OK  ] resolution_value  899 of 899 pass  (close_time_resolution is one of the allowed values)
+[OK  ] resolution_step   898 of 898 pass  (close_time_resolution follows the step rule)
+[OK  ] total_coins       898 of 898 pass  (total_coins does not rise)
+[OK  ] close_flags       899 of 899 pass  (close_flags has only known bits)
+[OK  ] display           899 of 899 pass  (display fields match the header numbers)
+[OK  ] validated         899 of 899 pass  (every ledger was marked validated)
+[OK  ] continuity        898 of 898 pass  (no ledger missing between neighbours in the file)
+[OK  ] availability      899 of 899 served  (every requested ledger was served)
+close_time: on the resolution grid 273 (30.37 %), parent + 1 s 626 (69.63 %), no agreement 0 (0.00 %), zero 0, rule broken 0
+close_time minus parent_close_time (s: ledgers): 1: 626, 7: 82, 8: 189, 9: 2
+longest run of parent + 1 s: 3 ledgers
+close_time_resolution (s: ledgers): 10: 899
+ledgers with transactions: 166, empty: 733, total_coins fell in 166 ledgers by 1982 drops
+close_time span: 2729 s over 898 steps, mean 3.039 s per ledger
+OVERALL: OK (exit 0)

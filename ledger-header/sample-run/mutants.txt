@@ -1,0 +1,98 @@
+unchanged files: self-test exit 0, self-test: 68 cases, 68 passed; 2098 checks, 0 failed
+unchanged copy in the temporary folder: self-test exit 0
+M001 killed   ledgerhdr.py | hexdigest()[:64].upper() -> hexdigest()[64:].upper() | first failed check: (none)
+M002 killed   ledgerhdr.py | hashlib.sha512(header_bytes(h, data)) -> hashlib.sha256(header_bytes(h, data)) | first failed check: (none)
+M003 killed   ledgerhdr.py | out = bytes.fromhex(data["constants"]["hash_prefix_hex"]) -> out = b"" | first failed check: (none)
+M004 killed   ledgerhdr.py | out += value.to_bytes(f["bytes"], "big") -> out += value.to_bytes(f["bytes"], "little") | first failed check: (none)
+M005 killed   ledgerhdr.py | key=lambda f: f["hash_order"]) -> key=lambda f: -f["hash_order"]) | first failed check: (none)
+M006 killed   ledgerhdr.py | if mine != h["ledger_hash"]: fail("hash" -> if mine != h["ledger_hash"] and False: fail("hash" | first failed check: real_tamper_total_coins: hash grade 'OK', expected FAIL
+M007 killed   fields.json | "hash_prefix_hex": "4C575200" -> "hash_prefix_hex": "4C575201" | first failed check: (none)
+M008 killed   fields.json | "hash_order": 2, -> "hash_order": 3, "swapped": 1, | first failed check: doc --check: REFERENCE.md matches fields.json
+M009 killed   fields.json | "bytes": 8, -> "bytes": 9, | first failed check: (none)
+M010 killed   fields.json | "hash_order": 4, -> "hash_order": 5, "swapped": 1, | first failed check: doc --check: REFERENCE.md matches fields.json
+M011 killed   fields.json | "hash_order": 6, -> "hash_order": 7, "swapped": 1, | first failed check: doc --check: REFERENCE.md matches fields.json
+M012 killed   fields.json | "hash_order": 8, -> "hash_order": 9, "swapped": 1, | first failed check: doc --check: REFERENCE.md matches fields.json
+M013 killed   ledgerhdr.py | if not prev_agree and seq % const["decrease_every"] == 0: -> if seq % const["decrease_every"] == 0: | first failed check: (none)
+M014 killed   ledgerhdr.py | if not prev_agree and seq % const["decrease_every"] == 0: -> if prev_agree and seq % const["decrease_every"] == 0: | first failed check: (none)
+M015 killed   ledgerhdr.py | if i + 1 < len(bins): return bins[i + 1] -> if i + 2 < len(bins): return bins[i + 1] | first failed check: syn_coarser_to_top: exit 2, expected 0
+M016 killed   ledgerhdr.py | if i + 1 < len(bins): return bins[i + 1] -> if i + 2 < len(bins): return bins[i + 2] | first failed check: syn_no_agreement: exit 2, expected 0
+M017 killed   ledgerhdr.py | if prev_agree and seq % const["increase_every"] == 0: -> if seq % const["increase_every"] == 0: | first failed check: syn_top_no_agreement_before_8: exit 2, expected 0
+M018 killed   ledgerhdr.py | if prev_agree and seq % const["increase_every"] == 0: -> if prev_agree and seq % const["increase_every"] == 1: | first failed check: syn_resolution_walk: exit 2, expected 0
+M019 killed   ledgerhdr.py | if prev_agree and seq % const["increase_every"] == 0: -> if prev_agree: | first failed check: syn_resolution_walk: exit 2, expected 0
+M020 killed   ledgerhdr.py | if i > 0: return bins[i - 1] -> if i > 1: return bins[i - 1] | first failed check: syn_resolution_walk: exit 2, expected 0
+M021 killed   ledgerhdr.py | if i > 0: return bins[i - 1] -> if i > 0: return bins[0] | first failed check: syn_resolution_walk: exit 2, expected 0
+M022 killed   ledgerhdr.py | want = next_resolution(prev["close_time_resolution"], agreed(prev, con -> want = next_resolution(prev["close_time_resolution"], agreed | first failed check: syn_no_agreement: exit 2, expected 0
+M023 killed   ledgerhdr.py | want = next_resolution(prev["close_time_resolution"], agreed(prev, con -> want = next_resolution(prev["close_time_resolution"], agreed | first failed check: syn_resolution_walk: exit 2, expected 0
+M024 killed   ledgerhdr.py | if res != want: -> if res < want: | first failed check: syn_step_missed_finer: exit 0, expected 2
+M025 killed   ledgerhdr.py | if res != want: -> if res > want: | first failed check: syn_step_early_finer: exit 0, expected 2
+M026 crashed  ledgerhdr.py | if prev["close_time_resolution"] in const["resolutions"]: rules["resol -> if True: rules["resolution_step"]["checked"] += 1 | first failed check: syn_resolution_not_allowed: exit "internal error: ValueError('15 is not in list')", expected 2
+M027 killed   fields.json | "increase_every": 8 -> "increase_every": 4 | first failed check: syn_resolution_walk: exit 2, expected 0
+M028 killed   fields.json | "increase_every": 8 -> "increase_every": 16 | first failed check: syn_resolution_walk: exit 2, expected 0
+M029 killed   fields.json | "decrease_every": 1 -> "decrease_every": 2 | first failed check: syn_no_agreement: exit 2, expected 0
+M030 killed   fields.json | "resolutions": [ 10, 20, 30, 60, 90, 120 ] -> "resolutions": [ 10, 20, 30, 60, 90 ] | first failed check: syn_top_of_list: exit 2, expected 0
+M031 killed   fields.json | "resolutions": [ 10, 20, 30, -> "resolutions": [ 10, 15, 20, 30, | first failed check: syn_resolution_walk: exit 2, expected 0
+M032 killed   fields.json | "resolutions": [ 10, 20, 30, -> "resolutions": [ 10, 30, 20, | first failed check: syn_resolution_walk: exit 2, expected 0
+M033 killed   ledgerhdr.py | if res not in const["resolutions"]: -> if res not in const["resolutions"] and res % 5: | first failed check: syn_resolution_not_allowed: resolution_value grade 'OK', expected FAIL
+M034 killed   ledgerhdr.py | return (h["close_flags"] & const["no_consensus_flag"]) == 0 -> return h["close_flags"] == 0 | first failed check: syn_flag_unknown_bit: exit 2, expected 1
+M035 killed   ledgerhdr.py | return (h["close_flags"] & const["no_consensus_flag"]) == 0 -> return True | first failed check: syn_no_agreement: exit 2, expected 0
+M036 killed   fields.json | "no_consensus_flag": 1 -> "no_consensus_flag": 2 | first failed check: syn_no_agreement: exit 2, expected 0
+M037 killed   ledgerhdr.py | if ct == 0: return "zero" -> if ct == 0 and False: return "zero" | first failed check: syn_close_zero: exit 2, expected 1
+M038 killed   ledgerhdr.py | return "no_agreement" if ct == pct + 1 else None -> return "no_agreement" | first failed check: syn_no_agreement_wrong_time: exit 0, expected 2
+M039 killed   ledgerhdr.py | return "no_agreement" if ct == pct + 1 else None -> return "no_agreement" if ct >= pct + 1 else None | first failed check: syn_no_agreement_wrong_time: exit 0, expected 2
+M040 killed   ledgerhdr.py | return "no_agreement" if ct == pct + 1 else None -> return "no_agreement" if ct == pct + 2 else None | first failed check: syn_no_agreement: exit 2, expected 0
+M041 killed   ledgerhdr.py | if res > 0 and ct % res == 0 and ct > pct: -> if res > 0 and ct % res == 0: | first failed check: syn_close_grid_not_later: exit 0, expected 2
+M042 killed   ledgerhdr.py | if res > 0 and ct % res == 0 and ct > pct: -> if res > 0 and ct % res == 0 and ct > pct + 1: | first failed check: syn_ok: figure classes is {'no_agreement': 0, 'on_grid': 7, 'parent_plus_1': 17, 'rule_broken': 0, 'zero': 0},
+M043 killed   ledgerhdr.py | if res > 0 and ct % res == 0 and ct > pct: -> if res > 0 and ct % 10 == 0 and ct > pct: | first failed check: syn_top_of_list: figure classes is {'no_agreement': 1, 'on_grid': 3, 'parent_plus_1': 20, 'rule_broken': 0, 'z
+M044 killed   ledgerhdr.py | if res > 0 and ct % res == 0 and ct > pct: -> if res > 0 and ct > pct: | first failed check: syn_ok: figure classes is {'no_agreement': 0, 'on_grid': 24, 'parent_plus_1': 0, 'rule_broken': 0, 'zero': 0},
+M045 killed   ledgerhdr.py | if ct == pct + 1: return "parent_plus_1" -> if ct >= pct + 1: return "parent_plus_1" | first failed check: syn_close_off_grid: exit 0, expected 2
+M046 killed   ledgerhdr.py | if ct == pct + 1: return "parent_plus_1" -> if ct == pct + 1: return "on_grid" | first failed check: syn_ok: figure classes is {'no_agreement': 0, 'on_grid': 24, 'parent_plus_1': 0, 'rule_broken': 0, 'zero': 0},
+M047 killed   ledgerhdr.py | if cls == "zero": rules["close_time"]["warned"] += 1 -> if cls == "zero": pass | first failed check: syn_close_zero: close_time grade 'OK', expected WARN
+M048 killed   ledgerhdr.py | run = run + 1 if cls == "parent_plus_1" else 0 -> run = run + 1 if cls == "parent_plus_1" else run | first failed check: syn_ok: figure longest_parent_plus_1_run is 16, expected 3
+M049 killed   ledgerhdr.py | if h["parent_hash"] != prev["ledger_hash"]: -> if h["parent_hash"] != prev["parent_hash"] and False: | first failed check: syn_bad_parent_hash: exit 0, expected 2
+M050 killed   ledgerhdr.py | if h["parent_hash"] != prev["ledger_hash"]: -> if h["parent_hash"] != h["ledger_hash"] and h["parent_hash"] | first failed check: syn_bad_parent_hash: exit 0, expected 2
+M051 killed   ledgerhdr.py | if h["parent_close_time"] != prev["close_time"]: -> if h["parent_close_time"] > prev["close_time"]: | first failed check: syn_bad_parent_close_time: exit 0, expected 2
+M052 killed   ledgerhdr.py | if h["parent_close_time"] != prev["close_time"]: -> if h["parent_close_time"] < prev["close_time"] - 1: | first failed check: syn_bad_parent_close_time: exit 0, expected 2
+M053 killed   ledgerhdr.py | if h["total_coins"] > prev["total_coins"]: -> if h["total_coins"] > prev["total_coins"] + 1: | first failed check: syn_coins_rise: exit 0, expected 2
+M054 killed   ledgerhdr.py | if h["total_coins"] > prev["total_coins"]: -> if h["total_coins"] < prev["total_coins"]: | first failed check: (none)
+M055 killed   ledgerhdr.py | burned += prev["total_coins"] - h["total_coins"] -> burned += 1 | first failed check: syn_coins_fall: figure drops_burned is 2, expected 42
+M056 killed   ledgerhdr.py | if h["close_flags"] & ~const["no_consensus_flag"]: -> if h["close_flags"] > 3: | first failed check: syn_flag_unknown_bit: exit 0, expected 1
+M057 killed   ledgerhdr.py | if h["close_flags"] & ~const["no_consensus_flag"]: -> if h["close_flags"]: | first failed check: syn_no_agreement: exit 1, expected 0
+M058 killed   ledgerhdr.py | if seq != prev["ledger_index"] + 1: -> if seq > prev["ledger_index"] + 2: | first failed check: syn_gap: exit 2, expected 1
+M059 killed   ledgerhdr.py | for r in ("parent_hash", "parent_close_time", "resolution_step", "tota -> for r in ("parent_hash", "parent_close_time", "resolution_st | first failed check: syn_gap: total_coins grade 'OK', expected PART
+M060 killed   ledgerhdr.py | if h["transaction_hash"] == ZERO_HASH: -> if h["transaction_hash"] != ZERO_HASH: | first failed check: syn_ok: figure empty_ledgers is 0, expected 24
+M061 killed   ledgerhdr.py | close_time + const["epoch_offset"] -> close_time + const["epoch_offset"] + 1 | first failed check: (none)
+M062 killed   fields.json | "epoch_offset": 946684800 -> "epoch_offset": 946684801 | first failed check: (none)
+M063 killed   ledgerhdr.py | if h.get("close_time_human") != human: -> if False: | first failed check: syn_display_human_wrong: exit 0, expected 2
+M064 killed   ledgerhdr.py | if h.get("close_time_iso") != iso: -> if False: | first failed check: syn_display_iso_wrong: exit 0, expected 2
+M065 killed   ledgerhdr.py | if bool(h.get("close_time_estimated", False)) != (not agreed(h, const) -> if bool(h.get("close_time_estimated", False)) and agreed(h,  | first failed check: syn_display_estimated_missing: exit 0, expected 2
+M066 killed   ledgerhdr.py | if bool(h.get("close_time_estimated", False)) != (not agreed(h, const) -> if not h.get("close_time_estimated", False) and not agreed(h | first failed check: syn_display_estimated_extra: exit 0, expected 2
+M067 killed   ledgerhdr.py | if h["validated"] is not True: -> if h["validated"] is None: | first failed check: syn_not_validated: exit 0, expected 1
+M068 killed   ledgerhdr.py | if "validated" in res: src["validated"] = res["validated"] -> if "validated" in res: src["validated"] = True | first failed check: syn_not_validated: exit 0, expected 1
+M069 killed   ledgerhdr.py | elif r["warned"]: r["grade"] = "WARN" -> elif r["warned"]: r["grade"] = "OK" | first failed check: syn_close_zero: close_time grade 'OK', expected WARN
+M070 killed   ledgerhdr.py | elif r["checked"] == 0: r["grade"] = "SKIP" -> elif r["checked"] == 0: r["grade"] = "OK" | first failed check: syn_bare_headers: exit 0, expected 1
+M071 killed   ledgerhdr.py | elif r["not_checked"]: r["grade"] = "PART" -> elif r["not_checked"]: r["grade"] = "OK" | first failed check: syn_close_zero: display grade 'OK', expected PART
+M072 killed   ledgerhdr.py | {"OK": 0, "PART": 1, "SKIP": 1, "WARN": 1, "FAIL": 2} -> {"OK": 0, "PART": 0, "SKIP": 1, "WARN": 1, "FAIL": 2} | first failed check: syn_display_partly_missing: exit 0, expected 1
+M073 killed   ledgerhdr.py | {"OK": 0, "PART": 1, "SKIP": 1, "WARN": 1, "FAIL": 2} -> {"OK": 0, "PART": 1, "SKIP": 0, "WARN": 1, "FAIL": 2} | first failed check: syn_bare_headers: exit 0, expected 1
+M074 killed   ledgerhdr.py | {"OK": 0, "PART": 1, "SKIP": 1, "WARN": 1, "FAIL": 2} -> {"OK": 0, "PART": 1, "SKIP": 1, "WARN": 0, "FAIL": 2} | first failed check: syn_unavailable: exit 0, expected 1
+M075 killed   ledgerhdr.py | {"OK": 0, "PART": 1, "SKIP": 1, "WARN": 1, "FAIL": 2} -> {"OK": 0, "PART": 1, "SKIP": 1, "WARN": 1, "FAIL": 1} | first failed check: syn_step_missed_finer: exit 1, expected 2
+M076 killed   ledgerhdr.py | rules["availability"]["warned"] = len(errors) -> rules["availability"]["warned"] = 0 | first failed check: syn_unavailable: exit 0, expected 1
+M077 killed   ledgerhdr.py | "mean_s_per_ledger": round(span / (n - 1), 3) if continuous and n > 1  -> "mean_s_per_ledger": round(span / (n - 1), 3) if n > 1 else  | first failed check: syn_gap: figure mean_s_per_ledger is 3.227, expected None
+M078 killed   ledgerhdr.py | "mean_s_per_ledger": round(span / (n - 1), 3) if continuous and n > 1  -> "mean_s_per_ledger": round(span / n, 3) if continuous and n  | first failed check: syn_ok: figure mean_s_per_ledger is 2.958, expected 3.087
+M079 killed   ledgerhdr.py | span = headers[-1]["close_time"] - headers[0]["close_time"] -> span = headers[-1]["close_time"] - headers[0]["parent_close_ | first failed check: syn_ok: figure close_time_span_s is 72, expected 71
+M080 killed   ledgerhdr.py | "failures": failures[:MAX_LISTED] -> "failures": failures | first failed check: report: 25 failures, 20 listed, 5 summarised
+M081 killed   ledgerhdr.py | if "error" in res or res.get("status") != "success": -> if res.get("status") != "success" and False: | first failed check: syn_unavailable: exit 3, expected 1
+M082 killed   ledgerhdr.py | return ("error", req.get("ledger_index"), str(res.get("error", "unknow -> return ("error", None, str(res.get("error", "unknown"))) | first failed check: syn_unavailable: figure unavailable_ledgers is '', expected '998-1000'
+M083 killed   ledgerhdr.py | if not line or line.startswith("#"): -> if not line: | first failed check: (none)
+M084 killed   ledgerhdr.py | if headers and item[1]["ledger_index"] <= headers[-1]["ledger_index"]: -> if headers and item[1]["ledger_index"] < headers[-1]["ledger | first failed check: bad_duplicate: exit 1, expected 3
+M085 crashed  ledgerhdr.py | if not headers: raise BadInput -> if not headers and not errors: raise BadInput | first failed check: bad_only_errors: exit "internal error: IndexError('list index out of range')", expected 3
+M086 killed   ledgerhdr.py | if isinstance(value, bool): raise BadInput -> if value is None: raise BadInput | first failed check: bad_bool_flags: exit 2, expected 3
+M087 crashed  ledgerhdr.py | if value < low or value > high: -> if value < low: | first failed check: bad_time_too_large: exit "internal error: OverflowError('int too big to convert')", expected 3
+M088 crashed  ledgerhdr.py | if value < low or value > high: -> if value > high: | first failed check: bad_negative_time: exit 'internal error: OverflowError("can\'t convert negative int to unsigned")', expected 3
+M089 killed   ledgerhdr.py | "ledger_index": (1, 2 ** 32 - 1) -> "ledger_index": (0, 2 ** 32 - 1) | first failed check: bad_ledger_zero: exit 2, expected 3
+M090 killed   ledgerhdr.py | "total_coins": (0, 2 ** 64 - 1) -> "total_coins": (0, 2 ** 63 - 1) | first failed check: syn_upper_bounds: exit 3, expected 0
+M091 killed   ledgerhdr.py | "close_time": (0, 2 ** 32 - 1) -> "close_time": (0, 2 ** 31 - 1) | first failed check: syn_upper_bounds: exit 3, expected 0
+M092 crashed  ledgerhdr.py | "close_time_resolution": (0, 255) -> "close_time_resolution": (0, 256) | first failed check: bad_resolution_too_large: exit "internal error: OverflowError('int too big to convert')", expected 3
+M093 killed   ledgerhdr.py | HEX64 = re.compile(r"[0-9A-F]{64}") -> HEX64 = re.compile(r"[0-9A-Fa-f]{64}") | first failed check: bad_lowercase_hash: exit 1, expected 3
+M094 crashed  ledgerhdr.py | not HEX64.fullmatch(src[name]) -> not HEX64.match(src[name]) | first failed check: bad_long_hash: exit "internal error: ValueError('non-hexadecimal number found in fromhex() arg at position 65'
+M095 killed   ledgerhdr.py | for name in OPTIONAL: if name in src: -> for name in OPTIONAL[:-1]: if name in src: | first failed check: (none)
+mutants: 95 run, 95 killed (6 of them only by an internal error of the changed tool, which the self-test counts as a failed check), 0 survived

@@ -1,0 +1,48 @@
+OK       accepted_flags src/xrpld/app/ledger/Ledger.cpp:387  info_.closeFlags = correctCloseTime ? 0 : sLCF_NoConsensusTime;
+OK       accepted_resolution src/xrpld/app/ledger/Ledger.cpp:386  info_.closeTimeResolution = closeResolution;
+OK       agreed_time src/xrpld/app/consensus/RCLConsensus.cpp:503  consensusCloseTime = effCloseTime(
+OK       bin_first src/xrpld/consensus/LedgerTiming.h:36  std::chrono::seconds{10},
+OK       bin_last src/xrpld/consensus/LedgerTiming.h:41  std::chrono::seconds{120}};
+OK       bins src/xrpld/consensus/LedgerTiming.h:35  std::chrono::seconds constexpr ledgerPossibleTimeResolutions[] = {
+OK       close_agree include/xrpl/protocol/LedgerHeader.h:87  return (info.closeFlags & sLCF_NoConsensusTime) == 0;
+OK       coarser_every src/xrpld/consensus/LedgerTiming.h:53  auto constexpr decreaseLedgerTimeResolutionEvery = 1;
+OK       coins_destroyed src/xrpld/app/ledger/Ledger.h:235  info_.drops -= fee;
+OK       effective_max src/xrpld/consensus/LedgerTiming.h:168  roundCloseTime(closeTime, resolution), (priorCloseTime + 1s));
+OK       epoch include/xrpl/basics/chrono.h:59  static_assert(epoch_offset.count() == 946684800);
+OK       finer_every src/xrpld/consensus/LedgerTiming.h:50  auto constexpr increaseLedgerTimeResolutionEvery = 8;
+OK       flag_def include/xrpl/protocol/LedgerHeader.h:82  static std::uint32_t const sLCF_NoConsensusTime = 0x01;
+OK       hash_account src/xrpld/app/ledger/Ledger.cpp:63  info.accountHash,
+OK       hash_call src/xrpld/app/ledger/Ledger.cpp:57  return sha512Half(
+OK       hash_close src/xrpld/app/ledger/Ledger.cpp:65  std::uint32_t(info.closeTime.time_since_epoch().count()),
+OK       hash_drops src/xrpld/app/ledger/Ledger.cpp:60  std::uint64_t(info.drops.drops()),
+OK       hash_flags src/xrpld/app/ledger/Ledger.cpp:67  std::uint8_t(info.closeFlags));
+OK       hash_parent src/xrpld/app/ledger/Ledger.cpp:61  info.parentHash,
+OK       hash_parent_close src/xrpld/app/ledger/Ledger.cpp:64  std::uint32_t(info.parentCloseTime.time_since_epoch().count()),
+OK       hash_prefix src/xrpld/app/ledger/Ledger.cpp:58  HashPrefix::ledgerMaster,
+OK       hash_resolution src/xrpld/app/ledger/Ledger.cpp:66  std::uint8_t(info.closeTimeResolution.count()),
+OK       hash_seq src/xrpld/app/ledger/Ledger.cpp:59  std::uint32_t(info.seq),
+OK       hash_tx src/xrpld/app/ledger/Ledger.cpp:62  info.txHash,
+OK       json_account src/xrpld/app/ledger/detail/LedgerToJson.cpp:80  json[jss::account_hash] = to_string(info.accountHash);
+OK       json_close src/xrpld/app/ledger/detail/LedgerToJson.cpp:88  json[jss::close_time] = info.closeTime.time_since_epoch().count();
+OK       json_closed src/xrpld/app/ledger/detail/LedgerToJson.cpp:70  json[jss::closed] = true;
+OK       json_coins src/xrpld/app/ledger/detail/LedgerToJson.cpp:81  json[jss::total_coins] = to_string(info.drops);
+OK       json_estimated src/xrpld/app/ledger/detail/LedgerToJson.cpp:95  json[jss::close_time_estimated] = true;
+OK       json_flags src/xrpld/app/ledger/detail/LedgerToJson.cpp:83  json[jss::close_flags] = info.closeFlags;
+OK       json_hash src/xrpld/app/ledger/detail/LedgerToJson.cpp:78  json[jss::ledger_hash] = to_string(info.hash);
+OK       json_human src/xrpld/app/ledger/detail/LedgerToJson.cpp:93  json[jss::close_time_human] = to_string(info.closeTime);
+OK       json_index src/xrpld/app/ledger/detail/LedgerToJson.cpp:64  json[jss::ledger_index] = (apiVersion > 1)
+OK       json_iso src/xrpld/app/ledger/detail/LedgerToJson.cpp:96  json[jss::close_time_iso] = to_string_iso(info.closeTime);
+OK       json_parent_close src/xrpld/app/ledger/detail/LedgerToJson.cpp:86  json[jss::parent_close_time] =
+OK       json_parent_hash src/xrpld/app/ledger/detail/LedgerToJson.cpp:63  json[jss::parent_hash] = to_string(info.parentHash);
+OK       json_resolution src/xrpld/app/ledger/detail/LedgerToJson.cpp:89  json[jss::close_time_resolution] = info.closeTimeResolution.count();
+OK       json_tx src/xrpld/app/ledger/detail/LedgerToJson.cpp:79  json[jss::transaction_hash] = to_string(info.txHash);
+OK       no_agreement_flag src/xrpld/app/consensus/RCLConsensus.cpp:498  closeTimeCorrect = false;
+OK       no_agreement_time src/xrpld/app/consensus/RCLConsensus.cpp:497  consensusCloseTime = prevLedger.closeTime() + 1s;
+OK       parent_close_copy src/xrpld/app/ledger/Ledger.cpp:306  info_.parentCloseTime = prevLedger.info_.closeTime;
+OK       prefix_def include/xrpl/protocol/HashPrefix.h:69  ledgerMaster = detail::make_hash_prefix('L', 'W', 'R'),
+OK       round_down src/xrpld/consensus/LedgerTiming.h:142  return closeTime - (closeTime.time_since_epoch() % closeResolution);
+OK       round_half src/xrpld/consensus/LedgerTiming.h:141  closeTime += (closeResolution / 2);
+OK       step_call src/xrpld/consensus/Consensus.h:725  closeResolution_ = getNextLedgerTimeResolution(
+OK       step_coarser src/xrpld/consensus/LedgerTiming.h:105  if (!previousAgree &&
+OK       step_finer src/xrpld/consensus/LedgerTiming.h:114  if (previousAgree &&
+citations: 47, matching the source: 47, not matching: 0, defined but unused: 0, used but undefined: 0

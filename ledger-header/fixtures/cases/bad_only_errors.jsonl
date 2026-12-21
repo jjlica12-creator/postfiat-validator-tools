@@ -1,0 +1,2 @@
+{"result": {"error": "lgrNotFound", "error_code": 21, "error_message": "ledgerNotFound", "request": {"command": "ledger", "ledger_index": 5}, "status": "error"}}
+{"result": {"error": "lgrNotFound", "error_code": 21, "error_message": "ledgerNotFound", "request": {"command": "ledger", "ledger_index": 6}, "status": "error"}}

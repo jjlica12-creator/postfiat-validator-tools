@@ -1,0 +1,30 @@
+== the ledgers the earlier read did not get
+$ jq -r 'select(.error) | [.ledger_index, .error] | @tsv' headers.jsonl
+9088813	lgrNotFound
+9088814	lgrNotFound
+9088815	lgrNotFound
+9088816	lgrNotFound
+9088817	lgrNotFound
+9088818	lgrNotFound
+9088819	lgrNotFound
+== the same ledgers in the later run: served, with these ledger hashes
+$ jq -r 'select(.ledger_index >= 9088813 and .ledger_index <= 9088819) | [.ledger_index, .validated, .ledger_hash] | @tsv' ../headers.jsonl
+9088813	true	960E69A1404B977A7048091EA5958A4B00E5ACB984B97E0A3819474BF066A31E
+9088814	true	1C0365CEA9613DC1053BEF31D69944E1CE3693AD2DC6096526322A5F31116CF4
+9088815	true	E3A0722F361570FD131063A86B9C1C14AC78B6E5014100986953BC5FE6F1927F
+9088816	true	DD674D7E4F2FB8DA095F0809C7C4CB3A482E8398EAC92BFED2A2B7BF4CC7F182
+9088817	true	FBF4313233EAEFEDE76F93FB6B24E71D57B4DC1C80BDCCD7FED0052396A9BB09
+9088818	true	6C12C055F8A3F66AAFB4AB3C2FF0AB4D7752BB314AEF3FA0C9B7A96D2BFA8F74
+9088819	true	B480C248C562905097FBCFAAD33D53686906B820D0358986045DF8DA8D337D39
+== how many of those 7 ledger hashes the node's log named as missing in the second of the earlier read
+ledger hashes named in 'NodeFamily:ERR Missing node in ...' lines: 7 of 7
+$ grep -c 'NodeFamily:ERR Missing node' node_log_0525.txt; grep -c 'state data root' node_log_0525.txt
+8
+1
+== the link across the two reads: parent_hash of the first ledger served earlier = ledger_hash of 9088819 read later
+earlier 9088820.parent_hash=B480C248C562905097FBCFAAD33D53686906B820D0358986045DF8DA8D337D39
+later   9088819.ledger_hash=B480C248C562905097FBCFAAD33D53686906B820D0358986045DF8DA8D337D39
+LINK MATCH
+== headers present in both reads are identical
+$ comm -12 <(grep -v error headers.jsonl | sort) <(sort ../headers.jsonl) | wc -l   (of 554 served earlier)
+554

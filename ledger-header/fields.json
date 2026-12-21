@@ -1,0 +1,554 @@
+{
+ "title": "Ledger header reference for postfiatd 1.0.9",
+ "source_name": "the postfiatd source at tag v1.0.9",
+ "source_url": "https://github.com/postfiatorg/postfiatd/blob/v1.0.9",
+ "source_raw_url": "https://raw.githubusercontent.com/postfiatorg/postfiatd/v1.0.9",
+ "intro": [
+  "Every ledger has a small header: nine fields that are hashed into the `ledger_hash`, plus a few fields the node adds for display. The read-only `ledger` RPC call returns it. This page says what each field means for a validator operator, how the hash is built, and which rules tie one header to the next. `ledgerhdr.py check` applies the same rules to saved replies, so a claim on this page can be tested on your own node's ledgers.",
+  "A rule graded FAIL means the saved data is not what a node following the cited code would produce (or the file was altered). WARN marks something an operator should look at. Anything the checker could not test is printed as NOT CHECKED, never as a pass."
+ ],
+ "hash_text": [
+  "The node hashes 122 bytes: the four-byte prefix `LWR` plus a zero byte, then the nine fields in the order of the table above, numbers as big-endian unsigned integers. The ledger hash is the first 32 bytes of the SHA-512 of those bytes. Source: the call in `Ledger.cpp` lines 57 to 67."
+ ],
+ "close_time_text": [
+  "Validators do not need identical clocks, because each proposes its clock time rounded to the nearest multiple of the close-time resolution (half-way rounds up), and they vote on the rounded value. The agreed value is then raised, if needed, to one second after the previous ledger's close time, so close times always increase.",
+  "The resolution is 10 seconds at its finest, and Post Fiat ledgers close about every 3 seconds. So the first ledger that closes in a new 10-second slot gets a close time on the grid, and the two or three that follow in the same slot round to a value that is not later than their parent's and are given parent + 1 s instead. On a healthy network most ledgers therefore carry parent + 1 s. That is normal and is not a sign of a problem.",
+  "What is a sign of a problem: `close_flags` 1 (no agreement on the close time) and a resolution above 10. After a ledger without agreement the next ledger uses the next coarser resolution, which makes agreement easier; the resolution moves back one step at a time, only on ledger numbers that are multiples of 8, while ledgers keep agreeing."
+ ],
+ "measured_text": [
+  "Two things in these figures are worth knowing.",
+  "First, most ledgers carry parent + 1 s, as the section above predicts for 3-second ledgers on a 10-second grid. Neighbouring close times differ by 1, 7, 8 or 9 seconds although the ledgers closed about every 3 seconds, so only the mean over many ledgers says anything about the pace.",
+  "Second, a ledger number inside `complete_ledgers` is not always served. An earlier read of the same node, kept in [`sample-run/earlier-read/`](sample-run/earlier-read/), got `lgrNotFound` for the 7 oldest ledgers of the range. The node's log for that second shows why: one `Ledger:WRN Don't have state data root for ledger...` line and eight `NodeFamily:ERR Missing node in ...` lines. The node had those headers in its index but not their state data in its store. Fourteen minutes later it had the data: the same 7 ledgers were served, their hashes recompute, and the first ledger served earlier names the last of them as its parent.",
+  "For operators: a read-only `ledger` request for the oldest ledgers of the range can itself put ERR lines into `debug.log`. They are harmless, but they look like a storage fault. `run_live.sh` counts such lines written during its own reads, so you can tell the two apart."
+ ],
+ "constants": {
+  "hash_prefix_hex": "4C575200",
+  "epoch_offset": 946684800,
+  "resolutions": [
+   10,
+   20,
+   30,
+   60,
+   90,
+   120
+  ],
+  "increase_every": 8,
+  "decrease_every": 1,
+  "no_consensus_flag": 1
+ },
+ "example": {
+  "account_hash": "79A39D56887658C6C452D665A33BB5FB26E9F2198BB705AC3446432FF72EF850",
+  "close_flags": 0,
+  "close_time": 851145861,
+  "close_time_resolution": 10,
+  "ledger_hash": "6EA60A43A9CC95EAF21816A740B840BC3DC779AFA3EF31BF8A607F47EA3B12D5",
+  "ledger_index": "9089358",
+  "parent_close_time": 851145860,
+  "parent_hash": "6F64AAAE1053EBD37B83E905017ED85560F3F26CFAC5BE679AD90235C5134C54",
+  "total_coins": "99999999964005204",
+  "transaction_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "fields": [
+  {
+   "name": "ledger_index",
+   "short": "Number of the ledger",
+   "meaning": "The ledger's sequence number. Each ledger is one higher than the one before. With API version 1 the node prints it as text inside `ledger` and as a number next to it; the checker accepts both.",
+   "operator_note": "A node can answer `lgrNotFound` for a number that is inside the `complete_ledgers` range it reports, when it has the header but not yet the state data (see the measured section).",
+   "hash_order": 1,
+   "bytes": 4,
+   "encoding": "uint",
+   "refs": [
+    "hash_seq",
+    "json_index"
+   ]
+  },
+  {
+   "name": "total_coins",
+   "short": "All PFT in existence, in drops",
+   "meaning": "The number of drops (millionths of a PFT) that exist after this ledger, printed as text. Every transaction fee is destroyed, so the figure falls by the fees of the ledger's transactions and never rises.",
+   "operator_note": "The fall between two ledgers is the fee total burned in between. A ledger without transactions leaves it unchanged.",
+   "hash_order": 2,
+   "bytes": 8,
+   "encoding": "uint",
+   "refs": [
+    "hash_drops",
+    "json_coins",
+    "coins_destroyed"
+   ]
+  },
+  {
+   "name": "parent_hash",
+   "short": "Hash of the ledger before",
+   "meaning": "The `ledger_hash` of the previous ledger. This is the link that makes the ledgers a chain: changing any old header changes its hash and breaks the link in the next one.",
+   "hash_order": 3,
+   "bytes": 32,
+   "encoding": "hash256",
+   "refs": [
+    "hash_parent",
+    "json_parent_hash"
+   ]
+  },
+  {
+   "name": "transaction_hash",
+   "short": "Root hash of this ledger's transactions",
+   "meaning": "The root of the tree of transactions (with their results) included in this ledger. 64 zeros mean the ledger holds no transactions.",
+   "operator_note": "Counting non-zero values is a cheap way to count ledgers with activity without fetching any transaction.",
+   "hash_order": 4,
+   "bytes": 32,
+   "encoding": "hash256",
+   "refs": [
+    "hash_tx",
+    "json_tx"
+   ]
+  },
+  {
+   "name": "account_hash",
+   "short": "Root hash of the whole ledger state",
+   "meaning": "The root of the tree of all state objects (accounts, trust lines, offers, amendments, fee settings and so on) after this ledger. Two nodes with the same `account_hash` hold the same state.",
+   "hash_order": 5,
+   "bytes": 32,
+   "encoding": "hash256",
+   "refs": [
+    "hash_account",
+    "json_account"
+   ]
+  },
+  {
+   "name": "parent_close_time",
+   "short": "Close time of the ledger before",
+   "meaning": "A copy of the previous ledger's `close_time`, in seconds since 2000-01-01 00:00:00 UTC.",
+   "operator_note": "It lets the close-time rule be checked on one header alone, without fetching its neighbour.",
+   "hash_order": 6,
+   "bytes": 4,
+   "encoding": "uint",
+   "refs": [
+    "hash_parent_close",
+    "json_parent_close",
+    "parent_close_copy"
+   ]
+  },
+  {
+   "name": "close_time",
+   "short": "Agreed close time, rounded",
+   "meaning": "The close time the validators agreed on, in seconds since 2000-01-01 00:00:00 UTC (add 946684800 for Unix time). It is not a clock reading: it is rounded to the close-time resolution and then pushed to at least one second after the previous ledger's close time.",
+   "operator_note": "Do not use the difference between two neighbouring `close_time` values as the ledger interval. Average over many ledgers instead, and use the node's own log or `server_info` for the real moment a ledger was built.",
+   "hash_order": 7,
+   "bytes": 4,
+   "encoding": "uint",
+   "refs": [
+    "hash_close",
+    "json_close",
+    "epoch",
+    "agreed_time"
+   ]
+  },
+  {
+   "name": "close_time_resolution",
+   "short": "Size of the rounding step, in seconds",
+   "meaning": "The step `close_time` was rounded to for this ledger: one of 10, 20, 30, 60, 90 or 120. It is one byte in the hash.",
+   "operator_note": "A value above 10 on a network that normally runs at 10 means validators recently failed to agree on a close time, usually because some clocks are off.",
+   "hash_order": 8,
+   "bytes": 1,
+   "encoding": "uint",
+   "refs": [
+    "hash_resolution",
+    "json_resolution",
+    "accepted_resolution",
+    "bins",
+    "bin_first",
+    "bin_last"
+   ]
+  },
+  {
+   "name": "close_flags",
+   "short": "How the ledger closed",
+   "meaning": "A set of bits, one byte in the hash. Only bit 1 is defined: the validators agreed on the transactions but not on a close time, so the node set `close_time` to the previous close time plus one second.",
+   "operator_note": "Any ledger with `close_flags` 1 is worth a look at the clock-sync state of the validators (and your own).",
+   "hash_order": 9,
+   "bytes": 1,
+   "encoding": "uint",
+   "refs": [
+    "hash_flags",
+    "json_flags",
+    "accepted_flags",
+    "flag_def"
+   ]
+  },
+  {
+   "name": "ledger_hash",
+   "short": "Identity of the ledger",
+   "meaning": "The first half of SHA-512 over a four-byte prefix and the nine fields above, in that order. It is the result of the hash, not an input, and the value validators sign.",
+   "operator_note": "Anyone can recompute it from the header, so a header cannot be altered without the change showing.",
+   "refs": [
+    "hash_call",
+    "json_hash"
+   ]
+  },
+  {
+   "name": "closed",
+   "short": "Display only",
+   "meaning": "`true` once the set of transactions is final. Every validated ledger is closed.",
+   "refs": [
+    "json_closed"
+   ]
+  },
+  {
+   "name": "close_time_human",
+   "short": "Display only",
+   "meaning": "`close_time` as text, for example `2026-Dec-21 05:24:21.000000000 UTC`. Not printed when `close_time` is zero.",
+   "refs": [
+    "json_human"
+   ]
+  },
+  {
+   "name": "close_time_iso",
+   "short": "Display only",
+   "meaning": "`close_time` as ISO 8601 text, for example `2026-12-21T05:24:21Z`.",
+   "refs": [
+    "json_iso"
+   ]
+  },
+  {
+   "name": "close_time_estimated",
+   "short": "Display only",
+   "meaning": "Printed as `true` only when bit 1 of `close_flags` is set, that is, when there was no agreement on the close time. Absent otherwise.",
+   "refs": [
+    "json_estimated",
+    "close_agree"
+   ]
+  },
+  {
+   "name": "validated",
+   "short": "Display only, outside the `ledger` object",
+   "meaning": "`true` when the node has seen enough validations from its trusted validators for this ledger. It is the node's view, not part of the ledger.",
+   "operator_note": "A header with `validated` false can still be replaced by another ledger with the same number.",
+   "refs": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "hash",
+   "text": "The hash recomputed from the nine fields equals `ledger_hash`.",
+   "grade": "FAIL",
+   "refs": [
+    "hash_prefix",
+    "prefix_def"
+   ]
+  },
+  {
+   "id": "parent_hash",
+   "text": "For two ledgers with neighbouring numbers, `parent_hash` equals the earlier one's `ledger_hash`.",
+   "grade": "FAIL",
+   "refs": []
+  },
+  {
+   "id": "parent_close_time",
+   "text": "For two neighbouring ledgers, `parent_close_time` equals the earlier one's `close_time`.",
+   "grade": "FAIL",
+   "refs": []
+  },
+  {
+   "id": "close_time",
+   "text": "With agreement (`close_flags` bit 1 clear): `close_time` is a multiple of the resolution and later than the parent's, or it is the parent's close time plus one second. Without agreement: it is exactly the parent's close time plus one second. A zero close time is reported as WARN.",
+   "grade": "FAIL",
+   "refs": [
+    "round_half",
+    "round_down",
+    "effective_max",
+    "no_agreement_time",
+    "no_agreement_flag"
+   ]
+  },
+  {
+   "id": "resolution_value",
+   "text": "`close_time_resolution` is one of the six allowed values.",
+   "grade": "FAIL",
+   "refs": []
+  },
+  {
+   "id": "resolution_step",
+   "text": "The resolution equals what the step rule gives from the ledger before: one step coarser after a ledger without agreement; one step finer when the ledger before agreed and this ledger's number is a multiple of 8; otherwise unchanged. It stays at the ends of the list.",
+   "grade": "FAIL",
+   "refs": [
+    "step_call",
+    "step_coarser",
+    "step_finer",
+    "finer_every",
+    "coarser_every"
+   ]
+  },
+  {
+   "id": "total_coins",
+   "text": "`total_coins` is not higher than in the ledger before.",
+   "grade": "FAIL",
+   "refs": []
+  },
+  {
+   "id": "close_flags",
+   "text": "No bit other than bit 1 is set.",
+   "grade": "WARN",
+   "refs": []
+  },
+  {
+   "id": "display",
+   "text": "`close_time_human` and `close_time_iso` show the same second as `close_time`, and `close_time_estimated` is present exactly when there was no agreement. Headers without these fields are counted as not checked.",
+   "grade": "FAIL",
+   "refs": []
+  },
+  {
+   "id": "validated",
+   "text": "The reply marked the ledger validated. Headers without the field are counted as not checked.",
+   "grade": "WARN",
+   "refs": []
+  },
+  {
+   "id": "continuity",
+   "text": "Neighbouring headers in the file have neighbouring numbers. Across a gap the four neighbour rules are counted as not checked.",
+   "grade": "WARN",
+   "refs": []
+  },
+  {
+   "id": "availability",
+   "text": "Every reply in the file is a ledger, not an error such as `lgrNotFound`.",
+   "grade": "WARN",
+   "refs": []
+  }
+ ],
+ "refs": {
+  "hash_call": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 57,
+   "expect": "return sha512Half("
+  },
+  "hash_prefix": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 58,
+   "expect": "HashPrefix::ledgerMaster,"
+  },
+  "hash_seq": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 59,
+   "expect": "std::uint32_t(info.seq),"
+  },
+  "hash_drops": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 60,
+   "expect": "std::uint64_t(info.drops.drops()),"
+  },
+  "hash_parent": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 61,
+   "expect": "info.parentHash,"
+  },
+  "hash_tx": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 62,
+   "expect": "info.txHash,"
+  },
+  "hash_account": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 63,
+   "expect": "info.accountHash,"
+  },
+  "hash_parent_close": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 64,
+   "expect": "std::uint32_t(info.parentCloseTime.time_since_epoch().count()),"
+  },
+  "hash_close": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 65,
+   "expect": "std::uint32_t(info.closeTime.time_since_epoch().count()),"
+  },
+  "hash_resolution": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 66,
+   "expect": "std::uint8_t(info.closeTimeResolution.count()),"
+  },
+  "hash_flags": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 67,
+   "expect": "std::uint8_t(info.closeFlags));"
+  },
+  "prefix_def": {
+   "file": "include/xrpl/protocol/HashPrefix.h",
+   "line": 69,
+   "expect": "ledgerMaster = detail::make_hash_prefix('L', 'W', 'R'),"
+  },
+  "parent_close_copy": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 306,
+   "expect": "info_.parentCloseTime = prevLedger.info_.closeTime;"
+  },
+  "accepted_resolution": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 386,
+   "expect": "info_.closeTimeResolution = closeResolution;"
+  },
+  "accepted_flags": {
+   "file": "src/xrpld/app/ledger/Ledger.cpp",
+   "line": 387,
+   "expect": "info_.closeFlags = correctCloseTime ? 0 : sLCF_NoConsensusTime;"
+  },
+  "coins_destroyed": {
+   "file": "src/xrpld/app/ledger/Ledger.h",
+   "line": 235,
+   "expect": "info_.drops -= fee;"
+  },
+  "flag_def": {
+   "file": "include/xrpl/protocol/LedgerHeader.h",
+   "line": 82,
+   "expect": "static std::uint32_t const sLCF_NoConsensusTime = 0x01;"
+  },
+  "close_agree": {
+   "file": "include/xrpl/protocol/LedgerHeader.h",
+   "line": 87,
+   "expect": "return (info.closeFlags & sLCF_NoConsensusTime) == 0;"
+  },
+  "bins": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 35,
+   "expect": "std::chrono::seconds constexpr ledgerPossibleTimeResolutions[] = {"
+  },
+  "bin_first": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 36,
+   "expect": "std::chrono::seconds{10},"
+  },
+  "bin_last": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 41,
+   "expect": "std::chrono::seconds{120}};"
+  },
+  "finer_every": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 50,
+   "expect": "auto constexpr increaseLedgerTimeResolutionEvery = 8;"
+  },
+  "coarser_every": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 53,
+   "expect": "auto constexpr decreaseLedgerTimeResolutionEvery = 1;"
+  },
+  "step_coarser": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 105,
+   "expect": "if (!previousAgree &&"
+  },
+  "step_finer": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 114,
+   "expect": "if (previousAgree &&"
+  },
+  "step_call": {
+   "file": "src/xrpld/consensus/Consensus.h",
+   "line": 725,
+   "expect": "closeResolution_ = getNextLedgerTimeResolution("
+  },
+  "round_half": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 141,
+   "expect": "closeTime += (closeResolution / 2);"
+  },
+  "round_down": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 142,
+   "expect": "return closeTime - (closeTime.time_since_epoch() % closeResolution);"
+  },
+  "effective_max": {
+   "file": "src/xrpld/consensus/LedgerTiming.h",
+   "line": 168,
+   "expect": "roundCloseTime(closeTime, resolution), (priorCloseTime + 1s));"
+  },
+  "no_agreement_time": {
+   "file": "src/xrpld/app/consensus/RCLConsensus.cpp",
+   "line": 497,
+   "expect": "consensusCloseTime = prevLedger.closeTime() + 1s;"
+  },
+  "no_agreement_flag": {
+   "file": "src/xrpld/app/consensus/RCLConsensus.cpp",
+   "line": 498,
+   "expect": "closeTimeCorrect = false;"
+  },
+  "agreed_time": {
+   "file": "src/xrpld/app/consensus/RCLConsensus.cpp",
+   "line": 503,
+   "expect": "consensusCloseTime = effCloseTime("
+  },
+  "epoch": {
+   "file": "include/xrpl/basics/chrono.h",
+   "line": 59,
+   "expect": "static_assert(epoch_offset.count() == 946684800);"
+  },
+  "json_parent_hash": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 63,
+   "expect": "json[jss::parent_hash] = to_string(info.parentHash);"
+  },
+  "json_index": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 64,
+   "expect": "json[jss::ledger_index] = (apiVersion > 1)"
+  },
+  "json_closed": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 70,
+   "expect": "json[jss::closed] = true;"
+  },
+  "json_hash": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 78,
+   "expect": "json[jss::ledger_hash] = to_string(info.hash);"
+  },
+  "json_tx": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 79,
+   "expect": "json[jss::transaction_hash] = to_string(info.txHash);"
+  },
+  "json_account": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 80,
+   "expect": "json[jss::account_hash] = to_string(info.accountHash);"
+  },
+  "json_coins": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 81,
+   "expect": "json[jss::total_coins] = to_string(info.drops);"
+  },
+  "json_flags": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 83,
+   "expect": "json[jss::close_flags] = info.closeFlags;"
+  },
+  "json_parent_close": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 86,
+   "expect": "json[jss::parent_close_time] ="
+  },
+  "json_close": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 88,
+   "expect": "json[jss::close_time] = info.closeTime.time_since_epoch().count();"
+  },
+  "json_resolution": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 89,
+   "expect": "json[jss::close_time_resolution] = info.closeTimeResolution.count();"
+  },
+  "json_human": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 93,
+   "expect": "json[jss::close_time_human] = to_string(info.closeTime);"
+  },
+  "json_estimated": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 95,
+   "expect": "json[jss::close_time_estimated] = true;"
+  },
+  "json_iso": {
+   "file": "src/xrpld/app/ledger/detail/LedgerToJson.cpp",
+   "line": 96,
+   "expect": "json[jss::close_time_iso] = to_string_iso(info.closeTime);"
+  }
+ }
+}

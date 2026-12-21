@@ -1,0 +1,4621 @@
+[
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 8,
+    "parent_plus_1": 16,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "close_time_span_s": 71,
+   "drops_burned": 0,
+   "empty_ledgers": 24,
+   "first": 1001,
+   "headers": 24,
+   "last": 1024,
+   "longest_parent_plus_1_run": 3,
+   "mean_s_per_ledger": 3.087,
+   "resolutions": {
+    "10": 24
+   },
+   "unavailable": 0
+  },
+  "file": "fixtures/cases/syn_ok.jsonl",
+  "grades": {},
+  "name": "syn_ok",
+  "overall": "OK",
+  "why": "24 made-up ledgers that follow every rule; the first is both on the grid and parent + 1 s and must count as on the grid"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 5,
+    "parent_plus_1": 19,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "10": 9,
+    "20": 8,
+    "30": 7
+   }
+  },
+  "file": "fixtures/cases/syn_resolution_walk.jsonl",
+  "grades": {},
+  "name": "syn_resolution_walk",
+  "overall": "OK",
+  "why": "starts at 30 s and moves one step finer at ledgers 1008 and 1016, then stays at 10 s at 1024"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 1,
+    "on_grid": 8,
+    "parent_plus_1": 15,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "10": 21,
+    "20": 3
+   }
+  },
+  "file": "fixtures/cases/syn_no_agreement.jsonl",
+  "grades": {},
+  "name": "syn_no_agreement",
+  "overall": "OK",
+  "why": "ledger 1004 has no agreed close time: parent + 1 s, flag 1, estimated; 1005 to 1007 use 20 s, 1008 is back at 10 s"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 2,
+    "on_grid": 6,
+    "parent_plus_1": 16,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "10": 13,
+    "20": 9,
+    "30": 2
+   }
+  },
+  "file": "fixtures/cases/syn_no_agreement_twice.jsonl",
+  "grades": {},
+  "name": "syn_no_agreement_twice",
+  "overall": "OK",
+  "why": "two ledgers in a row without agreement: 20 s at 1005, 30 s at 1006, finer again at 1008 and 1016"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 1,
+    "on_grid": 7,
+    "parent_plus_1": 16,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "10": 16,
+    "20": 8
+   }
+  },
+  "file": "fixtures/cases/syn_no_agreement_before_8.jsonl",
+  "grades": {},
+  "name": "syn_no_agreement_before_8",
+  "overall": "OK",
+  "why": "ledger 1007 has no agreement, so 1008 (a multiple of 8) goes coarser, not finer"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 1,
+    "on_grid": 2,
+    "parent_plus_1": 21,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "120": 7,
+    "30": 1,
+    "60": 8,
+    "90": 8
+   }
+  },
+  "file": "fixtures/cases/syn_top_of_list.jsonl",
+  "grades": {},
+  "name": "syn_top_of_list",
+  "overall": "OK",
+  "why": "at 120 s a ledger without agreement cannot go coarser: 1003 stays at 120 s; finer at 1008, 1016, 1024"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 1,
+    "on_grid": 3,
+    "parent_plus_1": 20,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "120": 5,
+    "30": 1,
+    "60": 8,
+    "90": 10
+   }
+  },
+  "file": "fixtures/cases/syn_coarser_to_top.jsonl",
+  "grades": {},
+  "name": "syn_coarser_to_top",
+  "overall": "OK",
+  "why": "from 90 s a ledger without agreement moves the next one to 120 s, the last value in the list"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 1,
+    "on_grid": 2,
+    "parent_plus_1": 21,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "120": 15,
+    "60": 1,
+    "90": 8
+   }
+  },
+  "file": "fixtures/cases/syn_top_no_agreement_before_8.jsonl",
+  "grades": {},
+  "name": "syn_top_no_agreement_before_8",
+  "overall": "OK",
+  "why": "at 120 s, ledger 1007 has no agreement: 1008 cannot go coarser and must not go finer either"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1008,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_step_missed_finer.jsonl",
+  "grades": {
+   "resolution_step": "FAIL"
+  },
+  "name": "syn_step_missed_finer",
+  "overall": "FAIL",
+  "why": "ledger 1008 keeps 20 s although the rule gives 10 s"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_step_early_finer.jsonl",
+  "grades": {
+   "resolution_step": "FAIL"
+  },
+  "name": "syn_step_early_finer",
+  "overall": "FAIL",
+  "why": "ledger 1005 goes finer although 1005 is not a multiple of 8"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_step_no_coarser.jsonl",
+  "grades": {
+   "resolution_step": "FAIL"
+  },
+  "name": "syn_step_no_coarser",
+  "overall": "FAIL",
+  "why": "ledger 1004 has no agreement but 1005 stays at 10 s"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1008,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_step_skips_one.jsonl",
+  "grades": {
+   "resolution_step": "FAIL"
+  },
+  "name": "syn_step_skips_one",
+  "overall": "FAIL",
+  "why": "ledger 1008 jumps from 30 s to 10 s, two steps at once"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_step_coarser_no_cause.jsonl",
+  "grades": {
+   "resolution_step": "FAIL"
+  },
+  "name": "syn_step_coarser_no_cause",
+  "overall": "FAIL",
+  "why": "ledger 1005 goes coarser although 1004 agreed on its close time"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    22,
+    1,
+    0,
+    1
+   ],
+   "resolution_value": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "resolution_value"
+   ],
+   [
+    1005,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_resolution_not_allowed.jsonl",
+  "grades": {
+   "resolution_step": "FAIL",
+   "resolution_value": "FAIL"
+  },
+  "name": "syn_resolution_not_allowed",
+  "overall": "FAIL",
+  "why": "ledger 1005 has resolution 15 s, which is not in the list; the step into 1006 cannot be checked"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "close_time"
+   ]
+  ],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 8,
+    "parent_plus_1": 15,
+    "rule_broken": 1,
+    "zero": 0
+   }
+  },
+  "file": "fixtures/cases/syn_close_off_grid.jsonl",
+  "grades": {
+   "close_time": "FAIL"
+  },
+  "name": "syn_close_off_grid",
+  "overall": "FAIL",
+  "why": "ledger 1005 closes 3 s after its parent on a time that is not a multiple of 10"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "close_time"
+   ]
+  ],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 8,
+    "parent_plus_1": 15,
+    "rule_broken": 1,
+    "zero": 0
+   }
+  },
+  "file": "fixtures/cases/syn_close_grid_not_later.jsonl",
+  "grades": {
+   "close_time": "FAIL"
+  },
+  "name": "syn_close_grid_not_later",
+  "overall": "FAIL",
+  "why": "ledger 1005 is on the grid but not later than its parent"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1004,
+    "close_time"
+   ]
+  ],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 8,
+    "parent_plus_1": 15,
+    "rule_broken": 1,
+    "zero": 0
+   }
+  },
+  "file": "fixtures/cases/syn_no_agreement_wrong_time.jsonl",
+  "grades": {
+   "close_time": "FAIL"
+  },
+  "name": "syn_no_agreement_wrong_time",
+  "overall": "FAIL",
+  "why": "ledger 1004 has flag 1 but closes 2 s after its parent"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1004,
+    "close_time"
+   ]
+  ],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 6,
+    "parent_plus_1": 17,
+    "rule_broken": 1,
+    "zero": 0
+   }
+  },
+  "file": "fixtures/cases/syn_no_agreement_on_grid.jsonl",
+  "grades": {
+   "close_time": "FAIL"
+  },
+  "name": "syn_no_agreement_on_grid",
+  "overall": "FAIL",
+  "why": "ledger 1004 has flag 1 and a close time on the grid: without agreement only parent + 1 s is allowed"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    1,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    23,
+    0,
+    0,
+    1
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 8,
+    "parent_plus_1": 15,
+    "rule_broken": 0,
+    "zero": 1
+   }
+  },
+  "file": "fixtures/cases/syn_close_zero.jsonl",
+  "grades": {
+   "close_time": "WARN",
+   "display": "PART"
+  },
+  "name": "syn_close_zero",
+  "overall": "WARN",
+  "why": "ledger 1005 has close time 0: reported as WARN, and it has no display fields to check"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1010,
+    "total_coins"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_coins_rise.jsonl",
+  "grades": {
+   "total_coins": "FAIL"
+  },
+  "name": "syn_coins_rise",
+  "overall": "FAIL",
+  "why": "total_coins is one drop higher in ledger 1010 than in 1009 (hash correct)"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "drops_burned": 42,
+   "empty_ledgers": 22,
+   "ledgers_where_coins_fell": 2,
+   "ledgers_with_transactions": 2
+  },
+  "file": "fixtures/cases/syn_coins_fall.jsonl",
+  "grades": {},
+  "name": "syn_coins_fall",
+  "overall": "OK",
+  "why": "fees of 12 and 30 drops are burned in two ledgers that hold transactions"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1010,
+    "parent_hash"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_bad_parent_hash.jsonl",
+  "grades": {
+   "parent_hash": "FAIL"
+  },
+  "name": "syn_bad_parent_hash",
+  "overall": "FAIL",
+  "why": "ledger 1010 names a parent hash that is not ledger 1009 (its own hash is correct)"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    1,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1010,
+    "parent_close_time"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_bad_parent_close_time.jsonl",
+  "grades": {
+   "parent_close_time": "FAIL"
+  },
+  "name": "syn_bad_parent_close_time",
+  "overall": "FAIL",
+  "why": "ledger 1010 carries a parent close time one second before the close time of 1009"
+ },
+ {
+  "counts": {
+   "availability": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    22,
+    0,
+    1,
+    0
+   ],
+   "display": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    21,
+    0,
+    0,
+    1
+   ],
+   "parent_hash": [
+    21,
+    0,
+    0,
+    1
+   ],
+   "resolution_step": [
+    21,
+    0,
+    0,
+    1
+   ],
+   "resolution_value": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    21,
+    0,
+    0,
+    1
+   ],
+   "validated": [
+    23,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [
+   [
+    1011,
+    "continuity"
+   ]
+  ],
+  "figures": {
+   "headers": 23,
+   "mean_s_per_ledger": null
+  },
+  "file": "fixtures/cases/syn_gap.jsonl",
+  "grades": {
+   "continuity": "WARN",
+   "parent_close_time": "PART",
+   "parent_hash": "PART",
+   "resolution_step": "PART",
+   "total_coins": "PART"
+  },
+  "name": "syn_gap",
+  "overall": "WARN",
+  "why": "ledger 1010 is left out of the file: the neighbour rules across the gap are not checked and no mean is given"
+ },
+ {
+  "counts": {
+   "availability": [
+    28,
+    0,
+    4,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [],
+  "figures": {
+   "unavailable": 4,
+   "unavailable_by_error": {
+    "lgrNotFound": 3,
+    "noNetwork": 1
+   },
+   "unavailable_ledgers": "998-1000"
+  },
+  "file": "fixtures/cases/syn_unavailable.jsonl",
+  "grades": {
+   "availability": "WARN"
+  },
+  "name": "syn_unavailable",
+  "overall": "WARN",
+  "why": "three lgrNotFound replies before the first header and one error without a ledger number"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    1,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [
+   [
+    1005,
+    "close_flags"
+   ]
+  ],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 8,
+    "parent_plus_1": 16,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "10": 24
+   }
+  },
+  "file": "fixtures/cases/syn_flag_unknown_bit.jsonl",
+  "grades": {
+   "close_flags": "WARN"
+  },
+  "name": "syn_flag_unknown_bit",
+  "overall": "WARN",
+  "why": "ledger 1005 has close_flags 2: an unknown bit is WARN, and the close time still counts as agreed"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    1,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [
+   [
+    1004,
+    "close_flags"
+   ]
+  ],
+  "figures": {
+   "classes": {
+    "no_agreement": 1,
+    "on_grid": 8,
+    "parent_plus_1": 15,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "resolutions": {
+    "10": 21,
+    "20": 3
+   }
+  },
+  "file": "fixtures/cases/syn_flag_3.jsonl",
+  "grades": {
+   "close_flags": "WARN"
+  },
+  "name": "syn_flag_3",
+  "overall": "WARN",
+  "why": "ledger 1004 has close_flags 3: no agreement (bit 1) plus an unknown bit"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "display"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_display_iso_wrong.jsonl",
+  "grades": {
+   "display": "FAIL"
+  },
+  "name": "syn_display_iso_wrong",
+  "overall": "FAIL",
+  "why": "close_time_iso of ledger 1005 is one second late"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "display"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_display_human_wrong.jsonl",
+  "grades": {
+   "display": "FAIL"
+  },
+  "name": "syn_display_human_wrong",
+  "overall": "FAIL",
+  "why": "close_time_human of ledger 1005 is one day late"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1005,
+    "display"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_display_estimated_extra.jsonl",
+  "grades": {
+   "display": "FAIL"
+  },
+  "name": "syn_display_estimated_extra",
+  "overall": "FAIL",
+  "why": "ledger 1005 is marked estimated although its close time was agreed"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    1,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    1004,
+    "display"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_display_estimated_missing.jsonl",
+  "grades": {
+   "display": "FAIL"
+  },
+  "name": "syn_display_estimated_missing",
+  "overall": "FAIL",
+  "why": "ledger 1004 has no agreement but is not marked estimated"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    23,
+    0,
+    0,
+    1
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [],
+  "figures": {},
+  "file": "fixtures/cases/syn_display_partly_missing.jsonl",
+  "grades": {
+   "display": "PART"
+  },
+  "name": "syn_display_partly_missing",
+  "overall": "WARN",
+  "why": "ledger 1005 came without display fields: one header NOT CHECKED is the only finding, and the exit code is 1"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    0,
+    0,
+    0,
+    24
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    0,
+    0,
+    0,
+    24
+   ]
+  },
+  "exit": 1,
+  "failures": [],
+  "figures": {},
+  "file": "fixtures/cases/syn_bare_headers.jsonl",
+  "grades": {
+   "display": "SKIP",
+   "validated": "SKIP"
+  },
+  "name": "syn_bare_headers",
+  "overall": "WARN",
+  "why": "headers with only the hashed fields and numbers as numbers: display and validated have nothing to check"
+ },
+ {
+  "counts": {
+   "availability": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    24,
+    0,
+    1,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [
+   [
+    1024,
+    "validated"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/syn_not_validated.jsonl",
+  "grades": {
+   "validated": "WARN"
+  },
+  "name": "syn_not_validated",
+  "overall": "WARN",
+  "why": "the newest ledger was not yet validated when it was read"
+ },
+ {
+  "counts": {
+   "availability": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 1,
+  "failures": [],
+  "figures": {
+   "mean_s_per_ledger": null
+  },
+  "file": "fixtures/cases/syn_single.jsonl",
+  "grades": {
+   "continuity": "SKIP",
+   "parent_close_time": "SKIP",
+   "parent_hash": "SKIP",
+   "resolution_step": "SKIP",
+   "total_coins": "SKIP"
+  },
+  "name": "syn_single",
+  "overall": "WARN",
+  "why": "one header: the neighbour rules have nothing to check"
+ },
+ {
+  "counts": {
+   "availability": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 1,
+    "parent_plus_1": 1,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "first": 4294967294,
+   "last": 4294967295
+  },
+  "file": "fixtures/cases/syn_upper_bounds.jsonl",
+  "grades": {},
+  "name": "syn_upper_bounds",
+  "overall": "OK",
+  "why": "largest ledger number, largest coin count and a close time near the top of 32 bits"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 0,
+  "failures": [],
+  "figures": {
+   "classes": {
+    "no_agreement": 0,
+    "on_grid": 12,
+    "parent_plus_1": 28,
+    "rule_broken": 0,
+    "zero": 0
+   },
+   "close_time_span_s": 119,
+   "drops_burned": 80,
+   "empty_ledgers": 33,
+   "first": 9088920,
+   "last": 9088959,
+   "ledgers_with_transactions": 7,
+   "mean_s_per_ledger": 3.051,
+   "resolutions": {
+    "10": 40
+   }
+  },
+  "file": "fixtures/cases/real_40_ok.jsonl",
+  "grades": {},
+  "name": "real_40_ok",
+  "overall": "OK",
+  "why": "40 neighbouring validated headers as the node returned them, with a comment line and an empty line"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    1,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088927,
+    "hash"
+   ],
+   [
+    9088928,
+    "total_coins"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_total_coins.jsonl",
+  "grades": {
+   "hash": "FAIL",
+   "total_coins": "FAIL"
+  },
+  "name": "real_tamper_total_coins",
+  "overall": "FAIL",
+  "why": "total_coins of ledger 9088927 lowered by one drop: the hash no longer fits and the next ledger seems to gain a drop"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    1,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088925,
+    "hash"
+   ],
+   [
+    9088925,
+    "parent_hash"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_parent_hash.jsonl",
+  "grades": {
+   "hash": "FAIL",
+   "parent_hash": "FAIL"
+  },
+  "name": "real_tamper_parent_hash",
+  "overall": "FAIL",
+  "why": "first digit of parent_hash of ledger 9088925 changed"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088925,
+    "hash"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_transaction_hash.jsonl",
+  "grades": {
+   "hash": "FAIL"
+  },
+  "name": "real_tamper_transaction_hash",
+  "overall": "FAIL",
+  "why": "first digit of transaction_hash of ledger 9088925 changed"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088925,
+    "hash"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_account_hash.jsonl",
+  "grades": {
+   "hash": "FAIL"
+  },
+  "name": "real_tamper_account_hash",
+  "overall": "FAIL",
+  "why": "first digit of account_hash of ledger 9088925 changed"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    1,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088925,
+    "hash"
+   ],
+   [
+    9088926,
+    "parent_hash"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_ledger_hash.jsonl",
+  "grades": {
+   "hash": "FAIL",
+   "parent_hash": "FAIL"
+  },
+  "name": "real_tamper_ledger_hash",
+  "overall": "FAIL",
+  "why": "first digit of ledger_hash of ledger 9088925 changed: its own hash check and the next ledger's link fail"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    1,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088925,
+    "hash"
+   ],
+   [
+    9088925,
+    "parent_close_time"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_parent_close_time.jsonl",
+  "grades": {
+   "hash": "FAIL",
+   "parent_close_time": "FAIL"
+  },
+  "name": "real_tamper_parent_close_time",
+  "overall": "FAIL",
+  "why": "parent_close_time of ledger 9088925 (which is on the grid) lowered by one second"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    1,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088925,
+    "hash"
+   ],
+   [
+    9088925,
+    "close_time"
+   ],
+   [
+    9088925,
+    "display"
+   ],
+   [
+    9088926,
+    "parent_close_time"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_close_time.jsonl",
+  "grades": {
+   "close_time": "FAIL",
+   "display": "FAIL",
+   "hash": "FAIL",
+   "parent_close_time": "FAIL"
+  },
+  "name": "real_tamper_close_time",
+  "overall": "FAIL",
+  "why": "close_time of ledger 9088925 raised by one second: hash, close-time rule, display strings and the next ledger's copy all disagree"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    2,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088925,
+    "hash"
+   ],
+   [
+    9088925,
+    "resolution_step"
+   ],
+   [
+    9088926,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_resolution.jsonl",
+  "grades": {
+   "hash": "FAIL",
+   "resolution_step": "FAIL"
+  },
+  "name": "real_tamper_resolution",
+  "overall": "FAIL",
+  "why": "close_time_resolution of ledger 9088925 changed from 10 to 20: the hash and the steps into and out of it fail"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "display": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "parent_hash": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "resolution_step": [
+    39,
+    1,
+    0,
+    0
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088926,
+    "hash"
+   ],
+   [
+    9088926,
+    "display"
+   ],
+   [
+    9088927,
+    "resolution_step"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_close_flags.jsonl",
+  "grades": {
+   "display": "FAIL",
+   "hash": "FAIL",
+   "resolution_step": "FAIL"
+  },
+  "name": "real_tamper_close_flags",
+  "overall": "FAIL",
+  "why": "close_flags of ledger 9088926 (parent + 1 s) changed from 0 to 1: the hash fails, it is not marked estimated, and the next ledger did not go coarser"
+ },
+ {
+  "counts": {
+   "availability": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_flags": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "close_time": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "continuity": [
+    39,
+    0,
+    1,
+    0
+   ],
+   "display": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "hash": [
+    40,
+    1,
+    0,
+    0
+   ],
+   "parent_close_time": [
+    38,
+    0,
+    0,
+    1
+   ],
+   "parent_hash": [
+    38,
+    0,
+    0,
+    1
+   ],
+   "resolution_step": [
+    38,
+    0,
+    0,
+    1
+   ],
+   "resolution_value": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "total_coins": [
+    38,
+    0,
+    0,
+    1
+   ],
+   "validated": [
+    40,
+    0,
+    0,
+    0
+   ]
+  },
+  "exit": 2,
+  "failures": [
+   [
+    9088960,
+    "hash"
+   ],
+   [
+    9088960,
+    "continuity"
+   ]
+  ],
+  "figures": {},
+  "file": "fixtures/cases/real_tamper_ledger_index.jsonl",
+  "grades": {
+   "continuity": "WARN",
+   "hash": "FAIL",
+   "parent_close_time": "PART",
+   "parent_hash": "PART",
+   "resolution_step": "PART",
+   "total_coins": "PART"
+  },
+  "name": "real_tamper_ledger_index",
+  "overall": "FAIL",
+  "why": "number of the last ledger raised by one: the hash fails and there seems to be a gap"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_empty_file.jsonl",
+  "name": "bad_empty_file",
+  "stderr": "no ledger header in the input",
+  "why": "an empty file"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_only_comments.jsonl",
+  "name": "bad_only_comments",
+  "stderr": "no ledger header in the input",
+  "why": "only a comment and an empty line"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_only_errors.jsonl",
+  "name": "bad_only_errors",
+  "stderr": "no ledger header in the input",
+  "why": "only error replies"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_json.jsonl",
+  "name": "bad_json",
+  "stderr": "line 2: not valid JSON",
+  "why": "a line that is not JSON"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_array.jsonl",
+  "name": "bad_array",
+  "stderr": "line 1: not a JSON object",
+  "why": "a line that is a JSON list"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_missing_field.jsonl",
+  "name": "bad_missing_field",
+  "stderr": "line 2: field account_hash is missing",
+  "why": "account_hash is missing"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_missing_number.jsonl",
+  "name": "bad_missing_number",
+  "stderr": "line 2: field close_flags is missing",
+  "why": "close_flags is missing"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_lowercase_hash.jsonl",
+  "name": "bad_lowercase_hash",
+  "stderr": "line 1: parent_hash is not 64 upper-case hex digits",
+  "why": "a hash in lower case"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_short_hash.jsonl",
+  "name": "bad_short_hash",
+  "stderr": "line 1: account_hash is not 64 upper-case hex digits",
+  "why": "a hash with 63 digits"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_long_hash.jsonl",
+  "name": "bad_long_hash",
+  "stderr": "line 1: account_hash is not 64 upper-case hex digits",
+  "why": "a hash with 65 digits"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_negative_time.jsonl",
+  "name": "bad_negative_time",
+  "stderr": "line 1: close_time -1 is outside 0..4294967295",
+  "why": "a negative close time"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_time_too_large.jsonl",
+  "name": "bad_time_too_large",
+  "stderr": "line 1: close_time 4294967296 is outside 0..4294967295",
+  "why": "a close time that does not fit in 32 bits"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_bool_flags.jsonl",
+  "name": "bad_bool_flags",
+  "stderr": "line 1: close_flags is not a number",
+  "why": "close_flags given as true"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_float_coins.jsonl",
+  "name": "bad_float_coins",
+  "stderr": "line 1: total_coins is not a whole number",
+  "why": "total_coins with a fraction"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_coins_too_large.jsonl",
+  "name": "bad_coins_too_large",
+  "stderr": "line 1: total_coins 18446744073709551616 is outside 0..18446744073709551615",
+  "why": "total_coins that does not fit in 64 bits"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_resolution_too_large.jsonl",
+  "name": "bad_resolution_too_large",
+  "stderr": "line 1: close_time_resolution 256 is outside 0..255",
+  "why": "a resolution that does not fit in one byte"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_ledger_zero.jsonl",
+  "name": "bad_ledger_zero",
+  "stderr": "line 1: ledger_index 0 is outside 1..4294967295",
+  "why": "ledger number 0"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_duplicate.jsonl",
+  "name": "bad_duplicate",
+  "stderr": "line 3: ledger_index 1002 does not come after 1002",
+  "why": "the same ledger twice"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_descending.jsonl",
+  "name": "bad_descending",
+  "stderr": "line 2: ledger_index 1001 does not come after 1002",
+  "why": "ledgers in falling order"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_no_ledger.jsonl",
+  "name": "bad_no_ledger",
+  "stderr": "line 1: reply has no ledger object",
+  "why": "a success reply without a ledger object"
+ },
+ {
+  "exit": 3,
+  "file": "fixtures/cases/bad_result_type.jsonl",
+  "name": "bad_result_type",
+  "stderr": "line 1: result is not an object",
+  "why": "a reply whose result is text"
+ }
+]

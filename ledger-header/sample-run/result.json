@@ -1,0 +1,130 @@
+{
+ "exit": 0,
+ "failures": [],
+ "failures_total": 0,
+ "figures": {
+  "classes": {
+   "no_agreement": 0,
+   "on_grid": 273,
+   "parent_plus_1": 626,
+   "rule_broken": 0,
+   "zero": 0
+  },
+  "close_minus_parent_s": {
+   "1": 626,
+   "7": 82,
+   "8": 189,
+   "9": 2
+  },
+  "close_time_span_s": 2729,
+  "drops_burned": 1982,
+  "empty_ledgers": 733,
+  "first": 9088813,
+  "headers": 899,
+  "last": 9089711,
+  "ledgers_where_coins_fell": 166,
+  "ledgers_with_transactions": 166,
+  "longest_parent_plus_1_run": 3,
+  "mean_s_per_ledger": 3.039,
+  "resolutions": {
+   "10": 899
+  },
+  "share_pct": {
+   "no_agreement": 0.0,
+   "on_grid": 30.37,
+   "parent_plus_1": 69.63,
+   "rule_broken": 0.0,
+   "zero": 0.0
+  },
+  "unavailable": 0,
+  "unavailable_by_error": {},
+  "unavailable_ledgers": ""
+ },
+ "overall": "OK",
+ "rules": {
+  "availability": {
+   "checked": 899,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "close_flags": {
+   "checked": 899,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "close_time": {
+   "checked": 899,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "continuity": {
+   "checked": 898,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "display": {
+   "checked": 899,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "hash": {
+   "checked": 899,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "parent_close_time": {
+   "checked": 898,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "parent_hash": {
+   "checked": 898,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "resolution_step": {
+   "checked": 898,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "resolution_value": {
+   "checked": 899,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "total_coins": {
+   "checked": 898,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  },
+  "validated": {
+   "checked": 899,
+   "failed": 0,
+   "grade": "OK",
+   "not_checked": 0,
+   "warned": 0
+  }
+ }
+}
