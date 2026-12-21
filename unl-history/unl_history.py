@@ -290,7 +290,7 @@ def away_spells(rounds):
     """For every time a validator lost a seat: rounds until it was seated again (None = not yet)."""
     spells = []
     for i in range(1, len(rounds)):
-        for k in rounds[i - 1]["unl"] - rounds[i]["unl"]:
+        for k in sorted(rounds[i - 1]["unl"] - rounds[i]["unl"]):
             back = next((j for j in range(i + 1, len(rounds)) if k in rounds[j]["unl"]), None)
             spells.append({"key": k, "lost_at": rounds[i]["round"],
                            "rounds_away": None if back is None else back - i,
@@ -659,6 +659,9 @@ def cmd_selftest(_):
         {"round": 2, "unl": {A, F}, "model": {A: {"score": 90}, F: {"score": 80}}, "final": None}])[0]["class"], "new candidate")
 
     sp = sorted((s["key"], s["lost_at"], s["rounds_away"], s["back_at"]) for s in res["away_spells"])
+    two = [{"round": 1, "unl": {A, B, C, D, E}, "model": {}, "final": None},
+           {"round": 2, "unl": {A}, "model": {}, "final": None}]
+    t("away spells come out in key order", [x["key"] for x in away_spells(two)], [B, C, D, E])
     t("away spells", sp, [(B, 2, 1, 4), (D, 4, 1, 5), (E, 5, None, None)])
     f = res["facts"]
     t("facts: steps and changes", (f["usable_rounds"], f["steps"], f["steps_with_change"], f["seat_losses"], f["seat_entries"]), (4, 3, 3, 3, 4))

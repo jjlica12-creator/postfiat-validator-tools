@@ -55,7 +55,7 @@ selection used, and section 3 never mixes the two.
 ## Self-test case
 
 `selftest` builds four usable rounds (1, 2, 4, 5; round 3 is listed as failed and has no
-files) for six validators A to F and compares 63 results with numbers worked out by hand.
+files) for six validators A to F and compares 64 results with numbers worked out by hand.
 `write-case --out DIR` writes the same rounds as files, so `report --in DIR` shows them.
 
 | round | layout | selection score | UNL |

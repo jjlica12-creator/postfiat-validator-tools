@@ -2,7 +2,7 @@
 # python3 3.13.2, jq-1.7.1-apple; the script uses the standard library only
 
 $ date -u +%Y-%m-%dT%H:%M:%SZ
-2026-12-21T16:39:24Z
+2026-12-21T16:41:46Z
 [exit 0]
 
 $ python3 unl_history.py selftest
@@ -46,6 +46,7 @@ PASS  loss class: 9 does not
 PASS  loss class: a rise is within
 PASS  loss class: unscored before
 PASS  entered as a new candidate
+PASS  away spells come out in key order
 PASS  away spells
 PASS  facts: steps and changes
 PASS  facts: loss classes
@@ -69,7 +70,7 @@ PASS  report says large falls dominate in the case
 PASS  report says the opposite when small changes dominate
 PASS  report: cutoff sentence only when the cutoff is below every seated score
 PASS  report ranks sub-scores by mean change
-selftest: 63 passed, 0 failed
+selftest: 64 passed, 0 failed
 [exit 0]
 
 $ python3 unl_history.py fetch --out data
@@ -77,8 +78,8 @@ requested 137 urls, by status: {"200": 116, "404": 21}
 [exit 0]
 
 $ jq -r ".started_utc, .finished_utc, (.files | length), ([.files[] | select(.http == 200)] | length), ([.files[] | select(.http == 404) | .path | split(\"/\")[-1]] | group_by(.) | map(\"\(.[0]) x\(length)\") | join(\", \"))" data/fetch_index.json
-2026-12-21T16:39:24Z
-2026-12-21T16:40:28Z
+2026-12-21T16:41:47Z
+2026-12-21T16:42:50Z
 137
 116
 final_scores.json x9, previous_unl.json x5, scores.json x1, selected_unl.json x5, unl.json x1
@@ -142,15 +143,19 @@ Not usable: round 3 (FAILED, no UNL or score file published).
 Seats changed hands in 3 of 3 steps: 3 seats lost, 4 seats entered.
 [exit 0]
 
+$ python3 unl_history.py report --in data --md again.md --json again.json > /dev/null && cmp again.md REPORT.md && cmp again.json result.json && echo "a second report run gives identical files"
+a second report run gives identical files
+[exit 0]
+
 $ shasum -a 256 unl_history.py rederive.sh REPORT.md result.json data/fetch_index.json
-ff81a10cb2b4fccc9127888286ef7be685e15274b71710bd5028c82d92c63a50  unl_history.py
+ae089114a83817f72f9003bf5cb443ea83aadeabcdfce3bcdd16f3e4453040ae  unl_history.py
 5282c268dba1557bff2f688cfc600aa78734532fff71f6c0982b9430348ad42d  rederive.sh
-3c068dc978f4fccabfbd4d60b3cd490f40ad9073d135dfba65e171b7dba050a5  REPORT.md
-bc7a4769e4fcacf7814d2fe9e71d775c3e1e6d5c307ffdc13efaecda675d7bee  result.json
-6fd027cd869444374b021aeed3eb0bfd5c55a685c339d37ee4145fef603a52d9  data/fetch_index.json
+fb35edc3773cac978fee997b1b4851a8352726fb7371850a8a057499df3b065a  REPORT.md
+12cd64282d9b60832ff6209625b5ccb57122906ae87970382fd57b718f1ab0da  result.json
+6ecee61ead989e10481ca7c3705ebadab6863db55a1250af03d803e606baa63e  data/fetch_index.json
 [exit 0]
 
 $ date -u +%Y-%m-%dT%H:%M:%SZ
-2026-12-21T16:40:31Z
+2026-12-21T16:42:53Z
 [exit 0]
 

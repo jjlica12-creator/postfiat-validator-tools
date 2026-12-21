@@ -67,16 +67,16 @@
    "rounds_away": 6
   },
   {
-   "back_at": 25,
-   "key": "nHBgZ\u20263J6",
-   "lost_at": 20,
-   "rounds_away": 5
-  },
-  {
    "back_at": null,
    "key": "nHB81\u2026q53",
    "lost_at": 20,
    "rounds_away": null
+  },
+  {
+   "back_at": 25,
+   "key": "nHBgZ\u20263J6",
+   "lost_at": 20,
+   "rounds_away": 5
   },
   {
    "back_at": 22,
@@ -115,12 +115,6 @@
    "rounds_away": null
   },
   {
-   "back_at": null,
-   "key": "nHUVx\u2026AoK",
-   "lost_at": 27,
-   "rounds_away": null
-  },
-  {
    "back_at": 29,
    "key": "nHBVT\u2026hVS",
    "lost_at": 27,
@@ -134,8 +128,8 @@
   },
   {
    "back_at": null,
-   "key": "nHUc7\u2026pvJ",
-   "lost_at": 28,
+   "key": "nHUVx\u2026AoK",
+   "lost_at": 27,
    "rounds_away": null
   },
   {
@@ -146,13 +140,19 @@
   },
   {
    "back_at": null,
-   "key": "nHUso\u20265Td",
-   "lost_at": 29,
+   "key": "nHUc7\u2026pvJ",
+   "lost_at": 28,
    "rounds_away": null
   },
   {
    "back_at": null,
    "key": "nHUkh\u2026YEe",
+   "lost_at": 29,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHUso\u20265Td",
    "lost_at": 29,
    "rounds_away": null
   },
