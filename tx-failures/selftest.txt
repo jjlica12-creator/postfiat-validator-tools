@@ -1,0 +1,54 @@
+PASS  C01 requested range from --last
+PASS  C02 rpc calls counted
+PASS  C03 stops at the first ledger not held
+PASS  C04 unvalidated ledgers left out
+PASS  C10 reads newest first and never asks below the stop
+PASS  C05 accounts shortened
+PASS  C06 no full account in raw
+PASS  C07 transactions ordered by index
+PASS  C08 non-drops amount stored as null
+PASS  C09 run times
+PASS  W01 ledgers / first / last
+PASS  W02 absent in range
+PASS  W03 span seconds
+PASS  W04 ledgers with tx / with failed
+PASS  W05 tx / failed / succeeded
+PASS  W06 fail share
+PASS  W07 failed per hour
+PASS  R01 result codes in order
+PASS  T01 types
+PASS  T02 payment results
+PASS  F01 fees total / failed / succeeded
+PASS  F02 failed fee share
+PASS  F03 fee per failed tx
+PASS  S01 senders distinct / failing
+PASS  S02 ranking
+PASS  S03 first / last failed ledger of top sender
+PASS  S04 top-1 and top-3 share
+PASS  S05 codes of top sender
+PASS  B01 buckets
+PASS  P01 only senders with two failures get a repeat row
+PASS  P02 ledger gaps
+PASS  P03 second gaps
+PASS  P04 destinations
+PASS  P05 amounts
+PASS  P06 sequences
+PASS  K01 takeaway: most failed
+PASS  K02 takeaway: one sender
+PASS  K03 takeaway: code
+PASS  K04 takeaway: fees
+PASS  K05 minority branch
+PASS  K06 three-sender branch
+PASS  K07 spread branch
+PASS  K08 no failures
+PASS  K09 no transactions
+PASS  K10 repeat row needs two failures
+PASS  K11 contiguous sequences
+PASS  L01 colliding labels are lengthened
+PASS  L02 range from --first/--to
+PASS  L03 default range is 900 ledgers
+PASS  D01 report identical after a save and reload
+PASS  D02 report names the top sender
+PASS  D03 report has the operator note
+PASS  E01 unexpanded transactions are refused
+selftest: 53 checks, 0 failed

@@ -1,0 +1,179 @@
+{
+ "buckets": [
+  {
+   "failed": 14,
+   "from": 9106733,
+   "ledgers": 100,
+   "to": 9106832,
+   "tx": 27
+  },
+  {
+   "failed": 13,
+   "from": 9106833,
+   "ledgers": 100,
+   "to": 9106932,
+   "tx": 21
+  },
+  {
+   "failed": 15,
+   "from": 9106933,
+   "ledgers": 100,
+   "to": 9107032,
+   "tx": 25
+  },
+  {
+   "failed": 12,
+   "from": 9107033,
+   "ledgers": 100,
+   "to": 9107132,
+   "tx": 21
+  },
+  {
+   "failed": 15,
+   "from": 9107133,
+   "ledgers": 100,
+   "to": 9107232,
+   "tx": 19
+  },
+  {
+   "failed": 15,
+   "from": 9107233,
+   "ledgers": 100,
+   "to": 9107332,
+   "tx": 24
+  },
+  {
+   "failed": 3,
+   "from": 9107333,
+   "ledgers": 38,
+   "to": 9107370,
+   "tx": 7
+  }
+ ],
+ "fees": {
+  "failed_drops": 870,
+  "failed_share": 0.6,
+  "per_failed_tx": {
+   "max": 10,
+   "median": 10,
+   "min": 10
+  },
+  "succeeded_drops": 580,
+  "total_drops": 1450
+ },
+ "repeat": [
+  {
+   "distinct_amounts": 1,
+   "distinct_destinations": 27,
+   "failed": 87,
+   "ledger_gaps": {
+    "max": 16,
+    "median": 4.0,
+    "min": 3
+   },
+   "second_gaps": {
+    "max": 50,
+    "median": 10.5,
+    "min": 3
+   },
+   "sender": "r9k51..JGR",
+   "sequence_first": 356005,
+   "sequence_last": 356091,
+   "sequences_contiguous": true,
+   "sequences_seen": 87,
+   "top_amount": "100000000",
+   "top_amount_count": 87,
+   "top_destination": "rwZrp..vta",
+   "top_destination_count": 9
+  }
+ ],
+ "results": [
+  {
+   "code": "tecUNFUNDED_PAYMENT",
+   "count": 87,
+   "fee_drops": 870
+  },
+  {
+   "code": "tesSUCCESS",
+   "count": 57,
+   "fee_drops": 580
+  }
+ ],
+ "senders": {
+  "distinct": 22,
+  "ranked": [
+   {
+    "codes": [
+     "tecUNFUNDED_PAYMENT"
+    ],
+    "failed": 87,
+    "failed_fee_drops": 870,
+    "first_failed_ledger": 9106743,
+    "last_failed_ledger": 9107355,
+    "sender": "r9k51..JGR",
+    "sent": 87
+   }
+  ],
+  "top1_share_of_failures": 1.0,
+  "top3_share_of_failures": 1.0,
+  "with_failures": 1
+ },
+ "settings": {
+  "bucket_ledgers": 100,
+  "repeat_senders": 3,
+  "top_senders": 10
+ },
+ "takeaways": [
+  "Most transactions in this window failed (87 of 144 transactions, 60.4 %).",
+  "One sender accounts for most of the failures: r9k51..JGR with 87 of 87 (100.0 %).",
+  "The most common failure code is tecUNFUNDED_PAYMENT (87 of 87 failures, 100.0 %).",
+  "Failed transactions burned 870 drops in fees (60.0 % of all fees in the window)."
+ ],
+ "types": [
+  {
+   "by_code": {
+    "tecUNFUNDED_PAYMENT": 87,
+    "tesSUCCESS": 46
+   },
+   "count": 133,
+   "failed": 87,
+   "type": "Payment"
+  },
+  {
+   "by_code": {
+    "tesSUCCESS": 6
+   },
+   "count": 6,
+   "failed": 0,
+   "type": "NFTokenMint"
+  },
+  {
+   "by_code": {
+    "tesSUCCESS": 5
+   },
+   "count": 5,
+   "failed": 0,
+   "type": "NFTokenBurn"
+  }
+ ],
+ "window": {
+  "absent_in_range": 0,
+  "close_first": 851198422,
+  "close_last": 851200351,
+  "fail_share": 0.6041666666666666,
+  "failed": 87,
+  "failed_per_hour": 162.36391912908243,
+  "first_ledger": 9106733,
+  "last_ledger": 9107370,
+  "ledgers": 638,
+  "ledgers_with_failed": 87,
+  "ledgers_with_tx": 119,
+  "missing": [
+   9106732
+  ],
+  "span_seconds": 1929,
+  "succeeded": 57,
+  "tx": 144,
+  "unvalidated": []
+ }
+}

@@ -1,0 +1,20 @@
+OK    ledgers read = 638
+OK    first and last ledger = 9106733 9107370
+OK    span in seconds = 1929
+OK    ledgers with transactions = 119
+OK    ledgers with a failed transaction = 87
+OK    transactions = 144
+OK    failed transactions = 87
+OK    count per result code = tecUNFUNDED_PAYMENT=87 tesSUCCESS=57
+OK    fees per result code = tecUNFUNDED_PAYMENT=870 tesSUCCESS=580
+OK    count per transaction type = NFTokenBurn=5 NFTokenMint=6 Payment=133
+OK    failed per transaction type = NFTokenBurn=0 NFTokenMint=0 Payment=87
+OK    fees of all transactions = 1450
+OK    fees of failed transactions = 870
+OK    sending accounts = 22
+OK    sending accounts with a failure = 1
+OK    sender with the most failures = r9k51..JGR 87
+OK    failed per block of 100 ledgers = 14,13,15,12,15,15,3
+OK    top sender: smallest and largest gap in ledgers between failures = 3 16
+OK    top sender: sequence numbers first, last, seen = 356005 356091 87
+rederive: 19 figures compared, mismatches: 0

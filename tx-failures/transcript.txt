@@ -1,0 +1,27 @@
+== txfail live run, 2026-12-21 20:32:33 UTC ==
++ python3 --version
+Python 3.12.3
++ RPC methods named in the tool:
+30:    body = json.dumps({"method": "ledger", "params": [
+container before: status=running started=2026-12-03T18:14:35.702681874Z restarts=0 image=cc139becfe50 settings_sha256=1ae270c74725d975e181c1979dfc4332a47f785e07c3651674027bc7b332f6ac
++ python3 txfail.py selftest | tail -n 1
+selftest: 53 checks, 0 failed
++ python3 /home/ubuntu/txfail-20261221/txfail.py collect --rpc-url http://localhost:5005 --last 900 --out raw.json
+collect: 638 ledgers (9106471 to 9107370), 144 transactions, 1 not found, 0 not validated, 640 rpc calls -> raw.json
+  exit=0
++ python3 /home/ubuntu/txfail-20261221/txfail.py report
+report: wrote REPORT.md and result.json
+  exit=0
++ python3 /home/ubuntu/txfail-20261221/txfail.py check
+check: REPORT.md matches a fresh run
+check: result.json matches a fresh run
+  exit=0
+container after:  status=running started=2026-12-03T18:14:35.702681874Z restarts=0 image=cc139becfe50 settings_sha256=1ae270c74725d975e181c1979dfc4332a47f785e07c3651674027bc7b332f6ac
++ WRN/ERR/FTL lines in the node log since the run started:
+0
+container state identical before and after: yes
++ sha256sum raw.json REPORT.md result.json
+a37ae45566c290e0b5a4e1b6fb52194164e05adab33319956548d47258882a68  raw.json
+f070f86f29aba037b73f278bae4bfe60a06c4471a3f7a7ec9d03b6c97c50c6a2  REPORT.md
+a9e995ef840168668ebabfc79d4793277d58b6347eac21bb9a7f184bae20f964  result.json
+== finished 2026-12-21 20:32:46 UTC ==
