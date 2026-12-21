@@ -1,0 +1,156 @@
+# unl-history: final run. Times are UTC. ./data is a scratch folder (the raw round files are not in the repository).
+# python3 3.13.2, jq-1.7.1-apple; the script uses the standard library only
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-21T16:39:24Z
+[exit 0]
+
+$ python3 unl_history.py selftest
+PASS  usable rounds are 1, 2, 4, 5
+PASS  round 3 skipped as FAILED
+PASS  layout per round
+PASS  score kind per round
+PASS  candidates per round
+PASS  seats per round
+PASS  gained per round
+PASS  lost per round
+PASS  lowest inside per round
+PASS  highest outside per round
+PASS  outsiders above lowest per round
+PASS  round 4 is compared with round 2
+PASS  previous_unl files agree
+PASS  a wrong previous_unl file is reported
+PASS  tenure lists A-E, not F
+PASS  tenure A
+PASS  tenure B
+PASS  tenure C
+PASS  tenure D
+PASS  tenure E
+PASS  rounds scored D and E
+PASS  model movement overall
+PASS  model movement, seated before
+PASS  final movement overall
+PASS  final movement, seated before
+PASS  final diversity never moves
+PASS  software sub-score: one change of 10 in 13
+PASS  consensus sub-score equals model score here
+PASS  identity sub-score never moves
+PASS  per-step model means
+PASS  per-step final means
+PASS  per-step validators in both
+PASS  seat changes
+PASS  lowest seated score after each change
+PASS  loss class: within 10
+PASS  loss class: exactly 10 counts as a fall
+PASS  loss class: 9 does not
+PASS  loss class: a rise is within
+PASS  loss class: unscored before
+PASS  entered as a new candidate
+PASS  away spells
+PASS  facts: steps and changes
+PASS  facts: loss classes
+PASS  facts: returns
+PASS  facts: tenure counts
+PASS  facts: outsider above lowest in 1 round
+PASS  facts: lowest score ever seated
+PASS  facts: new-candidate entries
+PASS  config carried
+PASS  pctl nearest rank, 10 values
+PASS  pctl nearest rank, 11 values
+PASS  pctl single value
+PASS  summary of nothing
+PASS  short key form
+PASS  short test keys stay whole
+PASS  colliding labels are lengthened and differ
+PASS  report has the five sections and limits
+PASS  report row for round 5
+PASS  report sentence on losses
+PASS  report says large falls dominate in the case
+PASS  report says the opposite when small changes dominate
+PASS  report: cutoff sentence only when the cutoff is below every seated score
+PASS  report ranks sub-scores by mean change
+selftest: 63 passed, 0 failed
+[exit 0]
+
+$ python3 unl_history.py fetch --out data
+requested 137 urls, by status: {"200": 116, "404": 21}
+[exit 0]
+
+$ jq -r ".started_utc, .finished_utc, (.files | length), ([.files[] | select(.http == 200)] | length), ([.files[] | select(.http == 404) | .path | split(\"/\")[-1]] | group_by(.) | map(\"\(.[0]) x\(length)\") | join(\", \"))" data/fetch_index.json
+2026-12-21T16:39:24Z
+2026-12-21T16:40:28Z
+137
+116
+final_scores.json x9, previous_unl.json x5, scores.json x1, selected_unl.json x5, unl.json x1
+[exit 0]
+
+$ for f in live/rounds.json rounds/036/outputs/final_scores.json rounds/003/unl.json; do echo "$(shasum -a 256 data/$f | cut -d" " -f1)  $(jq -r --arg p $f ".files[] | select(.path == \$p) | .sha256" data/fetch_index.json)  $f"; done
+4876ae036f0b51e6eefc18be763ad6ffc3822b3a8d65c16fb91224e575895fdb  4876ae036f0b51e6eefc18be763ad6ffc3822b3a8d65c16fb91224e575895fdb  live/rounds.json
+831bbe367342201ccf62045a4efaf8962b61ff7c0048eca1628f131db25d7514  831bbe367342201ccf62045a4efaf8962b61ff7c0048eca1628f131db25d7514  rounds/036/outputs/final_scores.json
+40f993f805ce14e0662e6e2ac878450527bd1506354a6c45ae164842487792d5  40f993f805ce14e0662e6e2ac878450527bd1506354a6c45ae164842487792d5  rounds/003/unl.json
+[exit 0]
+
+$ python3 unl_history.py report --in data --md REPORT.md --json result.json
+usable rounds 34 (skipped 1), steps 33, with a seat change 21, seats lost 31, entered 36
+wrote REPORT.md and result.json
+[exit 0]
+
+$ sh rederive.sh data result.json
+MATCH     round 36 seats: jq=25 report=25
+MATCH     round 36 candidates: jq=58 report=58
+MATCH     round 36 lowest inside: jq=92 report=92
+MATCH     round 36 highest outside: jq=92 report=92
+MATCH     round 35 outsiders above lowest: jq=7 report=7
+MATCH     round 10 lowest inside: jq=86 report=86
+MATCH     round 10 highest outside: jq=88 report=88
+MATCH     round 25 gained: jq=5 report=5
+MATCH     round 25 lost: jq=0 report=0
+MATCH     round 27 gained: jq=3 report=3
+MATCH     round 27 lost: jq=3 report=3
+MATCH     round 6 gained: jq=2 report=2
+MATCH     round 6 lost: jq=2 report=2
+MATCH     seats lost, all steps: jq=31 report=31
+MATCH     seats entered, all steps: jq=36 report=36
+MATCH     steps with a seat change: jq=21 report=21
+MATCH     validators ever seated: jq=41 report=41
+MATCH     validators seated in every round: jq=5 report=5
+MATCH     step 33->34 model mean change: jq=11.77 report=11.77
+MATCH     step 33->34 validators in both: jq=65 report=65
+MATCH     step 35->36 final mean change: jq=6.44 report=6.44
+rederive: all figures match
+[exit 0]
+
+$ jq ".facts.seat_losses = 30 | (.rounds[] | select(.round == 36) | .lowest_inside) = 91" result.json > tampered.json; sh rederive.sh data tampered.json > tampered.out; echo "rederive exit status on the tampered copy: $?"; grep -v "^MATCH" tampered.out
+rederive exit status on the tampered copy: 1
+MISMATCH  round 36 lowest inside: jq=92 report=91
+MISMATCH  seats lost, all steps: jq=31 report=30
+rederive: MISMATCH found
+[exit 0]
+
+$ python3 unl_history.py write-case --out case && python3 unl_history.py report --in case --md case/REPORT.md --json case/result.json && sed -n "/^## 1/,/^Seats changed/p" case/REPORT.md | tail -n 9
+wrote the constructed case to case
+usable rounds 4 (skipped 1), steps 3, with a seat change 3, seats lost 3, entered 4
+wrote case/REPORT.md and case/result.json
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-01-01 | flat | model | 4 | 3 | – | – | 70 | 60 | 0 | n/a |
+| 2 | 2026-01-08 | staged | model | 5 | 3 | 1 | 1 | 75 | 60 | 0 | ok |
+| 4 | 2026-01-22 | staged | final | 5 | 4 | 2 | 1 | 72 | 45 | 0 | ok |
+| 5 | 2026-01-29 | staged | final | 5 | 4 | 1 | 1 | 70 | 74 | 1 | ok |
+
+Not usable: round 3 (FAILED, no UNL or score file published).
+
+Seats changed hands in 3 of 3 steps: 3 seats lost, 4 seats entered.
+[exit 0]
+
+$ shasum -a 256 unl_history.py rederive.sh REPORT.md result.json data/fetch_index.json
+ff81a10cb2b4fccc9127888286ef7be685e15274b71710bd5028c82d92c63a50  unl_history.py
+5282c268dba1557bff2f688cfc600aa78734532fff71f6c0982b9430348ad42d  rederive.sh
+3c068dc978f4fccabfbd4d60b3cd490f40ad9073d135dfba65e171b7dba050a5  REPORT.md
+bc7a4769e4fcacf7814d2fe9e71d775c3e1e6d5c307ffdc13efaecda675d7bee  result.json
+6fd027cd869444374b021aeed3eb0bfd5c55a685c339d37ee4145fef603a52d9  data/fetch_index.json
+[exit 0]
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-21T16:40:31Z
+[exit 0]
+

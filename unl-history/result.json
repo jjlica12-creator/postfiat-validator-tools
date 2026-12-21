@@ -1,0 +1,2318 @@
+{
+ "away_spells": [
+  {
+   "back_at": null,
+   "key": "nHB1U\u2026bPt",
+   "lost_at": 6,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHDUc\u2026eEL",
+   "lost_at": 6,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHBSF\u2026RMC",
+   "lost_at": 7,
+   "rounds_away": null
+  },
+  {
+   "back_at": 24,
+   "key": "nHBtS\u2026Fiu",
+   "lost_at": 8,
+   "rounds_away": 16
+  },
+  {
+   "back_at": 17,
+   "key": "nHBYK\u2026y4v",
+   "lost_at": 9,
+   "rounds_away": 8
+  },
+  {
+   "back_at": null,
+   "key": "nHBoG\u2026CNE",
+   "lost_at": 12,
+   "rounds_away": null
+  },
+  {
+   "back_at": 19,
+   "key": "nHUdw\u2026Vd5",
+   "lost_at": 15,
+   "rounds_away": 4
+  },
+  {
+   "back_at": 21,
+   "key": "nHD3s\u20268dZ",
+   "lost_at": 17,
+   "rounds_away": 4
+  },
+  {
+   "back_at": 19,
+   "key": "nHUzc\u20269Lr",
+   "lost_at": 17,
+   "rounds_away": 2
+  },
+  {
+   "back_at": 25,
+   "key": "nHBVT\u2026hVS",
+   "lost_at": 19,
+   "rounds_away": 6
+  },
+  {
+   "back_at": 25,
+   "key": "nHBcn\u2026WNG",
+   "lost_at": 19,
+   "rounds_away": 6
+  },
+  {
+   "back_at": 25,
+   "key": "nHBgZ\u20263J6",
+   "lost_at": 20,
+   "rounds_away": 5
+  },
+  {
+   "back_at": null,
+   "key": "nHB81\u2026q53",
+   "lost_at": 20,
+   "rounds_away": null
+  },
+  {
+   "back_at": 22,
+   "key": "nHBYK\u2026y4v",
+   "lost_at": 21,
+   "rounds_away": 1
+  },
+  {
+   "back_at": null,
+   "key": "nHUif\u20266s2",
+   "lost_at": 21,
+   "rounds_away": null
+  },
+  {
+   "back_at": 25,
+   "key": "nHUat\u2026a3k",
+   "lost_at": 22,
+   "rounds_away": 3
+  },
+  {
+   "back_at": 27,
+   "key": "nHBmj\u2026LVM",
+   "lost_at": 23,
+   "rounds_away": 4
+  },
+  {
+   "back_at": 34,
+   "key": "nHUhL\u2026w1c",
+   "lost_at": 23,
+   "rounds_away": 11
+  },
+  {
+   "back_at": null,
+   "key": "nHDHC\u2026z3e",
+   "lost_at": 24,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHUVx\u2026AoK",
+   "lost_at": 27,
+   "rounds_away": null
+  },
+  {
+   "back_at": 29,
+   "key": "nHBVT\u2026hVS",
+   "lost_at": 27,
+   "rounds_away": 2
+  },
+  {
+   "back_at": 33,
+   "key": "nHBcn\u2026WNG",
+   "lost_at": 27,
+   "rounds_away": 6
+  },
+  {
+   "back_at": null,
+   "key": "nHUc7\u2026pvJ",
+   "lost_at": 28,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHBtS\u2026Fiu",
+   "lost_at": 28,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHUso\u20265Td",
+   "lost_at": 29,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHUkh\u2026YEe",
+   "lost_at": 29,
+   "rounds_away": null
+  },
+  {
+   "back_at": 32,
+   "key": "nHDfS\u2026W1A",
+   "lost_at": 30,
+   "rounds_away": 2
+  },
+  {
+   "back_at": null,
+   "key": "nHBgZ\u20263J6",
+   "lost_at": 32,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHBxQ\u2026bHH",
+   "lost_at": 33,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHBmj\u2026LVM",
+   "lost_at": 34,
+   "rounds_away": null
+  },
+  {
+   "back_at": null,
+   "key": "nHUvK\u2026gWA",
+   "lost_at": 34,
+   "rounds_away": null
+  }
+ ],
+ "config": {
+  "unl_max_size": 25,
+  "unl_min_score_gap": 3,
+  "unl_score_cutoff": 40
+ },
+ "facts": {
+  "entries_new_candidate": 4,
+  "ever_seated": 41,
+  "loss_classes": {
+   "score fell 10 or more": 9,
+   "score within 10": 22
+  },
+  "losses_within_big_move_scores": [
+   78,
+   81,
+   82,
+   82,
+   82,
+   83,
+   85,
+   86,
+   88,
+   89,
+   89,
+   91,
+   91,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   93,
+   93
+  ],
+  "lowest_score_ever_seated": 78,
+  "median_rounds_away": 4,
+  "never_dropped": 16,
+  "not_returned": 16,
+  "previous_unl_files": {
+   "differs": 0,
+   "n/a": 9,
+   "ok": 25
+  },
+  "returned": 15,
+  "rounds_outsider_above_lowest": 22,
+  "seat_entries": 36,
+  "seat_losses": 31,
+  "seated_every_round": 5,
+  "steps": 33,
+  "steps_with_change": 21,
+  "usable_rounds": 34
+ },
+ "movement": {
+  "overall": {
+   "final": {
+    "big_pct": 9.0,
+    "max": 78,
+    "mean": 4.82,
+    "median": 1.0,
+    "n": 1098,
+    "p90": 9,
+    "zero_pct": 28.1
+   },
+   "final_diversity": {
+    "big_pct": 19.9,
+    "max": 80,
+    "mean": 10.66,
+    "median": 1.0,
+    "n": 544,
+    "p90": 51,
+    "zero_pct": 40.1
+   },
+   "final_seated": {
+    "big_pct": 1.3,
+    "max": 78,
+    "mean": 2.13,
+    "median": 1,
+    "n": 455,
+    "p90": 5,
+    "zero_pct": 32.1
+   },
+   "model": {
+    "big_pct": 21.6,
+    "max": 79,
+    "mean": 8.17,
+    "median": 3,
+    "n": 1641,
+    "p90": 30,
+    "zero_pct": 19.6
+   },
+   "model_seated": {
+    "big_pct": 4.1,
+    "max": 79,
+    "mean": 3.62,
+    "median": 2,
+    "n": 715,
+    "p90": 7,
+    "zero_pct": 20.8
+   }
+  },
+  "steps": [
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 3,
+    "model_max": 0,
+    "model_mean": 0.0,
+    "to": 4,
+    "validators": 36
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 4,
+    "model_max": 79,
+    "model_mean": 11.03,
+    "to": 5,
+    "validators": 36
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 5,
+    "model_max": 47,
+    "model_mean": 7.32,
+    "to": 6,
+    "validators": 37
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 6,
+    "model_max": 40,
+    "model_mean": 3.44,
+    "to": 7,
+    "validators": 36
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 7,
+    "model_max": 30,
+    "model_mean": 5.46,
+    "to": 8,
+    "validators": 37
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 8,
+    "model_max": 69,
+    "model_mean": 11.47,
+    "to": 9,
+    "validators": 49
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 9,
+    "model_max": 35,
+    "model_mean": 3.88,
+    "to": 10,
+    "validators": 49
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 10,
+    "model_max": 20,
+    "model_mean": 3.45,
+    "to": 11,
+    "validators": 44
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 11,
+    "model_max": 47,
+    "model_mean": 5.93,
+    "to": 12,
+    "validators": 43
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 12,
+    "model_max": 50,
+    "model_mean": 6.7,
+    "to": 13,
+    "validators": 43
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 13,
+    "model_max": 40,
+    "model_mean": 5.17,
+    "to": 14,
+    "validators": 42
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 14,
+    "model_max": 69,
+    "model_mean": 7.05,
+    "to": 15,
+    "validators": 42
+   },
+   {
+    "final_max": null,
+    "final_mean": null,
+    "from": 15,
+    "model_max": 62,
+    "model_mean": 6.33,
+    "to": 16,
+    "validators": 49
+   },
+   {
+    "final_max": 67,
+    "final_mean": 7.24,
+    "from": 16,
+    "model_max": 73,
+    "model_mean": 10.42,
+    "to": 17,
+    "validators": 50
+   },
+   {
+    "final_max": 64,
+    "final_mean": 3.67,
+    "from": 17,
+    "model_max": 66,
+    "model_mean": 4.1,
+    "to": 18,
+    "validators": 52
+   },
+   {
+    "final_max": 25,
+    "final_mean": 1.61,
+    "from": 18,
+    "model_max": 45,
+    "model_mean": 3.44,
+    "to": 19,
+    "validators": 54
+   },
+   {
+    "final_max": 69,
+    "final_mean": 5.17,
+    "from": 19,
+    "model_max": 45,
+    "model_mean": 5.48,
+    "to": 20,
+    "validators": 54
+   },
+   {
+    "final_max": 31,
+    "final_mean": 3.51,
+    "from": 20,
+    "model_max": 23,
+    "model_mean": 4.07,
+    "to": 21,
+    "validators": 55
+   },
+   {
+    "final_max": 67,
+    "final_mean": 6.0,
+    "from": 21,
+    "model_max": 58,
+    "model_mean": 6.42,
+    "to": 22,
+    "validators": 55
+   },
+   {
+    "final_max": 72,
+    "final_mean": 3.93,
+    "from": 22,
+    "model_max": 75,
+    "model_mean": 9.04,
+    "to": 23,
+    "validators": 46
+   },
+   {
+    "final_max": 19,
+    "final_mean": 6.14,
+    "from": 23,
+    "model_max": 47,
+    "model_mean": 11.57,
+    "to": 24,
+    "validators": 44
+   },
+   {
+    "final_max": 58,
+    "final_mean": 4.25,
+    "from": 24,
+    "model_max": 75,
+    "model_mean": 19.98,
+    "to": 25,
+    "validators": 44
+   },
+   {
+    "final_max": 11,
+    "final_mean": 2.3,
+    "from": 25,
+    "model_max": 65,
+    "model_mean": 20.86,
+    "to": 26,
+    "validators": 50
+   },
+   {
+    "final_max": 20,
+    "final_mean": 3.34,
+    "from": 26,
+    "model_max": 73,
+    "model_mean": 18.32,
+    "to": 27,
+    "validators": 50
+   },
+   {
+    "final_max": 59,
+    "final_mean": 2.83,
+    "from": 27,
+    "model_max": 70,
+    "model_mean": 16.25,
+    "to": 28,
+    "validators": 52
+   },
+   {
+    "final_max": 13,
+    "final_mean": 1.68,
+    "from": 28,
+    "model_max": 30,
+    "model_mean": 5.98,
+    "to": 29,
+    "validators": 59
+   },
+   {
+    "final_max": 12,
+    "final_mean": 1.87,
+    "from": 29,
+    "model_max": 50,
+    "model_mean": 8.98,
+    "to": 30,
+    "validators": 60
+   },
+   {
+    "final_max": 5,
+    "final_mean": 0.87,
+    "from": 30,
+    "model_max": 10,
+    "model_mean": 4.43,
+    "to": 31,
+    "validators": 63
+   },
+   {
+    "final_max": 61,
+    "final_mean": 1.64,
+    "from": 31,
+    "model_max": 57,
+    "model_mean": 4.36,
+    "to": 32,
+    "validators": 66
+   },
+   {
+    "final_max": 78,
+    "final_mean": 9.09,
+    "from": 32,
+    "model_max": 79,
+    "model_mean": 9.86,
+    "to": 33,
+    "validators": 65
+   },
+   {
+    "final_max": 74,
+    "final_mean": 16.25,
+    "from": 33,
+    "model_max": 58,
+    "model_mean": 11.77,
+    "to": 34,
+    "validators": 65
+   },
+   {
+    "final_max": 67,
+    "final_mean": 7.02,
+    "from": 34,
+    "model_max": 71,
+    "model_mean": 6.95,
+    "to": 35,
+    "validators": 57
+   },
+   {
+    "final_max": 53,
+    "final_mean": 6.44,
+    "from": 35,
+    "model_max": 53,
+    "model_mean": 8.4,
+    "to": 36,
+    "validators": 57
+   }
+  ],
+  "sub_scores": {
+   "consensus": {
+    "big_pct": 9.8,
+    "max": 100,
+    "mean": 5.11,
+    "median": 0,
+    "n": 1641,
+    "p90": 8,
+    "zero_pct": 59.8
+   },
+   "diversity": {
+    "big_pct": 53.4,
+    "max": 75,
+    "mean": 10.11,
+    "median": 10,
+    "n": 1641,
+    "p90": 25,
+    "zero_pct": 33.4
+   },
+   "identity": {
+    "big_pct": 2.0,
+    "max": 35,
+    "mean": 0.78,
+    "median": 0,
+    "n": 1641,
+    "p90": 0,
+    "zero_pct": 93.5
+   },
+   "reliability": {
+    "big_pct": 21.3,
+    "max": 100,
+    "mean": 6.47,
+    "median": 0,
+    "n": 1641,
+    "p90": 15,
+    "zero_pct": 54.8
+   },
+   "software": {
+    "big_pct": 28.2,
+    "max": 100,
+    "mean": 6.03,
+    "median": 0,
+    "n": 1641,
+    "p90": 20,
+    "zero_pct": 68.8
+   }
+  }
+ },
+ "rounds": [
+  {
+   "after_round": null,
+   "candidates": 36,
+   "date": "2026-05-05",
+   "gained": null,
+   "highest_outside": 78,
+   "kind": "model",
+   "layout": "flat",
+   "lost": null,
+   "lowest_inside": 78,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "n/a",
+   "round": 3,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 3,
+   "candidates": 36,
+   "date": "2026-05-05",
+   "gained": 0,
+   "highest_outside": 78,
+   "kind": "model",
+   "layout": "flat",
+   "lost": 0,
+   "lowest_inside": 78,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "n/a",
+   "round": 4,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 4,
+   "candidates": 39,
+   "date": "2026-05-12",
+   "gained": 0,
+   "highest_outside": 89,
+   "kind": "model",
+   "layout": "flat",
+   "lost": 0,
+   "lowest_inside": 89,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "n/a",
+   "round": 5,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 5,
+   "candidates": 38,
+   "date": "2026-05-19",
+   "gained": 2,
+   "highest_outside": 82,
+   "kind": "model",
+   "layout": "flat",
+   "lost": 2,
+   "lowest_inside": 85,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "n/a",
+   "round": 6,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 6,
+   "candidates": 37,
+   "date": "2026-05-26",
+   "gained": 1,
+   "highest_outside": 82,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 83,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "n/a",
+   "round": 7,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 7,
+   "candidates": 51,
+   "date": "2026-06-02",
+   "gained": 1,
+   "highest_outside": 87,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 85,
+   "outsiders_above_lowest": 1,
+   "previous_unl_file": "n/a",
+   "round": 8,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 8,
+   "candidates": 49,
+   "date": "2026-06-09",
+   "gained": 1,
+   "highest_outside": 89,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 85,
+   "outsiders_above_lowest": 3,
+   "previous_unl_file": "n/a",
+   "round": 9,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 9,
+   "candidates": 49,
+   "date": "2026-06-16",
+   "gained": 0,
+   "highest_outside": 88,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 86,
+   "outsiders_above_lowest": 3,
+   "previous_unl_file": "n/a",
+   "round": 10,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 10,
+   "candidates": 44,
+   "date": "2026-06-23",
+   "gained": 0,
+   "highest_outside": 89,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 85,
+   "outsiders_above_lowest": 2,
+   "previous_unl_file": "n/a",
+   "round": 11,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 11,
+   "candidates": 45,
+   "date": "2026-06-30",
+   "gained": 1,
+   "highest_outside": 86,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 87,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "ok",
+   "round": 12,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 12,
+   "candidates": 45,
+   "date": "2026-07-07",
+   "gained": 0,
+   "highest_outside": 85,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 87,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "ok",
+   "round": 13,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 13,
+   "candidates": 42,
+   "date": "2026-07-14",
+   "gained": 0,
+   "highest_outside": 90,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 88,
+   "outsiders_above_lowest": 5,
+   "previous_unl_file": "ok",
+   "round": 14,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 14,
+   "candidates": 50,
+   "date": "2026-07-21",
+   "gained": 1,
+   "highest_outside": 86,
+   "kind": "model",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 88,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "ok",
+   "round": 15,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 15,
+   "candidates": 51,
+   "date": "2026-07-28",
+   "gained": 0,
+   "highest_outside": 92,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 90,
+   "outsiders_above_lowest": 4,
+   "previous_unl_file": "ok",
+   "round": 16,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 16,
+   "candidates": 53,
+   "date": "2026-08-04",
+   "gained": 2,
+   "highest_outside": 93,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 1,
+   "previous_unl_file": "ok",
+   "round": 17,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 17,
+   "candidates": 55,
+   "date": "2026-08-11",
+   "gained": 0,
+   "highest_outside": 96,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 2,
+   "previous_unl_file": "ok",
+   "round": 18,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 18,
+   "candidates": 54,
+   "date": "2026-08-18",
+   "gained": 2,
+   "highest_outside": 92,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "ok",
+   "round": 19,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 19,
+   "candidates": 56,
+   "date": "2026-08-25",
+   "gained": 2,
+   "highest_outside": 93,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 91,
+   "outsiders_above_lowest": 3,
+   "previous_unl_file": "ok",
+   "round": 20,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 20,
+   "candidates": 55,
+   "date": "2026-09-01",
+   "gained": 2,
+   "highest_outside": 92,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "ok",
+   "round": 21,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 21,
+   "candidates": 60,
+   "date": "2026-09-08",
+   "gained": 1,
+   "highest_outside": 95,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 93,
+   "outsiders_above_lowest": 1,
+   "previous_unl_file": "ok",
+   "round": 22,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 22,
+   "candidates": 54,
+   "date": "2026-09-15",
+   "gained": 2,
+   "highest_outside": 95,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 93,
+   "outsiders_above_lowest": 2,
+   "previous_unl_file": "ok",
+   "round": 23,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 23,
+   "candidates": 53,
+   "date": "2026-09-22",
+   "gained": 1,
+   "highest_outside": 90,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 89,
+   "outsiders_above_lowest": 2,
+   "previous_unl_file": "ok",
+   "round": 24,
+   "seated_without_score": 0,
+   "seats": 20
+  },
+  {
+   "after_round": 24,
+   "candidates": 53,
+   "date": "2026-09-29",
+   "gained": 5,
+   "highest_outside": 90,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 89,
+   "outsiders_above_lowest": 1,
+   "previous_unl_file": "ok",
+   "round": 25,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 25,
+   "candidates": 51,
+   "date": "2026-10-06",
+   "gained": 0,
+   "highest_outside": 90,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 89,
+   "outsiders_above_lowest": 1,
+   "previous_unl_file": "ok",
+   "round": 26,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 26,
+   "candidates": 53,
+   "date": "2026-10-13",
+   "gained": 3,
+   "highest_outside": 93,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 3,
+   "lowest_inside": 91,
+   "outsiders_above_lowest": 2,
+   "previous_unl_file": "ok",
+   "round": 27,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 27,
+   "candidates": 61,
+   "date": "2026-10-20",
+   "gained": 2,
+   "highest_outside": 94,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 2,
+   "previous_unl_file": "ok",
+   "round": 28,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 28,
+   "candidates": 61,
+   "date": "2026-10-27",
+   "gained": 2,
+   "highest_outside": 95,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 93,
+   "outsiders_above_lowest": 1,
+   "previous_unl_file": "ok",
+   "round": 29,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 29,
+   "candidates": 63,
+   "date": "2026-11-03",
+   "gained": 1,
+   "highest_outside": 93,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 93,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "ok",
+   "round": 30,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 30,
+   "candidates": 66,
+   "date": "2026-11-10",
+   "gained": 0,
+   "highest_outside": 94,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 6,
+   "previous_unl_file": "ok",
+   "round": 31,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 31,
+   "candidates": 66,
+   "date": "2026-11-17",
+   "gained": 1,
+   "highest_outside": 93,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 5,
+   "previous_unl_file": "ok",
+   "round": 32,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 32,
+   "candidates": 66,
+   "date": "2026-11-24",
+   "gained": 1,
+   "highest_outside": 91,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 1,
+   "lowest_inside": 89,
+   "outsiders_above_lowest": 5,
+   "previous_unl_file": "ok",
+   "round": 33,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 33,
+   "candidates": 65,
+   "date": "2026-12-01",
+   "gained": 2,
+   "highest_outside": 93,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 2,
+   "lowest_inside": 91,
+   "outsiders_above_lowest": 3,
+   "previous_unl_file": "ok",
+   "round": 34,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 34,
+   "candidates": 58,
+   "date": "2026-12-08",
+   "gained": 0,
+   "highest_outside": 90,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 88,
+   "outsiders_above_lowest": 7,
+   "previous_unl_file": "ok",
+   "round": 35,
+   "seated_without_score": 0,
+   "seats": 25
+  },
+  {
+   "after_round": 35,
+   "candidates": 58,
+   "date": "2026-12-15",
+   "gained": 0,
+   "highest_outside": 92,
+   "kind": "final",
+   "layout": "staged",
+   "lost": 0,
+   "lowest_inside": 92,
+   "outsiders_above_lowest": 0,
+   "previous_unl_file": "ok",
+   "round": 36,
+   "seated_without_score": 0,
+   "seats": 25
+  }
+ ],
+ "seat_changes": [
+  {
+   "after": 45,
+   "before": 92,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 5,
+   "key": "nHB1U\u2026bPt",
+   "lowest_inside_after": 85,
+   "to": 6
+  },
+  {
+   "after": 45,
+   "before": 92,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 5,
+   "key": "nHDUc\u2026eEL",
+   "lowest_inside_after": 85,
+   "to": 6
+  },
+  {
+   "after": 85,
+   "before": 89,
+   "change": "entered",
+   "class": "scored before",
+   "from": 5,
+   "key": "nHBSF\u2026RMC",
+   "lowest_inside_after": 85,
+   "to": 6
+  },
+  {
+   "after": 86,
+   "before": 82,
+   "change": "entered",
+   "class": "scored before",
+   "from": 5,
+   "key": "nHUWc\u2026efX",
+   "lowest_inside_after": 85,
+   "to": 6
+  },
+  {
+   "after": 78,
+   "before": 85,
+   "change": "left",
+   "class": "score within 10",
+   "from": 6,
+   "key": "nHBSF\u2026RMC",
+   "lowest_inside_after": 83,
+   "to": 7
+  },
+  {
+   "after": 83,
+   "before": 75,
+   "change": "entered",
+   "class": "scored before",
+   "from": 6,
+   "key": "nHBtS\u2026Fiu",
+   "lowest_inside_after": 83,
+   "to": 7
+  },
+  {
+   "after": 82,
+   "before": 83,
+   "change": "left",
+   "class": "score within 10",
+   "from": 7,
+   "key": "nHBtS\u2026Fiu",
+   "lowest_inside_after": 85,
+   "to": 8
+  },
+  {
+   "after": 87,
+   "before": 82,
+   "change": "entered",
+   "class": "scored before",
+   "from": 7,
+   "key": "nHBoG\u2026CNE",
+   "lowest_inside_after": 85,
+   "to": 8
+  },
+  {
+   "after": 20,
+   "before": 89,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 8,
+   "key": "nHBYK\u2026y4v",
+   "lowest_inside_after": 85,
+   "to": 9
+  },
+  {
+   "after": 91,
+   "before": 75,
+   "change": "entered",
+   "class": "scored before",
+   "from": 8,
+   "key": "nHByM\u20266Lj",
+   "lowest_inside_after": 85,
+   "to": 9
+  },
+  {
+   "after": 82,
+   "before": 85,
+   "change": "left",
+   "class": "score within 10",
+   "from": 11,
+   "key": "nHBoG\u2026CNE",
+   "lowest_inside_after": 87,
+   "to": 12
+  },
+  {
+   "after": 91,
+   "before": 89,
+   "change": "entered",
+   "class": "scored before",
+   "from": 11,
+   "key": "nHDfS\u2026W1A",
+   "lowest_inside_after": 87,
+   "to": 12
+  },
+  {
+   "after": 82,
+   "before": 91,
+   "change": "left",
+   "class": "score within 10",
+   "from": 14,
+   "key": "nHUdw\u2026Vd5",
+   "lowest_inside_after": 88,
+   "to": 15
+  },
+  {
+   "after": 88,
+   "before": null,
+   "change": "entered",
+   "class": "new candidate",
+   "from": 14,
+   "key": "nHBcn\u2026WNG",
+   "lowest_inside_after": 88,
+   "to": 15
+  },
+  {
+   "after": 88,
+   "before": 90,
+   "change": "left",
+   "class": "score within 10",
+   "from": 16,
+   "key": "nHD3s\u20268dZ",
+   "lowest_inside_after": 92,
+   "to": 17
+  },
+  {
+   "after": 89,
+   "before": 90,
+   "change": "left",
+   "class": "score within 10",
+   "from": 16,
+   "key": "nHUzc\u20269Lr",
+   "lowest_inside_after": 92,
+   "to": 17
+  },
+  {
+   "after": 95,
+   "before": 77,
+   "change": "entered",
+   "class": "scored before",
+   "from": 16,
+   "key": "nHB6Z\u2026QB7",
+   "lowest_inside_after": 92,
+   "to": 17
+  },
+  {
+   "after": 97,
+   "before": 91,
+   "change": "entered",
+   "class": "scored before",
+   "from": 16,
+   "key": "nHBYK\u2026y4v",
+   "lowest_inside_after": 92,
+   "to": 17
+  },
+  {
+   "after": 92,
+   "before": 92,
+   "change": "left",
+   "class": "score within 10",
+   "from": 18,
+   "key": "nHBVT\u2026hVS",
+   "lowest_inside_after": 92,
+   "to": 19
+  },
+  {
+   "after": 92,
+   "before": 93,
+   "change": "left",
+   "class": "score within 10",
+   "from": 18,
+   "key": "nHBcn\u2026WNG",
+   "lowest_inside_after": 92,
+   "to": 19
+  },
+  {
+   "after": 97,
+   "before": 94,
+   "change": "entered",
+   "class": "scored before",
+   "from": 18,
+   "key": "nHUdw\u2026Vd5",
+   "lowest_inside_after": 92,
+   "to": 19
+  },
+  {
+   "after": 96,
+   "before": 96,
+   "change": "entered",
+   "class": "scored before",
+   "from": 18,
+   "key": "nHUzc\u20269Lr",
+   "lowest_inside_after": 92,
+   "to": 19
+  },
+  {
+   "after": 85,
+   "before": 93,
+   "change": "left",
+   "class": "score within 10",
+   "from": 19,
+   "key": "nHB81\u2026q53",
+   "lowest_inside_after": 91,
+   "to": 20
+  },
+  {
+   "after": 91,
+   "before": 92,
+   "change": "left",
+   "class": "score within 10",
+   "from": 19,
+   "key": "nHBgZ\u20263J6",
+   "lowest_inside_after": 91,
+   "to": 20
+  },
+  {
+   "after": 95,
+   "before": 90,
+   "change": "entered",
+   "class": "scored before",
+   "from": 19,
+   "key": "nHBmj\u2026LVM",
+   "lowest_inside_after": 91,
+   "to": 20
+  },
+  {
+   "after": 95,
+   "before": 88,
+   "change": "entered",
+   "class": "scored before",
+   "from": 19,
+   "key": "nHUat\u2026a3k",
+   "lowest_inside_after": 91,
+   "to": 20
+  },
+  {
+   "after": 92,
+   "before": 97,
+   "change": "left",
+   "class": "score within 10",
+   "from": 20,
+   "key": "nHBYK\u2026y4v",
+   "lowest_inside_after": 92,
+   "to": 21
+  },
+  {
+   "after": 91,
+   "before": 91,
+   "change": "left",
+   "class": "score within 10",
+   "from": 20,
+   "key": "nHUif\u20266s2",
+   "lowest_inside_after": 92,
+   "to": 21
+  },
+  {
+   "after": 95,
+   "before": 88,
+   "change": "entered",
+   "class": "scored before",
+   "from": 20,
+   "key": "nHBWF\u2026YCN",
+   "lowest_inside_after": 92,
+   "to": 21
+  },
+  {
+   "after": 95,
+   "before": 89,
+   "change": "entered",
+   "class": "scored before",
+   "from": 20,
+   "key": "nHD3s\u20268dZ",
+   "lowest_inside_after": 92,
+   "to": 21
+  },
+  {
+   "after": 93,
+   "before": 94,
+   "change": "left",
+   "class": "score within 10",
+   "from": 21,
+   "key": "nHUat\u2026a3k",
+   "lowest_inside_after": 93,
+   "to": 22
+  },
+  {
+   "after": 96,
+   "before": 92,
+   "change": "entered",
+   "class": "scored before",
+   "from": 21,
+   "key": "nHBYK\u2026y4v",
+   "lowest_inside_after": 93,
+   "to": 22
+  },
+  {
+   "after": 79,
+   "before": 95,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 22,
+   "key": "nHBmj\u2026LVM",
+   "lowest_inside_after": 93,
+   "to": 23
+  },
+  {
+   "after": 86,
+   "before": 95,
+   "change": "left",
+   "class": "score within 10",
+   "from": 22,
+   "key": "nHUhL\u2026w1c",
+   "lowest_inside_after": 93,
+   "to": 23
+  },
+  {
+   "after": 95,
+   "before": 92,
+   "change": "entered",
+   "class": "scored before",
+   "from": 22,
+   "key": "nHBxx\u2026dvx",
+   "lowest_inside_after": 93,
+   "to": 23
+  },
+  {
+   "after": 95,
+   "before": 95,
+   "change": "entered",
+   "class": "scored before",
+   "from": 22,
+   "key": "nHDw5\u2026Tzn",
+   "lowest_inside_after": 93,
+   "to": 23
+  },
+  {
+   "after": 80,
+   "before": 93,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 23,
+   "key": "nHDHC\u2026z3e",
+   "lowest_inside_after": 89,
+   "to": 24
+  },
+  {
+   "after": 90,
+   "before": null,
+   "change": "entered",
+   "class": "new candidate",
+   "from": 23,
+   "key": "nHBtS\u2026Fiu",
+   "lowest_inside_after": 89,
+   "to": 24
+  },
+  {
+   "after": 94,
+   "before": 89,
+   "change": "entered",
+   "class": "scored before",
+   "from": 24,
+   "key": "nHBVT\u2026hVS",
+   "lowest_inside_after": 89,
+   "to": 25
+  },
+  {
+   "after": 90,
+   "before": 79,
+   "change": "entered",
+   "class": "scored before",
+   "from": 24,
+   "key": "nHBcn\u2026WNG",
+   "lowest_inside_after": 89,
+   "to": 25
+  },
+  {
+   "after": 93,
+   "before": 82,
+   "change": "entered",
+   "class": "scored before",
+   "from": 24,
+   "key": "nHBgZ\u20263J6",
+   "lowest_inside_after": 89,
+   "to": 25
+  },
+  {
+   "after": 90,
+   "before": 90,
+   "change": "entered",
+   "class": "scored before",
+   "from": 24,
+   "key": "nHUVx\u2026AoK",
+   "lowest_inside_after": 89,
+   "to": 25
+  },
+  {
+   "after": 92,
+   "before": 88,
+   "change": "entered",
+   "class": "scored before",
+   "from": 24,
+   "key": "nHUat\u2026a3k",
+   "lowest_inside_after": 89,
+   "to": 25
+  },
+  {
+   "after": 85,
+   "before": 95,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 26,
+   "key": "nHBVT\u2026hVS",
+   "lowest_inside_after": 91,
+   "to": 27
+  },
+  {
+   "after": 81,
+   "before": 90,
+   "change": "left",
+   "class": "score within 10",
+   "from": 26,
+   "key": "nHBcn\u2026WNG",
+   "lowest_inside_after": 91,
+   "to": 27
+  },
+  {
+   "after": 83,
+   "before": 89,
+   "change": "left",
+   "class": "score within 10",
+   "from": 26,
+   "key": "nHUVx\u2026AoK",
+   "lowest_inside_after": 91,
+   "to": 27
+  },
+  {
+   "after": 94,
+   "before": 90,
+   "change": "entered",
+   "class": "scored before",
+   "from": 26,
+   "key": "nHBAT\u2026Vvd",
+   "lowest_inside_after": 91,
+   "to": 27
+  },
+  {
+   "after": 93,
+   "before": 73,
+   "change": "entered",
+   "class": "scored before",
+   "from": 26,
+   "key": "nHBmj\u2026LVM",
+   "lowest_inside_after": 91,
+   "to": 27
+  },
+  {
+   "after": 94,
+   "before": null,
+   "change": "entered",
+   "class": "new candidate",
+   "from": 26,
+   "key": "nHUwd\u2026ayQ",
+   "lowest_inside_after": 91,
+   "to": 27
+  },
+  {
+   "after": 92,
+   "before": 93,
+   "change": "left",
+   "class": "score within 10",
+   "from": 27,
+   "key": "nHBtS\u2026Fiu",
+   "lowest_inside_after": 92,
+   "to": 28
+  },
+  {
+   "after": 92,
+   "before": 91,
+   "change": "left",
+   "class": "score within 10",
+   "from": 27,
+   "key": "nHUc7\u2026pvJ",
+   "lowest_inside_after": 92,
+   "to": 28
+  },
+  {
+   "after": 95,
+   "before": 90,
+   "change": "entered",
+   "class": "scored before",
+   "from": 27,
+   "key": "nHBxQ\u2026bHH",
+   "lowest_inside_after": 92,
+   "to": 28
+  },
+  {
+   "after": 95,
+   "before": null,
+   "change": "entered",
+   "class": "new candidate",
+   "from": 27,
+   "key": "nHUvK\u2026gWA",
+   "lowest_inside_after": 92,
+   "to": 28
+  },
+  {
+   "after": 92,
+   "before": 92,
+   "change": "left",
+   "class": "score within 10",
+   "from": 28,
+   "key": "nHUkh\u2026YEe",
+   "lowest_inside_after": 93,
+   "to": 29
+  },
+  {
+   "after": 92,
+   "before": 92,
+   "change": "left",
+   "class": "score within 10",
+   "from": 28,
+   "key": "nHUso\u20265Td",
+   "lowest_inside_after": 93,
+   "to": 29
+  },
+  {
+   "after": 95,
+   "before": 94,
+   "change": "entered",
+   "class": "scored before",
+   "from": 28,
+   "key": "nHBVT\u2026hVS",
+   "lowest_inside_after": 93,
+   "to": 29
+  },
+  {
+   "after": 95,
+   "before": 89,
+   "change": "entered",
+   "class": "scored before",
+   "from": 28,
+   "key": "nHBb2\u2026BzM",
+   "lowest_inside_after": 93,
+   "to": 29
+  },
+  {
+   "after": 93,
+   "before": 93,
+   "change": "left",
+   "class": "score within 10",
+   "from": 29,
+   "key": "nHDfS\u2026W1A",
+   "lowest_inside_after": 93,
+   "to": 30
+  },
+  {
+   "after": 96,
+   "before": 95,
+   "change": "entered",
+   "class": "scored before",
+   "from": 29,
+   "key": "nHUT8\u20265XE",
+   "lowest_inside_after": 93,
+   "to": 30
+  },
+  {
+   "after": 33,
+   "before": 94,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 31,
+   "key": "nHBgZ\u20263J6",
+   "lowest_inside_after": 92,
+   "to": 32
+  },
+  {
+   "after": 94,
+   "before": 94,
+   "change": "entered",
+   "class": "scored before",
+   "from": 31,
+   "key": "nHDfS\u2026W1A",
+   "lowest_inside_after": 92,
+   "to": 32
+  },
+  {
+   "after": 17,
+   "before": 95,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 32,
+   "key": "nHBxQ\u2026bHH",
+   "lowest_inside_after": 89,
+   "to": 33
+  },
+  {
+   "after": 91,
+   "before": 91,
+   "change": "entered",
+   "class": "scored before",
+   "from": 32,
+   "key": "nHBcn\u2026WNG",
+   "lowest_inside_after": 89,
+   "to": 33
+  },
+  {
+   "after": 89,
+   "before": 89,
+   "change": "left",
+   "class": "score within 10",
+   "from": 33,
+   "key": "nHBmj\u2026LVM",
+   "lowest_inside_after": 91,
+   "to": 34
+  },
+  {
+   "after": 22,
+   "before": 94,
+   "change": "left",
+   "class": "score fell 10 or more",
+   "from": 33,
+   "key": "nHUvK\u2026gWA",
+   "lowest_inside_after": 91,
+   "to": 34
+  },
+  {
+   "after": 95,
+   "before": 86,
+   "change": "entered",
+   "class": "scored before",
+   "from": 33,
+   "key": "nHDUq\u20266MJ",
+   "lowest_inside_after": 91,
+   "to": 34
+  },
+  {
+   "after": 93,
+   "before": 91,
+   "change": "entered",
+   "class": "scored before",
+   "from": 33,
+   "key": "nHUhL\u2026w1c",
+   "lowest_inside_after": 91,
+   "to": 34
+  }
+ ],
+ "skipped": [
+  {
+   "round": 2,
+   "status": "FAILED",
+   "why": "no UNL or score file published"
+  }
+ ],
+ "tenure": [
+  {
+   "dropped": 0,
+   "first": 3,
+   "key": "nHBM2\u2026QWM",
+   "last": 36,
+   "longest_run": 34,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 34,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 3,
+   "key": "nHBcL\u20261rF",
+   "last": 36,
+   "longest_run": 34,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 34,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 3,
+   "key": "nHU74\u2026DSR",
+   "last": 36,
+   "longest_run": 34,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 34,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 3,
+   "key": "nHUCE\u2026mHj",
+   "last": 36,
+   "longest_run": 34,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 34,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 3,
+   "key": "nHUUX\u20265MK",
+   "last": 36,
+   "longest_run": 34,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 34,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHUzc\u20269Lr",
+   "last": 36,
+   "longest_run": 18,
+   "on_now": true,
+   "readmitted": 1,
+   "rounds_on": 32,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 6,
+   "key": "nHUWc\u2026efX",
+   "last": 36,
+   "longest_run": 31,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 31,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHUdw\u2026Vd5",
+   "last": 36,
+   "longest_run": 18,
+   "on_now": true,
+   "readmitted": 1,
+   "rounds_on": 30,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHD3s\u20268dZ",
+   "last": 36,
+   "longest_run": 16,
+   "on_now": true,
+   "readmitted": 1,
+   "rounds_on": 30,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 9,
+   "key": "nHByM\u20266Lj",
+   "last": 36,
+   "longest_run": 28,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 28,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHUkh\u2026YEe",
+   "last": 28,
+   "longest_run": 26,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 26,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHUso\u20265Td",
+   "last": 28,
+   "longest_run": 26,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 26,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 2,
+   "first": 3,
+   "key": "nHBVT\u2026hVS",
+   "last": 36,
+   "longest_run": 16,
+   "on_now": true,
+   "readmitted": 2,
+   "rounds_on": 26,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHUc7\u2026pvJ",
+   "last": 27,
+   "longest_run": 25,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 25,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 2,
+   "first": 3,
+   "key": "nHBYK\u2026y4v",
+   "last": 36,
+   "longest_run": 15,
+   "on_now": true,
+   "readmitted": 2,
+   "rounds_on": 25,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 2,
+   "first": 3,
+   "key": "nHBgZ\u20263J6",
+   "last": 31,
+   "longest_run": 17,
+   "on_now": false,
+   "readmitted": 1,
+   "rounds_on": 24,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHUhL\u2026w1c",
+   "last": 36,
+   "longest_run": 20,
+   "on_now": true,
+   "readmitted": 1,
+   "rounds_on": 23,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 12,
+   "key": "nHDfS\u2026W1A",
+   "last": 36,
+   "longest_run": 18,
+   "on_now": true,
+   "readmitted": 1,
+   "rounds_on": 23,
+   "rounds_scored": 32
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHDHC\u2026z3e",
+   "last": 23,
+   "longest_run": 21,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 21,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 17,
+   "key": "nHB6Z\u2026QB7",
+   "last": 36,
+   "longest_run": 20,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 20,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHUif\u20266s2",
+   "last": 20,
+   "longest_run": 18,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 18,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHB81\u2026q53",
+   "last": 19,
+   "longest_run": 17,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 17,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 0,
+   "first": 21,
+   "key": "nHBWF\u2026YCN",
+   "last": 36,
+   "longest_run": 16,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 16,
+   "rounds_scored": 30
+  },
+  {
+   "dropped": 0,
+   "first": 23,
+   "key": "nHBxx\u2026dvx",
+   "last": 36,
+   "longest_run": 14,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 14,
+   "rounds_scored": 15
+  },
+  {
+   "dropped": 0,
+   "first": 23,
+   "key": "nHDw5\u2026Tzn",
+   "last": 36,
+   "longest_run": 14,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 14,
+   "rounds_scored": 17
+  },
+  {
+   "dropped": 1,
+   "first": 20,
+   "key": "nHUat\u2026a3k",
+   "last": 36,
+   "longest_run": 12,
+   "on_now": true,
+   "readmitted": 1,
+   "rounds_on": 14,
+   "rounds_scored": 20
+  },
+  {
+   "dropped": 0,
+   "first": 27,
+   "key": "nHBAT\u2026Vvd",
+   "last": 36,
+   "longest_run": 10,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 10,
+   "rounds_scored": 22
+  },
+  {
+   "dropped": 0,
+   "first": 27,
+   "key": "nHUwd\u2026ayQ",
+   "last": 36,
+   "longest_run": 10,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 10,
+   "rounds_scored": 10
+  },
+  {
+   "dropped": 2,
+   "first": 20,
+   "key": "nHBmj\u2026LVM",
+   "last": 33,
+   "longest_run": 7,
+   "on_now": false,
+   "readmitted": 1,
+   "rounds_on": 10,
+   "rounds_scored": 19
+  },
+  {
+   "dropped": 2,
+   "first": 15,
+   "key": "nHBcn\u2026WNG",
+   "last": 36,
+   "longest_run": 4,
+   "on_now": true,
+   "readmitted": 2,
+   "rounds_on": 10,
+   "rounds_scored": 22
+  },
+  {
+   "dropped": 0,
+   "first": 29,
+   "key": "nHBb2\u2026BzM",
+   "last": 36,
+   "longest_run": 8,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 8,
+   "rounds_scored": 9
+  },
+  {
+   "dropped": 0,
+   "first": 30,
+   "key": "nHUT8\u20265XE",
+   "last": 36,
+   "longest_run": 7,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 7,
+   "rounds_scored": 8
+  },
+  {
+   "dropped": 1,
+   "first": 28,
+   "key": "nHUvK\u2026gWA",
+   "last": 33,
+   "longest_run": 6,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 6,
+   "rounds_scored": 9
+  },
+  {
+   "dropped": 1,
+   "first": 28,
+   "key": "nHBxQ\u2026bHH",
+   "last": 32,
+   "longest_run": 5,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 5,
+   "rounds_scored": 7
+  },
+  {
+   "dropped": 2,
+   "first": 7,
+   "key": "nHBtS\u2026Fiu",
+   "last": 27,
+   "longest_run": 4,
+   "on_now": false,
+   "readmitted": 1,
+   "rounds_on": 5,
+   "rounds_scored": 33
+  },
+  {
+   "dropped": 1,
+   "first": 8,
+   "key": "nHBoG\u2026CNE",
+   "last": 11,
+   "longest_run": 4,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 4,
+   "rounds_scored": 33
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHB1U\u2026bPt",
+   "last": 5,
+   "longest_run": 3,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 3,
+   "rounds_scored": 4
+  },
+  {
+   "dropped": 1,
+   "first": 3,
+   "key": "nHDUc\u2026eEL",
+   "last": 5,
+   "longest_run": 3,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 3,
+   "rounds_scored": 4
+  },
+  {
+   "dropped": 0,
+   "first": 34,
+   "key": "nHDUq\u20266MJ",
+   "last": 36,
+   "longest_run": 3,
+   "on_now": true,
+   "readmitted": 0,
+   "rounds_on": 3,
+   "rounds_scored": 34
+  },
+  {
+   "dropped": 1,
+   "first": 25,
+   "key": "nHUVx\u2026AoK",
+   "last": 26,
+   "longest_run": 2,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 2,
+   "rounds_scored": 33
+  },
+  {
+   "dropped": 1,
+   "first": 6,
+   "key": "nHBSF\u2026RMC",
+   "last": 6,
+   "longest_run": 1,
+   "on_now": false,
+   "readmitted": 0,
+   "rounds_on": 1,
+   "rounds_scored": 21
+  }
+ ],
+ "tool_version": "1.0.0"
+}

@@ -1,0 +1,925 @@
+{
+ "tool_version": "1.0.0",
+ "base": "https://explorer.testnet.postfiat.org/api/scoring",
+ "files": [
+  {
+   "path": "live/rounds.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds?limit=100",
+   "http": 200,
+   "bytes": 30342,
+   "sha256": "4876ae036f0b51e6eefc18be763ad6ffc3822b3a8d65c16fb91224e575895fdb"
+  },
+  {
+   "path": "live/config.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/config",
+   "http": 200,
+   "bytes": 480,
+   "sha256": "3adcf53ab8ba7d1d334ba068d6c72b884c2a07cc42b1e185bf27faab3537f46b"
+  },
+  {
+   "path": "rounds/002/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/2/outputs/selected_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/002/unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/2/unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/002/scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/2/scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/003/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/3/outputs/selected_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/003/unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/3/unl.json",
+   "http": 200,
+   "bytes": 1784,
+   "sha256": "40f993f805ce14e0662e6e2ac878450527bd1506354a6c45ae164842487792d5"
+  },
+  {
+   "path": "rounds/003/scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/3/scores.json",
+   "http": 200,
+   "bytes": 12550,
+   "sha256": "46c8885fb45547925acc06ea8fc37f7b89f567b0cc6f10e0b524c7bc26cbec04"
+  },
+  {
+   "path": "rounds/004/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/4/outputs/selected_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/004/unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/4/unl.json",
+   "http": 200,
+   "bytes": 1784,
+   "sha256": "40f993f805ce14e0662e6e2ac878450527bd1506354a6c45ae164842487792d5"
+  },
+  {
+   "path": "rounds/004/scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/4/scores.json",
+   "http": 200,
+   "bytes": 12550,
+   "sha256": "46c8885fb45547925acc06ea8fc37f7b89f567b0cc6f10e0b524c7bc26cbec04"
+  },
+  {
+   "path": "rounds/005/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/5/outputs/selected_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/005/unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/5/unl.json",
+   "http": 200,
+   "bytes": 2059,
+   "sha256": "17b0f44c92592b59d30ddd826b0c8e1f0812aa676952f319b94e9f2617ef18c5"
+  },
+  {
+   "path": "rounds/005/scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/5/scores.json",
+   "http": 200,
+   "bytes": 15112,
+   "sha256": "90ee2df69dc82ab5f6bb2a9af3b9569f251ccbdb8b9e41a8dc0e6ab87c22508c"
+  },
+  {
+   "path": "rounds/006/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/6/outputs/selected_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/006/unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/6/unl.json",
+   "http": 200,
+   "bytes": 2114,
+   "sha256": "f03b5d682420c2f10ef370ed317a0b94361f3514da95f3726c139c927ca82fcc"
+  },
+  {
+   "path": "rounds/006/scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/6/scores.json",
+   "http": 200,
+   "bytes": 14973,
+   "sha256": "39d5891c10aa4066dccb99c630ef2a68680ac9858842beb955956700c8f05f7f"
+  },
+  {
+   "path": "rounds/007/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/7/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2059,
+   "sha256": "eebc93173c4592f4ec24e4fe2c66eb9db026e751365da4ad824a00412509e53b"
+  },
+  {
+   "path": "rounds/007/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/7/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 14324,
+   "sha256": "5dc6d59715731f50c0695519d73a4877b8b00c1a51925019014c45b8550673cc"
+  },
+  {
+   "path": "rounds/007/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/7/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/007/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/7/inputs/previous_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/008/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/8/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2499,
+   "sha256": "ccb8d6bc9c4ebd17d92bf63a7540142a199fdec90c7968fe50f864a93b860317"
+  },
+  {
+   "path": "rounds/008/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/8/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 21310,
+   "sha256": "58fce8460f469bae4f7cd1c11ba58c007c5cd0c367a16a01468940099d8a730d"
+  },
+  {
+   "path": "rounds/008/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/8/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/008/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/8/inputs/previous_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/009/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/9/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2334,
+   "sha256": "515c16c38345e8b9474e609cf4973a968a4e4e053b673c76a3326c1ebc44482a"
+  },
+  {
+   "path": "rounds/009/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/9/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 19546,
+   "sha256": "0793b1f538f8a82a305f73a5097c02a18995b1e1b1a728f732245857a0e174b9"
+  },
+  {
+   "path": "rounds/009/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/9/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/009/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/9/inputs/previous_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/010/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/10/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2389,
+   "sha256": "ed46c4b18a461aab7f6ca74a95ede3efce79166086a020d9da4d7a46ddd2eada"
+  },
+  {
+   "path": "rounds/010/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/10/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 18135,
+   "sha256": "8612ef7a3106038be3a26f610d549d9bbb4b4c773d5b7a37b2b8e6b0b90bc35e"
+  },
+  {
+   "path": "rounds/010/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/10/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/010/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/10/inputs/previous_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/011/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/11/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2279,
+   "sha256": "71b1cd87773dd58b9b8789d1be0383de76978fc7fa68168cdba8993b8deb2594"
+  },
+  {
+   "path": "rounds/011/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/11/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 15876,
+   "sha256": "61fc1d878defb28d0ab25008e3a0a9c2e080fc314f42fea6ed36a5342d9af9e7"
+  },
+  {
+   "path": "rounds/011/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/11/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/011/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/11/inputs/previous_unl.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/012/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/12/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2389,
+   "sha256": "40780f8e601df217bdffd7ffd73bd285afe5cfa05535009614201e8967953eec"
+  },
+  {
+   "path": "rounds/012/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/12/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 17651,
+   "sha256": "b5cb646601baadf0e0f3d4ee3a026b9e3f57d3261b2ab9085291d6afc7fd8206"
+  },
+  {
+   "path": "rounds/012/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/12/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/012/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/12/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "7c87c9fa221950271f3e534364c92b1a0a195944c2b0c74480090877df1c6158"
+  },
+  {
+   "path": "rounds/013/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/13/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2279,
+   "sha256": "f833a97d6a6947764590aa72c6eeeb12409886208c07550b74b7b48d8a009949"
+  },
+  {
+   "path": "rounds/013/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/13/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 15631,
+   "sha256": "5b99beb1fc0bf6478be7d7ca4deb935c435ee521543f847b28d3b76ff2a9f126"
+  },
+  {
+   "path": "rounds/013/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/13/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/013/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/13/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "1050dc9d487624431a982663f89dd39e2098d436ee03601f1ddd86b4fcfc6669"
+  },
+  {
+   "path": "rounds/014/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/14/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2334,
+   "sha256": "0c531d7d3c16c319c0ae8863d8b66d4d985fb78012a4bb14e9fa4cd35aaa709b"
+  },
+  {
+   "path": "rounds/014/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/14/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 19165,
+   "sha256": "b3063b5f1072315732fcbb137506ce3090595262a160c380320690c668022f90"
+  },
+  {
+   "path": "rounds/014/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/14/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/014/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/14/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "e3b8cbd37b8495044436723109307ec530e5bc7d172d6a96c8f6a72744dd30e2"
+  },
+  {
+   "path": "rounds/015/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/15/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2609,
+   "sha256": "c86871b8f26dff58f1b1d2dd2f46bd362d977c8e52a14d1bc9a1625fe1170de6"
+  },
+  {
+   "path": "rounds/015/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/15/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 22263,
+   "sha256": "3b2a6f8143960180f9b8f6867702391da2351f9979bd72a6c9c45fcc3200b467"
+  },
+  {
+   "path": "rounds/015/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/15/outputs/final_scores.json",
+   "http": 404
+  },
+  {
+   "path": "rounds/015/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/15/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "f58d672f9f0bc8e95f663dcb4fcc7608b92ac25233c5775f8ac99eeba1441383"
+  },
+  {
+   "path": "rounds/016/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/16/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2774,
+   "sha256": "fb19d0e9532a4374c104f81f4049c7d643db46734a02b50b28a4c5646b8f6ca1"
+  },
+  {
+   "path": "rounds/016/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/16/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 19367,
+   "sha256": "a7913a5c0b0cc13c935c7963e01e55c65a4c0214898f306c4f3420b4b87c18f7"
+  },
+  {
+   "path": "rounds/016/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/16/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5454,
+   "sha256": "2275b0c0c9d6ff9999951b59b8d9eda4285c4d8bb0973b543cbd93f636bf6ee3"
+  },
+  {
+   "path": "rounds/016/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/16/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "d11d5018b0305bf7e311515256d7c9fec6c57c476aae15882f5dec9bad3aa0d7"
+  },
+  {
+   "path": "rounds/017/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/17/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2829,
+   "sha256": "ee8451744d8799b9c61e47955f05bbcc4a19f6fb334962f7fb0c7afc19c66fab"
+  },
+  {
+   "path": "rounds/017/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/17/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 20771,
+   "sha256": "f7e94457b41a7605dd50e2ce7795453086af6fabe49c3c6565ba399d579e7f23"
+  },
+  {
+   "path": "rounds/017/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/17/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5662,
+   "sha256": "d23f90c84550433577e7cefdb33bf38182ec2c0c14b7c9724d1dd800bedc0521"
+  },
+  {
+   "path": "rounds/017/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/17/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "d4f0fe2b993609fbcad048e1b3aca678a371d7d72375315bb237620d76cda79d"
+  },
+  {
+   "path": "rounds/018/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/18/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2994,
+   "sha256": "fe3e2ddd97935a8b79b3e698491253cb8ac1809e517e4d032e9c0fd7fe185e11"
+  },
+  {
+   "path": "rounds/018/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/18/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 20965,
+   "sha256": "a809d406986eba417bbac15c8a90ff305f591c749700d3758cc5e2ffd35383be"
+  },
+  {
+   "path": "rounds/018/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/18/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5870,
+   "sha256": "aa822416f8a937d816f54aea67625d487cb5804d9563c6ecdb8a9882945b3a8c"
+  },
+  {
+   "path": "rounds/018/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/18/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "5ffd697464f6586e0347d135f3e238d9a7516f4f4289ab95df0b3a0d6d03122e"
+  },
+  {
+   "path": "rounds/019/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/19/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2994,
+   "sha256": "1fb36067ef30d183b1e7443d68bbda5a547302ba3824b5d16b4f7d6d96050862"
+  },
+  {
+   "path": "rounds/019/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/19/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 19516,
+   "sha256": "bbf2d4809a28d175e28c6397e8868f8c7306b6b3291383ba0e7b21578263824f"
+  },
+  {
+   "path": "rounds/019/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/19/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5766,
+   "sha256": "7ee3157ce200f77c0dd8f1dc0184ab8f6c159e7e2d1941a85835a40718b6e098"
+  },
+  {
+   "path": "rounds/019/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/19/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "2f509f2a4ef1935118feca237647d3c38c7a5eade44cff1bcf67034c843f2e56"
+  },
+  {
+   "path": "rounds/020/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/20/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2884,
+   "sha256": "9f2c644325811d111692ae0522d730dcc70d97c14c0587994f0709b8664ede78"
+  },
+  {
+   "path": "rounds/020/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/20/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 20200,
+   "sha256": "2b963362e85c1f68f4bd093125498fe548e76cc5fde0b8dd2973f6c7f769a7ad"
+  },
+  {
+   "path": "rounds/020/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/20/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5974,
+   "sha256": "dc11ffc96176b60e9b6887e37a71c4e45be3688483b8547131ec265f446501ea"
+  },
+  {
+   "path": "rounds/020/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/20/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "31b3c80bde90d692fc4bacbecfee8ef24d562bd84c354be481a07fe6acca91a2"
+  },
+  {
+   "path": "rounds/021/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/21/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3049,
+   "sha256": "3b49a1704bf4b7c5b6c2b6b8d96efad3eac866f28a74eb78a9c671f06ee9649a"
+  },
+  {
+   "path": "rounds/021/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/21/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 18462,
+   "sha256": "23a5552585c92ba26c913c59eb1ce031fc2357b3a547d3bd0fc746ccdd23549e"
+  },
+  {
+   "path": "rounds/021/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/21/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5870,
+   "sha256": "0f46f69800418c777ffa9d0cb67df2dc6a61cc2588b1a94e11912833e7afb01b"
+  },
+  {
+   "path": "rounds/021/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/21/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "ba12bf0ccfe94939942a84506e1aac20d51db41994b4b5ea54a4d9490868de56"
+  },
+  {
+   "path": "rounds/022/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/22/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2994,
+   "sha256": "4ce0b7489d70ae52272f6a0b3da17a01066bb70fe7b880f4c77a03938f3e2c67"
+  },
+  {
+   "path": "rounds/022/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/22/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 21528,
+   "sha256": "e25f2b8d4727c96ddc4c0f6a44d84945c0a605dc10d87c637f1dd8390f904e99"
+  },
+  {
+   "path": "rounds/022/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/22/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 6389,
+   "sha256": "550f6f1ce6af172d7e1dcbc78df4af14b1bd78435c657bb7e7a68d2931661a87"
+  },
+  {
+   "path": "rounds/022/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/22/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "30f5e4f82a14c48f3eab104b105503e7385c5e3c0ceaf45110d26367879beddc"
+  },
+  {
+   "path": "rounds/023/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/23/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2939,
+   "sha256": "eca9f74781386f60e0f5b9a46bf39d5bc29811e1776e606bb10a3574e218f3ca"
+  },
+  {
+   "path": "rounds/023/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/23/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 20602,
+   "sha256": "68079bd4192a418831986b3e36faa4be0aae9a1bd8d8f847398c58b8844d8f0e"
+  },
+  {
+   "path": "rounds/023/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/23/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5766,
+   "sha256": "ac27ff0a3236de3213825b490f32b61045a879b66e11de7c0238b7d9eec5f744"
+  },
+  {
+   "path": "rounds/023/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/23/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "dbe058d2d8dfbdd758ce9735048a3bb6479d71ed10273742b79bb1c0feb14809"
+  },
+  {
+   "path": "rounds/024/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/24/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2939,
+   "sha256": "dfa65eb43f0f9f32b31f17408fb6c375a59ddcfe7a6570d6432a79859af87b07"
+  },
+  {
+   "path": "rounds/024/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/24/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 21382,
+   "sha256": "045f3324de3b6dbf82f0e6bc5c23273f6a9ff554e1211424e3a4cc6f322b0c24"
+  },
+  {
+   "path": "rounds/024/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/24/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5662,
+   "sha256": "f059281925092e47ff2ee363ab931f55081b043f6b75a7215b7e025397694507"
+  },
+  {
+   "path": "rounds/024/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/24/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "fc7ed8c8125303d29ac2f00c3e2d3fb5017e1c1a7430a21d67523b30394fccf8"
+  },
+  {
+   "path": "rounds/025/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/25/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2829,
+   "sha256": "e51760b3f41729c29b4d4f1fb28b77844e48080c567e9d9f23e86d2fa324e7c2"
+  },
+  {
+   "path": "rounds/025/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/25/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 20390,
+   "sha256": "74e36cc8b8ff24b4544c6fa399497e0371a590577f900def7fc6996e061e0ccb"
+  },
+  {
+   "path": "rounds/025/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/25/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5638,
+   "sha256": "9bbf57f20b958dc895a1d50bd3b9a7b72c4481f810d541acae2856177bf027bc"
+  },
+  {
+   "path": "rounds/025/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/25/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1118,
+   "sha256": "b87f88f126e78478f8e5a1f7a10af755e9601193303aaf794b5ad4fc1da25691"
+  },
+  {
+   "path": "rounds/026/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/26/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2829,
+   "sha256": "df440b8b96616408d29da30c26e2c9c3eb92a5b013b291ace6f834e7e4b48d5a"
+  },
+  {
+   "path": "rounds/026/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/26/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 20435,
+   "sha256": "634c45d0c2a73dbcc2c0d303b8f472eeb616e7e74b83f9086d7081316278f41a"
+  },
+  {
+   "path": "rounds/026/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/26/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 5454,
+   "sha256": "efed540aa3e828fe6e99677aa34d63bd9efa6be3707746967debb981676a9dca"
+  },
+  {
+   "path": "rounds/026/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/26/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "4753e6a39d0782dbed5d76278777a35b29fdb3bef52bc06f8a4c9e3a25fbfa1b"
+  },
+  {
+   "path": "rounds/027/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/27/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 2939,
+   "sha256": "da76a4b657cb41ae9a90455a5899780f284a4a25c213b5fca395ece576e97081"
+  },
+  {
+   "path": "rounds/027/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/27/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 20566,
+   "sha256": "385e172cd95cd194d81aa7703845604244a3bace9143cc102958d44522e2b26d"
+  },
+  {
+   "path": "rounds/027/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/27/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 7666,
+   "sha256": "955de7b6f55abcd9d31b0da45d3883d9ef96d64820813da9634345cdd948aafd"
+  },
+  {
+   "path": "rounds/027/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/27/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "cce543d63a815e0df15fb7ebde57c8c01ee332599e5642a99cb31f82249cf2d1"
+  },
+  {
+   "path": "rounds/028/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/28/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3324,
+   "sha256": "d0bb91ef7f3673b2413663776a3935b3d42d750801f1b434de811852b617645b"
+  },
+  {
+   "path": "rounds/028/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/28/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 24430,
+   "sha256": "ca61500930010f7c9e0dc80e943ebb3045fb5c0d78c2e271cd8037160f88b5be"
+  },
+  {
+   "path": "rounds/028/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/28/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 8786,
+   "sha256": "d34510525ed4e2867944bd99870088e35840f188b0e0ddc95bd3a20e13ddccd9"
+  },
+  {
+   "path": "rounds/028/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/28/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "42b7d9fe330e1fe0b951ac389d2cb9bf9e52159d48d434caad39696ab3a1aee0"
+  },
+  {
+   "path": "rounds/029/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/29/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3379,
+   "sha256": "7aa1035613fcf3f3b5923ed0f588eb07a908c2fd1ad7d1654db4a5ba44675714"
+  },
+  {
+   "path": "rounds/029/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/29/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 23013,
+   "sha256": "92cff4b4ff73abbdc6996ae27e85dae291edc42419fd8569b19df1c5e70ea41a"
+  },
+  {
+   "path": "rounds/029/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/29/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 8787,
+   "sha256": "91e08416ff5f5f42cb6c035351a57d9abba0beb19f42fd60cab2c35a1779ac10"
+  },
+  {
+   "path": "rounds/029/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/29/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "66b9993f7884621a97bff4d214c94af8b8e9269bea6593f265a7a6567fb8e7d5"
+  },
+  {
+   "path": "rounds/030/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/30/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3489,
+   "sha256": "acffa5b2f252f1261417442d88fa1a09cd2846cda9ff7992b5067a7b0c6b2004"
+  },
+  {
+   "path": "rounds/030/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/30/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 24891,
+   "sha256": "f37ab259edb6af0390dab431c81bee280ea34201f7ac11c496f11feefbe8f287"
+  },
+  {
+   "path": "rounds/030/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/30/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 9066,
+   "sha256": "d352b789e54e607f985f3c3e361ff52a54f429a40dd38b98664b7e0aefb8c65f"
+  },
+  {
+   "path": "rounds/030/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/30/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "d2d144d433ea2069b8f79fd2c9dd9a4cdc52d73aec91488b154a0e5fc6cb69c7"
+  },
+  {
+   "path": "rounds/031/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/31/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3654,
+   "sha256": "b9665a3122303a5a91940a5c453f33b880affc3eb56da211ad6004d73f155247"
+  },
+  {
+   "path": "rounds/031/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/31/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 23416,
+   "sha256": "fcd7f9068c839b1189dab0234305905f0b0d0389e3d24b351889fae61de18426"
+  },
+  {
+   "path": "rounds/031/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/31/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 9486,
+   "sha256": "305e6b2f8c92979013002b6b2c24576c487a248a1e7cdc62df1d8e8e8de96eb2"
+  },
+  {
+   "path": "rounds/031/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/31/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "b565da0539f710345295329ea8fd11f4a7622ac8ef9761205245b200839f43fc"
+  },
+  {
+   "path": "rounds/032/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/32/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3599,
+   "sha256": "c047b80881d9cbd5eccbf93c99e4f8bf130e99385d8eb0857bc927a5d5af7a30"
+  },
+  {
+   "path": "rounds/032/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/32/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 27021,
+   "sha256": "8f739e1e3510c9b17ca6d244c64d764604db5dbc0f7c8546c2e1d9c336ba75ee"
+  },
+  {
+   "path": "rounds/032/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/32/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 9486,
+   "sha256": "22eddcc40ceaac686f422c19b5261072533c49c214d4f669eca1794ac808ab2e"
+  },
+  {
+   "path": "rounds/032/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/32/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "9d12d5cf8ca69040120bac7f662644aeab8788d1b62492334abf560f5a37a4b1"
+  },
+  {
+   "path": "rounds/033/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/33/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3324,
+   "sha256": "95fa3b555a1804d802e6d5f0edc21e9a17dcb466e1f543b9efe759b1cd8a23d9"
+  },
+  {
+   "path": "rounds/033/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/33/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 27221,
+   "sha256": "8f093efc375fe6a2595ba7f126f90cc1b346653be454a90521933457aba49e67"
+  },
+  {
+   "path": "rounds/033/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/33/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 9490,
+   "sha256": "002ec90bd6f6b81095c58bd6ff86c27364dc949f5b8efc41c0ee6a0621718e2c"
+  },
+  {
+   "path": "rounds/033/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/33/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "24a8830770cce7c6d1b81243ec16f7717944cc5d812335dca6d7443110590376"
+  },
+  {
+   "path": "rounds/034/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/34/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3104,
+   "sha256": "7f4bd1f0823c5623f046e8188c77eaecab805fd25608c84eb876772b49dec2f2"
+  },
+  {
+   "path": "rounds/034/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/34/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 27476,
+   "sha256": "3a9f8f2e30e0c84ff89ba839911c1aef49290acf79fb7e4d8291809e38f3cfd4"
+  },
+  {
+   "path": "rounds/034/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/34/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 9342,
+   "sha256": "147383c17be2a4745a18fd1af1654994136a1bcfcf51520f82e29bb33b1cfa20"
+  },
+  {
+   "path": "rounds/034/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/34/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "3892ce285cb117356f9c2d4d639e4c65d983ac72d840d6eb0a8b5caf16acf16c"
+  },
+  {
+   "path": "rounds/035/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/35/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3104,
+   "sha256": "de6b13f398d3b0d02085408ad2da25a1ff86bed6207b6802ac347f3ea01e58ba"
+  },
+  {
+   "path": "rounds/035/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/35/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 23518,
+   "sha256": "07bbe878750ca772b87f18fefa460c2639027eac37a7ae070d91291746ba7260"
+  },
+  {
+   "path": "rounds/035/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/35/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 8366,
+   "sha256": "625f1bf71acd687dd3b9c1c579940bd4db4b0596303a375e6d009b6a97813630"
+  },
+  {
+   "path": "rounds/035/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/35/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "05881faa630aaaf55188bc3a1fd390cdb3c648254bea88599e59f1b4f39f11d0"
+  },
+  {
+   "path": "rounds/036/outputs/selected_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/36/outputs/selected_unl.json",
+   "http": 200,
+   "bytes": 3159,
+   "sha256": "b0ae932ab3484c280b18ffda58e2585f615f70f8994702955f7c3483b5ae2a14"
+  },
+  {
+   "path": "rounds/036/outputs/validator_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/36/outputs/validator_scores.json",
+   "http": 200,
+   "bytes": 23727,
+   "sha256": "ea1844cc2a6077397aff9d91761462ed06008a6b63a803a05922697a347dcc66"
+  },
+  {
+   "path": "rounds/036/outputs/final_scores.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/36/outputs/final_scores.json",
+   "http": 200,
+   "bytes": 8371,
+   "sha256": "831bbe367342201ccf62045a4efaf8962b61ff7c0048eca1628f131db25d7514"
+  },
+  {
+   "path": "rounds/036/inputs/previous_unl.json",
+   "url": "https://explorer.testnet.postfiat.org/api/scoring/rounds/36/inputs/previous_unl.json",
+   "http": 200,
+   "bytes": 1393,
+   "sha256": "cd0eaf31ac96764304b9c869943e0f2469085fc74c8415fc8bf10d2c34ae020b"
+  }
+ ],
+ "started_utc": "2026-12-21T16:39:24Z",
+ "finished_utc": "2026-12-21T16:40:28Z"
+}
