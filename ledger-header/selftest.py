@@ -187,7 +187,10 @@ def main():
                 print("%s %-30s %s" % ("PASS" if ok else "FAIL", case["name"], note))
         on_disk = sorted(os.listdir(os.path.join(HERE, "fixtures", "cases")))
         check(on_disk == sorted(c["name"] + ".jsonl" for c in cases), "every file under fixtures/cases is a case and the other way round")
-        other_commands(tmp)
+        try:
+            other_commands(tmp)
+        except Exception as exc:  # a tool broken badly enough to stop these checks is a failed check
+            check(False, "the checks of the other commands stopped: %r" % exc)
     for label in FAILED:
         print("FAILED CHECK: " + label)
     print("self-test: %d cases, %d passed; %d checks, %d failed" % (len(cases), passed, CHECKS, len(FAILED)))
