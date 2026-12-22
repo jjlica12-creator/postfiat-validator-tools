@@ -1,0 +1,43 @@
+== census live run, 2026-12-22 01:31:27 UTC ==
++ python3 --version
+Python 3.12.3
++ RPC methods named in the tool:
+99:    body = json.dumps({"method": method, "params": [params]}).encode()
+111:    hdr = call("ledger", dict(selector))
+122:        res = call("ledger_data", params)
+251:        res = call("ledger", {"ledger_index": index, "transactions": True, "expand": True})
+container before: status=running started=2026-12-03T18:14:35.702681874Z restarts=0 image=cc139becfe50 settings_sha256=1ae270c74725d975e181c1979dfc4332a47f785e07c3651674027bc7b332f6ac
++ python3 census.py selftest
+selftest: 68 checks, 0 failed
++ python3 /tmp/census.Mqnpc5/census.py collect --rpc-url http://localhost:5005 --ledger-hash C73265613DBDBCBC5DA195FABB04DC5BFFD80C1ED9897F77C228E3BA1117A9C2 --out rawA.json
+collect: ledger 9113158 C73265613DBDBCBC5DA195FABB04DC5BFFD80C1ED9897F77C228E3BA1117A9C2, 5776 entries in 23 pages, 0 account index mismatches -> rawA.json
+  exit=0
++ python3 /tmp/census.Mqnpc5/census.py collect --rpc-url http://localhost:5005 --ledger-index validated --out rawB.json
+collect: ledger 9113294 D23457D72B85F34A88DAC5C6160589D1681847EC438F18A9552C5A8769848E6C, 5775 entries in 23 pages, 0 account index mismatches -> rawB.json
+  exit=0
++ python3 /tmp/census.Mqnpc5/census.py fees --rpc-url http://localhost:5005 --first 9113159 --last 9113294 --out fees.json
+fees: ledgers 9113159-9113294, 136 read, 32 transactions, stopped=null -> fees.json
+  exit=0
++ python3 /tmp/census.Mqnpc5/census.py report --raw rawA.json --newer rawB.json --fees fees.json
+report: ledger 9113294, 5775 entries, reconciled=True, owner counts consistent=True -> REPORT.md, result.json
+  exit=0
++ python3 /tmp/census.Mqnpc5/census.py check --raw rawA.json --newer rawB.json --fees fees.json
+check: result.json identical, REPORT.md identical
+  exit=0
+container after:  status=running started=2026-12-03T18:14:35.702681874Z restarts=0 image=cc139becfe50 settings_sha256=1ae270c74725d975e181c1979dfc4332a47f785e07c3651674027bc7b332f6ac
++ WRN/ERR/FTL lines in the node log since the run started:
+0
+container state identical before and after: yes
++ full account addresses in the saved files (pattern r + 24 to 34 base58 characters):
+rawA.json:0
+rawB.json:0
+fees.json:0
+REPORT.md:0
+result.json:0
++ sha256sum
+bd5ac43f9eec8d89a50aed2bbd8c929058fed056d5213505f28341053c0d07b7  rawA.json
+57dcd5805446d015cf82d2ab3cd224c11e77a313e5a45c647030f47424572cfc  rawB.json
+7036cf3c88a517db5baffc9d1d62028566f9d08341a0a4e3789896b2e0ab7a4c  fees.json
+fb9404f509e192d68f1cb8507a182c1465219a4a6172a81a332f40b262802e03  REPORT.md
+d98f2b4ef9c0be9fb9190ec46566dffc6988f1c60bcc810263670c94d63694e7  result.json
+== finished 2026-12-22 01:31:42 UTC ==

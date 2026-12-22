@@ -1,0 +1,350 @@
+{
+ "account_index_check": {
+  "accounts": 5246,
+  "mismatches": 0
+ },
+ "diff": {
+  "a": {
+   "ledger_hash": "C73265613DBDBCBC5DA195FABB04DC5BFFD80C1ED9897F77C228E3BA1117A9C2",
+   "ledger_index": 9113158
+  },
+  "accounts": {
+   "balance_down": 9,
+   "balance_up": 6,
+   "created": 0,
+   "deleted": 0,
+   "net_balance_change": "-320"
+  },
+  "b": {
+   "ledger_hash": "D23457D72B85F34A88DAC5C6160589D1681847EC438F18A9552C5A8769848E6C",
+   "ledger_index": 9113294
+  },
+  "by_type": {
+   "AccountRoot": {
+    "added": 0,
+    "changed": 15,
+    "removed": 0,
+    "same": 5231
+   },
+   "Amendments": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "same": 1
+   },
+   "DirectoryNode": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "same": 52
+   },
+   "FeeSettings": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "same": 1
+   },
+   "LedgerHashes": {
+    "added": 0,
+    "changed": 1,
+    "removed": 0,
+    "same": 140
+   },
+   "NFTokenOffer": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "same": 45
+   },
+   "NFTokenPage": {
+    "added": 0,
+    "changed": 1,
+    "removed": 1,
+    "same": 281
+   },
+   "Offer": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "same": 3
+   },
+   "RippleState": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "same": 4
+   }
+  },
+  "fees": {
+   "complete": true,
+   "fall_equals_fees": true,
+   "fall_equals_minus_net_balance_change": true,
+   "fee_sum": "320",
+   "hash_chain_from_a_to_b": true,
+   "ledgers_read": 136,
+   "ledgers_wanted": 136,
+   "ledgers_where_fall_differs_from_fees": 0,
+   "ledgers_with_transactions": 27,
+   "stopped": null,
+   "transactions": 32
+  },
+  "ledgers_apart": 136,
+  "seconds_apart": 412,
+  "total_coins_fall": "320",
+  "totals": {
+   "added": 0,
+   "changed": 17,
+   "removed": 1,
+   "same": 5758
+  }
+ },
+ "directories": {
+  "entries": 104,
+  "entries_not_in_state": 0,
+  "nodes": 52,
+  "owner_nodes": 7
+ },
+ "distribution": {
+  "accounts": 5246,
+  "buckets": [
+   {
+    "accounts": 0,
+    "coins": "below 1",
+    "drops": "0",
+    "share": "0.0000 %"
+   },
+   {
+    "accounts": 4,
+    "coins": "1 to 10",
+    "drops": "39999792",
+    "share": "0.0000 %"
+   },
+   {
+    "accounts": 4907,
+    "coins": "10 to 100",
+    "drops": "78183916529",
+    "share": "0.0000 %"
+   },
+   {
+    "accounts": 151,
+    "coins": "100 to 1,000",
+    "drops": "28538275146",
+    "share": "0.0000 %"
+   },
+   {
+    "accounts": 39,
+    "coins": "1,000 to 10,000",
+    "drops": "171720878666",
+    "share": "0.0001 %"
+   },
+   {
+    "accounts": 64,
+    "coins": "10,000 to 100,000",
+    "drops": "2353622393699",
+    "share": "0.0023 %"
+   },
+   {
+    "accounts": 46,
+    "coins": "100,000 to 1 million",
+    "drops": "16858294841717",
+    "share": "0.0168 %"
+   },
+   {
+    "accounts": 35,
+    "coins": "1 million and more",
+    "drops": "99980509563644211",
+    "share": "99.9805 %"
+   }
+  ],
+  "max": "96999999999999880",
+  "median": "14999990",
+  "min": "9999832",
+  "top": [
+   {
+    "account": "r4vhr..bmA",
+    "drops": "96999999999999880",
+    "owner_count": 0,
+    "rank": 1,
+    "share": "97.0000 %"
+   },
+   {
+    "account": "rhyB6..UFk",
+    "drops": "487665949867542",
+    "owner_count": 0,
+    "rank": 2,
+    "share": "0.4876 %"
+   },
+   {
+    "account": "rBHL4..SGD",
+    "drops": "249999974000000",
+    "owner_count": 0,
+    "rank": 3,
+    "share": "0.2499 %"
+   },
+   {
+    "account": "rBXGQ..ZSP",
+    "drops": "249999974000000",
+    "owner_count": 0,
+    "rank": 4,
+    "share": "0.2499 %"
+   },
+   {
+    "account": "rnvrA..8G3",
+    "drops": "249999974000000",
+    "owner_count": 0,
+    "rank": 5,
+    "share": "0.2499 %"
+   },
+   {
+    "account": "rsAPe..kHA",
+    "drops": "249999974000000",
+    "owner_count": 0,
+    "rank": 6,
+    "share": "0.2499 %"
+   },
+   {
+    "account": "r3hUe..vDc",
+    "drops": "249952673999892",
+    "owner_count": 0,
+    "rank": 7,
+    "share": "0.2499 %"
+   },
+   {
+    "account": "rhtGh..TBc",
+    "drops": "249714170430448",
+    "owner_count": 0,
+    "rank": 8,
+    "share": "0.2497 %"
+   },
+   {
+    "account": "r4Bip..rJq",
+    "drops": "248880660825979",
+    "owner_count": 0,
+    "rank": 9,
+    "share": "0.2488 %"
+   },
+   {
+    "account": "rPjxB..gYV",
+    "drops": "246963418567100",
+    "owner_count": 0,
+    "rank": 10,
+    "share": "0.2469 %"
+   }
+  ],
+  "top_1": {
+   "accounts": 1,
+   "drops": "96999999999999880",
+   "share": "97.0000 %"
+  },
+  "top_10": {
+   "accounts": 10,
+   "drops": "99483176769690841",
+   "share": "99.4831 %"
+  },
+  "top_100": {
+   "accounts": 100,
+   "drops": "99998775097322813",
+   "share": "99.9987 %"
+  }
+ },
+ "ledger": {
+  "account_hash": "322FB411DEE00F53B4C6E5ACC6345D1175FD060129572EE8B04D02822F7BB21B",
+  "close_utc": "2026-12-22 01:31:23",
+  "collected_utc": "2026-12-22T01:31:28Z",
+  "ledger_hash": "D23457D72B85F34A88DAC5C6160589D1681847EC438F18A9552C5A8769848E6C",
+  "ledger_index": 9113294,
+  "pages": 23
+ },
+ "objects_by_type": {
+  "AccountRoot": 5246,
+  "Amendments": 1,
+  "DirectoryNode": 52,
+  "FeeSettings": 1,
+  "LedgerHashes": 141,
+  "NFTokenOffer": 45,
+  "NFTokenPage": 282,
+  "Offer": 3,
+  "RippleState": 4
+ },
+ "objects_total": 5775,
+ "older_ledger": {
+  "account_index_check": {
+   "accounts": 5246,
+   "mismatches": 0
+  },
+  "ledger": {
+   "account_hash": "808D501489CF15934BA6148942F3F49AF479E2407C736DFCC8ABA9F2134B6FCA",
+   "close_utc": "2026-12-22 01:24:31",
+   "collected_utc": "2026-12-22T01:31:27Z",
+   "ledger_hash": "C73265613DBDBCBC5DA195FABB04DC5BFFD80C1ED9897F77C228E3BA1117A9C2",
+   "ledger_index": 9113158,
+   "pages": 23
+  },
+  "objects_by_type": {
+   "AccountRoot": 5246,
+   "Amendments": 1,
+   "DirectoryNode": 52,
+   "FeeSettings": 1,
+   "LedgerHashes": 141,
+   "NFTokenOffer": 45,
+   "NFTokenPage": 283,
+   "Offer": 3,
+   "RippleState": 4
+  },
+  "objects_total": 5776,
+  "owner_count_consistent": true,
+  "supply": {
+   "account_balance_sum": "99999999963950080",
+   "burned": "36049920",
+   "burned_share": "0.0000 %",
+   "gap": "0",
+   "initial_drops": "100000000000000000",
+   "locked_in_entries": {},
+   "reconciled": true,
+   "state_sum": "99999999963950080",
+   "total_coins": "99999999963950080"
+  }
+ },
+ "owner_count": {
+  "accounts_with_owner_count": 141,
+  "consistent": true,
+  "entries_by_rule": {
+   "Account field of Offer": 3,
+   "NFT page, owner from the first 20 bytes of its index": 282,
+   "Owner field of NFTokenOffer": 45,
+   "trust line, high side reserve flag": 3,
+   "trust line, low side reserve flag": 1
+  },
+  "entries_by_type": {
+   "NFTokenOffer": 45,
+   "NFTokenPage": 282,
+   "Offer": 3,
+   "RippleState": 4
+  },
+  "entries_found": 334,
+  "mismatched_accounts": [],
+  "owners_without_account": [],
+  "sum_of_owner_count": 334
+ },
+ "reserve": {
+  "base": "10000000",
+  "below_reserve": 5,
+  "increment": "2000000",
+  "near_drops": "1000000",
+  "within_near_of_reserve": 118,
+  "zero_owner_count": 5105
+ },
+ "schema": "census-result-1",
+ "supply": {
+  "account_balance_sum": "99999999963949760",
+  "burned": "36050240",
+  "burned_share": "0.0000 %",
+  "gap": "0",
+  "initial_drops": "100000000000000000",
+  "locked_in_entries": {},
+  "reconciled": true,
+  "state_sum": "99999999963949760",
+  "total_coins": "99999999963949760"
+ },
+ "tool": "census.py 1.0"
+}
