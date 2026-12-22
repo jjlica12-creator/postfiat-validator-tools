@@ -1,0 +1,120 @@
+ok    timestamp: nanoseconds since epoch
+ok    timestamp: printed back to the millisecond
+ok    rounding: ...14 at 10 s goes down to ...10
+ok    rounding: ...15 at 10 s goes up to ...20
+ok    rounding: a multiple stays
+ok    offset rule: median with an outlier
+ok    offset rule: mean with an outlier
+ok    offset rule: lower median on an even count
+ok    offset rule: mean on an even count
+ok    offset rule: no peers
+ok    percentile: median of 1..10 is the 5th
+ok    percentile: p90 of 1..10 is the 9th
+ok    percentile: p99 of 1..10 is the 10th
+ok    percentile: single value
+ok    percentile: empty list
+ok    share bucket: 25 of 25
+ok    share bucket: 9 of 10 is in 90% to <100%
+ok    share bucket: 22 of 25 (88%) is in 75% to <90%
+ok    share bucket: 3 of 4 is in 75% to <90%
+ok    share bucket: 1 of 2 is in 50% to <75%
+ok    share bucket: 2 of 5 is under 50%
+ok    input: every non-empty line counted
+ok    input: line without a timestamp skipped
+ok    input: line of another partition counted apart
+ok    input: three unknown messages counted (one per partition)
+ok    input: unknown message kept as an example
+ok    input: heartbeat lines
+ok    rounds: one record per 'Consensus time for' line
+ok    rounds: record before the first start line is marked truncated
+ok    rounds: unfinished last round is dropped and counted
+ok    rounds: used
+ok    rounds: jump from 104 to 106 counted as a gap
+ok    rounds: round without a vote block (ledger 106)
+ok    rounds: CNF hash differing from the next LCL (ledger 104)
+ok    rounds: onAccept seq 999 differing from ledger 104
+ok    unanimous: tally
+ok    unanimous: one distinct second, spread 0
+ok    unanimous: own with the most-named
+ok    timing: start to converge
+ok    timing: converge to converge
+ok    timing: validated 240 ms after converge
+ok    split majority: tally includes the own vote
+ok    split majority: most-named second and its votes
+ok    split majority: own with the most-named
+ok    split majority: both seconds round to the same 10 s
+ok    heartbeat text containing 'Proposers:' and 'Converge cutoff' is not counted
+ok    minority earlier: tally
+ok    minority earlier: own not with the most-named
+ok    minority earlier: own minus most-named
+ok    minority earlier: 1014 and 1015 round to different 10 s
+ok    disagreement: one 'not CT consensus' line
+ok    disagreement: two passes, nw 50 then 65
+ok    disagreement: position change counted
+ok    disagreement: dispute lines NO and YES
+ok    disagreement: start to converge
+ok    disagreement: converge to converge
+ok    positive offset read
+ok    heartbeat 'previous closeAgree: 0' lands on the round before it
+ok    built old ledger flagged
+ok    validated before converge gives a negative delay
+ok    own alone: tally
+ok    own alone: three seconds, spread 3
+ok    own alone: own minus most-named
+ok    own alone: counted
+ok    negative offset read
+ok    negative offset equals the median rule, not the mean rule
+ok    no 'Advancing' line gives no delay
+ok    closeAgree: only the first phase-open heartbeat of the next round counts
+ok    resolution: first phase-open heartbeat of the round counts
+ok    a message that only quotes the disagreement text is not counted
+ok    tie: flagged, earlier second taken
+ok    tie: own counts as with the most-named
+ok    tie: four votes, three proposers
+ok    no vote block: no tally
+ok    gap: no converge-to-converge time across a gap
+ok    gap: start to converge still measured
+ok    after the gap: converge to converge measured again
+ok    last round has no closeAgree flag
+ok    summary: unanimous 100, 107; split 101-104
+ok    summary: unanimous share of 6
+ok    summary: distinct seconds
+ok    summary: spread
+ok    summary: ties
+ok    summary: winning-share buckets
+ok    summary: winning share median, p10, min
+ok    summary: own with most-named / minority
+ok    summary: minority earlier / later
+ok    summary: own minus most-named
+ok    summary: offset values
+ok    summary: offset equals median rule in all six
+ok    summary: offset equals mean rule in four (not 103, 104)
+ok    summary: rules differ in two
+ok    summary: bracket count equals votes
+ok    summary: rounds with a disagreement line
+ok    summary: share of 7 rounds
+ok    summary: timing with the line
+ok    summary: timing without the line
+ok    summary: start-to-converge without the line, six rounds of 3000
+ok    summary: timing over all rounds
+ok    summary: disagreement only where votes round apart
+ok    summary: one ledger closed without agreement, flag seen for six
+ok    summary: resolution read from the heartbeat
+ok    summary: passes per round
+ok    summary: nw of the last pass
+ok    summary: position changes and disputes
+ok    summary: proposers
+ok    summary: votes per round
+ok    summary: validated delay -10, 240, 480
+ok    per hour: one hour with all seven rounds
+ok    per hour: split, minority, disagreement, offset not 0
+ok    per hour: mean converge to converge
+ok    gz input gives the same summary as plain
+ok    rounds file is byte-identical on a second run
+ok    rounds file: gzip header carries no timestamp
+ok    rounds file: header plus one row per record
+ok    rounds file: header
+ok    rounds file: row of ledger 102
+ok    report is identical on a second render
+ok    report shows the disagreement count
+119 passed, 0 failed

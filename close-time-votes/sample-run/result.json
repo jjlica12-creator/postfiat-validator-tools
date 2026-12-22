@@ -1,0 +1,319 @@
+{
+ "close_time_disagreement": {
+  "by_rounded_distinct": {
+   "1": {
+    "rounds": 9399,
+    "with_line": 0
+   },
+   "2": {
+    "rounds": 1316,
+    "with_line": 148
+   }
+  },
+  "close_agree_seen": 10715,
+  "closed_without_agreement": 0,
+  "lines": 148,
+  "lines_per_round": {
+   "0": 10567,
+   "1": 148
+  },
+  "resolution_s": {
+   "10": 10715
+  },
+  "rounds_with_line": 148,
+  "rounds_with_line_pct": 1.38,
+  "with": {
+   "accept_to_accept_ms": {
+    "max": 4006,
+    "mean": 4001.9,
+    "min": 4001,
+    "n": 148,
+    "p50": 4002,
+    "p90": 4002,
+    "p99": 4003
+   },
+   "round_ms": {
+    "max": 4005,
+    "mean": 4000.0,
+    "min": 3997,
+    "n": 148,
+    "p50": 4000,
+    "p90": 4000,
+    "p99": 4002
+   },
+   "rounds": 148
+  },
+  "without": {
+   "accept_to_accept_ms": {
+    "max": 4008,
+    "mean": 3009.1,
+    "min": 3001,
+    "n": 10567,
+    "p50": 3001,
+    "p90": 3002,
+    "p99": 3008
+   },
+   "round_ms": {
+    "max": 4007,
+    "mean": 3007.5,
+    "min": 2986,
+    "n": 10567,
+    "p50": 3000,
+    "p90": 3000,
+    "p99": 3006
+   },
+   "rounds": 10567
+  }
+ },
+ "establish": {
+  "dispute_lines_no": 435,
+  "dispute_lines_yes": 78,
+  "nw_last": {
+   "50": 10484,
+   "65": 231
+  },
+  "position_changes": 252,
+  "rounds_with_dispute": 436,
+  "rounds_with_position_change": 252,
+  "steps": {
+   "1": 10484,
+   "2": 231
+  }
+ },
+ "input": {
+  "first_line_utc": "2026-12-22T03:00:03.938Z",
+  "heartbeat_lines": 32380,
+  "last_line_utc": "2026-12-22T12:00:02.817Z",
+  "lines": 163350,
+  "other_partitions": 0,
+  "skipped_no_timestamp": 0,
+  "unrecognised": 0,
+  "unrecognised_examples": []
+ },
+ "offset": {
+  "count_equals_total_votes": 10715,
+  "equals_mean_rule": 10715,
+  "equals_median_rule": 10715,
+  "rules_differ": 0,
+  "values": {
+   "-1": 620,
+   "0": 9785,
+   "1": 310
+  }
+ },
+ "own_vote": {
+  "alone_with_own_time": 74,
+  "minority": 930,
+  "minority_own_earlier": 310,
+  "minority_own_later": 620,
+  "minority_pct": 8.68,
+  "own_minus_plurality_s": {
+   "-1": 310,
+   "0": 9785,
+   "1": 620
+  },
+  "with_plurality": 9785,
+  "with_plurality_pct": 91.32
+ },
+ "per_hour": [
+  {
+   "ct_disagreement_rounds": 20,
+   "hour_utc": "2026-12-22T03:00",
+   "mean_accept_to_accept_ms": 3023.9,
+   "offset_nonzero": 89,
+   "own_minority": 89,
+   "rounds": 1188,
+   "split": 1188,
+   "split_pct": 100.0
+  },
+  {
+   "ct_disagreement_rounds": 11,
+   "hour_utc": "2026-12-22T04:00",
+   "mean_accept_to_accept_ms": 3019.6,
+   "offset_nonzero": 45,
+   "own_minority": 45,
+   "rounds": 1192,
+   "split": 1192,
+   "split_pct": 100.0
+  },
+  {
+   "ct_disagreement_rounds": 19,
+   "hour_utc": "2026-12-22T05:00",
+   "mean_accept_to_accept_ms": 3023.0,
+   "offset_nonzero": 90,
+   "own_minority": 90,
+   "rounds": 1190,
+   "split": 1167,
+   "split_pct": 98.07
+  },
+  {
+   "ct_disagreement_rounds": 10,
+   "hour_utc": "2026-12-22T06:00",
+   "mean_accept_to_accept_ms": 3018.0,
+   "offset_nonzero": 100,
+   "own_minority": 100,
+   "rounds": 1193,
+   "split": 1163,
+   "split_pct": 97.49
+  },
+  {
+   "ct_disagreement_rounds": 14,
+   "hour_utc": "2026-12-22T07:00",
+   "mean_accept_to_accept_ms": 3020.5,
+   "offset_nonzero": 80,
+   "own_minority": 80,
+   "rounds": 1192,
+   "split": 1136,
+   "split_pct": 95.3
+  },
+  {
+   "ct_disagreement_rounds": 24,
+   "hour_utc": "2026-12-22T08:00",
+   "mean_accept_to_accept_ms": 3024.8,
+   "offset_nonzero": 146,
+   "own_minority": 146,
+   "rounds": 1189,
+   "split": 1141,
+   "split_pct": 95.96
+  },
+  {
+   "ct_disagreement_rounds": 23,
+   "hour_utc": "2026-12-22T09:00",
+   "mean_accept_to_accept_ms": 3029.0,
+   "offset_nonzero": 170,
+   "own_minority": 170,
+   "rounds": 1189,
+   "split": 1183,
+   "split_pct": 99.5
+  },
+  {
+   "ct_disagreement_rounds": 13,
+   "hour_utc": "2026-12-22T10:00",
+   "mean_accept_to_accept_ms": 3025.6,
+   "offset_nonzero": 143,
+   "own_minority": 143,
+   "rounds": 1189,
+   "split": 1182,
+   "split_pct": 99.41
+  },
+  {
+   "ct_disagreement_rounds": 14,
+   "hour_utc": "2026-12-22T11:00",
+   "mean_accept_to_accept_ms": 3020.5,
+   "offset_nonzero": 67,
+   "own_minority": 67,
+   "rounds": 1192,
+   "split": 1136,
+   "split_pct": 95.3
+  },
+  {
+   "ct_disagreement_rounds": 0,
+   "hour_utc": "2026-12-22T12:00",
+   "mean_accept_to_accept_ms": 3002.0,
+   "offset_nonzero": 0,
+   "own_minority": 0,
+   "rounds": 1,
+   "split": 1,
+   "split_pct": 100.0
+  }
+ ],
+ "proposers": {
+  "23": 5,
+  "24": 10710
+ },
+ "rounds": {
+  "built_old_ledgers": [
+   9117176,
+   9117366
+  ],
+  "first_ledger": 9115056,
+  "last_ledger": 9125770,
+  "lcl_mismatch": 0,
+  "ledger_gaps": 0,
+  "onaccept_seq_mismatch": 0,
+  "records": 10716,
+  "tail_incomplete_dropped": 0,
+  "truncated_at_start": 1,
+  "used": 10715,
+  "with_vote_block": 10715,
+  "without_vote_block": 0
+ },
+ "time_votes": {
+  "distinct_times": {
+   "1": 226,
+   "2": 8958,
+   "3": 1531
+  },
+  "split": 10489,
+  "split_pct": 97.89,
+  "spread_s": {
+   "0": 226,
+   "1": 8958,
+   "2": 1531
+  },
+  "ties_for_most_votes": 0,
+  "unanimous": 226,
+  "unanimous_pct": 2.11
+ },
+ "timing_all": {
+  "accept_to_accept_ms": {
+   "max": 4008,
+   "mean": 3022.8,
+   "min": 3001,
+   "n": 10715,
+   "p50": 3001,
+   "p90": 3002,
+   "p99": 4002
+  },
+  "round_ms": {
+   "max": 4007,
+   "mean": 3021.2,
+   "min": 2986,
+   "n": 10715,
+   "p50": 3000,
+   "p90": 3000,
+   "p99": 4000
+  },
+  "rounds": 10715
+ },
+ "total_votes": {
+  "24": 5,
+  "25": 10710
+ },
+ "validated_after_accept_ms": {
+  "max": 987,
+  "mean": 307.5,
+  "min": -100,
+  "n": 10715,
+  "p50": 277,
+  "p90": 688,
+  "p99": 883
+ },
+ "winning_share": {
+  "buckets": {
+   "100%": 226,
+   "50% to <75%": 1042,
+   "75% to <90%": 7421,
+   "90% to <100%": 2026,
+   "under 50%": 0
+  },
+  "median_pct": 84.0,
+  "min_pct": 52.0,
+  "p10_pct": 76.0,
+  "plurality_votes": {
+   "13": 41,
+   "14": 29,
+   "15": 84,
+   "16": 109,
+   "17": 194,
+   "18": 585,
+   "19": 1672,
+   "20": 2082,
+   "21": 1952,
+   "22": 1715,
+   "23": 1315,
+   "24": 712,
+   "25": 225
+  }
+ }
+}

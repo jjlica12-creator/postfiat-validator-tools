@@ -1,0 +1,26 @@
+== 2026-12-22 16:37:44 UTC reproduce.sh
+== input
+cc26b9b0a3359834e32e1d1445efdfdd885c548b555f7c21a96786a16049156a  sample-run/events.txt.gz
+lines: 163350
+== self-test
+119 passed, 0 failed
+== parse (three PYTHONHASHSEED values) and compare with sample-run/
+rounds used 10715, with votes 10715, split 10489, own minority 930, CT-disagreement rounds 148
+same      run 1  result.json
+same      run 1  rounds.csv.gz
+same      run 1  REPORT.md
+same      run 2  result.json
+same      run 2  rounds.csv.gz
+same      run 2  REPORT.md
+same      run 3  result.json
+same      run 3  rounds.csv.gz
+same      run 3  REPORT.md
+71bab98a9fe867f63955a075f5fb25ea0903f57cd62235755facff0d828d6262  result.json
+85a53af2d4fc2fa6ae85db8c7c3b8f55fbd7a6e5da6a3d61bfdd2d16ae66a44d  rounds.csv.gz
+94fd05ed128a524af9071e44cea7219f495d46a00b839f6959847b4d5192327a  REPORT.md
+== second opinion (awk) against result.json
+fields: rounds, with votes, split, own in minority, offset not 0, rounds with CT line, CT lines
+awk:         10715 10715 10489 930 930 148 148
+result.json: 10715 10715 10489 930 930 148 148
+same      awk and result.json
+== mismatches: 0

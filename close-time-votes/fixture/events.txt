@@ -1,0 +1,109 @@
+2026-Jan-01 00:00:00.100000000 UTC LedgerMaster:NFO Advancing accepted ledger to 98 with >= 17 validations
+2026-Jan-01 00:00:01.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
+2026-Jan-01 00:00:01.001000000 UTC LedgerConsensus:NFO Converge cutoff (4 participants)
+2026-Jan-01 00:00:01.002000000 UTC LedgerConsensus:NFO CNF Val AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+2026-Jan-01 00:00:01.003000000 UTC LedgerConsensus:NFO We closed at 1000
+2026-Jan-01 00:00:01.004000000 UTC LedgerConsensus:NFO 4 time votes for 1000
+2026-Jan-01 00:00:01.005000000 UTC LedgerConsensus:NFO Our close offset is estimated at 0 (5)
+2026-Jan-01 00:00:01.010000000 UTC NetworkOPs:NFO Consensus time for #100 with LCL AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+2026-Jan-01 00:00:01.011000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:01.012000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:01.013000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, seq: 99. number of peer proposals,previous proposers: 0,4.
+2026-Jan-01 00:00:01.300000000 UTC LedgerMaster:NFO Advancing accepted ledger to 99 with >= 17 validations
+2026-Jan-01 00:00:02.000000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 1, since close: 3000. previous ledger close time resolution: 10ms. closing ledger.
+2026-Jan-01 00:00:04.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
+2026-Jan-01 00:00:04.010000000 UTC LedgerConsensus:NFO Converge cutoff (4 participants)
+2026-Jan-01 00:00:04.011000000 UTC LedgerConsensus:NFO CNF Val BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+2026-Jan-01 00:00:04.012000000 UTC LedgerConsensus:NFO We closed at 1003
+2026-Jan-01 00:00:04.013000000 UTC LedgerConsensus:NFO 4 time votes for 1003
+2026-Jan-01 00:00:04.014000000 UTC LedgerConsensus:NFO Our close offset is estimated at 0 (5)
+2026-Jan-01 00:00:04.020000000 UTC NetworkOPs:NFO Consensus time for #101 with LCL BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+2026-Jan-01 00:00:04.021000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:04.022000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:04.023000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB, seq: 100. number of peer proposals,previous proposers: 0,4.
+2026-Jan-01 00:00:04.250000000 UTC LedgerMaster:NFO Advancing accepted ledger to 100 with >= 17 validations
+2026-Jan-01 00:00:05.000000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 1, since close: 3000. previous ledger close time resolution: 10ms. closing ledger.
+2026-Jan-01 00:00:07.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
+2026-Jan-01 00:00:07.020000000 UTC LedgerConsensus:NFO Converge cutoff (4 participants)
+2026-Jan-01 00:00:07.021000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase establish. checkLedger. Proposers:4 nw:50 thrV:3 thrC:4We have TX consensus but not CT consensus. Converge cutoff (4 participants). Transitioned to ConsensusPhase::accepted.
+2026-Jan-01 00:00:07.022000000 UTC LedgerConsensus:NFO CNF Val CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+2026-Jan-01 00:00:07.023000000 UTC LedgerConsensus:NFO We closed at 1006
+2026-Jan-01 00:00:07.024000000 UTC LedgerConsensus:NFO 3 time votes for 1006
+2026-Jan-01 00:00:07.025000000 UTC LedgerConsensus:NFO 1 time votes for 1007
+2026-Jan-01 00:00:07.026000000 UTC LedgerConsensus:NFO Our close offset is estimated at 0 (5)
+2026-Jan-01 00:00:07.030000000 UTC NetworkOPs:NFO Consensus time for #102 with LCL CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+2026-Jan-01 00:00:07.031000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:07.032000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:07.033000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC, seq: 101. number of peer proposals,previous proposers: 0,4.
+2026-Jan-01 00:00:07.500000000 UTC LedgerMaster:NFO Advancing accepted ledger to 101 with >= 17 validations
+2026-Jan-01 00:00:08.000000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 1, since close: 3000. previous ledger close time resolution: 10ms. closing ledger.
+2026-Jan-01 00:00:10.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
+2026-Jan-01 00:00:10.001000000 UTC LedgerConsensus:NFO No change (NO) on DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD : weight 40, percent 40, round(s) with this vote: 1
+2026-Jan-01 00:00:10.001500000 UTC LedgerConsensus:NFO No change (NO) on 4444444444444444444444444444444444444444444444444444444444444444 : weight 20, percent 40, round(s) with this vote: 1
+2026-Jan-01 00:00:10.002000000 UTC LedgerConsensus:NFO No change (YES) on EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE : weight 80, percent 40, round(s) with this vote: 1
+2026-Jan-01 00:00:10.003000000 UTC LedgerConsensus:NFO We have TX consensus but not CT consensus
+2026-Jan-01 00:00:11.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:65 thrV:4 thrC:4
+2026-Jan-01 00:00:11.001000000 UTC LedgerConsensus:NFO Position change: CTime 1020, tx FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+2026-Jan-01 00:00:11.020000000 UTC LedgerMaster:NFO Advancing accepted ledger to 102 with >= 17 validations
+2026-Jan-01 00:00:11.030000000 UTC LedgerConsensus:NFO Converge cutoff (4 participants)
+2026-Jan-01 00:00:11.031000000 UTC LedgerConsensus:NFO CNF Val DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+2026-Jan-01 00:00:11.032000000 UTC LedgerConsensus:NFO Consensus built old ledger: 102 <= 102
+2026-Jan-01 00:00:11.033000000 UTC LedgerConsensus:NFO We closed at 1014
+2026-Jan-01 00:00:11.034000000 UTC LedgerConsensus:NFO 1 time votes for 1014
+2026-Jan-01 00:00:11.035000000 UTC LedgerConsensus:NFO 3 time votes for 1015
+2026-Jan-01 00:00:11.036000000 UTC LedgerConsensus:NFO Our close offset is estimated at 1 (5)
+2026-Jan-01 00:00:11.040000000 UTC NetworkOPs:NFO Consensus time for #103 with LCL DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+2026-Jan-01 00:00:11.041000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:11.042000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:11.043000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD, seq: 102. number of peer proposals,previous proposers: 0,4.
+2026-Jan-01 00:00:12.000000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 0, since close: 3000. previous ledger close time resolution: 10ms. closing ledger.
+2026-Jan-01 00:00:14.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
+2026-Jan-01 00:00:14.040000000 UTC LedgerConsensus:NFO Converge cutoff (4 participants)
+2026-Jan-01 00:00:14.041000000 UTC LedgerConsensus:NFO CNF Val EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+2026-Jan-01 00:00:14.042000000 UTC LedgerConsensus:NFO We closed at 1020
+2026-Jan-01 00:00:14.043000000 UTC LedgerConsensus:NFO 3 time votes for 1017
+2026-Jan-01 00:00:14.044000000 UTC LedgerConsensus:NFO 1 time votes for 1018
+2026-Jan-01 00:00:14.045000000 UTC LedgerConsensus:NFO Our close offset is estimated at -3 (5)
+2026-Jan-01 00:00:14.050000000 UTC NetworkOPs:NFO Consensus time for #104 with LCL EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+2026-Jan-01 00:00:14.051000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:14.052000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:14.053000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE, seq: 103. number of peer proposals,previous proposers: 0,4.
+2026-Jan-01 00:00:14.060000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase establish. checkLedger. previous closeAgree: 0, not a phase-open line. 
+2026-Jan-01 00:00:15.000000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 1, since close: 3000. previous ledger close time resolution: 10ms. closing ledger.
+2026-Jan-01 00:00:15.500000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 0, a second phase-open line in the same round. previous ledger close time resolution: 30ms. 
+2026-Jan-01 00:00:17.000000000 UTC LedgerConsensus:NFO Proposers:3 nw:50 thrV:2 thrC:3
+2026-Jan-01 00:00:17.050000000 UTC LedgerConsensus:NFO Converge cutoff (3 participants)
+2026-Jan-01 00:00:17.051000000 UTC LedgerConsensus:NFO CNF Val FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+2026-Jan-01 00:00:17.052000000 UTC LedgerConsensus:NFO We closed at 1023
+2026-Jan-01 00:00:17.053000000 UTC LedgerConsensus:NFO 1 time votes for 1023
+2026-Jan-01 00:00:17.054000000 UTC LedgerConsensus:NFO 2 time votes for 1024
+2026-Jan-01 00:00:17.055000000 UTC LedgerConsensus:NFO Our close offset is estimated at 0 (4)
+2026-Jan-01 00:00:17.060000000 UTC NetworkOPs:NFO Consensus time for #105 with LCL 1111111111111111111111111111111111111111111111111111111111111111
+2026-Jan-01 00:00:17.061000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:17.062000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:17.063000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: 1111111111111111111111111111111111111111111111111111111111111111, seq: 999. number of peer proposals,previous proposers: 0,3.
+2026-Jan-01 00:00:18.000000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 1, since close: 3000. previous ledger close time resolution: 10ms. closing ledger.
+2026-Jan-01 00:00:20.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
+2026-Jan-01 00:00:20.060000000 UTC LedgerConsensus:NFO Converge cutoff (4 participants)
+2026-Jan-01 00:00:20.061000000 UTC LedgerConsensus:NFO CNF Val 2222222222222222222222222222222222222222222222222222222222222222
+2026-Jan-01 00:00:20.070000000 UTC NetworkOPs:NFO Consensus time for #107 with LCL 2222222222222222222222222222222222222222222222222222222222222222
+2026-Jan-01 00:00:20.071000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:20.072000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:20.073000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: 2222222222222222222222222222222222222222222222222222222222222222, seq: 106. number of peer proposals,previous proposers: 0,4.
+this line has no timestamp
+2026-Jan-01 00:00:21.000000000 UTC LedgerConsensus:NFO Unknown message quoting: We have TX consensus but not CT consensus
+2026-Jan-01 00:00:21.100000000 UTC Validations:NFO a line from another partition
+2026-Jan-01 00:00:21.200000000 UTC LedgerMaster:NFO some other LedgerMaster message
+2026-Jan-01 00:00:21.300000000 UTC NetworkOPs:NFO some other NetworkOPs message
+2026-Jan-01 00:00:22.000000000 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Phase open. checkLedger. phaseOpen. previous closeAgree: 1, since close: 3000. previous ledger close time resolution: 10ms. closing ledger.
+2026-Jan-01 00:00:23.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
+2026-Jan-01 00:00:23.070000000 UTC LedgerConsensus:NFO Converge cutoff (4 participants)
+2026-Jan-01 00:00:23.071000000 UTC LedgerConsensus:NFO CNF Val 3333333333333333333333333333333333333333333333333333333333333333
+2026-Jan-01 00:00:23.072000000 UTC LedgerConsensus:NFO We closed at 1030
+2026-Jan-01 00:00:23.073000000 UTC LedgerConsensus:NFO 4 time votes for 1030
+2026-Jan-01 00:00:23.074000000 UTC LedgerConsensus:NFO Our close offset is estimated at 0 (5)
+2026-Jan-01 00:00:23.080000000 UTC NetworkOPs:NFO Consensus time for #108 with LCL 3333333333333333333333333333333333333333333333333333333333333333
+2026-Jan-01 00:00:23.081000000 UTC LedgerConsensus:NFO Entering consensus process, validating, synced=yes
+2026-Jan-01 00:00:23.082000000 UTC LedgerConsensus:NFO Consensus mode change before=proposing, after=proposing
+2026-Jan-01 00:00:23.083000000 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::open, previous ledgerID: 3333333333333333333333333333333333333333333333333333333333333333, seq: 107. number of peer proposals,previous proposers: 0,4.
+2026-Jan-01 00:00:26.000000000 UTC LedgerConsensus:NFO Proposers:4 nw:50 thrV:3 thrC:4
