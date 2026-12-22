@@ -1,0 +1,796 @@
+{
+ "bursts": 3093,
+ "first_to_last_vote_ns": {
+  "max": 2351352069,
+  "median": 1156017500,
+  "min": 798512381,
+  "n": 2883,
+  "p95": 1670244993
+ },
+ "own_validations": 2885,
+ "own_validator": "nHDUq..6MJ",
+ "placement_all_votes": {
+  "outside_first_and_last_round": 22,
+  "same_burst_as_own_vote": 69034,
+  "straggler_to_round_after": 2,
+  "straggler_to_round_before": 203,
+  "unplaced": 2
+ },
+ "quorum": {
+  "histogram": [
+   {
+    "from_ms": null,
+    "rounds": 2,
+    "to_ms": 0
+   },
+   {
+    "from_ms": 0,
+    "rounds": 1437,
+    "to_ms": 250
+   },
+   {
+    "from_ms": 250,
+    "rounds": 638,
+    "to_ms": 500
+   },
+   {
+    "from_ms": 500,
+    "rounds": 466,
+    "to_ms": 750
+   },
+   {
+    "from_ms": 750,
+    "rounds": 340,
+    "to_ms": 1000
+   },
+   {
+    "from_ms": 1000,
+    "rounds": 0,
+    "to_ms": 1500
+   },
+   {
+    "from_ms": 1500,
+    "rounds": 0,
+    "to_ms": null
+   }
+  ],
+  "latency_ns": {
+   "max": 898536689,
+   "median": 251005744,
+   "min": -101361410,
+   "n": 2883,
+   "p95": 811750510
+  },
+  "next_round_is_next_ledger": 2883,
+  "next_round_is_not_next_ledger_or_unknown": 0,
+  "quorum_line_before_own_validation": 2,
+  "quorum_values": {
+   "17": 2883
+  },
+  "repeated_quorum_lines": 0,
+  "rounds_with_quorum_line": 2883,
+  "rounds_without_ledger_number": 0,
+  "rounds_without_quorum_line": 0,
+  "votes_recorded_up_to_quorum_line": {
+   "15": 1,
+   "16": 15,
+   "17": 2482,
+   "18": 112,
+   "19": 133,
+   "20": 89,
+   "21": 35,
+   "22": 13,
+   "23": 3
+  }
+ },
+ "round_length_ns": {
+  "max": 4004445148,
+  "median": 3001683265,
+  "min": 2998936415,
+  "n": 2883,
+  "p95": 3002917659
+ },
+ "rounds_in_statistics": 2883,
+ "rounds_where_every_validator_voted_exactly_once": 2882,
+ "silence_ms": 500,
+ "source": {
+  "counts": {
+   "consensus_time_lines": 2885,
+   "lines": 130833,
+   "own_validation_lines": 2885,
+   "own_validation_lines_after_own_vote": 2868,
+   "quorum_lines": 2886,
+   "vote_lines": 72148
+  },
+  "first_line": "2026-12-22 03:00:03 UTC",
+  "last_line": "2026-12-22 05:25:23 UTC",
+  "log_bytes": 31175821,
+  "log_sha256": "4f00548514fecda91064512a1242ddd28840e90871601562a12a6c0ad4ecd8a7",
+  "span_ns": 8720116769288
+ },
+ "tool": "val_arrival.py",
+ "validators": [
+  {
+   "after_first_vote_ns": {
+    "max": 1434438290,
+    "median": 473382934,
+    "min": 0,
+    "n": 2883,
+    "p95": 801415796
+   },
+   "after_quorum": 442,
+   "delay_ns": {
+    "max": 843171014,
+    "median": -278212558,
+    "min": -395344983,
+    "n": 2883,
+    "p95": 738057003
+   },
+   "median_position_x2": 20,
+   "most_common_position": 10,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUwd..ayQ",
+   "votes": 2883,
+   "votes_before_own_validation": 2019
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1130636164,
+    "median": 349172942,
+    "min": 0,
+    "n": 2883,
+    "p95": 902928726
+   },
+   "after_quorum": 413,
+   "delay_ns": {
+    "max": 978056270,
+    "median": -91499600,
+    "min": -906549693,
+    "n": 2883,
+    "p95": 718883546
+   },
+   "median_position_x2": 20,
+   "most_common_position": 5,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUWc..efX",
+   "votes": 2883,
+   "votes_before_own_validation": 1617
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 990236741,
+    "median": 363945714,
+    "min": 0,
+    "n": 2883,
+    "p95": 765119386
+   },
+   "after_quorum": 163,
+   "delay_ns": {
+    "max": 715989692,
+    "median": -89267145,
+    "min": -974427264,
+    "n": 2883,
+    "p95": 615065355
+   },
+   "median_position_x2": 16,
+   "most_common_position": 2,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHD3s..8dZ",
+   "votes": 2883,
+   "votes_before_own_validation": 1721
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1735184683,
+    "median": 525196106,
+    "min": 0,
+    "n": 2883,
+    "p95": 927529816
+   },
+   "after_quorum": 611,
+   "delay_ns": {
+    "max": 946127173,
+    "median": -34464531,
+    "min": -674820353,
+    "n": 2883,
+    "p95": 890311254
+   },
+   "median_position_x2": 20,
+   "most_common_position": 2,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBb2..BzM",
+   "votes": 2883,
+   "votes_before_own_validation": 1567
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1670468700,
+    "median": 734806493,
+    "min": 48757156,
+    "n": 2883,
+    "p95": 1142346148
+   },
+   "after_quorum": 1078,
+   "delay_ns": {
+    "max": 1066990443,
+    "median": -29285828,
+    "min": -318631738,
+    "n": 2883,
+    "p95": 957355701
+   },
+   "median_position_x2": 30,
+   "most_common_position": 25,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBM2..QWM",
+   "votes": 2883,
+   "votes_before_own_validation": 1622
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1678023670,
+    "median": 459668866,
+    "min": 0,
+    "n": 2883,
+    "p95": 912663573
+   },
+   "after_quorum": 2,
+   "delay_ns": {
+    "max": 0,
+    "median": 0,
+    "min": 0,
+    "n": 2883,
+    "p95": 0
+   },
+   "median_position_x2": 20,
+   "most_common_position": 1,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": true,
+   "validator": "nHDUq..6MJ",
+   "votes": 2883,
+   "votes_before_own_validation": 0
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1529867789,
+    "median": 484005863,
+    "min": 0,
+    "n": 2883,
+    "p95": 964935530
+   },
+   "after_quorum": 774,
+   "delay_ns": {
+    "max": 1038464030,
+    "median": 17339934,
+    "min": -886049375,
+    "n": 2883,
+    "p95": 934374550
+   },
+   "median_position_x2": 24,
+   "most_common_position": 3,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBxx..dvx",
+   "votes": 2883,
+   "votes_before_own_validation": 1422
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1015766776,
+    "median": 470551440,
+    "min": 0,
+    "n": 2883,
+    "p95": 945577152
+   },
+   "after_quorum": 555,
+   "delay_ns": {
+    "max": 858345490,
+    "median": 29248829,
+    "min": -775491399,
+    "n": 2883,
+    "p95": 613738610
+   },
+   "median_position_x2": 18,
+   "most_common_position": 4,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBAT..Vvd",
+   "votes": 2883,
+   "votes_before_own_validation": 1372
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1822945444,
+    "median": 538878823,
+    "min": 0,
+    "n": 2883,
+    "p95": 903588723
+   },
+   "after_quorum": 781,
+   "delay_ns": {
+    "max": 955412482,
+    "median": 53050472,
+    "min": -927300828,
+    "n": 2883,
+    "p95": 863533381
+   },
+   "median_position_x2": 20,
+   "most_common_position": 13,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUhL..w1c",
+   "votes": 2883,
+   "votes_before_own_validation": 1242
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1137033485,
+    "median": 513021183,
+    "min": 0,
+    "n": 2883,
+    "p95": 970372362
+   },
+   "after_quorum": 570,
+   "delay_ns": {
+    "max": 1056093169,
+    "median": 90129864,
+    "min": -942486922,
+    "n": 2883,
+    "p95": 928920137
+   },
+   "median_position_x2": 20,
+   "most_common_position": 3,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUCE..mHj",
+   "votes": 2883,
+   "votes_before_own_validation": 1280
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1394805747,
+    "median": 559016790,
+    "min": 0,
+    "n": 2883,
+    "p95": 1031702989
+   },
+   "after_quorum": 731,
+   "delay_ns": {
+    "max": 1337389302,
+    "median": 90578506,
+    "min": -786571736,
+    "n": 2883,
+    "p95": 1008791415
+   },
+   "median_position_x2": 24,
+   "most_common_position": 11,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUUX..5MK",
+   "votes": 2883,
+   "votes_before_own_validation": 1266
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1220809558,
+    "median": 546835852,
+    "min": 0,
+    "n": 2883,
+    "p95": 1037547920
+   },
+   "after_quorum": 681,
+   "delay_ns": {
+    "max": 767833270,
+    "median": 101691617,
+    "min": -873711698,
+    "n": 2883,
+    "p95": 670705170
+   },
+   "median_position_x2": 26,
+   "most_common_position": 16,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUT8..5XE",
+   "votes": 2883,
+   "votes_before_own_validation": 1155
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1371970323,
+    "median": 669670786,
+    "min": 11309953,
+    "n": 2883,
+    "p95": 1073741283
+   },
+   "after_quorum": 833,
+   "delay_ns": {
+    "max": 1229225327,
+    "median": 119047249,
+    "min": -819661453,
+    "n": 2883,
+    "p95": 1059260086
+   },
+   "median_position_x2": 30,
+   "most_common_position": 16,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHU74..DSR",
+   "votes": 2883,
+   "votes_before_own_validation": 835
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1250247256,
+    "median": 531409729,
+    "min": 0,
+    "n": 2883,
+    "p95": 940852020
+   },
+   "after_quorum": 997,
+   "delay_ns": {
+    "max": 1086286576,
+    "median": 135290537,
+    "min": -940847646,
+    "n": 2883,
+    "p95": 889563822
+   },
+   "median_position_x2": 26,
+   "most_common_position": 20,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHB6Z..QB7",
+   "votes": 2883,
+   "votes_before_own_validation": 1169
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1171255042,
+    "median": 519126561,
+    "min": 0,
+    "n": 2883,
+    "p95": 1087078635
+   },
+   "after_quorum": 930,
+   "delay_ns": {
+    "max": 1150062213,
+    "median": 143033289,
+    "min": -1678023670,
+    "n": 2883,
+    "p95": 1024317867
+   },
+   "median_position_x2": 26,
+   "most_common_position": 9,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHDfS..W1A",
+   "votes": 2883,
+   "votes_before_own_validation": 737
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1325698697,
+    "median": 635130290,
+    "min": 0,
+    "n": 2883,
+    "p95": 1016573096
+   },
+   "after_quorum": 929,
+   "delay_ns": {
+    "max": 949627070,
+    "median": 144369700,
+    "min": -835490168,
+    "n": 2883,
+    "p95": 744575520
+   },
+   "median_position_x2": 24,
+   "most_common_position": 6,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHByM..6Lj",
+   "votes": 2883,
+   "votes_before_own_validation": 982
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1679452602,
+    "median": 624650868,
+    "min": 0,
+    "n": 2883,
+    "p95": 1067500295
+   },
+   "after_quorum": 1004,
+   "delay_ns": {
+    "max": 1001412867,
+    "median": 162128063,
+    "min": -780662036,
+    "n": 2883,
+    "p95": 879280886
+   },
+   "median_position_x2": 28,
+   "most_common_position": 3,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUdw..Vd5",
+   "votes": 2883,
+   "votes_before_own_validation": 876
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1226426087,
+    "median": 619712258,
+    "min": 0,
+    "n": 2883,
+    "p95": 1108547272
+   },
+   "after_quorum": 1141,
+   "delay_ns": {
+    "max": 1013717149,
+    "median": 186877282,
+    "min": -772350762,
+    "n": 2883,
+    "p95": 878039889
+   },
+   "median_position_x2": 28,
+   "most_common_position": 24,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBYK..y4v",
+   "votes": 2883,
+   "votes_before_own_validation": 904
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1421613823,
+    "median": 675056839,
+    "min": 0,
+    "n": 2883,
+    "p95": 1071580553
+   },
+   "after_quorum": 1001,
+   "delay_ns": {
+    "max": 1186336788,
+    "median": 187365872,
+    "min": -840385385,
+    "n": 2883,
+    "p95": 1020314391
+   },
+   "median_position_x2": 30,
+   "most_common_position": 22,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBcn..WNG",
+   "votes": 2883,
+   "votes_before_own_validation": 1171
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1520565334,
+    "median": 587731324,
+    "min": 63264731,
+    "n": 2883,
+    "p95": 1141873640
+   },
+   "after_quorum": 1036,
+   "delay_ns": {
+    "max": 1520565334,
+    "median": 188067465,
+    "min": -720454913,
+    "n": 2883,
+    "p95": 844011545
+   },
+   "median_position_x2": 26,
+   "most_common_position": 7,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBVT..hVS",
+   "votes": 2883,
+   "votes_before_own_validation": 1107
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1944706341,
+    "median": 620423072,
+    "min": 74199122,
+    "n": 2883,
+    "p95": 1152164117
+   },
+   "after_quorum": 1280,
+   "delay_ns": {
+    "max": 1209499481,
+    "median": 213365321,
+    "min": -754382103,
+    "n": 2883,
+    "p95": 280954400
+   },
+   "median_position_x2": 32,
+   "most_common_position": 24,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBWF..YCN",
+   "votes": 2883,
+   "votes_before_own_validation": 44
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1773880554,
+    "median": 579014549,
+    "min": 0,
+    "n": 2883,
+    "p95": 1067741416
+   },
+   "after_quorum": 1252,
+   "delay_ns": {
+    "max": 1088016924,
+    "median": 219984871,
+    "min": -775767355,
+    "n": 2883,
+    "p95": 390709926
+   },
+   "median_position_x2": 32,
+   "most_common_position": 22,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHBcL..1rF",
+   "votes": 2883,
+   "votes_before_own_validation": 308
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1661329235,
+    "median": 685951422,
+    "min": 13422161,
+    "n": 2883,
+    "p95": 1147546826
+   },
+   "after_quorum": 1202,
+   "delay_ns": {
+    "max": 1228611886,
+    "median": 236847783,
+    "min": -702403373,
+    "n": 2883,
+    "p95": 889621255
+   },
+   "median_position_x2": 32,
+   "most_common_position": 24,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHDw5..Tzn",
+   "votes": 2883,
+   "votes_before_own_validation": 812
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 1875134562,
+    "median": 829312214,
+    "min": 166895607,
+    "n": 2883,
+    "p95": 1290019925
+   },
+   "after_quorum": 1745,
+   "delay_ns": {
+    "max": 1494107251,
+    "median": 380897805,
+    "min": -659459503,
+    "n": 2883,
+    "p95": 959877394
+   },
+   "median_position_x2": 40,
+   "most_common_position": 25,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2883,
+   "rounds_with_vote": 2883,
+   "rounds_without_vote": 0,
+   "this_node": false,
+   "validator": "nHUzc..9Lr",
+   "votes": 2883,
+   "votes_before_own_validation": 440
+  },
+  {
+   "after_first_vote_ns": {
+    "max": 2351352069,
+    "median": 987244406,
+    "min": 0,
+    "n": 2882,
+    "p95": 1670244993
+   },
+   "after_quorum": 2061,
+   "delay_ns": {
+    "max": 2236008125,
+    "median": 588006670,
+    "min": -881978456,
+    "n": 2882,
+    "p95": 1381075522
+   },
+   "median_position_x2": 46,
+   "most_common_position": 25,
+   "rounds_with_more_than_one_vote": 0,
+   "rounds_with_quorum_line": 2882,
+   "rounds_with_vote": 2882,
+   "rounds_without_vote": 1,
+   "this_node": false,
+   "validator": "nHUat..a3k",
+   "votes": 2882,
+   "votes_before_own_validation": 385
+  }
+ ],
+ "validators_seen": 25,
+ "version": 1,
+ "votes_in_the_two_edge_rounds": 48,
+ "votes_placed_differently_with_other_silence_ms": {
+  "400": 2,
+  "600": 1
+ }
+}

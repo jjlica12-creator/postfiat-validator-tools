@@ -1,0 +1,97 @@
+== validation-arrival live run, 2026-12-22 05:35:58 UTC ==
++ python3 --version
+Python 3.12.3
+container before: status=running started=2026-12-03T18:14:35.702681874Z restarts=0 image=cc139becfe50 settings_sha256=1ae270c74725d975e181c1979dfc4332a47f785e07c3651674027bc7b332f6ac
++ sha256sum LOGFILE | cut -c1-64
+4f00548514fecda91064512a1242ddd28840e90871601562a12a6c0ad4ecd8a7
++ python3 /home/ubuntu/val-arrival-20261222/run/val_arrival.py selftest
+ok    time: 1970-Jan-01 00:00:01.5 is 1,500,000,000 ns
+ok    time: 2000-Jan-01 00:00:00 is 946,684,800 s
+ok    median of 10 20 30 40 is 25
+ok    median of 3 values is the middle one
+ok    p95 of 1..20 is 19 (nearest rank)
+ok    p95 of 1..100 is 95
+ok    p95 of 3 values is the largest
+ok    ms text: 300001000 ns is 300.0
+ok    ms text: 49999 ns rounds to 0.0, 50000 ns to 0.1
+ok    ms text: -200 ms keeps its sign
+ok    percent text: 1 of 3 is 33.3%
+ok    labels: first five .. last three, longer when two collide
+ok    fixture: 21 vote lines matched (5 own, 6 A, 6 B, 4 C)
+ok    negative control: short key, DBG line and line without timestamp are not votes
+ok    negative control: quorum line with a non-number ledger is not counted
+ok    own key is the one directly before every CNF Val line
+ok    5 own validations: 3 rounds in the statistics, 9 bursts
+ok    placement: 11 in a burst with an own vote, 1 straggler to the round before, 2 to the round after, 1 outside the first round, 1 not placed
+ok    4 votes belong to the two edge rounds (B 9000, A 10100, B 22100, A 22200)
+ok    A: 3 votes, none missed
+ok    A: delays +200 +50 -800 ms -> median 50, p95 200, min -800, max 200
+ok    A: the lone early vote at 18200 goes to round 3 because round 2 already has A
+ok    A: positions 3 2 1 -> median 2, most common 1 (tie goes to the smallest)
+ok    A: never after quorum (a vote 0.001 ms before the quorum line is not after it)
+ok    A: after the round's first vote 400 50 0 ms -> median 50
+ok    B: delays -200 +300 +100 ms -> median 100, p95 300, min -200
+ok    B: 3 votes in the table; the vote at 20000 is not placed and not counted
+ok    B: positions 1 3 3 -> median 3, most common 3
+ok    C: 4 votes in 3 rounds, 1 round with two
+ok    C: delays +400 +1000 +300 ms (first vote of a round; the straggler at 17000 is +1000) -> median 400, p95 1000
+ok    C: after quorum in 3 of 3 rounds
+ok    C: position 4 every time; after first vote 600 1000 1100 -> median 1000
+ok    own: positions 2 1 2 -> median 2; after first vote 200 0 800 -> median 200; delay 0
+ok    validators sorted by median delay: own 0, A 50, B 100, C 400
+ok    quorum latency 200.001 300.001 100.001 ms -> median 200.001, min 100.001, max 300.001
+ok    votes up to the quorum line: 3 in each of 3 rounds
+ok    quorum value 3 in 3 rounds
+ok    quorum line matched by ledger number in 3 rounds; next round is the next ledger 3 times
+ok    histogram: none below zero, 2 rounds in 0 to under 250 ms, 1 in 250 to under 500
+ok    round length 3000 ms each
+ok    first to last vote 700 1000 1100 ms -> median 1000
+ok    every validator exactly once in 2 of 3 rounds (round 1 has C twice)
+ok    same placement with a silence of 400 or 600 ms
+ok    negative control: with a silence of 1000 ms the lone B vote at 20000 joins round 3's burst (B twice there, nothing unplaced)
+ok    negative control: a log without CNF Val lines is refused
+ok    negative control: CNF Val lines that do not follow one key are refused
+ok    negative control: a quorum line with another ledger number is not used for the round, even at the right time
+ok    check passes on an unchanged copy
+ok    negative control: check fails when one vote in the events file moves by 1 ms
+ok    negative control: check fails when one number in result.json is changed
+ok    negative control: check fails when the report is edited
+ok    negative control: check fails when a full key is in the events header
+ok    no full key in events, result or report
+ok    the account on the vote line is not kept
+ok    two extracts of one file give the same bytes (gzip included)
+ok    events read back from gzip give the same result
+ok    extract records the log's SHA-256
+selftest: 57 passed, 0 failed
+  exit=0
++ python3 /home/ubuntu/val-arrival-20261222/run/val_arrival.py extract --log ../debug.snapshot.log --out events.txt.gz
+extract: 130833 lines, 72148 vote lines, 25 validators, own nHDUq..6MJ, 2026-12-22 03:00:03 UTC to 2026-12-22 05:25:23 UTC -> events.txt.gz
+  exit=0
++ python3 /home/ubuntu/val-arrival-20261222/run/val_arrival.py report --events events.txt.gz --out-json result.json --out-md REPORT.md
+report: 2883 rounds, 25 validators, own validation to quorum median 251.0 ms (p95 811.8 ms) -> result.json, REPORT.md
+  exit=0
++ python3 /home/ubuntu/val-arrival-20261222/run/val_arrival.py check --events events.txt.gz --result result.json --report REPORT.md
+ok    result.json equals a fresh computation from the events file
+ok    REPORT.md equals a fresh rendering
+ok    vote rows equal vote lines counted in the log (72148)
+ok    every vote row is an own vote, placed by one of the three rules, or counted as not placed (69263 + 2885 = 72148)
+ok    votes in the table + edge rounds + not placed + the two edge own votes equal all vote rows (72148 = 72148)
+ok    rounds with and without a vote add up to the round count for every validator
+ok    histogram rows add up to the rounds with a quorum line
+ok    event times never go backwards
+ok    no full validator key in the events header or the report
+ok    no IPv4 address in the events header or the report
+check: all passed
+  exit=0
+== second opinion with grep, awk and sort (no Python) ==
++ vote lines:
+72148
++ own validation lines:
+2885
++ quorum lines:
+2886
++ own validation to quorum line (matched by ledger number), first and last round left out: count and median in ns
+  awk: rounds=2883 median_ns=251005744 min_ns=-101361410 max_ns=898536689
+  tool: rounds=2883 median_ns=251005744 min_ns=-101361410 max_ns=898536689
+container after:  status=running started=2026-12-03T18:14:35.702681874Z restarts=0 image=cc139becfe50 settings_sha256=1ae270c74725d975e181c1979dfc4332a47f785e07c3651674027bc7b332f6ac
+container unchanged: yes
