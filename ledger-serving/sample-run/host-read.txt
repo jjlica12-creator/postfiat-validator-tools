@@ -1,0 +1,21 @@
+# How sample-run/events.txt.gz was made (read-only; the extract is one grep pass over one rotated file)
+# Run on the validator host; output saved as events.txt, then 'gzip -9 -n'.
+# The sed step replaces node public keys and addresses if a line carries one (none did).
+
+F=/var/log/postfiatd/debug.log-20261222-210001
+echo "host_read_start=$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >&2
+sudo docker exec postfiatd sh -c "ls -l $F; sha256sum $F; wc -l $F" >&2
+sudo docker exec postfiatd nice -n 10 grep -E '^[^ ]+ [^ ]+ UTC Protocol:[A-Z]+ \[[0-9]+\] processLedgerRequest: ' $F \
+ | sed -E 's/n[1-9A-HJ-NP-Za-km-z]{40,}/NODEKEY/g; s/[0-9]{1,3}(\.[0-9]{1,3}){3}(:[0-9]+)?/ADDR/g'
+echo "host_read_end=$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >&2
+
+# stderr of that command:
+host_read_start=2026-12-23 01:26:38 UTC
+-rw-r--r-- 1 root root 112637178 Dec 22 21:00 /var/log/postfiatd/debug.log-20261222-210001
+be3c3fbd0f3f35f10b584c7e1bd00cbd66e690098db310b9c80a9133b0fe1032  /var/log/postfiatd/debug.log-20261222-210001
+462594 /var/log/postfiatd/debug.log-20261222-210001
+host_read_end=2026-12-23 01:26:39 UTC
+
+# events.txt before gzip:
+28766 lines
+aea5f8a715773f8975041474f3b5879738c39600a7c8730228f35d72c7459407  events.txt

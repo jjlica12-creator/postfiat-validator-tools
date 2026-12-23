@@ -1,0 +1,31 @@
+# sh reproduce.sh on a fresh clone of this repository (macOS, Python 3.13.2, awk version 20200816)
+== 2026-12-23 01:33:59 UTC reproduce.sh
+== input
+57a00e2687bcf4eec318a130753c647740708da8723b00aba4fb0be3f75067c2  sample-run/events.txt.gz
+lines: 28766
+== self-test
+176 passed, 0 failed
+same      selftest.txt
+== mutants
+118 mutants: 118 caught, 0 survived, 0 not applied
+same      mutants.txt
+== parse (three PYTHONHASHSEED values) and compare with sample-run/
+requests 28763, node IDs asked 34981, nodes returned 374446, peers 20, failed 3, refused 0, malformed 0
+same      run 1  result.json
+same      run 1  peers.csv
+same      run 1  REPORT.md
+same      run 2  result.json
+same      run 2  peers.csv
+same      run 2  REPORT.md
+same      run 3  result.json
+same      run 3  peers.csv
+same      run 3  REPORT.md
+07a2921745f97782463da02d4c8de6a28a114bf8d8f43c3ec2cee6cebd015ac8  result.json
+6f34f484013a0605fa76b9cde41b778f5a2cf81f5322aada1c6b9e1209a28f8a  peers.csv
+d085b140d17d76c31763534bcd0c726d05df0eba322fdebc6b4af1cf742b2a45  REPORT.md
+== second opinion (awk) against result.json
+fields: requests, node IDs asked, nodes returned, peers, exception lines, depth-1 requests, active seconds, busiest second, top peer requests, largest reply
+awk:         28763 34981 374446 20 3 26300 3669 63 4372 1252
+result.json: 28763 34981 374446 20 3 26300 3669 63 4372 1252
+same      awk and result.json
+== mismatches: 0

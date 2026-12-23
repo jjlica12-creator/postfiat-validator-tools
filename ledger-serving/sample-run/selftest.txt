@@ -1,0 +1,176 @@
+ok    classify: request line
+ok    classify: asked
+ok    classify: depth
+ok    classify: returned
+ok    classify: zero-padded peer id [007] is peer 7
+ok    classify: month name to number
+ok    classify: December
+ok    classify: hour
+ok    classify: second drops the fraction
+ok    classify: severity
+ok    classify: no fraction in the time
+ok    classify: CRLF line end
+ok    classify: no marker = ignored
+ok    classify: empty line = ignored
+ok    classify: marker without timestamp = malformed
+ok    classify: unknown month = malformed
+ok    classify: other partition = malformed
+ok    classify: text after the request = other
+ok    classify: text before the request = other
+ok    classify: trace message = other
+ok    classify: exception line
+ok    classify: exception info type
+ok    classify: exception reason is the text before the first colon
+ok    classify: exception with hash
+ok    classify: exception without hash, flag
+ok    classify: exception without hash, type
+ok    classify: exception reason without colon
+ok    classify: exception with empty reason
+ok    classify: returns_false
+ok    classify: returns_false with trailing text = other
+ok    classify: no_map
+ok    classify: no_map with trailing text = other
+ok    classify: invalid_type
+ok    classify: invalid_type with trailing text = other
+ok    classify: send_queue
+ok    classify: send_queue with trailing text = other
+ok    classify: too_busy
+ok    classify: too_busy with trailing text = other
+ok    ratio: 1/3
+ok    ratio: zero denominator
+ok    pct: 1/8
+ok    pct: zero denominator
+ok    nearest_rank: empty
+ok    nearest_rank: p50 of 4
+ok    nearest_rank: p50 of 5
+ok    nearest_rank: p100
+ok    nearest_rank: p1
+ok    seconds_between: across midnight
+ok    seconds_between: across a month end
+ok    fixture: lines read
+ok    fixture: ignored (other partition, blank)
+ok    fixture: malformed
+ok    fixture: other
+ok    fixture: used
+ok    fixture: severity counts
+ok    fixture: first second (line out of order in the file)
+ok    fixture: last second
+ok    fixture: span in seconds, both ends counted
+ok    fixture: requests
+ok    fixture: node IDs asked
+ok    fixture: nodes returned
+ok    fixture: fill ratio
+ok    fixture: empty replies
+ok    fixture: empty percent
+ok    fixture: soft cap (8192 and 12287 count, 8191 does not)
+ok    fixture: hard cap (12288)
+ok    fixture: largest reply
+ok    fixture: peers (one of them only refused)
+ok    fixture: requests per minute
+ok    fixture: top peer
+ok    fixture: top peer share
+ok    fixture: depths seen
+ok    fixture: depth 0
+ok    fixture: depth 1
+ok    fixture: depth 2
+ok    fixture: depth 3
+ok    fixture: depth 5
+ok    fixture: depth 1 share
+ok    fixture: depth 5 fill ratio
+ok    fixture: failed lookups
+ok    fixture: refused while busy
+ok    fixture: failure kinds
+ok    fixture: exception info types
+ok    fixture: exception reasons
+ok    fixture: exceptions without a ledger hash
+ok    fixture: failure events listed (refused ones are not)
+ok    fixture: first failure event
+ok    fixture: failure event kinds in file order
+ok    fixture: active seconds
+ok    fixture: active percent
+ok    fixture: p50 requests per active second
+ok    fixture: p95
+ok    fixture: p99
+ok    fixture: busiest second
+ok    fixture: band 1
+ok    fixture: band 2-5 (bursts of 2, 2, 3, 5)
+ok    fixture: band 6-10 (bursts of 6 and 10)
+ok    fixture: band 11-50 (bursts of 11 and 50)
+ok    fixture: band 51+ (burst of 51)
+ok    fixture: hours
+ok    fixture: hour 09 requests/asked/returned
+ok    fixture: hour 09 fill ratio
+ok    fixture: hour 09 empty/failed/refused
+ok    fixture: hour 09 peers
+ok    fixture: hour 09 busiest second
+ok    fixture: hour 10 requests/asked/returned
+ok    fixture: hour 10 empty/failed/refused
+ok    fixture: hour 10 peers (a peer with no answered request is not counted)
+ok    fixture: hour 10 busiest second (two peers in one second)
+ok    fixture: hour 00 next day requests/asked/returned
+ok    fixture: hour 00 peers
+ok    fixture: hour 00 busiest second
+ok    fixture: peer order (by requests, ties by id)
+ok    fixture: peer 7 requests/asked/returned
+ok    fixture: peer 7 fill ratio
+ok    fixture: peer 7 share of requests
+ok    fixture: peer 7 share of nodes
+ok    fixture: peer 7 empty/failed/refused
+ok    fixture: peer 7 max per second
+ok    fixture: peer 7 depths
+ok    fixture: peer 7 first/last
+ok    fixture: peer 7 seen seconds
+ok    fixture: peer 1200 requests/asked/returned
+ok    fixture: peer 1200 empty/failed/refused
+ok    fixture: peer 1200 depths
+ok    fixture: peer 1200 first (earlier line later in the file)
+ok    fixture: peer 1200 last (a failure line)
+ok    fixture: peer 1200 max per second
+ok    fixture: peer 33 requests/asked/returned
+ok    fixture: peer 33 fill ratio
+ok    fixture: peer 33 empty/failed/refused
+ok    fixture: peer 33 max per second
+ok    fixture: peer 44 only refused
+ok    fixture: peer 90001 requests/asked/returned
+ok    fixture: peer 90001 max per second
+ok    fixture: peer 90001 share
+ok    fixture: peer 90002 requests/asked/returned
+ok    fixture: peer 90002 max per second
+ok    fixture: peer 90002 seen seconds
+ok    fixture: peer shares of requests add up
+ok    fixture: peer requests add up
+ok    fixture: hour requests add up
+ok    fixture: depth requests add up
+ok    fixture: band seconds add up
+ok    order: last second when the latest line comes first
+ok    order: first second when the earliest line comes last
+ok    order: span
+ok    cli: exit code 0
+ok    cli: summary line
+ok    cli: gzip input exit code
+ok    cli: gzip input gives the same json
+ok    cli: gzip input gives the same csv
+ok    cli: gzip input gives the same report
+ok    cli: json file equals the in-memory result
+ok    csv: header
+ok    csv: one row per peer
+ok    csv: peer 33 depth_1 / depth_other
+ok    csv: peer 1200 depth_2 / depth_3 / depth_other (depth 0)
+ok    csv: peer 7 depth_1 / depth_2 / depth_3
+ok    csv: empty cell for a ratio that cannot be worked out
+ok    report: input name
+ok    report: requests row
+ok    report: largest reply row
+ok    report: depth row
+ok    report: hour row
+ok    report: peer row
+ok    report: n/a for a ratio that cannot be worked out
+ok    report: band row
+ok    report: failure event row
+ok    report: exception reasons line
+ok    cli: no usable line = exit code 1
+ok    cli: no usable line, summary
+ok    empty input: span
+ok    empty input: no largest reply, no busiest second
+ok    empty input: report still renders
+176 passed, 0 failed
