@@ -1,0 +1,65 @@
+# Rotated files, compression and rotation settings (read-only), run on the validator host with bash.
+# rotation.json was typed from the stat and gzip -l figures below.
+
+echo "listing_time=$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+sudo docker exec postfiatd sh -c '
+cd /var/log/postfiatd
+echo "# stat: name bytes modified(UTC)"
+TZ=UTC stat -c "%n %s %y" debug.log* | cut -d. -f1-3 | sed -E "s/\.[0-9]+ .*$//; s/\.[0-9]{9}$//"
+echo "# gzip -l (compressed uncompressed ratio name)"
+gzip -l debug.log-*.gz
+echo "# first entry of the oldest file (timestamp only)"
+zcat "$(ls debug.log-*.gz | head -n 1)" | head -n 1 | cut -c1-33
+echo "# first and last entry of the selected file (timestamp only)"
+head -n 1 debug.log-20261223-060001 | cut -c1-33
+tail -n 1 debug.log-20261223-060001 | cut -c1-33
+echo "# filesystems"
+df -P /var/log/postfiatd /var/lib/postfiatd/db | awk "{print \$1, \$2, \$3, \$4, \$5, \$6}"
+echo "# logrotate rule"
+grep -v "^#" /etc/logrotate.d/postfiatd | grep -v "^$"
+echo "# what runs logrotate"
+grep -rn logrotate /etc/cron.d /etc/crontab /etc/cron.hourly /var/spool/cron 2>/dev/null | cut -c1-160
+logrotate --version 2>&1 | head -n 1; gzip --version | head -n 1
+'
+
+# output:
+listing_time=2026-12-23 06:00:50 UTC
+# stat: name bytes modified(UTC)
+debug.log 152813 2026-12-23 06:00:50
+debug.log-20261221-180001.gz 7220353 2026-12-21 18:00:03
+debug.log-20261222-030001.gz 7235042 2026-12-22 03:00:03
+debug.log-20261222-120001.gz 7248175 2026-12-22 12:00:03
+debug.log-20261222-210001.gz 7238719 2026-12-22 21:00:03
+debug.log-20261223-060001 112037784 2026-12-23 06:00:03
+# gzip -l (compressed uncompressed ratio name)
+         compressed        uncompressed  ratio uncompressed_name
+            7220353           112444018  93.6% debug.log-20261221-180001
+            7235042           112570639  93.6% debug.log-20261222-030001
+            7248175           113006834  93.6% debug.log-20261222-120001
+            7238719           112637178  93.6% debug.log-20261222-210001
+           28942289           450658669  93.6% (totals)
+# first entry of the oldest file (timestamp only)
+2026-Dec-21 09:00:03.504686736 UT
+# first and last entry of the selected file (timestamp only)
+2026-Dec-22 21:00:03.658938818 UT
+2026-Dec-23 06:00:03.290137557 UT
+# filesystems
+Filesystem 1024-blocks Used Available Capacity Mounted
+/dev/root 80162804 21208772 58937648 27% /var/log/postfiatd
+/dev/root 80162804 21208772 58937648 27% /var/lib/postfiatd/db
+# logrotate rule
+/var/log/postfiatd/debug.log {
+    size 100M
+    rotate 5
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    dateext
+    dateformat -%Y%m%d-%H%M%S
+}
+# what runs logrotate
+/etc/cron.d/postfiatd-logrotate:1:0 * * * * root /usr/sbin/logrotate -s /var/log/postfiatd/.logrotate.status /etc/logrotate.d/postfiatd
+logrotate 3.21.0
+gzip 1.12

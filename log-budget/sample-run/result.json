@@ -1,0 +1,2064 @@
+{
+ "free_space_line": {
+  "gap_seconds": {
+   "10": 3237,
+   "11": 1
+  },
+  "lines": 3239,
+  "unparsed": 0,
+  "values": [
+   {
+    "file_size": 1499136,
+    "file_size_known": true,
+    "free_pages": 4294966928,
+    "free_space": 17592184537088,
+    "free_space_below_512mb": false,
+    "implied_max_page_count": 4294967294,
+    "lines": 3239,
+    "page_size": 4096,
+    "pages_in_file": 366,
+    "product_matches": true
+   }
+  ]
+ },
+ "input": {
+  "bytes": 112037784,
+  "ends_with_newline": true,
+  "lines": 456411,
+  "name": "debug.log-20261223-060001",
+  "sha256": "422b432252f1a49c92697e6357425c73d3550d5c423179fd1058baea4b69fed9"
+ },
+ "rows": [
+  {
+   "bytes": 211950,
+   "entries": 2570,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-22 21",
+   "lines": 2570,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 152576,
+   "entries": 1192,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132312,
+   "entries": 1192,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 364752,
+   "entries": 1192,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 106088,
+   "entries": 1192,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 126352,
+   "entries": 1192,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 9275,
+   "entries": 49,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-22 21",
+   "lines": 49,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2292,
+   "entries": 12,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-22 21",
+   "lines": 12,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 113240,
+   "entries": 1192,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1413,
+   "entries": 9,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-22 21",
+   "lines": 9,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1570,
+   "entries": 10,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-22 21",
+   "lines": 10,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 108990,
+   "entries": 1211,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-22 21",
+   "lines": 1211,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92976,
+   "entries": 1192,
+   "family": "We closed at <N>",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1552,
+   "entries": 16,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-22 21",
+   "lines": 16,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 133504,
+   "entries": 1192,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 181184,
+   "entries": 1192,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-22 21",
+   "lines": 1192,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4347155,
+   "entries": 3595,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-22 21",
+   "lines": 3595,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 116908,
+   "entries": 909,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-22 21",
+   "lines": 909,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 106982,
+   "entries": 359,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-22 21",
+   "lines": 359,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5927816,
+   "entries": 29800,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-22 21",
+   "lines": 29800,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-22 21",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-22 21",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 208501,
+   "entries": 2528,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-22 22",
+   "lines": 2528,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 152576,
+   "entries": 1192,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132312,
+   "entries": 1192,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 364752,
+   "entries": 1192,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 106088,
+   "entries": 1192,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 126352,
+   "entries": 1192,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 9660,
+   "entries": 51,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-22 22",
+   "lines": 51,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 3629,
+   "entries": 19,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-22 22",
+   "lines": 19,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 113264,
+   "entries": 1192,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1570,
+   "entries": 10,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-22 22",
+   "lines": 10,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 942,
+   "entries": 6,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-22 22",
+   "lines": 6,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 109170,
+   "entries": 1213,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-22 22",
+   "lines": 1213,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92976,
+   "entries": 1192,
+   "family": "We closed at <N>",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1261,
+   "entries": 13,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-22 22",
+   "lines": 13,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 133504,
+   "entries": 1192,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 181184,
+   "entries": 1192,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-22 22",
+   "lines": 1192,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4313474,
+   "entries": 3598,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-22 22",
+   "lines": 3598,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 142,
+   "entries": 2,
+   "family": "[<N>] Protocol: XRPL/<N>",
+   "hour": "2026-12-22 22",
+   "lines": 2,
+   "partition": "Peer",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 234,
+   "entries": 2,
+   "family": "[<N>] Public Key: <KEY>",
+   "hour": "2026-12-22 22",
+   "lines": 2,
+   "partition": "Peer",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 360,
+   "entries": 2,
+   "family": "[<N>] compression enabled false vp reduce-relay base squelch enabled false tx re...",
+   "hour": "2026-12-22 22",
+   "lines": 2,
+   "partition": "Peer",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 166,
+   "entries": 1,
+   "family": "[<N>] onReadMessage from <KEY> at <IP>: stream truncated",
+   "hour": "2026-12-22 22",
+   "lines": 1,
+   "partition": "Peer",
+   "severity": "WRN"
+  },
+  {
+   "bytes": 173,
+   "entries": 1,
+   "family": "[<N>] onWriteMessage from <KEY> at <IP>: Connection reset by peer",
+   "hour": "2026-12-22 22",
+   "lines": 1,
+   "partition": "Peer",
+   "severity": "WRN"
+  },
+  {
+   "bytes": 831643,
+   "entries": 6458,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-22 22",
+   "lines": 6458,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-22 22",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5927816,
+   "entries": 29800,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-22 22",
+   "lines": 29800,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-22 22",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-22 22",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 209893,
+   "entries": 2545,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-22 23",
+   "lines": 2545,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 152576,
+   "entries": 1192,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132312,
+   "entries": 1192,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 364752,
+   "entries": 1192,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 106088,
+   "entries": 1192,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 126352,
+   "entries": 1192,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 9281,
+   "entries": 49,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-22 23",
+   "lines": 49,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2292,
+   "entries": 12,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-22 23",
+   "lines": 12,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 113350,
+   "entries": 1192,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1570,
+   "entries": 10,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-22 23",
+   "lines": 10,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2355,
+   "entries": 15,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-22 23",
+   "lines": 15,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 109260,
+   "entries": 1214,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-22 23",
+   "lines": 1214,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92976,
+   "entries": 1192,
+   "family": "We closed at <N>",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1746,
+   "entries": 18,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-22 23",
+   "lines": 18,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 133504,
+   "entries": 1192,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 181184,
+   "entries": 1192,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-22 23",
+   "lines": 1192,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4377846,
+   "entries": 3597,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-22 23",
+   "lines": 3597,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 70412,
+   "entries": 547,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-22 23",
+   "lines": 547,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-22 23",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5927816,
+   "entries": 29800,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-22 23",
+   "lines": 29800,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-22 23",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-22 23",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 204421,
+   "entries": 2478,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-23 00",
+   "lines": 2478,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 152320,
+   "entries": 1190,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 306,
+   "entries": 3,
+   "family": "Consensus built old ledger: <N> <= <N>",
+   "hour": "2026-12-23 00",
+   "lines": 3,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132090,
+   "entries": 1190,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 364140,
+   "entries": 1190,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 105910,
+   "entries": 1190,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 126140,
+   "entries": 1190,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 8915,
+   "entries": 47,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 00",
+   "lines": 47,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1337,
+   "entries": 7,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 00",
+   "lines": 7,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 113152,
+   "entries": 1190,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4239,
+   "entries": 27,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-23 00",
+   "lines": 27,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 3925,
+   "entries": 25,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-23 00",
+   "lines": 25,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 109710,
+   "entries": 1219,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-23 00",
+   "lines": 1219,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92820,
+   "entries": 1190,
+   "family": "We closed at <N>",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2134,
+   "entries": 22,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-23 00",
+   "lines": 22,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 133280,
+   "entries": 1190,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 180880,
+   "entries": 1190,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-23 00",
+   "lines": 1190,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4326538,
+   "entries": 3598,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-23 00",
+   "lines": 3598,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 198140,
+   "entries": 1541,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-23 00",
+   "lines": 1541,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-23 00",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5916677,
+   "entries": 29744,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-23 00",
+   "lines": 29744,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-23 00",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-23 00",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 204522,
+   "entries": 2479,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-23 01",
+   "lines": 2479,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 151552,
+   "entries": 1184,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 131424,
+   "entries": 1184,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 362304,
+   "entries": 1184,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 105376,
+   "entries": 1184,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 125504,
+   "entries": 1184,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 10048,
+   "entries": 53,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 01",
+   "lines": 53,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1910,
+   "entries": 10,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 01",
+   "lines": 10,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 112587,
+   "entries": 1184,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1570,
+   "entries": 10,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-23 01",
+   "lines": 10,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2826,
+   "entries": 18,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-23 01",
+   "lines": 18,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 110520,
+   "entries": 1228,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-23 01",
+   "lines": 1228,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92352,
+   "entries": 1184,
+   "family": "We closed at <N>",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 3395,
+   "entries": 35,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-23 01",
+   "lines": 35,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132608,
+   "entries": 1184,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 83,
+   "entries": 1,
+   "family": "Job: sweep run: <N>ms wait: <N>ms",
+   "hour": "2026-12-23 01",
+   "lines": 1,
+   "partition": "LoadMonitor",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 179968,
+   "entries": 1184,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-23 01",
+   "lines": 1184,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4377294,
+   "entries": 3597,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-23 01",
+   "lines": 3597,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 298629,
+   "entries": 2319,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-23 01",
+   "lines": 2319,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-23 01",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 79,
+   "entries": 1,
+   "family": "checkoutDb took <N> ms",
+   "hour": "2026-12-23 01",
+   "lines": 1,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "WRN"
+  },
+  {
+   "bytes": 5889225,
+   "entries": 29606,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-23 01",
+   "lines": 29606,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 234,
+   "entries": 3,
+   "family": "getLedgerByHash took <N> ms",
+   "hour": "2026-12-23 01",
+   "lines": 3,
+   "partition": "Validations",
+   "severity": "WRN"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-23 01",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-23 01",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 206616,
+   "entries": 2505,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-23 02",
+   "lines": 2505,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 151936,
+   "entries": 1187,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 102,
+   "entries": 1,
+   "family": "Consensus built old ledger: <N> <= <N>",
+   "hour": "2026-12-23 02",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 131757,
+   "entries": 1187,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 363222,
+   "entries": 1187,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 105643,
+   "entries": 1187,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 125822,
+   "entries": 1187,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 10035,
+   "entries": 53,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 02",
+   "lines": 53,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 955,
+   "entries": 5,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 02",
+   "lines": 5,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 112921,
+   "entries": 1187,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2512,
+   "entries": 16,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-23 02",
+   "lines": 16,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4867,
+   "entries": 31,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-23 02",
+   "lines": 31,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 110070,
+   "entries": 1223,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-23 02",
+   "lines": 1223,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92586,
+   "entries": 1187,
+   "family": "We closed at <N>",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2522,
+   "entries": 26,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-23 02",
+   "lines": 26,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132944,
+   "entries": 1187,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 180424,
+   "entries": 1187,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-23 02",
+   "lines": 1187,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4405637,
+   "entries": 3598,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-23 02",
+   "lines": 3598,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 238165,
+   "entries": 1851,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-23 02",
+   "lines": 1851,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-23 02",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5902951,
+   "entries": 29675,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-23 02",
+   "lines": 29675,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-23 02",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-23 02",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 212106,
+   "entries": 2572,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-23 03",
+   "lines": 2572,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 152320,
+   "entries": 1190,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 204,
+   "entries": 2,
+   "family": "Consensus built old ledger: <N> <= <N>",
+   "hour": "2026-12-23 03",
+   "lines": 2,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132090,
+   "entries": 1190,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 364140,
+   "entries": 1190,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 105910,
+   "entries": 1190,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 126140,
+   "entries": 1190,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 9849,
+   "entries": 52,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 03",
+   "lines": 52,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 191,
+   "entries": 1,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 03",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 113225,
+   "entries": 1190,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2669,
+   "entries": 17,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-23 03",
+   "lines": 17,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 6908,
+   "entries": 44,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-23 03",
+   "lines": 44,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 109710,
+   "entries": 1219,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-23 03",
+   "lines": 1219,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92820,
+   "entries": 1190,
+   "family": "We closed at <N>",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1940,
+   "entries": 20,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-23 03",
+   "lines": 20,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 133280,
+   "entries": 1190,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 180880,
+   "entries": 1190,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-23 03",
+   "lines": 1190,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4436123,
+   "entries": 3598,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-23 03",
+   "lines": 3598,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 202853,
+   "entries": 1575,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-23 03",
+   "lines": 1575,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-23 03",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5917472,
+   "entries": 29748,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-23 03",
+   "lines": 29748,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-23 03",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-23 03",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 219331,
+   "entries": 2660,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-23 04",
+   "lines": 2660,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 152192,
+   "entries": 1189,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 306,
+   "entries": 3,
+   "family": "Consensus built old ledger: <N> <= <N>",
+   "hour": "2026-12-23 04",
+   "lines": 3,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 131979,
+   "entries": 1189,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 363834,
+   "entries": 1189,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 105821,
+   "entries": 1189,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 126034,
+   "entries": 1189,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 7769,
+   "entries": 41,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 04",
+   "lines": 41,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1337,
+   "entries": 7,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 04",
+   "lines": 7,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 113038,
+   "entries": 1189,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2983,
+   "entries": 19,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-23 04",
+   "lines": 19,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4396,
+   "entries": 28,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-23 04",
+   "lines": 28,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 109620,
+   "entries": 1218,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-23 04",
+   "lines": 1218,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92742,
+   "entries": 1189,
+   "family": "We closed at <N>",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1358,
+   "entries": 14,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-23 04",
+   "lines": 14,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 133168,
+   "entries": 1189,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 180728,
+   "entries": 1189,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-23 04",
+   "lines": 1189,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4407646,
+   "entries": 3597,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-23 04",
+   "lines": 3597,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 191659,
+   "entries": 1489,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-23 04",
+   "lines": 1489,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-23 04",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5913693,
+   "entries": 29729,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-23 04",
+   "lines": 29729,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-23 04",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-23 04",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 208585,
+   "entries": 2529,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-23 05",
+   "lines": 2529,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 151936,
+   "entries": 1187,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 102,
+   "entries": 1,
+   "family": "Consensus built old ledger: <N> <= <N>",
+   "hour": "2026-12-23 05",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 131757,
+   "entries": 1187,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 363222,
+   "entries": 1187,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 105643,
+   "entries": 1187,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 125822,
+   "entries": 1187,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 8909,
+   "entries": 47,
+   "family": "No change (NO) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 05",
+   "lines": 47,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2483,
+   "entries": 13,
+   "family": "No change (YES) on <HEX> : weight <N>, percent <N>, round(s) with this vote: <N>",
+   "hour": "2026-12-23 05",
+   "lines": 13,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 112880,
+   "entries": 1187,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2198,
+   "entries": 14,
+   "family": "Position change: CTime <N>, tx <HEX>",
+   "hour": "2026-12-23 05",
+   "lines": 14,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4867,
+   "entries": 31,
+   "family": "Position change: CTime <N>, tx <N>",
+   "hour": "2026-12-23 05",
+   "lines": 31,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 110340,
+   "entries": 1226,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-23 05",
+   "lines": 1226,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 92586,
+   "entries": 1187,
+   "family": "We closed at <N>",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 3007,
+   "entries": 31,
+   "family": "We have TX consensus but not CT consensus",
+   "hour": "2026-12-23 05",
+   "lines": 31,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 132944,
+   "entries": 1187,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 180424,
+   "entries": 1187,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-23 05",
+   "lines": 1187,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 4370236,
+   "entries": 3598,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-23 05",
+   "lines": 3598,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 646673,
+   "entries": 5026,
+   "family": "[<N>] processLedgerRequest: Got request for <N> nodes at depth <N>, return <N> n...",
+   "hour": "2026-12-23 05",
+   "lines": 5026,
+   "partition": "Protocol",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 107280,
+   "entries": 360,
+   "family": "Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: <N> by...",
+   "hour": "2026-12-23 05",
+   "lines": 360,
+   "partition": "SQLiteDatabaseImp",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 5900963,
+   "entries": 29665,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-23 05",
+   "lines": 29665,
+   "partition": "Validations",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 1644,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: All sources accessible, updating exclusions",
+   "hour": "2026-12-23 05",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 2028,
+   "entries": 12,
+   "family": "RemoteExclusionListFetcher: Successfully fetched and verified from <URL>",
+   "hour": "2026-12-23 05",
+   "lines": 12,
+   "partition": "ValidatorExclusionManager",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 165,
+   "entries": 2,
+   "family": "<N> time votes for <N>",
+   "hour": "2026-12-23 06",
+   "lines": 2,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 128,
+   "entries": 1,
+   "family": "CNF Val <HEX>",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 111,
+   "entries": 1,
+   "family": "Consensus mode change before=proposing, after=proposing",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 306,
+   "entries": 1,
+   "family": "ConsensusLogger onAccept: duration <N>s. startRoundInternal transitioned to Cons...",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 89,
+   "entries": 1,
+   "family": "Converge cutoff (<N> participants)",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 106,
+   "entries": 1,
+   "family": "Entering consensus process, validating, synced=yes",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 95,
+   "entries": 1,
+   "family": "Our close offset is estimated at <N> (<N>)",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 90,
+   "entries": 1,
+   "family": "Proposers:<N> nw:<N> thrV:<N> thrC:<N>",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 78,
+   "entries": 1,
+   "family": "We closed at <N>",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerConsensus",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 112,
+   "entries": 1,
+   "family": "Advancing accepted ledger to <N> with >= <N> validations",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "LedgerMaster",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 152,
+   "entries": 1,
+   "family": "Consensus time for #<N> with LCL <HEX>",
+   "hour": "2026-12-23 06",
+   "lines": 1,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 3488,
+   "entries": 3,
+   "family": "ConsensusLogger Heartbeat Timer: duration <N>s. mode: proposing. Consensus<Adapt...",
+   "hour": "2026-12-23 06",
+   "lines": 3,
+   "partition": "NetworkOPs",
+   "severity": "NFO"
+  },
+  {
+   "bytes": 6563,
+   "entries": 33,
+   "family": "RCLValidations: Recording vote with master key: <KEY> -> Account: <ACCT>",
+   "hour": "2026-12-23 06",
+   "lines": 33,
+   "partition": "Validations",
+   "severity": "NFO"
+  }
+ ],
+ "tool": "logbudget.py 1.0",
+ "totals": {
+  "blank_lines": 0,
+  "continuation_bytes": 0,
+  "continuation_lines": 0,
+  "crlf_lines": 0,
+  "entries": 456411,
+  "first": "2026-12-22 21:00:03",
+  "last": "2026-12-23 06:00:03",
+  "longest_line_bytes": 2673,
+  "orphan_bytes": 0,
+  "orphan_lines": 0,
+  "span_seconds": 32400,
+  "unknown_severity_entries": 0
+ }
+}

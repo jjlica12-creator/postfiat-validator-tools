@@ -1,0 +1,31 @@
+# How the selected log file was read (read-only; one pass over one rotated file)
+# Run on the validator host with bash. The file is streamed once; its hash and its
+# line and byte counts are taken from that same stream. Nothing is written on the host.
+
+F=/var/log/postfiatd/debug.log-20261223-060001
+echo "host_read_start=$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >&2
+sudo docker exec postfiatd ls -l --time-style=long-iso $F >&2
+sudo docker exec postfiatd nice -n 10 cat $F | tee >(sha256sum | sed 's/-$/(the bytes sent)/' >&2) >(wc -lc >&2) | nice -n 10 gzip -1
+sleep 1
+echo "host_read_end=$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >&2
+
+# stderr of that command:
+host_read_start=2026-12-23 06:00:35 UTC
+-rw-r--r-- 1 root root 112037784 2026-12-23 06:00 /var/log/postfiatd/debug.log-20261223-060001
+ 456411 112037784
+422b432252f1a49c92697e6357425c73d3550d5c423179fd1058baea4b69fed9  (the bytes sent)
+host_read_end=2026-12-23 06:00:39 UTC
+
+# on the receiving machine, after gunzip:
+  456411 112037784 raw.log
+422b432252f1a49c92697e6357425c73d3550d5c423179fd1058baea4b69fed9  raw.log
+
+# second count of the same copy (awk, not the tool), saved as awk-counts.txt:
+(LC_ALL=C awk '{k=$4; l[k]++; b[k]+=length($0)+1} END{for(k in l) print k, l[k], b[k]}' raw.log | LC_ALL=C sort; echo "TOTAL $(wc -l < raw.log | tr -d ' ') $(wc -c < raw.log | tr -d ' ')") > awk-counts.txt
+
+# tool run:
+python3 logbudget.py scan raw.log --name debug.log-20261223-060001 --json result.json
+lines 456411, bytes 112037784, entries 456411, continuation 0, before first entry 0, families 31, sha256 422b432252f1a49c92697e6357425c73d3550d5c423179fd1058baea4b69fed9
+python3 logbudget.py report result.json --rotation rotation.json --report REPORT.md
+
+# The raw copy was deleted after the run. It is not published: every round it names all validators.

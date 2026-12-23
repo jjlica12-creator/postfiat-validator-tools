@@ -1,0 +1,32 @@
+# sh reproduce.sh, run on a copy of this folder in a temporary directory (Darwin, Python 3.13.2)
+== 2026-12-23 06:03:43 UTC reproduce.sh
+== self-test
+219 passed, 0 failed
+same      selftest.txt
+== mutants
+153 mutants: 153 caught, 0 survived, 0 not applied
+same      mutants.txt
+== report from result.json (three PYTHONHASHSEED values)
+same      run 1  REPORT.md
+same      run 2  REPORT.md
+same      run 3  REPORT.md
+7d60aea8cd75f7e1d7b839405e3a170db1ff9687a6313e897fa1cf0badef93a5  sample-run/result.json
+e731dda77227ad62be99d95efc2ec1f373c8f08a0fbcb29c544d96fc26638d2f  sample-run/rotation.json
+b8324523a0ea68af5c0fd6db071b064585e89ad86e8c94fa3609a30cd6ea3798  sample-run/REPORT.md
+== second opinion: result.json added up without the tool, against awk-counts.txt
+LedgerConsensus:NFO 109841 12820676
+LedgerMaster:NFO 10704 1198848
+LoadMonitor:NFO 1 83
+NetworkOPs:NFO 43083 40992445
+Peer:NFO 6 736
+Peer:WRN 2 339
+Protocol:NFO 21715 2795082
+SQLiteDatabaseImp:NFO 3239 965222
+SQLiteDatabaseImp:WRN 1 79
+Validations:NFO 267600 53230992
+Validations:WRN 3 234
+ValidatorExclusionManager:NFO 216 33048
+TOTAL 456411 112037784
+same      result.json sums and awk-counts.txt
+== mismatches: 0
+exit code: 0

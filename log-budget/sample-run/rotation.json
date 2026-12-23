@@ -1,0 +1,41 @@
+{
+ "files": [
+  {
+   "compressed": false,
+   "name": "debug.log",
+   "stored_bytes": 152813
+  },
+  {
+   "compressed": false,
+   "name": "debug.log-20261223-060001",
+   "raw_bytes": 112037784,
+   "stored_bytes": 112037784
+  },
+  {
+   "compressed": true,
+   "name": "debug.log-20261222-210001.gz",
+   "raw_bytes": 112637178,
+   "stored_bytes": 7238719
+  },
+  {
+   "compressed": true,
+   "name": "debug.log-20261222-120001.gz",
+   "raw_bytes": 113006834,
+   "stored_bytes": 7248175
+  },
+  {
+   "compressed": true,
+   "name": "debug.log-20261222-030001.gz",
+   "raw_bytes": 112570639,
+   "stored_bytes": 7235042
+  },
+  {
+   "compressed": true,
+   "name": "debug.log-20261221-180001.gz",
+   "raw_bytes": 112444018,
+   "stored_bytes": 7220353
+  }
+ ],
+ "listing_time": "2026-12-23 06:00:50",
+ "oldest_first_entry": "2026-12-21 09:00:03"
+}

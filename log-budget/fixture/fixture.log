@@ -1,0 +1,40 @@
+startup banner line
+
+2026-Dec-01 10:00:00.100000000 UTC Alpha:NFO Ledger 100 closed in 3.5s
+2026-Dec-01 10:00:01.200000000 UTC Alpha:NFO Ledger 101 closed in 4s
+2026-Dec-01 10:00:02 UTC Alpha:WRN no fraction here
+2026-Dec-01 10:00:03.000000001 UTC Beta:NFO
+  continued detail 42
+
+2026-Dec-01 10:00:04.5 UTC Beta:ERR hash ABCDEF0123456789 at 12345678 and deadbee
+2026-Dec-01 10:59:59.999999999 UTC Alpha:NFO Ledger 102 closed in 5s
+2026-Dec-01 11:00:00.000000000 UTC Alpha:NFO Ledger 103 closed in 3s
+2026-Foo-01 11:00:01.000000000 UTC Alpha:NFO bad month
+2026-Dec-32 11:00:01.000000000 UTC Alpha:NFO bad day
+2026-Dec-00 11:00:01.000000000 UTC Alpha:NFO day zero
+2026-Dec-01 24:00:01.0 UTC Alpha:NFO bad hour
+2026-Dec-01 11:60:01.0 UTC Alpha:NFO bad minute
+2026-Dec-01 11:00:61.0 UTC Alpha:NFO bad second
+2026-Dec-01 11:00:60.0 UTC Gamma_1.x:DBG leap second kept
+2026-Dec-01 11:00:05.0 UTC Alpha:nfo lower case severity
+2026-Dec-01 11:00:05.0 UTC :NFO no partition
+ 2026-Dec-01 11:00:05.0 UTC Alpha:NFO leading space
+2026-Dec-01 11:00:05.0 Alpha:NFO no UTC
+2026-Dec-01 11:00:06.0 UTC Alpha:XYZ unknown severity code
+2026-Dec-01 11:00:07.0 UTC Alpha:NFO bad byte ÿ here
+2026-Dec-01 11:00:08.0 UTC Alpha:NFO tabs	and   spaces  7
+2026-Dec-01 11:00:09.0 UTC Alpha:NFO offset -15 then 3-4 and (-2) x=-7
+2026-Dec-01 11:00:10.0 UTC Beta:NFO fetched https://example.org/list?id=5 ok
+2026-Dec-01 11:00:11.0 UTC Beta:NFO long llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll
+2026-Dec-01 11:00:12.0 UTC Beta:NFO long OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+2026-Dec-01 09:59:58.0 UTC Alpha:NFO Ledger 99 closed in 3s
+2026-Dec-01 11:00:13.0 UTC Beta:NFO token ZYXWVUTSRQPNMLKJHGFEDCBA987654 and ZYXWVUTSRQPNMLKJHGFEDCBAzyxwv
+2026-Dec-01 11:00:20.000000000 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 1499136 bytes; SQLite page size: 4096 bytes; Free pages: 4294966928; Free space: 17592184537088 bytes; Note that this does not take into account available disk space.
+2026-Dec-01 11:00:30.004000000 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 1499136 bytes; SQLite page size: 4096 bytes; Free pages: 4294966928; Free space: 17592184537088 bytes; Note that this does not take into account available disk space.
+2026-Dec-01 11:00:40.400000000 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 1499136 bytes; SQLite page size: 4096 bytes; Free pages: 4294966928; Free space: 17592184537088 bytes; Note that this does not take into account available disk space.
+2026-Dec-01 11:00:50.950000000 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 8192 bytes; SQLite page size: 4096 bytes; Free pages: 100; Free space: 409601 bytes; Note that this does not take into account available disk space.
+2026-Dec-01 11:01:00.950000000 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 18446744073709551615 bytes; SQLite page size: 4096 bytes; Free pages: 4294967294; Free space: 17592186036224 bytes; Note that this does not take into account available disk space.
+2026-Dec-01 11:01:10.950000000 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 12288 bytes; SQLite page size: 4096 bytes; Free pages: 1000; Free space: 4096000 bytes; Note that this does not take into account available disk space.
+2026-Dec-01 11:01:20.950000000 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /var/lib/postfiatd/db/transaction.db; file size: 5000 bytes; SQLite page size: 4096 bytes; Free pages: 10; Free space: 40960 bytes; Note that this does not take into account available disk space.
+2026-Dec-01 11:01:30.9 UTC SQLiteDatabaseImp:NFO Transaction DB pathname: /x/transaction.db; nothing else
+2026-Dec-01 11:59:59.0 UTC Alpha:FTL final line without newline
