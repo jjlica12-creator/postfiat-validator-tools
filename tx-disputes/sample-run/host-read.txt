@@ -1,0 +1,31 @@
+The rotated log file was read on the validator host with the script below, sent
+over ssh from the operator's machine (ssh validator-host 'bash -s' < host-read.sh).
+It streams the file once out of the container, hashes and counts the bytes on the
+way, and keeps only the consensus lines the tool uses. Nothing is written on the host.
+
+--- host-read.sh
+F=/var/log/postfiatd/debug.log-20261223-150002
+echo "host_read_start=$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >&2
+sudo docker exec postfiatd ls -l --time-style=long-iso $F >&2
+sudo docker exec postfiatd nice -n 10 cat $F | tee >(sha256sum | sed 's/-$/(the bytes sent)/' >&2) >(wc -lc >&2) | grep -E '^[^ ]+ [^ ]+ UTC (LedgerConsensus:NFO (No change|Position change|Proposers:|Converge cutoff|We have TX consensus|CNF Val|Consensus built old ledger)|LedgerConsensus:(WRN|ERR|FTL) |NetworkOPs:NFO Consensus time for|LedgerMaster:NFO Advancing accepted)' | nice -n 10 gzip -1
+sleep 1
+echo "host_read_end=$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >&2
+
+--- what it printed on stderr
+host_read_start=2026-12-23 16:26:05 UTC
+-rw-r--r-- 1 root root 113400655 2026-12-23 15:00 /var/log/postfiatd/debug.log-20261223-150002
+ 465491 113400655
+f6bcd28934f26b3dbabd310080fe0b743e888923465d112f2f354da71b8bf7ea  (the bytes sent)
+host_read_end=2026-12-23 16:26:08 UTC
+
+--- the file was read twice, not once
+A first run of the same script, 20 seconds earlier, had the wrong partition name
+for the 'Consensus built old ledger' line (LedgerMaster instead of LedgerConsensus),
+so its extract lacked those 14 lines. Its stderr, for the same bytes:
+host_read_start=2026-12-23 16:25:45 UTC
+-rw-r--r-- 1 root root 113400655 2026-12-23 15:00 /var/log/postfiatd/debug.log-20261223-150002
+ 465491 113400655
+f6bcd28934f26b3dbabd310080fe0b743e888923465d112f2f354da71b8bf7ea  (the bytes sent)
+host_read_end=2026-12-23 16:25:48 UTC
+The first extract equals the second one minus the 14 lines (checked with diff).
+sample-run/events.txt.gz is the second extract.

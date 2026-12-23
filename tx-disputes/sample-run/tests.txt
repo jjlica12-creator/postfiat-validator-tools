@@ -1,0 +1,21 @@
+selftest.py: 286 passed, 0 failed
+mutants.py: 212 mutants: 212 caught, 0 survived, 0 not applied
+
+Every check prints one line in sample-run/selftest.txt, every change one line in
+sample-run/mutants.txt. The fixture is fixture/fixture.log (120 lines, 15 rounds,
+described line by line in fixture/README.md).
+
+History of the mutation run, as it happened:
+- The self-test passed at once with 269 checks. The first mutation run then had 215
+  changes: 196 caught, 17 survived, 2 not applied (typing errors in the list).
+- Of the 17 survivors, 3 changed nothing the tool can show and were taken out
+  (search instead of match on two patterns that start with ^; a guard for zero voters
+  that was dead code and was removed from the tool).
+- The other 14 were real gaps in the self-test. 17 checks were added for them:
+  day 0, text after the round-start hash, a cutoff followed by a later Proposers line,
+  dispute lines pending when the next round starts, weight rounded down and not to
+  nearest, NO cannot reach weight 100, only the word YES counts as our yes vote, rows
+  in order of first appearance, voters taken from the pass of the first line, the yes
+  count using the first vote, counter maximum not being the last counter, an old-ledger
+  line in an undisputed round, weights sorted by vote first, table rows in order.
+- Final run: the two lines at the top.

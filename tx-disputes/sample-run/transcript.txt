@@ -1,0 +1,56 @@
+== 2026-12-23 16:41:09 UTC reproduce.sh
+== input
+e56727376e0ad7f3211fcaa5cad1eeecbbd4f01249127adb0ee76e510988a821  sample-run/events.txt.gz
+lines: 54924
+== self-test
+286 passed, 0 failed
+same      selftest.txt
+== mutation run
+212 mutants: 212 caught, 0 survived, 0 not applied
+same      mutants.txt
+== parse (three PYTHONHASHSEED values) and compare with sample-run/
+events.txt.gz: 54924 lines, 10720 complete rounds, 459 disputed rounds, 514 disputed transactions (430 NO, 84 YES first), 406 position changes, 14 old-ledger lines
+same      run 1  result.json
+same      run 1  rounds.csv.gz
+same      run 1  disputes.csv
+same      run 1  REPORT.md
+same      run 2  result.json
+same      run 2  rounds.csv.gz
+same      run 2  disputes.csv
+same      run 2  REPORT.md
+same      run 3  result.json
+same      run 3  rounds.csv.gz
+same      run 3  disputes.csv
+same      run 3  REPORT.md
+00c54f43f183ea523489c988ab5f356551fbae9de47d3f8d5aabb2daa7d82a64  result.json
+278821065b533670a81ea92053462a5631ad11639e9dda37606eea3e8d7542b5  rounds.csv.gz
+4fcad670fc9f5aad595e345cf9f506fbc8ee871c8282714de0bae32616137c36  disputes.csv
+a26f5d925130227f368040c4213e7867f78f2ea9360b477fb259bcc61ac1f7b1  REPORT.md
+unpacked text: 6a1cae3f3db2e2307787afc27bfb88ec48b6db8a53dfc4851271b96f244ced91
+== second count (awk) against sample-run/awk-counts.txt and result.json
+rounds_started 10721
+rounds_complete 10720
+rounds_incomplete 1
+disputed_rounds 459
+disputed_tx_rows 514
+distinct_tx 514
+first_vote_no 430
+first_vote_yes 84
+nochange_no_lines 464
+nochange_yes_lines 84
+position_change_lines 406
+rounds_with_position_change 406
+disputed_rounds_with_position_change 11
+not_ct_lines 133
+rounds_not_ct 133
+old_ledger_lines 14
+rounds_built_old 14
+rounds_with_two_or_more_passes 218
+slow_rounds_disputed 64
+slow_rounds_undisputed 154
+same      awk-counts.txt
+same      awk figures = result.json figures (20 of them)
+== test results quoted in the report
+same      self-test line in tests.txt
+same      mutation line in tests.txt
+== result: 0 mismatches
