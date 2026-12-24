@@ -1,0 +1,166 @@
+ok    to_ns epoch
+ok    to_ns one day one ns
+ok    to_ns 2026-12-23 15:00:04.5
+ok    to_ns leap day 2028
+ok    to_ns 1 March after a leap day
+ok    to_ns unknown month
+ok    to_ns day 0
+ok    to_ns day 32
+ok    to_ns hour 24
+ok    to_ns minute 60
+ok    to_ns second 60
+ok    iso epoch
+ok    iso cuts to ms
+ok    iso leap day
+ok    iso last second of a year
+ok    ms_round below half
+ok    ms_round half goes up
+ok    ms_round zero
+ok    rank empty
+ok    rank median of 4 is the 2nd
+ok    rank median of 5 is the 3rd
+ok    rank 95 of 20 is the 19th
+ok    rank 95 of 21 is the 20th
+ok    rank 100 is the max
+ok    rank 1 is the min
+ok    rank 0 is the min
+ok    rank 91 of 10 is the 10th
+ok    spread
+ok    spread empty
+ok    share thirds
+ok    share two thirds rounds up
+ok    share 1/32 half goes up
+ok    share 1/16
+ok    share all
+ok    share of nothing
+ok    shape
+ok    tokenize order
+ok    tokenize mode change
+ok    tokenize joined clauses
+ok    tokenize reached then have
+ok    tokenize stalled wording
+ok    tokenize closing reasons are not 'closing'
+ok    tokenize too fast before too early
+ok    tokenize unknown in the middle
+ok    tokenize unknown tail without a full stop
+ok    tokenize net_phase only at the end
+ok    tokenize negative since close
+ok    tokenize json with a full stop inside
+ok    tokenize unknown with a decimal point
+ok    tokenize empty
+ok    every clause name is unique
+ok    catalogue size
+ok    normal lines
+ok    normal window
+ok    normal durations
+ok    normal longest duration
+ok    normal gaps
+ok    normal missed ticks
+ok    normal backwards
+ok    normal modes
+ok    normal phase at start
+ok    normal phase at end
+ok    normal consensus phase clause
+ok    normal close reasons
+ok    normal open ticks without a reason
+ok    normal closes
+ok    normal anyTransactions at close
+ok    normal prevProposers at close
+ok    normal proposersClosed at close
+ok    normal proposersValidated at close
+ok    normal openTime at close
+ok    normal timeSincePrevClose at close
+ok    normal positions at close
+ok    normal negative since close
+ok    normal idle and resolution
+ok    normal disputes
+ok    normal establish outcomes
+ok    normal pause
+ok    normal percentage when not reached
+ok    normal rounds
+ok    normal round 1
+ok    normal round 2
+ok    normal round 3
+ok    normal round 4
+ok    normal round 5
+ok    normal round 1 at its close
+ok    normal round 2 at its close
+ok    normal round 3 at its close
+ok    normal round 4 at its close
+ok    normal round 5 at its close
+ok    normal round 1 times
+ok    normal round 5 times
+ok    normal pending round
+ok    normal hour rows
+ok    normal clause counts
+ok    normal rounds.csv size
+ok    normal rounds.csv header
+ok    normal rounds.csv row 1
+ok    normal rounds.csv row 3
+ok    normal hours.csv
+ok    mid-round start
+ok    mid-round start csv row
+ok    mid-round start report
+ok    previous ledger id of a round
+ok    report title
+ok    report ends with one newline
+ok    report input
+ok    report without a note
+ok    report timer
+ok    report mode and phase
+ok    report close reasons
+ok    report close values
+ok    report idle and sets
+ok    report establish
+ok    report rounds
+ok    report per hour
+ok    report clause table
+ok    report clause table order
+ok    report nothing unrecognised
+ok    crlf same report
+ok    decode_stream plain
+ok    decode_stream gzip hashes the compressed bytes
+ok    decode_stream empty
+ok    empty report window
+ok    empty report timer
+ok    empty report rounds
+ok    empty csv
+ok    modes lines
+ok    modes operating modes
+ok    modes phase at start
+ok    modes phase at end
+ok    modes consensus phase clause
+ok    modes close reasons
+ok    modes closes
+ok    modes outcomes
+ok    modes round
+ok    modes round count
+ok    modes close lists
+ok    modes clause counts
+ok    every clause of the catalogue is in normal.log or modes.log
+ok    modes report mode table
+ok    modes report rounds
+ok    timer lines
+ok    timer gaps in file order
+ok    timer gap spread
+ok    timer missed ticks
+ok    timer durations
+ok    timer window
+ok    timer hour rows
+ok    timer report
+ok    timer outcomes
+ok    unknown lines
+ok    unknown pieces
+ok    unknown shapes
+ok    unknown open ticks
+ok    unknown report
+ok    unknown report open table
+ok    first of equal durations is the longest
+ok    unknown list is capped at 20, sorted by text, bars replaced
+ok    cli exit status
+ok    cli report
+ok    cli csv files
+ok    cli report to standard output, name defaults to the path
+ok    cli missing file
+ok    cli file that is not gzip
+165 checks, 0 failed

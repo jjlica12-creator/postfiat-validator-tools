@@ -1,0 +1,7 @@
+-rw-r--r-- 1 root root 113711838 2026-12-24T00:00:03Z /var/log/postfiatd/debug.log-20261224-000001
+lines_total=469218
+heartbeat_lines=32379
+other_lines_naming_the_timer=0
+first_stamp=2026-Dec-23 15:00:03.824923778
+last_stamp=2026-Dec-24 00:00:03.283662176
+9b5d767ef8e769ffd5a2bb73758b6f02a26a5c0af462901e8cc5c9b26712b2fa  -

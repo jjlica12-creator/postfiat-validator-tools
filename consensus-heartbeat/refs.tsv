@@ -1,0 +1,130 @@
+# path at tag v1.0.9 of postfiatorg/postfiatd <TAB> line <TAB> text that must be on that line
+src/xrpld/app/misc/NetworkOPs.cpp	997	mConsensus.parms().ledgerGRANULARITY,
+src/xrpld/app/misc/NetworkOPs.cpp	1036	NetworkOPsImp::processHeartbeatTimer()
+src/xrpld/app/misc/NetworkOPs.cpp	1038	RclConsensusLogger clog(
+src/xrpld/app/misc/NetworkOPs.cpp	1050	if (numPeers < minPeerCount_)
+src/xrpld/app/misc/NetworkOPs.cpp	1059	CLOG(clog.ss()) << "set mode to DISCONNECTED: "
+src/xrpld/app/misc/NetworkOPs.cpp	1064	"already DISCONNECTED. too few peers ("
+src/xrpld/app/misc/NetworkOPs.cpp	1072	setHeartbeatTimer();
+src/xrpld/app/misc/NetworkOPs.cpp	1082	"setting mode to CONNECTED based on "
+src/xrpld/app/misc/NetworkOPs.cpp	1089	"mode: " << strOperatingMode(origMode, true)
+src/xrpld/app/misc/NetworkOPs.cpp	1098	", changing to "
+src/xrpld/app/misc/NetworkOPs.cpp	1103	mConsensus.timerEntry(app_.timeKeeper().closeTime(), clog.ss());
+src/xrpld/app/misc/NetworkOPs.cpp	1105	"consensus phase " << to_string(mLastConsensusPhase)
+src/xrpld/app/misc/NetworkOPs.cpp	1111	" changed to "
+src/xrpld/app/consensus/RCLConsensus.cpp	277	return !app_.openLedger().empty();
+src/xrpld/app/consensus/RCLConsensus.cpp	283	return app_.getValidations().numTrustedForLedger(h);
+src/xrpld/app/consensus/RCLConsensus.cpp	1134	if (!validating && !j.info())
+src/xrpld/app/consensus/RCLConsensus.cpp	1150	"duration "
+src/xrpld/app/consensus/RCLConsensus.cpp	1153	j_.sink().writeAlways(beast::severities::kInfo, outSs.str());
+src/xrpld/app/consensus/RCLCxLedger.h	81	NetClock::duration
+src/xrpld/app/consensus/RCLCxLedger.h	82	closeTimeResolution() const
+include/xrpl/basics/chrono.h	67	using period = std::ratio<1>;
+src/xrpld/consensus/Consensus.h	707	"startRoundInternal transitioned to ConsensusPhase::open, "
+src/xrpld/consensus/Consensus.h	731	"number of peer proposals,previous proposers: "
+src/xrpld/consensus/Consensus.h	733	if (currPeerPositions_.size() > (prevProposers_ / 2))
+src/xrpld/consensus/Consensus.h	737	"consider closing the ledger immediately. "
+src/xrpld/consensus/Consensus.h	864	"Consensus<Adaptor>::timerEntry. "
+src/xrpld/consensus/Consensus.h	866	if (phase_ == ConsensusPhase::accepted)
+src/xrpld/consensus/Consensus.h	868	"Nothing to do during accepted phase. "
+src/xrpld/consensus/Consensus.h	873	"Set network adjusted time to "
+src/xrpld/consensus/Consensus.h	877	"Phase " << to_string(phaseOrig)
+src/xrpld/consensus/Consensus.h	881	"Changed phase to << "
+src/xrpld/consensus/Consensus.h	888	"timerEntry finishing in phase "
+src/xrpld/consensus/Consensus.h	1067	"handleWrongLedger. "
+src/xrpld/consensus/Consensus.h	1097	"previousLedger_.id() == prevLeverID_ "
+src/xrpld/consensus/Consensus.h	1106	"Have the consensus ledger "
+src/xrpld/consensus/Consensus.h	1112	"Still on wrong ledger. "
+src/xrpld/consensus/Consensus.h	1121	"checkLedger. "
+src/xrpld/consensus/Consensus.h	1125	"network ledgerid "
+src/xrpld/consensus/Consensus.h	1128	if (netLgr != prevLedgerID_)
+src/xrpld/consensus/Consensus.h	1131	"View of consensus changed during "
+src/xrpld/consensus/Consensus.h	1137	"State on consensus change "
+src/xrpld/consensus/Consensus.h	1143	"previousLedger_.id() != prevLedgerID_: "
+src/xrpld/consensus/Consensus.h	1171	"phaseOpen. "
+src/xrpld/consensus/Consensus.h	1177	adaptor_.proposersValidated(prevLedgerID_);
+src/xrpld/consensus/Consensus.h	1191	(prevCloseTime != prevParentCloseTimePlus1);
+src/xrpld/consensus/Consensus.h	1201	"calculating how long since last ledger's close time "
+src/xrpld/consensus/Consensus.h	1210	", since close: "
+src/xrpld/consensus/Consensus.h	1213	auto const idleInterval = std::max<milliseconds>(
+src/xrpld/consensus/Consensus.h	1215	2 * previousLedger_.closeTimeResolution());
+src/xrpld/consensus/Consensus.h	1216	"idle interval set to "
+src/xrpld/consensus/Consensus.h	1221	previousLedger_.closeTimeResolution().count() << "ms. "
+src/xrpld/consensus/Consensus.h	1237	"closing ledger. "
+src/xrpld/consensus/Consensus.h	1247	"shouldPause? "
+src/xrpld/consensus/Consensus.h	1270	if (!ahead || !laggards || !totalValidators || !adaptor_.validator() ||
+src/xrpld/consensus/Consensus.h	1275	"Not pausing (early). "
+src/xrpld/consensus/Consensus.h	1355	"pausing " << vars.str()
+src/xrpld/consensus/Consensus.h	1360	"not pausing. "
+src/xrpld/consensus/Consensus.h	1370	"phaseEstablish. "
+src/xrpld/consensus/Consensus.h	1383	convergePercent_ = result_->roundTime.read() * 100 /
+src/xrpld/consensus/Consensus.h	1384	std::max<milliseconds>(prevRoundTime_, parms.avMIN_CONSENSUS_TIME);
+src/xrpld/consensus/Consensus.h	1385	"convergePercent_ "
+src/xrpld/consensus/Consensus.h	1394	if (result_->roundTime.read() < parms.ledgerMIN_CONSENSUS)
+src/xrpld/consensus/Consensus.h	1396	"ledgerMIN_CONSENSUS not reached: "
+src/xrpld/consensus/Consensus.h	1404	if (shouldPause(clog) || !haveConsensus(clog))
+src/xrpld/consensus/Consensus.h	1410	"We have TX consensus but not CT consensus. "
+src/xrpld/consensus/Consensus.h	1416	"Converge cutoff ("
+src/xrpld/consensus/Consensus.h	1419	prevProposers_ = currPeerPositions_.size();
+src/xrpld/consensus/Consensus.h	1420	prevRoundTime_ = result_->roundTime.read();
+src/xrpld/consensus/Consensus.h	1455	"closeLedger transitioned to ConsensusPhase::establish, mode: "
+src/xrpld/consensus/Consensus.h	1504	"updateOurPositions. peerCutoff "
+src/xrpld/consensus/Consensus.h	1583	"neededWeight "
+src/xrpld/consensus/Consensus.h	1597	participantsNeeded(participants, parms.avCT_CONSENSUS_PCT);
+src/xrpld/consensus/Consensus.h	1600	"Proposers:"
+src/xrpld/consensus/Consensus.h	1639	"No close time consensus. "
+src/xrpld/consensus/Consensus.h	1658	"Position change: CTime "
+src/xrpld/consensus/Consensus.h	1739	"Consensus detects as stalled with "
+src/xrpld/consensus/Consensus.h	1762	"No consensus. "
+src/xrpld/consensus/Consensus.h	1781	"Consensus time has expired in round "
+src/xrpld/consensus/Consensus.h	1788	"Consensus expired. "
+src/xrpld/consensus/Consensus.h	1799	"Unable to reach consensus "
+src/xrpld/consensus/Consensus.h	1803	"Consensus has been reached. "
+src/xrpld/consensus/Consensus.h	1822	"Bowing out of consensus. "
+src/xrpld/consensus/Consensus.h	1837	"createDisputes: new set? " << !emplaced
+src/xrpld/consensus/Consensus.h	1844	"both sets are identical. "
+src/xrpld/consensus/Consensus.h	1848	"comparing existing with new set: "
+src/xrpld/consensus/Consensus.h	1894	"disputes: " << dc
+src/xrpld/consensus/Consensus.cpp	41	"shouldCloseLedger params anyTransactions: "
+src/xrpld/consensus/Consensus.cpp	52	if ((prevRoundTime < -1s) || (prevRoundTime > 10min) ||
+src/xrpld/consensus/Consensus.cpp	63	"closing ledger: "
+src/xrpld/consensus/Consensus.cpp	67	if ((proposersClosed + proposersValidated) > (prevProposers / 2))
+src/xrpld/consensus/Consensus.cpp	71	"closing ledger because enough others have already. "
+src/xrpld/consensus/Consensus.cpp	78	"no transactions, returning. "
+src/xrpld/consensus/Consensus.cpp	79	return timeSincePrevClose >= idleInterval;
+src/xrpld/consensus/Consensus.cpp	83	if (openTime < parms.ledgerMIN_CLOSE)
+src/xrpld/consensus/Consensus.cpp	86	"not closing because under ledgerMIN_CLOSE. "
+src/xrpld/consensus/Consensus.cpp	93	if (openTime < (prevRoundTime / 2))
+src/xrpld/consensus/Consensus.cpp	96	"not closing because not open long enough. "
+src/xrpld/consensus/Consensus.cpp	101	"no reason to not close. "
+src/xrpld/consensus/Consensus.cpp	115	"checkConsensusReached params: agreeing: "
+src/xrpld/consensus/Consensus.cpp	134	"Consensus reached because nobody shares our position and "
+src/xrpld/consensus/Consensus.cpp	138	"Consensus not reached and nobody shares our position. "
+src/xrpld/consensus/Consensus.cpp	149	"consensus stalled. "
+src/xrpld/consensus/Consensus.cpp	157	"agreeing and total adjusted: "
+src/xrpld/consensus/Consensus.cpp	161	std::size_t currentPercentage = (agreeing * 100) / total;
+src/xrpld/consensus/Consensus.cpp	163	"currentPercentage: "
+src/xrpld/consensus/Consensus.cpp	190	"checkConsensus: prop="
+src/xrpld/consensus/Consensus.cpp	202	if (currentAgreeTime <= parms.ledgerMIN_CONSENSUS)
+src/xrpld/consensus/Consensus.cpp	204	"Not reached. "
+src/xrpld/consensus/Consensus.cpp	208	if (currentProposers < (prevProposers * 3 / 4))
+src/xrpld/consensus/Consensus.cpp	215	"Too fast, not enough proposers. Not reached. "
+src/xrpld/consensus/Consensus.cpp	233	"reached" << (stalled ? ", but stalled." : ".")
+src/xrpld/consensus/Consensus.cpp	249	"We see no consensus, but enough nodes have moved on"
+src/xrpld/consensus/Consensus.cpp	261	"Consensus taken too long. "
+src/xrpld/consensus/Consensus.cpp	268	"No consensus. "
+src/xrpld/consensus/ConsensusParms.h	69	proposeFRESHNESS = std::chrono::seconds{20};
+src/xrpld/consensus/ConsensusParms.h	72	proposeINTERVAL = std::chrono::seconds{12};
+src/xrpld/consensus/ConsensusParms.h	79	minCONSENSUS_PCT = 67;
+src/xrpld/consensus/ConsensusParms.h	83	std::chrono::seconds{15};
+src/xrpld/consensus/ConsensusParms.h	87	std::chrono::milliseconds{1950};
+src/xrpld/consensus/ConsensusParms.h	96	std::chrono::seconds{15};
+src/xrpld/consensus/ConsensusParms.h	99	ledgerMIN_CLOSE = std::chrono::seconds{2};
+src/xrpld/consensus/ConsensusParms.h	102	ledgerGRANULARITY = std::chrono::seconds{1};
+src/xrpld/consensus/ConsensusParms.h	127	std::chrono::seconds{5};
+src/xrpld/consensus/ConsensusParms.h	149	{init, {0, 50, mid}},
+src/xrpld/consensus/ConsensusParms.h	152	{mid, {50, 65, late}},
+src/xrpld/consensus/ConsensusParms.h	154	{late, {85, 70, stuck}},
+src/xrpld/consensus/ConsensusParms.h	156	{stuck, {200, 95, stuck}},
+src/xrpld/consensus/ConsensusParms.h	160	avCT_CONSENSUS_PCT = 75;
+src/xrpld/consensus/DisputedTx.h	139	"Transaction " << ID() << " is stalled. We have been voting "
