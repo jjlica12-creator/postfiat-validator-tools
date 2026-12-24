@@ -1,0 +1,25 @@
+== input
+c73abe983b6ba3e043114853d2be5fd060d3ea10df7eee0cc0c923a27844d976  sample-run/exclusion-lines.log
+lines: 216
+== self-test
+245 checks: 245 passed, 0 failed
+same      selftest.txt
+== mutation run
+371 mutants: 371 caught, 0 survived, 0 not applied
+same      mutants.txt
+== parse and compare with sample-run/
+same      REPORT.md
+same      fetches.csv
+== second count with awk
+same      awk-counts.txt
+fetch_ok_lines=108
+closing_all_ok_lines=108
+gaps=107
+gap_min_ms=299759
+gap_max_ms=300227
+| Fetch cycles (attempts) | 108 |
+| Per-source results: fetched and verified | 108 |
+| Gaps measured | 107 |
+| Shortest gap | 299.759 s |
+| Longest gap | 300.227 s |
+== result: 0 mismatches

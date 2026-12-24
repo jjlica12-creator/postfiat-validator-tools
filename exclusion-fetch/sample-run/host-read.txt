@@ -1,0 +1,12 @@
+read started 2026-12-24T01:29:06Z
+-rw-r--r-- 1 root root 113711838 2026-12-24T00:00:03Z /var/log/postfiatd/debug.log-20261224-000001
+9b5d767ef8e769ffd5a2bb73758b6f02a26a5c0af462901e8cc5c9b26712b2fa  -
+lines_total=469218
+lines_matching_exclusion=216
+first_stamp=2026-Dec-23 15:00:03.824923778
+last_stamp=2026-Dec-24 00:00:03.283662176
+fetch_ok_lines=108
+all_sources_ok_lines=108
+partition_level ValidatorExclusionManager:NFO=216
+exit=0
+read ended 2026-12-24T01:29:11Z

@@ -1,0 +1,79 @@
+2026-Jan-05 10:00:00.000000000 UTC NetworkOPs:NFO Fixture line of another partition (start of the window)
+2026-Jan-05 10:00:01.000000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Initialized with 2 remote sources
+2026-Jan-05 10:00:01.100000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Started with interval 120 seconds
+2026-Jan-05 10:00:01.200000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Initialized with 0 configured exclusions and 2 remote sources
+2026-Jan-05 10:00:02.000000000 UTC ValidatorExclusionManager:WRN RemoteExclusionListFetcher: Error fetching from https://a.example/excl.json: Connection refused
+2026-Jan-05 10:00:02.500000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Successfully fetched and verified from https://b.example/excl.json
+2026-Jan-05 10:00:02.500000001 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Initial fetch failed - not all sources accessible. No remote exclusions will be used.
+2026-Jan-05 10:00:03.000000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Using master key to derive account: rFixtureValidatorAccount
+2026-Jan-05 10:00:03.100000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Initialized with current exclusions: 0, configured: 0
+2026-Jan-05 10:00:03.200000000 UTC ValidatorExclusionManager:WRN ValidatorExclusionManager: Not all remote sources accessible, no exclusion changes will be made
+2026-Jan-05 10:02:02.300000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Successfully fetched and verified from https://a.example/excl.json
+2026-Jan-05 10:02:02.400000000 UTC ValidatorExclusionManager:WRN RemoteExclusionListFetcher: Skipping invalid address in exclusions
+2026-Jan-05 10:02:02.500000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Successfully fetched and verified from https://b.example/excl.json
+2026-Jan-05 10:02:02.550000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Combined exclusions CHANGED, 3 total addresses from 2 verified sources
+2026-Jan-05 10:02:02.600000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: All sources accessible, updating exclusions
+2026-Jan-05 10:02:04.000000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Remote exclusion list modified, updating pending changes
+2026-Jan-05 10:02:04.100000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Updated ExclusionManager with 3 exclusion reasons
+2026-Jan-05 10:02:04.200000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: 3 pending changes queued
+2026-Jan-05 10:02:07.000000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Providing add for rFixtureExcludedOne at ledger 1000, 2 changes remaining
+2026-Jan-05 10:02:40.000000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Providing remove for rFixtureExcludedTwo at ledger 1010, 1 changes remaining
+2026-Jan-05 10:03:00.000000000 UTC LedgerMaster:NFO Fixture line of another partition
+2026-Jan-05 10:04:02.100000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse JSON
+2026-Jan-05 10:04:02.200000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://a.example/excl.json
+2026-Jan-05 10:04:02.300000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Successfully fetched and verified from https://b.example/excl.json
+2026-Jan-05 10:04:02.700000000 UTC ValidatorExclusionManager:WRN RemoteExclusionListFetcher: Only 1/2 sources accessible, keeping existing exclusions
+2026-Jan-05 10:06:02.000000000 UTC ValidatorExclusionManager:WRN RemoteExclusionListFetcher: Bad HTTP status from https://a.example/excl.json: 503
+2026-Jan-05 10:06:02.900000000 UTC ValidatorExclusionManager:WRN RemoteExclusionListFetcher: Error reading from https://b.example/excl.json: End of file
+this line is not a log entry
+2026-Jan-05 10:13:03.000000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Public key mismatch
+2026-Jan-05 10:13:03.100000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://a.example/excl.json
+2026-Jan-05 10:13:03.200000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Exception starting fetch from https://b.example/excl.json: Unsupported scheme: ftp
+2026-Jan-05 10:15:03.000000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Invalid issuer address
+2026-Jan-05 10:15:03.050000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Parse error: fixture parse error
+2026-Jan-05 10:15:03.100000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://a.example/excl.json
+2026-Jan-05 10:15:03.200000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Invalid public key format
+2026-Jan-05 10:15:03.300000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://b.example/excl.json
+2026-Jan-05 10:17:03.000000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Unsupported algorithm: rsa
+2026-Jan-05 10:17:03.100000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://a.example/excl.json
+2026-Jan-05 10:17:03.200000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Signature verification error: fixture signature error
+2026-Jan-05 10:17:03.250000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://b.example/excl.json
+2026-Jan-05 10:19:03.000000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Invalid Ed25519 signature size
+2026-Jan-05 10:19:03.100000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://a.example/excl.json
+2026-Jan-05 10:19:03.200000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Ed25519 verification error: fixture ed25519 error
+2026-Jan-05 10:19:03.250000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://b.example/excl.json
+2026-Jan-05 10:21:03.000000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to decode secp256k1 signature
+2026-Jan-05 10:21:03.100000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://a.example/excl.json
+2026-Jan-05 10:21:03.200000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Secp256k1 verification error: fixture secp256k1 error
+2026-Jan-05 10:21:03.251000000 UTC ValidatorExclusionManager:ERR RemoteExclusionListFetcher: Failed to parse or verify from https://b.example/excl.json
+2026-Jan-05 10:21:30.000000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Stopped
+2026-Jan-05 10:22:00.000000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Initialized with 2 remote sources
+2026-Jan-05 10:22:00.500000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Started with interval 120 seconds
+2026-Jan-05 10:22:01.000000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Successfully fetched and verified from https://a.example/excl.json
+2026-Jan-05 10:22:01.100000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Successfully fetched and verified from https://b.example/excl.json
+2026-Jan-05 10:22:01.150000000 UTC ValidatorExclusionManager:WRN RemoteExclusionListFetcher: Exclusions changed but not all sources accessible, not marking as modified
+2026-Jan-05 10:22:01.200000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: All sources accessible, updating exclusions
+2026-Jan-05 10:22:30.000000000 UTC ValidatorExclusionManager:DBG RemoteExclusionListFetcher: Fetching from all sources
+2026-Jan-05 10:22:30.100000000 UTC ValidatorExclusionManager:DBG RemoteExclusionListFetcher: Starting request for https://a.example/excl.json
+2026-Jan-05 10:22:30.200000000 UTC ValidatorExclusionManager:DBG RemoteExclusionListFetcher: Already fetching
+2026-Jan-05 10:22:30.300000000 UTC ValidatorExclusionManager:DBG RemoteExclusionListFetcher: All fetches complete
+2026-Jan-05 10:22:30.400000000 UTC ValidatorExclusionManager:DBG RemoteExclusionListFetcher: Combined exclusions unchanged, 3 total addresses from 2 verified sources
+2026-Jan-05 10:22:31.000000000 UTC ValidatorExclusionManager:DBG ValidatorExclusionManager: Remote fetcher not ready, no changes allowed
+2026-Jan-05 10:22:31.100000000 UTC ValidatorExclusionManager:DBG ValidatorExclusionManager: Remote sources not accessible, no changes allowed
+2026-Jan-05 10:22:31.200000000 UTC ValidatorExclusionManager:DBG ValidatorExclusionManager: Added 3 remote exclusions
+2026-Jan-05 10:22:31.300000000 UTC ValidatorExclusionManager:DBG ValidatorExclusionManager: Queued add for rFixtureExcludedOne
+2026-Jan-05 10:22:31.400000000 UTC ValidatorExclusionManager:DBG ValidatorExclusionManager: Queued remove for rFixtureExcludedTwo
+2026-Jan-05 10:22:31.500000000 UTC ValidatorExclusionManager:DBG ValidatorExclusionManager: Validator account not found in ledger
+2026-Jan-05 10:22:31.600000000 UTC ValidatorExclusionManager:DBG ValidatorExclusionManager: Read 2 exclusions from ledger
+2026-Jan-05 10:22:32.000000000 UTC ValidatorExclusionManager:TRC ValidatorExclusionManager: Not initialized yet
+2026-Jan-05 10:22:32.100000000 UTC ValidatorExclusionManager:TRC ValidatorExclusionManager: Rate limited, next change at ledger 1020
+2026-Jan-05 10:22:32.200000000 UTC ValidatorExclusionManager:TRC ValidatorExclusionManager: No pending changes
+2026-Jan-05 10:22:33.000000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: No remote sources configured
+2026-Jan-05 10:22:33.100000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Remote fetcher not ready yet, no exclusion changes will be made
+2026-Jan-05 10:22:33.200000000 UTC ValidatorExclusionManager:WRN ValidatorExclusionManager: No validator account set, cannot read from ledger
+2026-Jan-05 10:22:33.300000000 UTC ValidatorExclusionManager:WRN ValidatorExclusionManager: No closed ledger available
+2026-Jan-05 10:22:33.400000000 UTC ValidatorExclusionManager:NFO ValidatorExclusionManager: Using signing key to derive account: rFixtureValidatorAccount
+2026-Jan-05 10:22:34.000000000 UTC ValidatorExclusionManager:WRN ValidatorExclusionManager: PF_AccountExclusion feature not enabled
+2026-Jan-05 10:22:35.000000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: A message this tool has never seen
+2026-Jan-05 10:24:01.000000000 UTC ValidatorExclusionManager:NFO RemoteExclusionListFetcher: Successfully fetched and verified from https://a.example/excl.json
+2026-Jan-05 10:24:30.000000000 UTC NetworkOPs:NFO Fixture line of another partition (end of the window)

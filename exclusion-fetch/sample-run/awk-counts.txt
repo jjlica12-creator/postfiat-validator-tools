@@ -1,0 +1,15 @@
+lines=216
+partition_lines=216
+level_NFO=216
+fetch_ok_lines=108
+fetch_failure_lines=0
+closing_all_ok_lines=108
+warning_or_error_lines=0
+manager_lines=0
+source https://postfiat.org/exclusions.json=108
+gaps=107
+gap_min_ms=299759
+gap_max_ms=300227
+gaps_above_450000_ms=0
+first_closing_line=2026-Dec-23 15:04:39.703885975
+last_closing_line=2026-Dec-23 23:59:39.895469636

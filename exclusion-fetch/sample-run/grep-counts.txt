@@ -1,0 +1,8 @@
+$ grep -c "Successfully fetched and verified from" exclusion-lines.log
+108
+$ grep -c "All sources accessible, updating exclusions" exclusion-lines.log
+108
+$ grep -c -E "ValidatorExclusionManager:(WRN|ERR)" exclusion-lines.log
+0
+$ wc -l < exclusion-lines.log
+216

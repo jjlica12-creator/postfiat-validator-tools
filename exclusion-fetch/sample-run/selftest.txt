@@ -1,0 +1,247 @@
+ok   fixture lines read
+ok   fixture not log entries
+ok   fixture other partitions
+ok   fixture partition lines
+ok   fixture recognised
+ok   fixture not recognised
+ok   fixture unknown line number
+ok   fixture unknown line text
+ok   fixture level mismatch
+ok   fixture mismatch entry
+ok   fixture levels
+ok   fixture interval
+ok   fixture intervals seen
+ok   fixture limit
+ok   fixture cycles
+ok   fixture outcomes in order
+ok   fixture outcome counts
+ok   fixture sources
+ok   fixture source totals
+ok   fixture gaps in order
+ok   fixture gap min
+ok   fixture gap median
+ok   fixture gap max
+ok   fixture missed per cycle
+ok   fixture missed total
+ok   fixture missed gaps
+ok   fixture lead and trail
+ok   fixture lead and trail missed
+ok   fixture window
+ok   fixture count all_sources_ok
+ok   fixture count bad_http_status
+ok   fixture count changed_not_marked
+ok   fixture count dbg_all_complete
+ok   fixture count dbg_already_fetching
+ok   fixture count dbg_fetching_all
+ok   fixture count dbg_list_unchanged
+ok   fixture count dbg_mgr_added
+ok   fixture count dbg_mgr_blocked
+ok   fixture count dbg_mgr_no_account_root
+ok   fixture count dbg_mgr_not_ready
+ok   fixture count dbg_mgr_queued_add
+ok   fixture count dbg_mgr_queued_remove
+ok   fixture count dbg_mgr_read
+ok   fixture count dbg_starting_request
+ok   fixture count ed25519_exception
+ok   fixture count ed25519_size
+ok   fixture count fetch_error
+ok   fixture count fetch_ok
+ok   fixture count fetcher_initialized
+ok   fixture count fetcher_no_sources
+ok   fixture count fetcher_started
+ok   fixture count fetcher_stopped
+ok   fixture count initial_fetch_failed
+ok   fixture count invalid_issuer
+ok   fixture count json_parse_failed
+ok   fixture count list_changed
+ok   fixture count mgr_account
+ok   fixture count mgr_constructed
+ok   fixture count mgr_feature_off
+ok   fixture count mgr_fetcher_not_ready
+ok   fixture count mgr_initialized
+ok   fixture count mgr_list_modified
+ok   fixture count mgr_no_account
+ok   fixture count mgr_no_ledger
+ok   fixture count mgr_pending
+ok   fixture count mgr_providing
+ok   fixture count mgr_reasons
+ok   fixture count mgr_sources_blocked
+ok   fixture count parse_exception
+ok   fixture count parse_or_verify_failed
+ok   fixture count partial_sources
+ok   fixture count pubkey_format
+ok   fixture count pubkey_mismatch
+ok   fixture count read_error
+ok   fixture count secp256k1_decode
+ok   fixture count secp256k1_exception
+ok   fixture count signature_exception
+ok   fixture count skipped_address
+ok   fixture count start_exception
+ok   fixture count trc_mgr_no_pending
+ok   fixture count trc_mgr_not_initialized
+ok   fixture count trc_mgr_rate_limited
+ok   fixture count unsupported_algorithm
+ok   every catalogue id has an expected count
+ok   catalogue ids, levels and roles
+ok   catalogue size
+ok   catalogue ids unique
+ok   csv header
+ok   csv row count
+ok   csv row 1
+ok   csv row 2
+ok   csv row 3
+ok   csv row 4
+ok   csv row 5
+ok   csv row 6
+ok   csv row 7
+ok   csv row 8
+ok   csv row 9
+ok   csv row 10
+ok   csv row 11
+ok   csv text line count
+ok   csv text header
+ok   csv text row 5
+ok   csv text ends with newline
+ok   report file
+ok   report sha
+ok   report lines read
+ok   report partition lines
+ok   report other partitions
+ok   report not entries
+ok   report window start
+ok   report window end
+ok   report interval
+ok   report cycles
+ok   report all ok
+ok   report partial
+ok   report initial
+ok   report no summary
+ok   report at end
+ok   report source ok
+ok   report source fail
+ok   report changed
+ok   report source a
+ok   report source b
+ok   report limit text
+ok   report gaps measured
+ok   report shortest
+ok   report median
+ok   report longest
+ok   report above limit
+ok   report missed
+ok   report lead
+ok   report trail
+ok   report missed row
+ok   report message row
+ok   report message row 2
+ok   report message row 3
+ok   report levels
+ok   report never
+ok   report recognised line
+ok   report mismatch line
+ok   report unknown head
+ok   report unknown line
+ok   report note
+ok   report missed table has one row
+ok   report first line
+ok   report message rows in catalogue order
+ok   report sources in order
+ok   report note is last
+ok   healthy cycles
+ok   healthy interval
+ok   healthy gaps
+ok   healthy median of two
+ok   healthy min max
+ok   healthy lead trail
+ok   healthy no failures listed
+ok   healthy report has no missed table
+ok   healthy report has no unknown block
+ok   report without name has no file row
+ok   report without sha has no sha row
+ok   window option lead
+ok   window option lead missed
+ok   window option trail
+ok   window option trail missed
+ok   window option shown
+ok   window option report rows
+ok   interval from last Started line
+ok   interval 100 limit
+ok   interval 100 missed
+ok   interval 100 lead
+ok   interval option
+ok   interval option missed
+ok   interval option missed total
+ok   gap exactly at the limit
+ok   gap 1 ms above the limit
+ok   gap 749.999 s
+ok   gap 750.000 s
+ok   gap 1500 s
+ok   gap rounds half up
+ok   gap rounds down below half
+ok   reasons per cycle
+ok   reasons outcomes
+ok   leftover reason does not move the cycle's time
+ok   reasons gap
+ok   reasons source
+ok   reason-only cycle
+ok   reason-only cycle takes the time of its last reason
+ok   reason before a closing line
+ok   initial failure alone
+ok   initial failure report rows
+ok   reason before Stopped
+ok   reason before Stopped time
+ok   Started closes a cycle
+ok   Stopped alone makes no cycle
+ok   closing line alone
+ok   closing line alone gap
+ok   repeat of a source splits cycles
+ok   repeat gap uses the last line
+ok   empty input
+ok   empty report gap text
+ok   empty report sources
+ok   empty report levels
+ok   no partition lines
+ok   CRLF and short fraction
+ok   CRLF line recognised
+ok   malformed lines
+ok   similar partition names are other partitions
+ok   near-miss messages are not recognised
+ok   unknown line numbers
+ok   unknown block lists all eleven
+ok   unknown block capped at twenty
+ok   unknown block twentieth line shown
+ok   unknown block twenty-first line not shown
+ok   unknown line cut at 200 characters
+ok   level mismatch counted
+ok   level mismatch report line
+ok   level mismatch list
+ok   stamp parse
+ok   stamp parse nine digits
+ok   stamp parse no fraction
+ok   stamp parse december
+ok   stamp parse rejects
+ok   stamp show
+ok   stamp show none
+ok   to_ms
+ok   median
+ok   secs
+ok   fail ids
+ok   detail id count
+ok   default interval
+ok   partition
+ok   cli exit
+ok   cli name
+ok   cli sha
+ok   cli window
+ok   cli lead
+ok   cli trail
+ok   cli note
+ok   cli csv
+ok   cli interval option
+ok   cli sha option
+ok   cli default name
+ok   cli bad interval
+ok   cli bad start
+ok   cli bad end
+
+245 checks: 245 passed, 0 failed
