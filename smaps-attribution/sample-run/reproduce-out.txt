@@ -1,0 +1,22 @@
+== self-test
+280 checks, 0 failed
+same      selftest.txt
+same      fixture/a.txt
+same      fixture/b.txt
+same      fixture/bare.smaps
+== report from the saved snapshots
+same      REPORT.md
+same      classes.csv
+same      heaps.csv
+same      mappings.csv
+same      tool-output.txt
+== second count with awk
+same      awk-classes.txt
+same      awk rows = tool rows (32 rows)
+same      awk rows = tool rows on fixture/a.txt
+same      awk rows = tool rows on fixture/b.txt
+same      awk rows = tool rows on fixture/bare.smaps
+== references written in NOTE.md
+51 cited in NOTE.md, 51 rows in refs.tsv
+cited but not in refs.tsv: 0, in refs.tsv but not cited: 0
+== result: 0 problems

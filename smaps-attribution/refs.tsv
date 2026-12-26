@@ -1,0 +1,53 @@
+# source <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+# sources: glibc = bminor/glibc tag glibc-2.39 (a mirror of sourceware.org/git/glibc.git); linux = torvalds/linux tag v7.0; postfiatd = postfiatorg/postfiatd tag v1.0.9
+glibc	malloc/malloc.c	904	#define DEFAULT_TRIM_THRESHOLD (128 * 1024)
+glibc	malloc/malloc.c	946	#define DEFAULT_MMAP_THRESHOLD_MIN (128 * 1024)
+glibc	malloc/malloc.c	957	#  define DEFAULT_MMAP_THRESHOLD_MAX (4 * 1024 * 1024 * sizeof(long))
+glibc	malloc/malloc.c	1921	#define NARENAS_FROM_NCORES(n) ((n) * (sizeof (long) == 4 ? 2 : 8))
+glibc	malloc/malloc.c	2564	((unsigned long) (nb) >= (unsigned long) (mp_.mmap_threshold)
+glibc	malloc/malloc.c	2617	&& grow_heap (old_heap, MINSIZE + nb - old_size) == 0)
+glibc	malloc/malloc.c	2623	else if ((heap = new_heap (nb + (MINSIZE + sizeof (*heap)), mp_.top_pad)))
+glibc	malloc/malloc.c	2627	heap->prev = old_heap;
+glibc	malloc/malloc.c	2709	brk = (char *) (MORECORE (size));
+glibc	malloc/malloc.c	3384	mp_.trim_threshold = 2 * mp_.mmap_threshold;
+glibc	malloc/malloc.c	4795	heap_trim (heap, mp_.top_pad);
+glibc	malloc/arena.c	30	#  define HEAP_MAX_SIZE (2 * DEFAULT_MMAP_THRESHOLD_MAX)
+glibc	malloc/arena.c	68	mstate ar_ptr; /* Arena for this heap. */
+glibc	malloc/arena.c	69	struct _heap_info *prev; /* Previous heap. */
+glibc	malloc/arena.c	97	static size_t narenas = 1;
+glibc	malloc/arena.c	147	return PTR_ALIGN_DOWN (ptr, max_size);
+glibc	malloc/arena.c	414	p1 = (char *) MMAP (0, max_size << 1, PROT_NONE, mmap_flags);
+glibc	malloc/arena.c	441	if (__mprotect (p2, size, mtag_mmap_flags | PROT_READ | PROT_WRITE) != 0)
+glibc	malloc/arena.c	490	if (__mprotect ((char *) h + h->mprotect_size,
+glibc	malloc/arena.c	525	__madvise ((char *) h + new_size, diff, MADV_DONTNEED);
+glibc	malloc/arena.c	567	__munmap (heap, max_size);
+glibc	malloc/arena.c	587	(unsigned long)(mp_.trim_threshold))
+glibc	malloc/arena.c	831	narenas_limit = mp_.arena_max;
+glibc	malloc/arena.c	837	narenas_limit = NARENAS_FROM_NCORES (n);
+glibc	malloc/arena.c	853	if (__glibc_unlikely (n <= narenas_limit - 1))
+glibc	malloc/arena.c	862	a = reused_arena (avoid_arena);
+glibc	nptl/allocatestack.c	74	list_for_each (entry, &GL (dl_stack_cache))
+glibc	nptl/allocatestack.c	170	if (__mprotect (guardend, size - guardsize, prot) != 0)
+glibc	nptl/allocatestack.c	366	mem = __mmap (NULL, size, (guardsize == 0) ? prot : PROT_NONE,
+linux	Documentation/filesystems/proc.rst	152	Accumulated smaps stats for all mappings of the process.  This
+linux	Documentation/filesystems/proc.rst	258	(VmRSS = RssAnon + RssFile + RssShmem)
+linux	Documentation/filesystems/proc.rst	268	VmSwap                      amount of swap used by anonymous private data
+linux	Documentation/filesystems/proc.rst	425	[heap]                     the heap of the program
+linux	Documentation/filesystems/proc.rst	426	[stack]                    the stack of the main process
+linux	Documentation/filesystems/proc.rst	429	[anon:<name>]              a private anonymous mapping that has been
+linux	Documentation/filesystems/proc.rst	484	resident in RAM (RSS); the process's proportional share of this mapping
+linux	Documentation/filesystems/proc.rst	488	The "proportional set size" (PSS) of a process is the count of pages it has
+linux	Documentation/filesystems/proc.rst	531	"AnonHugePages" shows the amount of memory backed by transparent hugepage.
+linux	Documentation/filesystems/proc.rst	540	"Swap" shows how much would-be-anonymous memory is also used, but out on swap.
+linux	Documentation/filesystems/proc.rst	582	hg    huge page advise flag
+linux	Documentation/filesystems/proc.rst	583	nh    no huge page advise flag
+linux	Documentation/filesystems/proc.rst	629	Thus all information in smaps_rollup can be derived from smaps, but at a
+postfiatd	Dockerfile	17	FROM ubuntu:24.04 AS builder
+postfiatd	Dockerfile	61	RUN conan install .. --output-folder . --build missing --settings build_type=Release
+postfiatd	conanfile.py	47	'jemalloc': False,
+postfiatd	cmake/RippledSettings.cmake	88	option(jemalloc "Enables jemalloc for heap profiling" OFF)
+postfiatd	cmake/RippledInterface.cmake	39	if(jemalloc)
+postfiatd	include/xrpl/basics/SlabAllocator.h	243	boost::alignment::aligned_alloc(megabytes(std::size_t(2)), size);
+postfiatd	include/xrpl/basics/SlabAllocator.h	256	madvise(buf, size, MADV_HUGEPAGE);
+postfiatd	src/xrpld/shamap/SHAMapItem.h	118	inline SlabAllocatorSet<SHAMapItem> slabber({
+postfiatd	src/xrpld/shamap/SHAMapItem.h	125	{ 1052, megabytes(std::size_t(60)) },

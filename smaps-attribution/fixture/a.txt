@@ -1,0 +1,725 @@
+#@ meta
+utc_start 2026-01-02T03:04:05Z
+kernel  6.8.0-test
+cores 2
+page_kb 4
+malloc_env_vars 0
+#@ status_before
+Name:	postfiatd
+VmSize:	 1235612 kB
+VmRSS:	   63916 kB
+VmSwap:	    6556 kB
+Threads:	4
+#@ rollup_before
+10000000-7ffd00021000 ---p 00000000 00:00 0    [rollup]
+Rss:               63918 kB
+Pss:               63452 kB
+Swap:               6544 kB
+#@ rollup_after
+10000000-7ffd00021000 ---p 00000000 00:00 0    [rollup]
+Rss:               63920 kB
+Pss:               63455 kB
+Swap:               6544 kB
+#@ status_after
+Name:	postfiatd
+VmSize:	 1235620 kB
+VmRSS:	   63928 kB
+VmSwap:	    6556 kB
+Threads:	5
+#@ smaps_sha256
+2cf6d743c638ebc0f55aacdbb31fdbfbd26e89450d98df5f69fa929248c9b037
+#@ smaps_lines
+690
+#@ utc_end
+2026-01-02T03:04:05Z
+#@ smaps
+10000000-10019000 r-xp 00000000 00:00 0                          /usr/local/bin/postfiatd
+Size:                100 kB
+KernelPageSize:        4 kB
+Rss:                  60 kB
+Pss:                  59 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+10019000-1001b000 rw-p 00000000 00:00 0                          /usr/local/bin/postfiatd
+Size:                  8 kB
+KernelPageSize:        4 kB
+Rss:                   8 kB
+Pss:                   8 kB
+Private_Dirty:         7 kB
+Swap:                  1 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+1001b000-1001e000 rw-p 00000000 00:00 0
+Size:                 12 kB
+KernelPageSize:        4 kB
+Rss:                   4 kB
+Pss:                   4 kB
+Private_Dirty:         3 kB
+Swap:                  8 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+10020000-10021000 r--p 00000000 00:00 0                          /tmp/old/postfiatd (deleted)
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   4 kB
+Pss:                   2 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+20000000-20032000 rw-p 00000000 00:00 0                          [heap]
+Size:                200 kB
+KernelPageSize:        4 kB
+Rss:                  50 kB
+Pss:                  50 kB
+Private_Dirty:        49 kB
+Swap:                 30 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0000000000-7f00000fa000 rw-p 00000000 00:00 0
+Size:               1000 kB
+KernelPageSize:        4 kB
+Rss:                 700 kB
+Pss:                 700 kB
+Private_Dirty:       690 kB
+Swap:                200 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f00000fa000-7f0004000000 ---p 00000000 00:00 0
+Size:              64536 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0004000000-7f0008000000 rw-p 00000000 00:00 0
+Size:              65536 kB
+KernelPageSize:        4 kB
+Rss:               60000 kB
+Pss:               60000 kB
+Private_Dirty:     59000 kB
+Swap:               5000 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0008000000-7f00080af000 rw-p 00000000 00:00 0
+Size:                700 kB
+KernelPageSize:        4 kB
+Rss:                 310 kB
+Pss:                 310 kB
+Private_Dirty:       300 kB
+Swap:                 70 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f00080af000-7f000c000000 ---p 00000000 00:00 0
+Size:              64836 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f000ff00000-7f00101f4000 rw-p 00000000 00:00 0
+Size:               3024 kB
+KernelPageSize:        4 kB
+Rss:                 300 kB
+Pss:                 300 kB
+Private_Dirty:       280 kB
+Swap:                100 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f00101f4000-7f0014000000 ---p 00000000 00:00 0
+Size:              63536 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0014000000-7f0014064000 rw-p 00000000 00:00 0
+Size:                400 kB
+KernelPageSize:        4 kB
+Rss:                 100 kB
+Pss:                 100 kB
+Private_Dirty:        90 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0014064000-7f00140fa000 rw-p 00000000 00:00 0
+Size:                600 kB
+KernelPageSize:        4 kB
+Rss:                  50 kB
+Pss:                  50 kB
+Private_Dirty:        45 kB
+Swap:                 25 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f00140fa000-7f0018000000 ---p 00000000 00:00 0
+Size:              64536 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f001bf80000-7f001c04b000 rw-p 00000000 00:00 0
+Size:                812 kB
+KernelPageSize:        4 kB
+Rss:                  61 kB
+Pss:                  61 kB
+Private_Dirty:        60 kB
+Swap:                  7 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f001c04b000-7f001c0e1000 rw-p 00000000 00:00 0
+Size:                600 kB
+KernelPageSize:        4 kB
+Rss:                  33 kB
+Pss:                  33 kB
+Private_Dirty:        32 kB
+Swap:                  9 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f001c0e1000-7f0020000000 ---p 00000000 00:00 0
+Size:              64636 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0020000000-7f0023ff7000 rw-p 00000000 00:00 0
+Size:              65500 kB
+KernelPageSize:        4 kB
+Rss:                1000 kB
+Pss:                1000 kB
+Private_Dirty:       990 kB
+Swap:                400 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0023ff7000-7f0024000000 ---p 00000000 00:00 0
+Size:                 36 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0024000000-7f0024032000 rw-p 00000000 00:00 0
+Size:                200 kB
+KernelPageSize:        4 kB
+Rss:                  15 kB
+Pss:                  15 kB
+Private_Dirty:        14 kB
+Swap:                  2 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0028000000-7f0028019000 rw-p 00000000 00:00 0
+Size:                100 kB
+KernelPageSize:        4 kB
+Rss:                   3 kB
+Pss:                   3 kB
+Private_Dirty:         2 kB
+Swap:                  1 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0028032000-7f002c000000 ---p 00000000 00:00 0
+Size:              65336 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f002c000000-7f002c04b000 rwxp 00000000 00:00 0
+Size:                300 kB
+KernelPageSize:        4 kB
+Rss:                   6 kB
+Pss:                   6 kB
+Private_Dirty:         5 kB
+Swap:                  2 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f002c04b000-7f0030000000 ---p 00000000 00:00 0
+Size:              65236 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0030001000-7f0034001000 rw-p 00000000 00:00 0
+Size:              65536 kB
+KernelPageSize:        4 kB
+Rss:                  44 kB
+Pss:                  44 kB
+Private_Dirty:        42 kB
+Swap:                 46 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f003ff00000-7f0040000000 ---p 00000000 00:00 0
+Size:               1024 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0040000000-7f0042000000 rw-p 00000000 00:00 0
+Size:              32768 kB
+KernelPageSize:        4 kB
+Rss:                  11 kB
+Pss:                  11 kB
+Private_Dirty:        10 kB
+Swap:                 13 kB
+AnonHugePages:      2048 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0048019000-7f0048096000 rw-p 00000000 00:00 0
+Size:                500 kB
+KernelPageSize:        4 kB
+Rss:                  17 kB
+Pss:                  17 kB
+Private_Dirty:        16 kB
+Swap:                 19 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0048096000-7f004c000000 ---p 00000000 00:00 0
+Size:              64936 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0050000000-7f0054000000 rwxp 00000000 00:00 0
+Size:              65536 kB
+KernelPageSize:        4 kB
+Rss:                  23 kB
+Pss:                  23 kB
+Private_Dirty:        22 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0058000000-7f005c001000 rw-p 00000000 00:00 0
+Size:              65540 kB
+KernelPageSize:        4 kB
+Rss:                  29 kB
+Pss:                  29 kB
+Private_Dirty:        28 kB
+Swap:                 31 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f005c001000-7f005c0fb000 ---p 00000000 00:00 0
+Size:               1000 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0060000000-7f0064000000 rw-s 00000000 00:00 0
+Size:              65536 kB
+KernelPageSize:        4 kB
+Rss:                  37 kB
+Pss:                  30 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0068000000-7f006807d000 rw-p 00000000 00:00 0                          [anon:tag]
+Size:                500 kB
+KernelPageSize:        4 kB
+Rss:                  51 kB
+Pss:                  51 kB
+Private_Dirty:        50 kB
+Swap:                 52 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f006807d000-7f006c000000 ---p 00000000 00:00 0                          [anon:tag]
+Size:              65036 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0070000000-7f0074000000 rw-p 00000000 00:00 0                          /memfd:buf (deleted)
+Size:              65536 kB
+KernelPageSize:        4 kB
+Rss:                  53 kB
+Pss:                  53 kB
+Private_Dirty:        52 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0078000000-7f0078019000 rw-p 00000000 00:00 0
+Size:                100 kB
+KernelPageSize:        4 kB
+Rss:                   7 kB
+Pss:                   7 kB
+Private_Dirty:         6 kB
+Swap:                  3 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f0078019000-7f0080000000 ---p 00000000 00:00 0
+Size:             130972 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1000000000-7f1000001000 ---p 00000000 00:00 0
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1000001000-7f1000801000 rw-p 00000000 00:00 0
+Size:               8192 kB
+KernelPageSize:        4 kB
+Rss:                  20 kB
+Pss:                  20 kB
+Private_Dirty:        18 kB
+Swap:                  4 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1000801000-7f1000802000 ---p 00000000 00:00 0
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1000802000-7f1001002000 rw-p 00000000 00:00 0
+Size:               8192 kB
+KernelPageSize:        4 kB
+Rss:                  12 kB
+Pss:                  12 kB
+Private_Dirty:        11 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1002000000-7f1002010000 ---p 00000000 00:00 0
+Size:                 64 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1002010000-7f1002029000 rw-p 00000000 00:00 0
+Size:                100 kB
+KernelPageSize:        4 kB
+Rss:                   8 kB
+Pss:                   8 kB
+Private_Dirty:         6 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1003000000-7f1003011000 ---p 00000000 00:00 0
+Size:                 68 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1003011000-7f100302a000 rw-p 00000000 00:00 0
+Size:                100 kB
+KernelPageSize:        4 kB
+Rss:                  41 kB
+Pss:                  41 kB
+Private_Dirty:        40 kB
+Swap:                 43 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1004000000-7f1004001000 ---p 00000000 00:00 0
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1004002000-7f100401b000 rw-p 00000000 00:00 0
+Size:                100 kB
+KernelPageSize:        4 kB
+Rss:                  54 kB
+Pss:                  54 kB
+Private_Dirty:        53 kB
+Swap:                  1 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1005000000-7f1005001000 ---p 00000000 00:00 0
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f1005001000-7f100501a000 r--p 00000000 00:00 0
+Size:                100 kB
+KernelPageSize:        4 kB
+Rss:                   2 kB
+Pss:                   2 kB
+Private_Dirty:         0 kB
+Swap:                  3 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000000000-7f2000010000 rw-p 00000000 00:00 0                          [anon:absl]
+Size:                 64 kB
+KernelPageSize:        4 kB
+Rss:                   4 kB
+Pss:                   4 kB
+Private_Dirty:         4 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000010000-7f2000090000 rw-p 00000000 00:00 0
+Size:                512 kB
+KernelPageSize:        4 kB
+Rss:                  96 kB
+Pss:                  96 kB
+Private_Dirty:        95 kB
+Swap:                416 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000100000-7f2000277000 r-xp 00000000 00:00 0                          /usr/lib/x86_64-linux-gnu/libc.so.6
+Size:               1500 kB
+KernelPageSize:        4 kB
+Rss:                 600 kB
+Pss:                 150 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000277000-7f2000279000 rw-p 00000000 00:00 0                          /usr/lib/x86_64-linux-gnu/libc.so.6
+Size:                  8 kB
+KernelPageSize:        4 kB
+Rss:                   8 kB
+Pss:                   8 kB
+Private_Dirty:         8 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000279000-7f2000286000 rw-p 00000000 00:00 0
+Size:                 52 kB
+KernelPageSize:        4 kB
+Rss:                  24 kB
+Pss:                  24 kB
+Private_Dirty:        21 kB
+Swap:                  5 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000300000-7f2000302000 r--p 00000000 00:00 0                          /usr/lib/libfoo.so.1.2 (deleted)
+Size:                  8 kB
+KernelPageSize:        4 kB
+Rss:                   3 kB
+Pss:                   3 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000302000-7f2000304000 r--p 00000000 00:00 0                          /opt/plug/mod.so
+Size:                  8 kB
+KernelPageSize:        4 kB
+Rss:                   5 kB
+Pss:                   5 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000304000-7f2000305000 r--p 00000000 00:00 0                          /opt/my.sofa
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   1 kB
+Pss:                   1 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000305000-7f2000306000 r--p 00000000 00:00 0                          /usr/share/zoneinfo/UTC
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   2 kB
+Pss:                   2 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000306000-7f2000307000 r--p 00000000 00:00 0
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   1 kB
+Pss:                   1 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000310000-7f2000311000 r--p 00000000 00:00 0                          /usr/local/bin/postfiatd-helper
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   2 kB
+Pss:                   2 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000311000-7f2000312000 r--p 00000000 00:00 0                          /opt/postfiatd/data.bin
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   3 kB
+Pss:                   3 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000400000-7f2000408000 rw-s 00000000 00:00 0                          /var/lib/postfiatd/db/ledger.db-shm
+Size:                 32 kB
+KernelPageSize:        4 kB
+Rss:                  32 kB
+Pss:                  32 kB
+Private_Dirty:        32 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000408000-7f200040c000 rw-p 00000000 00:00 0
+Size:                 16 kB
+KernelPageSize:        4 kB
+Rss:                   9 kB
+Pss:                   9 kB
+Private_Dirty:         9 kB
+Swap:                  5 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000500000-7f2000504000 r--p 00000000 00:00 0                          [vvar]
+Size:                 16 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7f2000504000-7f2000506000 r-xp 00000000 00:00 0                          [vdso]
+Size:                  8 kB
+KernelPageSize:        4 kB
+Rss:                   8 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+7ffd00000000-7ffd00021000 rw-p 00000000 00:00 0                          [stack]
+Size:                132 kB
+KernelPageSize:        4 kB
+Rss:                   9 kB
+Pss:                   9 kB
+Private_Dirty:         5 kB
+Swap:                 48 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                          [vsyscall]
+Size:                  4 kB
+KernelPageSize:        4 kB
+Rss:                   0 kB
+Pss:                   0 kB
+Private_Dirty:         0 kB
+Swap:                  0 kB
+AnonHugePages:         0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac sd

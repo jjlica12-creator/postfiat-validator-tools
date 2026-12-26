@@ -1,0 +1,125 @@
+### Snapshot 1
+
+- smaps: 6344 lines, 244 mappings, SHA-256 `a460d23cf3a553b4e79f627bf4b514d277bdcb2af816a12cb4dd6b0f4e66d777` (equal to the hash printed on the host)
+- read 2026-12-26T19:26:54Z to 2026-12-26T19:26:54Z UTC, kernel 7.0.0-1018-aws, 2 CPUs, malloc settings in the process environment: 0
+
+| class | mappings | Size kB | Rss kB | Swap kB | Rss+Swap kB | share % | Private_Dirty kB | AnonHugePages kB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| binary | 5 | 50984 | 10580 | 340 | 10920 | 0.2 | 380 | 0 |
+| library | 25 | 5956 | 1544 | 20 | 1564 | 0.0 | 88 | 0 |
+| file_shared | 3 | 1528 | 88 | 0 | 88 | 0.0 | 32 | 0 |
+| file_bss | 4 | 456 | 204 | 212 | 416 | 0.0 | 200 | 0 |
+| main_heap | 1 | 50668 | 2328 | 1560 | 3888 | 0.1 | 2316 | 0 |
+| arena_heap | 71 | 4495420 | 1270284 | 2792636 | 4062920 | 89.1 | 1236724 | 0 |
+| arena_heap_mixed | 2 | 100580 | 2868 | 2444 | 5312 | 0.1 | 2868 | 0 |
+| arena_reserve | 54 | 192224 | 0 | 0 | 0 | 0.0 | 0 | 0 |
+| thread_stack | 25 | 204800 | 336 | 32 | 368 | 0.0 | 336 | 0 |
+| stack_guard | 25 | 100 | 0 | 0 | 0 | 0.0 | 0 | 0 |
+| anon_named | 1 | 64 | 4 | 0 | 4 | 0.0 | 4 | 0 |
+| anon_other | 23 | 487636 | 34740 | 438588 | 473328 | 10.4 | 34740 | 32768 |
+| main_stack | 1 | 132 | 8 | 48 | 56 | 0.0 | 4 | 0 |
+| kernel | 4 | 36 | 8 | 0 | 8 | 0.0 | 0 | 0 |
+| all | 244 | 5590584 | 1322992 | 3235880 | 4558872 | 100.0 | 1277692 | 32768 |
+
+Check against the kernel's own totals (read just before and just after smaps):
+
+| figure | from smaps | before | after | result |
+| --- | ---: | ---: | ---: | ---: |
+| Rss: sum of mappings / smaps_rollup Rss | 1322992 | 1322992 | 1322992 | equal |
+| Swap: sum of mappings / smaps_rollup Swap | 3235880 | 3235880 | 3235880 | equal |
+| Pss: sum of mappings / smaps_rollup Pss | 1322658 | 1322658 | 1322658 | equal |
+| Rss: sum of mappings / status VmRSS | 1322992 | 1322992 | 1322992 | equal |
+| Swap: sum of mappings / status VmSwap | 3235880 | 3235880 | 3235880 | equal |
+| Size without [vsyscall] / status VmSize | 5590580 | 5590580 | 5590580 | equal |
+
+Arena heaps (64 MB windows): 73 found, 19 of them full, 2 sharing a mapping with other memory.
+
+- writable part of all heaps: 4591904 kB of 4784128 kB reserved (96.0 %)
+- in the 71 heaps with a mapping of their own: Rss 1270284 kB, Swap 2792636 kB, writable but neither resident nor swapped 432500 kB
+- arena heap classes together: 4068232 kB resident or swapped, 89.2 % of the process
+- glibc's default arena limit for 2 CPUs is 16, the main arena included, so these 73 heaps belong to between 1 and 15 arenas; at least one arena has 5 or more heaps. smaps does not show which heap belongs to which arena.
+- thread stack mappings: 25; threads in status: 23 (the main thread uses `[stack]`; glibc keeps the stacks of finished threads for reuse)
+
+### Snapshot 2
+
+- smaps: 6344 lines, 244 mappings, SHA-256 `6d8bbf2d09533e04103dfb209a1c2716af7422697ff8463752424844351e909c` (equal to the hash printed on the host)
+- read 2026-12-26T19:42:40Z to 2026-12-26T19:42:41Z UTC, kernel 7.0.0-1018-aws, 2 CPUs, malloc settings in the process environment: 0
+
+| class | mappings | Size kB | Rss kB | Swap kB | Rss+Swap kB | share % | Private_Dirty kB | AnonHugePages kB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| binary | 5 | 50984 | 10580 | 340 | 10920 | 0.2 | 380 | 0 |
+| library | 25 | 5956 | 1544 | 20 | 1564 | 0.0 | 88 | 0 |
+| file_shared | 3 | 1528 | 88 | 0 | 88 | 0.0 | 40 | 0 |
+| file_bss | 4 | 456 | 204 | 212 | 416 | 0.0 | 200 | 0 |
+| main_heap | 1 | 50668 | 2332 | 1560 | 3892 | 0.1 | 2320 | 0 |
+| arena_heap | 71 | 4496860 | 1272032 | 2792548 | 4064580 | 89.1 | 1238432 | 0 |
+| arena_heap_mixed | 2 | 100580 | 2868 | 2444 | 5312 | 0.1 | 2868 | 0 |
+| arena_reserve | 54 | 190784 | 0 | 0 | 0 | 0.0 | 0 | 0 |
+| thread_stack | 25 | 204800 | 336 | 32 | 368 | 0.0 | 336 | 0 |
+| stack_guard | 25 | 100 | 0 | 0 | 0 | 0.0 | 0 | 0 |
+| anon_named | 1 | 64 | 4 | 0 | 4 | 0.0 | 4 | 0 |
+| anon_other | 23 | 487636 | 34740 | 438588 | 473328 | 10.4 | 34740 | 32768 |
+| main_stack | 1 | 132 | 8 | 48 | 56 | 0.0 | 4 | 0 |
+| kernel | 4 | 36 | 8 | 0 | 8 | 0.0 | 0 | 0 |
+| all | 244 | 5590584 | 1324744 | 3235792 | 4560536 | 100.0 | 1279412 | 32768 |
+
+Check against the kernel's own totals (read just before and just after smaps):
+
+| figure | from smaps | before | after | result |
+| --- | ---: | ---: | ---: | ---: |
+| Rss: sum of mappings / smaps_rollup Rss | 1324744 | 1324744 | 1324744 | equal |
+| Swap: sum of mappings / smaps_rollup Swap | 3235792 | 3235792 | 3235792 | equal |
+| Pss: sum of mappings / smaps_rollup Pss | 1324410 | 1324410 | 1324410 | equal |
+| Rss: sum of mappings / status VmRSS | 1324744 | 1324744 | 1324744 | equal |
+| Swap: sum of mappings / status VmSwap | 3235792 | 3235792 | 3235792 | equal |
+| Size without [vsyscall] / status VmSize | 5590580 | 5590580 | 5590580 | equal |
+
+Arena heaps (64 MB windows): 73 found, 19 of them full, 2 sharing a mapping with other memory.
+
+- writable part of all heaps: 4593344 kB of 4784128 kB reserved (96.0 %)
+- in the 71 heaps with a mapping of their own: Rss 1272032 kB, Swap 2792548 kB, writable but neither resident nor swapped 432280 kB
+- arena heap classes together: 4069892 kB resident or swapped, 89.2 % of the process
+- glibc's default arena limit for 2 CPUs is 16, the main arena included, so these 73 heaps belong to between 1 and 15 arenas; at least one arena has 5 or more heaps. smaps does not show which heap belongs to which arena.
+- thread stack mappings: 25; threads in status: 23 (the main thread uses `[stack]`; glibc keeps the stacks of finished threads for reuse)
+
+### Change from snapshot 1 to snapshot 2
+
+- time between the two reads: 946 s
+
+| class | mappings | Size kB | Rss kB | Swap kB | Rss+Swap kB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| binary | 0 | 0 | 0 | 0 | 0 |
+| library | 0 | 0 | 0 | 0 | 0 |
+| file_shared | 0 | 0 | 0 | 0 | 0 |
+| file_bss | 0 | 0 | 0 | 0 | 0 |
+| main_heap | 0 | 0 | +4 | 0 | +4 |
+| arena_heap | 0 | +1440 | +1748 | -88 | +1660 |
+| arena_heap_mixed | 0 | 0 | 0 | 0 | 0 |
+| arena_reserve | 0 | -1440 | 0 | 0 | 0 |
+| thread_stack | 0 | 0 | 0 | 0 | 0 |
+| stack_guard | 0 | 0 | 0 | 0 | 0 |
+| anon_named | 0 | 0 | 0 | 0 | 0 |
+| anon_other | 0 | 0 | 0 | 0 | 0 |
+| main_stack | 0 | 0 | 0 | 0 | 0 |
+| kernel | 0 | 0 | 0 | 0 | 0 |
+| all | 0 | 0 | +1752 | -88 | +1664 |
+
+Arena heaps: 73 in both, 0 new, 0 gone.
+
+- heaps whose Rss+Swap rose: 5 (together +1660 kB); fell: 0 (together 0 kB); unchanged: 68
+- heaps whose writable part grew: 2 (together +1440 kB); shrank: 0 (together 0 kB)
+
+Heaps with any change, largest Rss+Swap change first:
+
+| heap base | in | writable kB | Rss kB | Swap kB | Rss+Swap kB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `798688000000` | both | +676 | +672 | 0 | +672 |
+| `798680000000` | both | 0 | +480 | 0 | +480 |
+| `798698000000` | both | 0 | +256 | 0 | +256 |
+| `798690000000` | both | +764 | +248 | 0 | +248 |
+| `798874000000` | both | 0 | +4 | 0 | +4 |
+| `7986c0000000` | both | 0 | +60 | -60 | 0 |
+| `7986d8000000` | both | 0 | +4 | -4 | 0 |
+| `7986e0000000` | both | 0 | +12 | -12 | 0 |
+| `798700000000` | both | 0 | +4 | -4 | 0 |
+| `798720000000` | both | 0 | +8 | -8 | 0 |
