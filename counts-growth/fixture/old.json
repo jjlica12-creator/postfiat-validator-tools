@@ -1,0 +1,28 @@
+{
+ "result": {
+  "AL_hit_rate": 49.5,
+  "AL_size": 3,
+  "CachedView::hit": 100,
+  "CachedView::miss": 7,
+  "dbKBTotal": 2600,
+  "node_reads_total": "900",
+  "node_writes": "5000",
+  "note": "abc",
+  "read_threads_total": 4,
+  "ripple::Alpha": 1000,
+  "ripple::Beta": 500,
+  "ripple::Delta": 77,
+  "ripple::Eta": 95,
+  "ripple::Gamma": 40,
+  "ripple::Iota": 105,
+  "ripple::Kappa": 106,
+  "ripple::Theta": 94,
+  "ripple::Zeta": 15,
+  "some_new_thing": 12,
+  "status": "success",
+  "synced": true,
+  "treenode_cache_size": 200,
+  "uptime": "2 days",
+  "write_load": 0
+ }
+}

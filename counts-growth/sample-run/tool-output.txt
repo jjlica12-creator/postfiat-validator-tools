@@ -1,0 +1,91 @@
+snapshots compared: 17 (skipped: 0)
+uptime of first: 1377174 s, of last: 1981717 s, span: 604543 s = 6.997 days
+object: shrinking 4, flat 13, incomplete 19
+event: growing 2, incomplete 1
+cache size: growing 1, flat 4
+SQLite memory: flat 3
+node store total: growing 6
+gauge: flat 5
+setting: flat 3
+Container start time given by the input: 2026-12-03T18:14:35Z.
+16 of 17 snapshots carry the time they were taken; time minus uptime gives a process start between 2026-12-03T18:14:38Z and 2026-12-03T18:14:39Z (allowed spread 120 s).
+sample-run/dec19-get_counts.json carries no time; its uptime puts it at 2026-12-19T16:47:29Z if it is from the same run (not checked by the tool).
+
+counter                             kind              listed       first    later low   later high         last      change      per day  status
+ripple::AcceptedLedger              object             16/17           -            9           10           10           -            -  incomplete
+ripple::AcceptedLedgerTx            object             16/17           -            0            4            4           -            -  incomplete
+ripple::CanonicalTXSet              object             16/17           -            1            1            1           -            -  incomplete
+ripple::HashRouter::Entry           object             17/17        9162         8710         9029         8710        -452        -64.6  flat
+ripple::InboundLedger               object             17/17          22            3           24           22           0            0  flat
+ripple::InfoSub                     object             16/17           -            0            0            0           -            -  incomplete
+ripple::Job                         object             16/17           -            1            1            1           -            -  incomplete
+ripple::Ledger                      object             17/17          30           16           37           26          -4         -0.6  flat
+ripple::LedgerHolder                object             16/17           -            2            2            2           -            -  incomplete
+ripple::NodeObject                  object             16/17           -            0            0            0           -            -  incomplete
+ripple::SHAMapAccountStateLeafNode  object             17/17        1372          979         5876         1011        -361        -51.6  flat
+ripple::SHAMapInnerNode             object             17/17        1088          598         3843          679        -409        -58.5  flat
+ripple::SHAMapItem                  object             17/17        1381          987         5881         1019        -362        -51.7  flat
+ripple::SHAMapNodeID                object             16/17           -            0            0            0           -            -  incomplete
+ripple::SHAMapTxLeafNode            object             16/17           -            0            5            2           -            -  incomplete
+ripple::SHAMapTxPlusMetaLeafNode    object             16/17           -            2            7            6           -            -  incomplete
+ripple::STAccount                   object             17/17         265          223          244          244         -21         -3.0  shrinking
+ripple::STAmount                    object             17/17         268          224          251          251         -17         -2.4  shrinking
+ripple::STArray                     object             16/17           -            2            8            8           -            -  incomplete
+ripple::STBitString<160>            object             16/17           -            0            0            0           -            -  incomplete
+ripple::STBitString<256>            object             17/17       47574        36823        76456        72766       25192       3600.4  flat
+ripple::STBlob                      object             17/17       31988        24778        51197        48743       16755       2394.6  flat
+ripple::STInteger<unsigned char>    object             16/17           -            0            0            0           -            -  incomplete
+ripple::STInteger<unsigned int>     object             17/17       48008        37242        76849        73176       25168       3597.0  flat
+ripple::STInteger<unsigned long>    object             17/17       15966        12320        25592        24360        8394       1199.7  flat
+ripple::STInteger<unsigned short>   object             17/17         139          117          133          132          -7         -1.0  flat
+ripple::STLedgerEntry               object             16/17           -            5           10            9           -            -  incomplete
+ripple::STObject                    object             17/17       16002        12417        25613        24395        8393       1199.5  flat
+ripple::STPath                      object             16/17           -            0            0            0           -            -  incomplete
+ripple::STPathElement               object             16/17           -            0            0            0           -            -  incomplete
+ripple::STPathSet                   object             16/17           -            0            0            0           -            -  incomplete
+ripple::STTx                        object             17/17         131          111          117          117         -14         -2.0  shrinking
+ripple::STValidation                object             17/17       15854        12264        25480        24248        8394       1199.7  flat
+ripple::STVector256                 object             16/17           -            1            1            1           -            -  incomplete
+ripple::Transaction                 object             17/17         130          110          115          113         -17         -2.4  shrinking
+ripple::TransactionAcquire          object             16/17           -            0            0            0           -            -  incomplete
+(all counted classes together)      object             17/17      189380       150350       293664       280056       90676      12959.2  flat
+CachedView::hit                     event              17/17     2042398      2854882      2855934      2855934      813536     116268.8  growing
+CachedView::hitExpired              event              16/17           -            0            0            0           -            -  incomplete
+CachedView::miss                    event              17/17      415141       524794       524934       524934      109793      15691.4  growing
+AL_size                             cache size         17/17           7            9           10           10           3          0.4  growing
+fullbelow_size                      cache size         17/17        2322         1857         3895         3895        1573        224.8  flat
+read_queue                          cache size         17/17           0            0            0            0           0            0  flat
+treenode_cache_size                 cache size         17/17         137           72         1386          184          47          6.7  flat
+treenode_track_size                 cache size         17/17        2437         1550         9701         1673        -764       -109.2  flat
+dbKBLedger                          SQLite memory      17/17         476          476          476          476           0            0  flat
+dbKBTotal                           SQLite memory      17/17        2602         2602         2602         2602           0            0  flat
+dbKBTransaction                     SQLite memory      17/17        1560         1560         1560         1560           0            0  flat
+node_read_bytes                     node store total   17/17   528320297   1907961462   1921461086   1921461086  1393140789  199104719.1  growing
+node_reads_duration_us              node store total   17/17   248036004    352699924    352894057    352894057   104858053   14986090.0  growing
+node_reads_hit                      node store total   17/17    29040379     41367457     41396815     41396815    12356436    1765955.6  growing
+node_reads_total                    node store total   17/17    37509450     53286832     53321017     53321017    15811567    2259755.5  growing
+node_writes                         node store total   17/17     7832067     10831549     10835703     10835703     3003636     429273.3  growing
+node_written_bytes                  node store total   17/17  9383349923  13254008901  13259462621  13259462621  3876112698  553965784.2  growing
+AL_hit_rate                         gauge              17/17     49.9902      49.9931      49.9931      49.9931      0.0029       0.0004  flat
+SLE_hit_rate                        gauge              17/17      0.9006       0.9095       0.9095       0.9095      0.0089       0.0013  flat
+historical_perminute                gauge              17/17           0            0            0            0           0            0  flat
+ledger_hit_rate                     gauge              17/17     77.9748      77.9183      77.9227      77.9226     -0.0522      -0.0075  flat
+write_load                          gauge              17/17           0            0            0            0           0            0  flat
+read_request_bundle                 setting            17/17           4            4            4            4           0            0  flat
+read_threads_running                setting            17/17           0            0            0            0           0            0  flat
+read_threads_total                  setting            17/17           4            4            4            4           0            0  flat
+
+counter       kind                 listed    first  later low  later high     last  change   per day  status
+VmSize        process memory (kB)   16/16  5590580    5590580     5590580  5590580       0         0  flat
+VmHWM         process memory (kB)   16/16  2591968    2591968     2591968  2591968       0         0  flat
+VmRSS         process memory (kB)   16/16  1298388    1298480     1300776  1300776    2388  228993.6  flat
+RssAnon       process memory (kB)   16/16  1286652    1286744     1289040  1289040    2388  228993.6  flat
+RssFile       process memory (kB)   16/16    11736      11736       11736    11736       0         0  flat
+VmData        process memory (kB)   16/16  5284712    5284712     5285440  5285440     728   69810.4  flat
+VmSwap        process memory (kB)   16/16  3237576    3237356     3237576  3237356    -220  -21096.6  flat
+VmRSS+VmSwap  process memory (kB)   16/16  4535964    4536056     4538132  4538132    2168  207897.0  flat
+
+sysstat kbcommit 2026-12-18 to 2026-12-25 (7 days): 1119688 kB, 159955 kB per day
+sysstat kbswpused 2026-12-18 to 2026-12-25 (7 days): 2024503 kB, 289215 kB per day
+sysstat kbmemused 2026-12-18 to 2026-12-25 (7 days): -758238 kB, -108320 kB per day
+sysstat lines not understood: 0

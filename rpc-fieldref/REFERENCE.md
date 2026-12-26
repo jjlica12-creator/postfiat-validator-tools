@@ -351,8 +351,9 @@ Sample: `samples/ledger_current.json`
 
 ## get_counts
 
-Internal counters: database size, cache hit rates, node store reads and writes. Use it for
-memory and disk questions.
+Internal counters: counted objects, SQLite memory, cache sizes and hit rates, node store reads
+and writes. Use it for memory questions. (Corrected 2026-12-26: the three `dbKB` fields are
+memory figures, not file sizes; see [`counts-growth/NOTE.md`](../counts-growth/NOTE.md).)
 
 Request: `{"method": "get_counts", "params": [{}]}`
 Sample: `samples/get_counts.json`
@@ -361,9 +362,9 @@ Sample: `samples/get_counts.json`
 | --- | --- | --- | --- |
 | `result.status` | string | `success` | As in `server_info`. |
 | `result.uptime` | string | Readable uptime, such as `5 days, 3 hours` | Informational. |
-| `result.dbKBTotal` | integer | Stable or slowly growing (kilobytes of SQLite databases) | Fast growth: check ledger history settings and free disk. |
-| `result.dbKBLedger` | integer | Stable with online deletion on | Growing without limit: online deletion is not running. |
-| `result.dbKBTransaction` | integer | Stable with online deletion on | As above. |
+| `result.dbKBTotal` | integer | A few thousand; kilobytes of memory SQLite has in use in the whole process (`sqlite3_memory_used`), not a file size | Growing over days: SQLite is holding more memory; compare with the process memory trend. |
+| `result.dbKBLedger` | integer | Stable; kilobytes of page-cache memory of the ledger database connection, not a file size | As above. |
+| `result.dbKBTransaction` | integer | Stable; kilobytes of page-cache memory of the transaction database connection, not a file size | As above. |
 | `result.write_load` | integer | 0 | Staying above 0: the node store cannot write as fast as the node produces data; look at disk latency. |
 | `result.read_queue` | integer | 0 | Staying above 0: reads are queuing; disk is slow or a peer is asking for a lot of history. |
 | `result.read_threads_running` | integer | Below `read_threads_total` | Equal for long: read threads are saturated. |

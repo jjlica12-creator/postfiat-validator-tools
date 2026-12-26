@@ -1,0 +1,106 @@
+# path at tag v1.0.9 of postfiatorg/postfiatd <TAB> line <TAB> text that must be on that line
+src/xrpld/rpc/detail/Handler.cpp	115	{"get_counts", byRef(&doGetCounts), Role::ADMIN, NO_CONDITION},
+src/xrpld/rpc/handlers/GetCounts.cpp	45	if (i == 0)
+src/xrpld/rpc/handlers/GetCounts.cpp	57	if (i > 1)
+src/xrpld/rpc/handlers/GetCounts.cpp	64	auto objectCounts = CountedObjects::getInstance().getCounts(minObjectCount);
+src/xrpld/rpc/handlers/GetCounts.cpp	70	ret[k] = v;
+src/xrpld/rpc/handlers/GetCounts.cpp	73	if (app.config().useTxTables())
+src/xrpld/rpc/handlers/GetCounts.cpp	81	auto dbKB = db->getKBUsedAll();
+src/xrpld/rpc/handlers/GetCounts.cpp	83	if (dbKB > 0)
+src/xrpld/rpc/handlers/GetCounts.cpp	86	dbKB = db->getKBUsedLedger();
+src/xrpld/rpc/handlers/GetCounts.cpp	91	dbKB = db->getKBUsedTransaction();
+src/xrpld/rpc/handlers/GetCounts.cpp	97	std::size_t c = app.getOPs().getLocalTxCount();
+src/xrpld/rpc/handlers/GetCounts.cpp	98	if (c > 0)
+src/xrpld/rpc/handlers/GetCounts.cpp	103	ret[jss::write_load] = app.getNodeStore().getWriteLoad();
+src/xrpld/rpc/handlers/GetCounts.cpp	106	static_cast<int>(app.getInboundLedgers().fetchRate());
+src/xrpld/rpc/handlers/GetCounts.cpp	107	ret[jss::SLE_hit_rate] = app.cachedSLEs().rate();
+src/xrpld/rpc/handlers/GetCounts.cpp	108	ret[jss::ledger_hit_rate] = app.getLedgerMaster().getCacheHitRate();
+src/xrpld/rpc/handlers/GetCounts.cpp	109	ret[jss::AL_size] = Json::UInt(app.getAcceptedLedgerCache().size());
+src/xrpld/rpc/handlers/GetCounts.cpp	110	ret[jss::AL_hit_rate] = app.getAcceptedLedgerCache().getHitRate();
+src/xrpld/rpc/handlers/GetCounts.cpp	113	static_cast<int>(app.getNodeFamily().getFullBelowCache()->size());
+src/xrpld/rpc/handlers/GetCounts.cpp	115	app.getNodeFamily().getTreeNodeCache()->getCacheSize();
+src/xrpld/rpc/handlers/GetCounts.cpp	117	app.getNodeFamily().getTreeNodeCache()->getTrackSize();
+src/xrpld/rpc/handlers/GetCounts.cpp	120	auto s = UptimeClock::now();
+src/xrpld/rpc/handlers/GetCounts.cpp	122	textTime(uptime, s, "year", 365 * 24h);
+src/xrpld/rpc/handlers/GetCounts.cpp	127	ret[jss::uptime] = uptime;
+src/xrpld/rpc/handlers/GetCounts.cpp	129	app.getNodeStore().getCountsJson(ret);
+src/xrpld/rpc/handlers/GetCounts.cpp	140	int minCount = 10;
+src/xrpld/rpc/handlers/GetCounts.cpp	143	minCount = context.params[jss::min_count].asUInt();
+include/xrpl/basics/CountedObject.h	39	using Entry = std::pair<std::string, int>;
+include/xrpl/basics/CountedObject.h	102	std::atomic<int> count_;
+include/xrpl/basics/CountedObject.h	131	static CountedObjects::Counter c{beast::type_name<Object>()};
+include/xrpl/basics/CountedObject.h	138	getCounter().increment();
+include/xrpl/basics/CountedObject.h	141	CountedObject(CountedObject const&) noexcept
+include/xrpl/basics/CountedObject.h	143	getCounter().increment();
+include/xrpl/basics/CountedObject.h	151	getCounter().decrement();
+src/libxrpl/basics/CountedObject.cpp	44	// might be temporarily less than the actual count.
+src/libxrpl/basics/CountedObject.cpp	49	if (ctr->getCount() >= minimumThreshold)
+src/libxrpl/basics/CountedObject.cpp	53	std::sort(counts.begin(), counts.end());
+include/xrpl/beast/type_name.h	36	type_name()
+include/xrpl/beast/type_name.h	43	if (auto s = abi::__cxa_demangle(name.c_str(), nullptr, nullptr, nullptr))
+src/libxrpl/ledger/CachedView.cpp	35	static CountedObjects::Counter hits{"CachedView::hit"};
+src/libxrpl/ledger/CachedView.cpp	36	static CountedObjects::Counter hitsexpired{"CachedView::hitExpired"};
+src/libxrpl/ledger/CachedView.cpp	37	static CountedObjects::Counter misses{"CachedView::miss"};
+src/libxrpl/ledger/CachedView.cpp	63	if (cacheHit && baseRead)
+src/libxrpl/ledger/CachedView.cpp	64	hitsexpired.increment();
+src/libxrpl/ledger/CachedView.cpp	66	hits.increment();
+src/libxrpl/ledger/CachedView.cpp	68	misses.increment();
+include/xrpl/ledger/CachedSLEs.h	28	using CachedSLEs = TaggedCache<uint256, SLE const>;
+src/xrpld/core/detail/SociDB.cpp	133	getKBUsedAll(soci::session& s)
+src/xrpld/core/detail/SociDB.cpp	138	sqlite_api::sqlite3_memory_used() / kilobytes(1));
+src/xrpld/core/detail/SociDB.cpp	142	getKBUsedDB(soci::session& s)
+src/xrpld/core/detail/SociDB.cpp	149	conn, SQLITE_DBSTATUS_CACHE_USED, &cur, &hiw, 0);
+src/xrpld/app/rdb/backend/detail/SQLiteDatabase.cpp	812	return ripple::getKBUsedAll(lgrdb_->getSession());
+src/xrpld/app/rdb/backend/detail/SQLiteDatabase.cpp	823	return ripple::getKBUsedDB(lgrdb_->getSession());
+src/xrpld/app/rdb/backend/detail/SQLiteDatabase.cpp	837	return ripple::getKBUsedDB(txdb_->getSession());
+include/xrpl/basics/TaggedCache.ipp	109	return m_cache.size();
+include/xrpl/basics/TaggedCache.ipp	133	return m_cache_count;
+include/xrpl/basics/TaggedCache.ipp	157	return m_cache.size();
+include/xrpl/basics/TaggedCache.ipp	182	return m_hits * (100.0f / std::max(1.0f, total));
+include/xrpl/basics/TaggedCache.ipp	750	return double(m_hits) / tot;
+src/xrpld/app/ledger/detail/InboundLedgers.cpp	306	return 60 * fetchRate_.value(m_clock.now());
+src/xrpld/app/ledger/detail/LedgerMaster.cpp	1795	return mLedgerHistory.getCacheHitRate();
+src/xrpld/nodestore/detail/DatabaseNodeImp.h	100	return backend_->getWriteLoad();
+src/xrpld/nodestore/detail/Database.cpp	276	obj["read_queue"] = static_cast<Json::UInt>(read_.size());
+src/xrpld/nodestore/detail/Database.cpp	279	obj["read_threads_total"] = readThreads_.load();
+src/xrpld/nodestore/detail/Database.cpp	280	obj["read_threads_running"] = runningThreads_.load();
+src/xrpld/nodestore/detail/Database.cpp	281	obj["read_request_bundle"] = requestBundle_;
+src/xrpld/nodestore/detail/Database.cpp	283	obj[jss::node_writes] = std::to_string(storeCount_);
+src/xrpld/nodestore/detail/Database.cpp	284	obj[jss::node_reads_total] = std::to_string(fetchTotalCount_);
+src/xrpld/nodestore/detail/Database.cpp	285	obj[jss::node_reads_hit] = std::to_string(fetchHitCount_);
+src/xrpld/nodestore/detail/Database.cpp	286	obj[jss::node_written_bytes] = std::to_string(storeSz_);
+src/xrpld/nodestore/detail/Database.cpp	287	obj[jss::node_read_bytes] = std::to_string(fetchSz_);
+src/xrpld/nodestore/detail/Database.cpp	288	obj[jss::node_reads_duration_us] = std::to_string(fetchDurationUs_);
+include/xrpl/protocol/STAccount.h	31	class STAccount final : public STBase, public CountedObject<STAccount>
+include/xrpl/protocol/STAmount.h	49	class STAmount final : public STBase, public CountedObject<STAmount>
+include/xrpl/protocol/STArray.h	28	class STArray final : public STBase, public CountedObject<STArray>
+include/xrpl/protocol/STBitString.h	34	class STBitString final : public STBase, public CountedObject<STBitString<Bits>>
+include/xrpl/protocol/STBlob.h	34	class STBlob : public STBase, public CountedObject<STBlob>
+include/xrpl/protocol/STInteger.h	29	class STInteger : public STBase, public CountedObject<STInteger<Integer>>
+include/xrpl/protocol/STLedgerEntry.h	33	class STLedgerEntry final : public STObject, public CountedObject<STLedgerEntry>
+include/xrpl/protocol/STObject.h	56	class STObject : public STBase, public CountedObject<STObject>
+include/xrpl/protocol/STPathSet.h	35	class STPathElement final : public CountedObject<STPathElement>
+include/xrpl/protocol/STPathSet.h	119	class STPath final : public CountedObject<STPath>
+include/xrpl/protocol/STPathSet.h	177	class STPathSet final : public STBase, public CountedObject<STPathSet>
+include/xrpl/protocol/STTx.h	47	class STTx final : public STObject, public CountedObject<STTx>
+include/xrpl/protocol/STValidation.h	44	class STValidation final : public STObject, public CountedObject<STValidation>
+include/xrpl/protocol/STVector256.h	30	class STVector256 : public STBase, public CountedObject<STVector256>
+src/xrpld/app/ledger/AcceptedLedger.h	43	class AcceptedLedger : public CountedObject<AcceptedLedger>
+src/xrpld/app/ledger/AcceptedLedgerTx.h	45	class AcceptedLedgerTx : public CountedObject<AcceptedLedgerTx>
+src/xrpld/app/ledger/InboundLedger.h	39	public CountedObject<InboundLedger>
+src/xrpld/app/ledger/Ledger.h	79	public CountedObject<Ledger>
+src/xrpld/app/ledger/LedgerHolder.h	40	class LedgerHolder : public CountedObject<LedgerHolder>
+src/xrpld/app/ledger/detail/TransactionAcquire.h	33	public CountedObject<TransactionAcquire>
+src/xrpld/app/misc/CanonicalTXSet.h	38	class CanonicalTXSet : public CountedObject<CanonicalTXSet>
+src/xrpld/app/misc/HashRouter.h	129	class Entry : public CountedObject<Entry>
+src/xrpld/app/misc/Transaction.h	63	public CountedObject<Transaction>
+src/xrpld/core/Job.h	95	class Job : public CountedObject<Job>
+src/xrpld/nodestore/NodeObject.h	49	class NodeObject : public CountedObject<NodeObject>
+src/xrpld/rpc/InfoSub.h	36	class InfoSubRequest : public CountedObject<InfoSubRequest>
+src/xrpld/rpc/InfoSub.h	51	class InfoSub : public CountedObject<InfoSub>
+src/xrpld/shamap/SHAMapAccountStateLeafNode.h	35	public CountedObject<SHAMapAccountStateLeafNode>
+src/xrpld/shamap/SHAMapInnerNode.h	36	public CountedObject<SHAMapInnerNode>
+src/xrpld/shamap/SHAMapItem.h	35	class SHAMapItem : public CountedObject<SHAMapItem>
+src/xrpld/shamap/SHAMapNodeID.h	33	class SHAMapNodeID : public CountedObject<SHAMapNodeID>
+src/xrpld/shamap/SHAMapTxLeafNode.h	34	public CountedObject<SHAMapTxLeafNode>
+src/xrpld/shamap/SHAMapTxPlusMetaLeafNode.h	35	public CountedObject<SHAMapTxPlusMetaLeafNode>

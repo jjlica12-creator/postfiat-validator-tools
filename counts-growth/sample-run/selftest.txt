@@ -1,0 +1,299 @@
+ok    uptime '2 days'
+ok    uptime '1 day'
+ok    uptime '4 days, 1 minute'
+ok    uptime '4 days, 1 hour, 1 second'
+ok    uptime '1 year, 2 days, 3 hours, 4 minutes, 5 seconds'
+ok    uptime '59 seconds'
+ok    uptime '22 days, 21 hours, 55 minutes, 15 seconds'
+ok    uptime refused ''
+ok    uptime refused '   '
+ok    uptime refused None
+ok    uptime refused 5
+ok    uptime refused '2 day'
+ok    uptime refused '1 days'
+ok    uptime refused '0 days, 5 seconds'
+ok    uptime refused '5 seconds, 2 days'
+ok    uptime refused '2 days, 3 days'
+ok    uptime refused '2 days 3 hours'
+ok    uptime refused '2 weeks'
+ok    uptime refused 'two days'
+ok    uptime refused '2  days'
+ok    uptime refused '-2 days'
+ok    uptime refused '2 days,'
+ok    uptime refused '2.5 days'
+ok    time plain
+ok    time with fraction
+ok    time back to text
+ok    time refused '2026-01-05 00:00:30'
+ok    time refused '2026-01-05T00:00:30'
+ok    time refused '2026-13-05T00:00:30Z'
+ok    time refused ''
+ok    time refused None
+ok    time refused '2026-01-05T00:00:30+00:00'
+ok    fmt 40 places 1
+ok    fmt -19 places 1
+ok    fmt 0 places 1
+ok    fmt 1/20 places 1
+ok    fmt -1/20 places 1
+ok    fmt 1/25 places 1
+ok    fmt -1/25 places 1
+ok    fmt 69999/20 places 1
+ok    fmt 174997/50 places 1
+ok    fmt 29/20 places 1
+ok    fmt 1/8 places 4
+ok    fmt 49/800 places 4
+ok    fmt 3/2 places 0
+ok    fmt 5/2 places 0
+ok    fmt -3/2 places 0
+ok    fmt 7/5 places 0
+ok    fmt 1/3 places 3
+ok    fmt 2/3 places 3
+ok    fmt none
+ok    kind of ripple::STValidation
+ok    kind of ripple::HashRouter::Entry
+ok    kind of CachedView::hit
+ok    kind of CachedView::hitExpired
+ok    kind of CachedView::miss
+ok    kind of AL_size
+ok    kind of fullbelow_size
+ok    kind of treenode_cache_size
+ok    kind of treenode_track_size
+ok    kind of local_txs
+ok    kind of read_queue
+ok    kind of dbKBTotal
+ok    kind of dbKBLedger
+ok    kind of dbKBTransaction
+ok    kind of node_writes
+ok    kind of node_reads_total
+ok    kind of node_reads_hit
+ok    kind of node_written_bytes
+ok    kind of node_read_bytes
+ok    kind of node_reads_duration_us
+ok    kind of AL_hit_rate
+ok    kind of SLE_hit_rate
+ok    kind of ledger_hit_rate
+ok    kind of historical_perminute
+ok    kind of write_load
+ok    kind of read_threads_total
+ok    kind of read_threads_running
+ok    kind of read_request_bundle
+ok    kind of some_new_thing
+ok    kind of beast::Thing
+ok    kind of a:b
+ok    number int
+ok    number string
+ok    number negative string
+ok    number decimal
+ok    not a number True
+ok    not a number False
+ok    not a number 'abc'
+ok    not a number '1.5'
+ok    not a number ''
+ok    not a number None
+ok    not a number [1]
+ok    not a number Decimal('NaN')
+ok    flat at the edge below
+ok    growing just past the edge
+ok    flat at the edge above
+ok    shrinking just past the edge
+ok    first inside the later range
+ok    first below the later range, last lowest
+ok    first above the later range, last highest
+ok    percent 0 makes any step count
+ok    percent 0, equal is flat
+ok    percent 10 widens
+ok    absolute floor wins when larger
+ok    absolute floor, just past
+ok    absolute floor loses when smaller
+ok    threshold uses the largest value, not the lowest
+ok    threshold uses the highest later value
+ok    threshold edge with first largest
+ok    threshold from first when first is largest
+ok    negative values
+ok    negative values at the edge
+ok    threshold counts the highest later value
+ok    threshold counts the first value
+ok    threshold counts the lowest later value
+ok    missing first
+ok    missing last
+ok    missing middle only
+ok    compare fields
+ok    incomplete keeps what it has
+ok    fixture exit code
+ok    fixture stderr empty
+ok    line: snapshots
+ok    line: span
+ok    stdout has: object: growing 3, shrinking 2, flat 3, incomplete 2
+ok    stdout has: event: growing 2, incomplete 1
+ok    stdout has: cache size: growing 1, flat 1
+ok    stdout has: SQLite memory: flat 1
+ok    stdout has: node store total: growing 2
+ok    stdout has: gauge: flat 2
+ok    stdout has: setting: flat 1
+ok    stdout has: other: flat 1
+ok    stdout has: skipped fixture/series.jsonl:4: no answer (the node gave not
+ok    stdout has: skipped fixture/series.jsonl:5: not JSON
+ok    stdout has: skipped fixture/series.jsonl:6: answer status is 'error', no
+ok    stdout has: Container start time given by the input: 2026-01-01T00:00:00
+ok    stdout has: 3 of 4 snapshots carry the time they were taken; time minus 
+ok    stdout has: fixture/old.json carries no time; its uptime puts it at 2026
+ok    stdout has: sysstat kbcommit 2026-01-01 to 2026-01-04 (3 days): 1929 kB,
+ok    stdout has: sysstat kbswpused 2026-01-01 to 2026-01-04 (3 days): 300 kB,
+ok    stdout has: sysstat kbmemused 2026-01-01 to 2026-01-04 (3 days): 100 kB,
+ok    stdout has: sysstat lines not understood: 4
+ok    sysstat lines in order
+ok    csv row count
+ok    csv row 0 (counter)
+ok    csv row 1 (ripple::Alpha)
+ok    csv row 2 (ripple::Beta)
+ok    csv row 3 (ripple::Delta)
+ok    csv row 4 (ripple::Epsilon)
+ok    csv row 5 (ripple::Eta)
+ok    csv row 6 (ripple::Gamma)
+ok    csv row 7 (ripple::Iota)
+ok    csv row 8 (ripple::Kappa)
+ok    csv row 9 (ripple::Theta)
+ok    csv row 10 (ripple::Zeta)
+ok    csv row 11 ((all counted classes together))
+ok    csv row 12 (CachedView::hit)
+ok    csv row 13 (CachedView::hitExpired)
+ok    csv row 14 (CachedView::miss)
+ok    csv row 15 (AL_size)
+ok    csv row 16 (treenode_cache_size)
+ok    csv row 17 (dbKBTotal)
+ok    csv row 18 (node_reads_total)
+ok    csv row 19 (node_writes)
+ok    csv row 20 (AL_hit_rate)
+ok    csv row 21 (write_load)
+ok    csv row 22 (read_threads_total)
+ok    csv row 23 (some_new_thing)
+ok    csv row 24 (VmHWM)
+ok    csv row 25 (VmRSS)
+ok    csv row 26 (VmSwap)
+ok    csv row 27 (VmRSS+VmSwap)
+ok    text table order
+ok    report has once: # get_counts comparison
+ok    report has once: Threshold for flat: 5 % of the largest value, at l
+ok    report has once: ## Input
+ok    report has once: - first source line
+ok    report has once: - second source line
+ok    report has once: | `fixture/series.jsonl` | 2094 |
+ok    report has once: | `fixture/old.json` | 571 |
+ok    report has once: - snapshots compared: 4 (skipped: 3)
+ok    report has once: - skipped `fixture/series.jsonl:5`: not JSON
+ok    report has once: ## One process run?
+ok    report has once: - Container start time given by the input: 2026-01
+ok    report has once: ## Counters
+ok    report has once: ### object: live instances
+ok    report has once: ### event: tally
+ok    report has once: ### cache size:
+ok    report has once: ### SQLite memory:
+ok    report has once: ### node store total:
+ok    report has once: ### gauge:
+ok    report has once: ### setting:
+ok    report has once: ### other:
+ok    report has once: ## Process memory in the snapshots that carry it
+ok    report has once: 3 snapshots over 3601 s.
+ok    report has once: ## Host memory history (sysstat)
+ok    report has once: Lines not understood: 4.
+ok    report has once: | 2026-01-01 | 144 | 1072 | 500 | 700 | 144 | 100 
+ok    report has once: | 2026-01-02 | 139 | 9000 | 510 | 690 | 0 | - |
+ok    report has once: | 2026-01-03 | 144 | 2000 | 592 | 650 | 0 | - |
+ok    report has once: | 2026-01-04 | 140 | 3000 | 600 | 640 | 144 | 400 
+ok    report has once: | 2026-01-05 | 139 | 7000 | 610 | 630 | 0 | - |
+ok    report has once: - `kbcommit`, first to last full day (2026-01-01 t
+ok    report has once: - `kbswpused`, first to last full day (2026-01-01 
+ok    report has once: - `kbmemused`, first to last full day (2026-01-01 
+ok    report has once: ## Hand-written part
+ok    report has once: Section text here.
+ok    report has once: ## Second part
+ok    report has once: Last line.
+ok    report pieces in order
+ok    report ends with one newline
+ok    one blank line between sections
+ok    report row Beta
+ok    report row memory
+ok    report has hash of fixture/series.jsonl
+ok    report has hash of fixture/old.json
+ok    pct 0 exit
+ok    pct 0 object line
+ok    abs 400 object line
+ok    abs 400 node store line
+ok    series alone exit
+ok    series alone span
+ok    series alone Alpha row
+ok    small report: only the kinds present
+ok    two raw answers exit
+ok    two raw answers, same run not checked
+ok    refused: no files (exit)
+ok    refused: no files (no table)
+ok    refused: no files (message)
+ok    refused: one snapshot (exit)
+ok    refused: one snapshot (no table)
+ok    refused: one snapshot (message)
+ok    refused: one readable of two (exit)
+ok    refused: one readable of two (no table)
+ok    refused: one readable of two (message)
+ok    refused: no uptime (exit)
+ok    refused: no uptime (no table)
+ok    refused: no uptime (message)
+ok    refused: missing file (exit)
+ok    refused: missing file (no table)
+ok    refused: unknown option (exit)
+ok    refused: unknown option (no table)
+ok    refused: unknown option (message)
+ok    refused: option without value (exit)
+ok    refused: option without value (no table)
+ok    refused: option without value (message)
+ok    refused: negative percent (exit)
+ok    refused: negative percent (no table)
+ok    refused: negative percent (message)
+ok    refused: percent not a number (exit)
+ok    refused: percent not a number (no table)
+ok    refused: percent not a number (message)
+ok    refused: negative floor (exit)
+ok    refused: negative floor (no table)
+ok    refused: negative floor (message)
+ok    refused: missing sysstat file (exit)
+ok    refused: missing sysstat file (no table)
+ok    refused: same uptime twice (exit)
+ok    refused: same uptime twice (no table)
+ok    line numbers count blank lines
+ok    start range lowest first
+ok    one run? two metas 121 s apart, snapshots between them
+ok    one run? two metas 121 s apart, snapshots between them (table or not)
+ok    one run? two metas 121 s apart, snapshots between them (stderr)
+ok    one run? starts 120 s apart
+ok    one run? starts 120 s apart (table or not)
+ok    one run? starts 120 s apart (stderr)
+ok    one run? starts 121 s apart
+ok    one run? starts 121 s apart (table or not)
+ok    one run? starts 121 s apart (stderr)
+ok    one run? starts 121 s apart, other way
+ok    one run? starts 121 s apart, other way (table or not)
+ok    one run? starts 121 s apart, other way (stderr)
+ok    one run? meta 120 s from a snapshot
+ok    one run? meta 120 s from a snapshot (table or not)
+ok    one run? meta 120 s from a snapshot (stderr)
+ok    one run? meta 121 s from snapshots
+ok    one run? meta 121 s from snapshots (table or not)
+ok    one run? meta 121 s from snapshots (stderr)
+ok    one run? two metas 121 s apart
+ok    one run? two metas 121 s apart (table or not)
+ok    one run? two metas 121 s apart (stderr)
+ok    one run? two metas 120 s apart
+ok    one run? two metas 120 s apart (table or not)
+ok    one run? two metas 120 s apart (stderr)
+ok    one run? bad meta lines are skipped
+ok    one run? bad meta lines are skipped (table or not)
+ok    one run? bad meta lines are skipped (stderr)
+ok    one run? a wrapper with a bad time is skipped
+ok    one run? a wrapper with a bad time is skipped (table or not)
+ok    one run? a wrapper with a bad time is skipped (stderr)
+ok    bad meta: skipped lines named
+ok    bad meta: 2 compared
+ok    bad time: 2 compared
+ok    memory rows over the two wrapped snapshots only
+ok    memory rows 2/2
+ok    no memory rows without memory
+298 checks, 0 failed
