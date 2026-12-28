@@ -1,0 +1,7 @@
+## 7. Deviations and limits
+
+1. **The limits are this note's own.** The kernel and sysstat documents cited in `refs.tsv` define the counters and give no numbers. NOTE.md section 3 states each limit with the assumption behind it (about 1 ms for a swap read, 3 s for a ledger round). Neither assumption was measured here.
+2. **Reads of the host.** The collection ran once (16 samples). Before it there were two small read-only looks: one before the task was requested (the counters, to see that the data exists) and one after it was accepted (kernel, sysstat and Python versions and one `server_info`). The validator's routine health report also ran.
+3. **The self-test ran on macOS only.** There `date` has no nanoseconds, so the collector's sample times are unreadable in the self-test's collector case and the case accepts that. The time path was exercised on Linux by the live run only.
+4. **History of the checks.** The self-test passed on its first run (236 checks). The first mutation run killed 99 of 112: twelve survivors were limit changes of 0.001, smaller than the gap of the boundary cases (0.0011 for the rates, 0.01 for the history) (the step is now 0.02, stated in mutants.py), and one was a real gap (one sample must show no differences; a check was added, 237). One kill was by a crash and was replaced by a variant that fails an assertion. The run in this folder is the final one.
+5. **What the figures cannot show** is in NOTE.md section 5: no per-page view, no timing of single reads, major faults mix swap and file reads, rates are window means.

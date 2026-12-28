@@ -1,0 +1,27 @@
+MATCH    samples tool=16 awk=16
+MATCH    elapsed_s tool=900.568 awk=900.568
+MATCH    ledgers tool=298 awk=298
+MATCH    s_per_ledger tool=3.022 awk=3.022
+MATCH    delta vm.pswpin tool=0 awk=0
+MATCH    delta vm.pswpout tool=0 awk=0
+MATCH    delta vm.pgmajfault tool=111 awk=111
+MATCH    delta cg.pswpin tool=0 awk=0
+MATCH    delta cg.pgmajfault tool=0 awk=0
+MATCH    delta cg.workingset_refault_anon tool=0 awk=0
+MATCH    delta pr.majflt tool=0 awk=0
+MATCH    delta psi.mem_some tool=183821 awk=183821
+MATCH    delta psi.mem_full tool=171086 awk=171086
+MATCH    swapin_rate tool=0.000 awk=0.000
+MATCH    swapout_rate tool=0.000 awk=0.000
+MATCH    proc_majflt_rate tool=0.000 awk=0.000
+MATCH    cg_refault_anon_rate tool=0.000 awk=0.000
+MATCH    psi_mem_some_pct tool=0.020 awk=0.020
+MATCH    psi_mem_full_pct tool=0.019 awk=0.019
+MATCH    stall_ms_per_ledger tool=0.617 awk=0.617
+MATCH    swap_free_pct tool=59.630 awk=59.630
+MATCH    hist_swapin_max tool=8.730 awk=8.730
+MATCH    hist_majflt_max tool=9.090 awk=9.090
+MATCH    rows_W tool=1244 awk=1244
+MATCH    rows_B tool=1244 awk=1244
+MATCH    intervals_swapin_nonzero tool=700 awk=700
+figures=26 mismatches=0

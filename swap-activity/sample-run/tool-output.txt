@@ -1,0 +1,54 @@
+swapwatch 1.0.0
+window samples=16 elapsed_s=900.568 ledgers=298 s_per_ledger=3.022 unreadable_lines=0 complete=yes
+container before=[StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0] after=[StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0] unchanged=yes
+counter first last delta per_s per_ledger
+counter vm.pswpin 51369 51369 0 0.000000 0.000000
+counter vm.pswpout 867165 867165 0 0.000000 0.000000
+counter vm.pgmajfault 164268 164379 111 0.123256 0.372483
+counter vm.workingset_refault_anon 51946 51946 0 0.000000 0.000000
+counter vm.oom_kill 0 0 0 0.000000 0.000000
+counter cg.pswpin 46893 46893 0 0.000000 0.000000
+counter cg.pswpout 854318 854318 0 0.000000 0.000000
+counter cg.pgmajfault 41493 41493 0 0.000000 0.000000
+counter cg.workingset_refault_anon 47469 47469 0 0.000000 0.000000
+counter pr.majflt 39322 39322 0 0.000000 0.000000
+counter pr.minflt 1741805 1742374 569 0.631824 1.909396
+counter psi.mem_some 26136403 26320224 183821 204.116814 616.848993
+counter psi.mem_full 24411505 24582591 171086 189.975733 574.114094
+counter psi.io_some 5622583921 5624877101 2293180 2546.371719 7695.234899
+counter psi.io_full 5360832962 5362986227 2153265 2391.008599 7225.721477
+counter psi.cgmem_some 604220 604220 0 0.000000 0.000000
+counter psi.cgmem_full 581558 581558 0 0.000000 0.000000
+counter led.seq 9302479 9302777 298 0.330902 1.000000
+level pr.VmRSS first=1647720 last=1649156 change=1436
+level pr.VmSwap first=3227596 last=3227592 change=-4
+level cg.swap_current first=3450232832 last=3450232832 change=0
+level mi.MemAvailable first=1582964 last=1575140 change=-7824
+level mi.SwapFree first=5002132 last=5002132 change=0
+reconcile R1 cgroup pswpin <= host pswpin: 0 <= 0 OK
+reconcile R2 cgroup pgmajfault <= host pgmajfault: 0 <= 111 OK
+reconcile R3 process majflt <= cgroup pgmajfault: 0 <= 0 OK
+reconcile R4 cgroup refault_anon <= host refault_anon: 0 <= 0 OK
+reconcile R5 process VmSwap kB <= cgroup swap kB: 3227592 <= 3369368 OK
+reconcile R6 cgroup swap kB <= host swap used kB: 3369368 <= 3386472 OK
+history files=9 rows_W=1244 rows_B=1244 restart_marks=0 intervals_swapin_nonzero=700 intervals_swapin_ge_10=0
+day 2026-12-20 n=143 pswpin_mean=0.064 pswpin_max=4.45 pswpout_mean=1.394 pswpout_max=180.96 n_B=143 majflt_max=4.71
+day 2026-12-21 n=143 pswpin_mean=0.025 pswpin_max=0.68 pswpout_mean=0.084 pswpout_max=12.03 n_B=143 majflt_max=0.32
+day 2026-12-22 n=143 pswpin_mean=0.011 pswpin_max=0.27 pswpout_mean=0.000 pswpout_max=0.00 n_B=143 majflt_max=0.49
+day 2026-12-23 n=143 pswpin_mean=0.121 pswpin_max=8.73 pswpout_mean=1.041 pswpout_max=144.22 n_B=143 majflt_max=9.09
+day 2026-12-24 n=143 pswpin_mean=0.075 pswpin_max=4.28 pswpout_mean=0.623 pswpout_max=79.09 n_B=143 majflt_max=3.74
+day 2026-12-25 n=143 pswpin_mean=0.049 pswpin_max=1.73 pswpout_mean=0.484 pswpout_max=66.18 n_B=143 majflt_max=2.05
+day 2026-12-26 n=143 pswpin_mean=0.029 pswpin_max=1.02 pswpout_mean=0.313 pswpout_max=34.75 n_B=143 majflt_max=1.34
+day 2026-12-27 n=143 pswpin_mean=0.006 pswpin_max=0.09 pswpout_mean=0.000 pswpout_max=0.00 n_B=143 majflt_max=0.38
+day 2026-12-28 n=100 pswpin_mean=0.012 pswpin_max=0.40 pswpout_mean=0.000 pswpout_max=0.00 n_B=100 majflt_max=0.40
+check swapin_rate value=0.000 pages/s watch>=10.0 high>=100.0 grade=OK
+check swapout_rate value=0.000 pages/s watch>=100.0 high>=1000.0 grade=OK
+check proc_majflt_rate value=0.000 faults/s watch>=10.0 high>=100.0 grade=OK
+check cg_refault_anon_rate value=0.000 pages/s watch>=10.0 high>=100.0 grade=OK
+check psi_mem_some_pct value=0.020 % watch>=1.0 high>=10.0 grade=OK
+check psi_mem_full_pct value=0.019 % watch>=0.5 high>=5.0 grade=OK
+check stall_ms_per_ledger value=0.617 ms watch>=30.0 high>=300.0 grade=OK
+check swap_free_pct value=59.630 % watch<25.0 high<10.0 grade=OK
+check hist_swapin_max value=8.730 pages/s watch>=10.0 high>=100.0 grade=OK
+check hist_majflt_max value=9.090 faults/s watch>=10.0 high>=100.0 grade=OK
+overall=OK exit=0

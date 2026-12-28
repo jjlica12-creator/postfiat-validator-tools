@@ -1,0 +1,238 @@
+ok   base all still grades
+ok   base all still overall
+ok   base elapsed
+ok   base ledgers
+ok   base s_per_ledger
+ok   base swap_free_pct
+ok   base hist_swapin_max
+ok   base hist_majflt_max
+ok   base hist counts
+ok   base day rows
+ok   base reconcile
+ok   base reconcile R5 R6 figures
+ok   base unreadable complete
+ok   value swapin_rate 450/900
+ok   value swapout_rate 1350/900
+ok   value proc_majflt_rate 90/900
+ok   value cg_refault 225/900
+ok   value psi some 1.8s of 900s
+ok   value psi full 0.9s of 900s
+ok   value stall 1800ms over 300 ledgers
+ok   counter row vm.pswpin
+ok   counter row pr.majflt per ledger
+ok   value uneven window 1801/900.5
+ok   level VmSwap falls
+ok   level VmRSS rises
+ok   fmt half up
+ok   swapin_rate 8999 in 900 s below watch grades
+ok   swapin_rate 8999 in 900 s below watch overall
+ok   swapin_rate 9000 in 900 s at watch grades
+ok   swapin_rate 9000 in 900 s at watch overall
+ok   swapin_rate 89999 in 900 s below high grades
+ok   swapin_rate 89999 in 900 s below high overall
+ok   swapin_rate 90000 in 900 s at high grades
+ok   swapin_rate 90000 in 900 s at high overall
+ok   proc_majflt_rate 8999 in 900 s below watch grades
+ok   proc_majflt_rate 8999 in 900 s below watch overall
+ok   proc_majflt_rate 9000 in 900 s at watch grades
+ok   proc_majflt_rate 9000 in 900 s at watch overall
+ok   proc_majflt_rate 89999 in 900 s below high grades
+ok   proc_majflt_rate 89999 in 900 s below high overall
+ok   proc_majflt_rate 90000 in 900 s at high grades
+ok   proc_majflt_rate 90000 in 900 s at high overall
+ok   cg_refault_anon_rate 8999 in 900 s below watch grades
+ok   cg_refault_anon_rate 8999 in 900 s below watch overall
+ok   cg_refault_anon_rate 9000 in 900 s at watch grades
+ok   cg_refault_anon_rate 9000 in 900 s at watch overall
+ok   cg_refault_anon_rate 89999 in 900 s below high grades
+ok   cg_refault_anon_rate 89999 in 900 s below high overall
+ok   cg_refault_anon_rate 90000 in 900 s at high grades
+ok   cg_refault_anon_rate 90000 in 900 s at high overall
+ok   swapout_rate 89999 below watch grades
+ok   swapout_rate 89999 below watch overall
+ok   swapout_rate 90000 at watch grades
+ok   swapout_rate 90000 at watch overall
+ok   swapout_rate 899999 below high grades
+ok   swapout_rate 899999 below high overall
+ok   swapout_rate 900000 at high grades
+ok   swapout_rate 900000 at high overall
+ok   psi_some 8999999 us below 1 % grades
+ok   psi_some 8999999 us below 1 % overall
+ok   psi_some 9000000 us at 1 % grades
+ok   psi_some 9000000 us at 1 % overall
+ok   psi_some 89999999 us below 10 % grades
+ok   psi_some 89999999 us below 10 % overall
+ok   psi_some 90000000 us at 10 % grades
+ok   psi_some 90000000 us at 10 % overall
+ok   psi_full 4499999 us below 0.5 % grades
+ok   psi_full 4499999 us below 0.5 % overall
+ok   psi_full 4500000 us at 0.5 % grades
+ok   psi_full 4500000 us at 0.5 % overall
+ok   psi_full 44999999 us below 5 % grades
+ok   psi_full 44999999 us below 5 % overall
+ok   psi_full 45000000 us at 5 % grades
+ok   psi_full 45000000 us at 5 % overall
+ok   stall 4499999 us over 150 ledgers below 30 ms grades
+ok   stall 4499999 us over 150 ledgers below 30 ms overall
+ok   stall 4500000 us over 150 ledgers at 30 ms grades
+ok   stall 4500000 us over 150 ledgers at 30 ms overall
+ok   stall 44999999 us over 150 ledgers below 300 ms grades
+ok   stall 44999999 us over 150 ledgers below 300 ms overall
+ok   stall 45000000 us over 150 ledgers at 300 ms grades
+ok   stall 45000000 us over 150 ledgers at 300 ms overall
+ok   swap_free 2000000 of 8000000 at 25 % grades
+ok   swap_free 2000000 of 8000000 at 25 % overall
+ok   swap_free 1999999 below 25 % grades
+ok   swap_free 1999999 below 25 % overall
+ok   swap_free 800000 at 10 % grades
+ok   swap_free 800000 at 10 % overall
+ok   swap_free 799999 below 10 % grades
+ok   swap_free 799999 below 10 % overall
+ok   hist_swapin_max 9.99 grades
+ok   hist_swapin_max 9.99 overall
+ok   hist_swapin_max 9.99 count at or above watch
+ok   hist_majflt_max 9.99 grades
+ok   hist_majflt_max 9.99 overall
+ok   hist_swapin_max 10.00 grades
+ok   hist_swapin_max 10.00 overall
+ok   hist_swapin_max 10.00 count at or above watch
+ok   hist_majflt_max 10.00 grades
+ok   hist_majflt_max 10.00 overall
+ok   hist_swapin_max 99.99 grades
+ok   hist_swapin_max 99.99 overall
+ok   hist_swapin_max 99.99 count at or above watch
+ok   hist_majflt_max 99.99 grades
+ok   hist_majflt_max 99.99 overall
+ok   hist_swapin_max 100.00 grades
+ok   hist_swapin_max 100.00 overall
+ok   hist_swapin_max 100.00 count at or above watch
+ok   hist_majflt_max 100.00 grades
+ok   hist_majflt_max 100.00 overall
+ok   missing vm.pswpin in last sample grades
+ok   missing vm.pswpin in last sample overall
+ok   missing vm.pswpout in last sample grades
+ok   missing vm.pswpout in last sample overall
+ok   missing pr.majflt in last sample grades
+ok   missing pr.majflt in last sample overall
+ok   missing cg.workingset_refault_anon in last sample grades
+ok   missing cg.workingset_refault_anon in last sample overall
+ok   missing psi.mem_some in last sample grades
+ok   missing psi.mem_some in last sample overall
+ok   missing psi.mem_full in last sample grades
+ok   missing psi.mem_full in last sample overall
+ok   missing led.seq in last sample grades
+ok   missing led.seq in last sample overall
+ok   missing mi.SwapFree in last sample grades
+ok   missing mi.SwapFree in last sample overall
+ok   missing mi.SwapTotal in last sample grades
+ok   missing mi.SwapTotal in last sample overall
+ok   missing vm.pswpin in first sample grades
+ok   missing vm.pswpin in first sample overall
+ok   vm.pswpin goes backwards grades
+ok   vm.pswpin goes backwards overall
+ok   missing vm.pswpout in first sample grades
+ok   missing vm.pswpout in first sample overall
+ok   vm.pswpout goes backwards grades
+ok   vm.pswpout goes backwards overall
+ok   missing pr.majflt in first sample grades
+ok   missing pr.majflt in first sample overall
+ok   pr.majflt goes backwards grades
+ok   pr.majflt goes backwards overall
+ok   missing cg.workingset_refault_anon in first sample grades
+ok   missing cg.workingset_refault_anon in first sample overall
+ok   cg.workingset_refault_anon goes backwards grades
+ok   cg.workingset_refault_anon goes backwards overall
+ok   missing psi.mem_some in first sample grades
+ok   missing psi.mem_some in first sample overall
+ok   psi.mem_some goes backwards grades
+ok   psi.mem_some goes backwards overall
+ok   missing psi.mem_full in first sample grades
+ok   missing psi.mem_full in first sample overall
+ok   psi.mem_full goes backwards grades
+ok   psi.mem_full goes backwards overall
+ok   missing led.seq in first sample grades
+ok   missing led.seq in first sample overall
+ok   led.seq goes backwards grades
+ok   led.seq goes backwards overall
+ok   SwapTotal 0 grades
+ok   SwapTotal 0 overall
+ok   ledger did not move grades
+ok   ledger did not move overall
+ok   no swap history grades
+ok   no swap history overall
+ok   no paging history grades
+ok   no paging history overall
+ok   swap history header only grades
+ok   swap history header only overall
+ok   one sample grades
+ok   one sample overall
+ok   one sample has no differences
+ok   no sample grades
+ok   no sample overall
+ok   equal sample times grades
+ok   equal sample times overall
+ok   sample times go backwards grades
+ok   sample times go backwards overall
+ok   unreadable first time
+ok   empty input
+ok   blank ledger line
+ok   HIGH beats UNKNOWN grades
+ok   HIGH beats UNKNOWN overall
+ok   UNKNOWN beats WATCH grades
+ok   UNKNOWN beats WATCH overall
+ok   HIGH beats WATCH grades
+ok   HIGH beats WATCH overall
+ok   middle sample is not an end point grades
+ok   middle sample is not an end point overall
+ok   middle sample counted
+ok   unreadable sample lines counted
+ok   unreadable lines outside a block
+ok   missing end mark
+ok   restart mark
+ok   short history row is unreadable
+ok   non-number in history is skipped
+ok   history column found by name
+ok   history file count
+ok   container change shown
+ok   container same shown
+ok   R1 violated
+ok   R1 equal is ok
+ok   R2 violated, R3 ok
+ok   R3 violated
+ok   R4 violated
+ok   R5 violated
+ok   R5 equal is ok
+ok   R6 violated
+ok   R6 equal is ok
+ok   R1 unknown
+ok   R2 R3 unknown
+ok   R4 unknown
+ok   R5 R6 unknown
+ok   R6 unknown without SwapTotal
+ok   violated row does not change grades
+ok   cgroup swap bytes to kB rounds down
+ok   render first line
+ok   render window line
+ok   render counter line
+ok   render level line
+ok   render reconcile line
+ok   render history line
+ok   render day line
+ok   render check line up
+ok   render check line down
+ok   render check line half
+ok   render last line
+ok   render line count
+ok   render unknown value
+ok   render unknown counter
+ok   render unknown overall
+ok   cli exit codes
+ok   cli missing file
+ok   cli no argument
+ok   collector exit code
+ok   collector sample values
+ok   collector shape
+ok   collector sample times
+ok   collector unreadable lines
+ok   collector writes nothing in the tree
+checks=237 failed=0

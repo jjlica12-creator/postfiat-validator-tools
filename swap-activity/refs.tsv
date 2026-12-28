@@ -1,0 +1,28 @@
+v6.12	torvalds/linux	mm/page_io.c	301	count_vm_events(PSWPOUT, folio_nr_pages(folio));
+v6.12	torvalds/linux	mm/page_io.c	589	count_vm_events(PSWPIN, folio_nr_pages(folio));
+v6.12	torvalds/linux	include/linux/vm_event_item.h	32	enum vm_event_item { PGPGIN, PGPGOUT, PSWPIN, PSWPOUT,
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1533	workingset_refault_anon
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1534	Number of refaults of previously evicted anonymous pages.
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1584	pgmajfault (npn)
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1585	Number of major page faults incurred
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1683	memory.swap.current
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1687	The total amount of swap currently being used by the cgroup
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1781	memory.pressure
+v6.12	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1784	Shows pressure stall information for memory.
+v6.15	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1569	pswpin (npn)
+v6.15	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1572	pswpout (npn)
+v6.12	torvalds/linux	Documentation/accounting/psi.rst	45	The "some" line indicates the share of time in which at least some
+v6.12	torvalds/linux	Documentation/accounting/psi.rst	48	The "full" line indicates the share of time in which all non-idle
+v6.12	torvalds/linux	Documentation/accounting/psi.rst	62	The total absolute stall time
+v6.12	torvalds/linux	Documentation/accounting/psi.rst	63	(in us) is tracked and exported as well
+v6.12	torvalds/linux	Documentation/filesystems/proc.rst	278	VmSwap                      amount of swap used by anonymous private data
+v6.12	torvalds/linux	Documentation/filesystems/proc.rst	343	min_flt       number of minor faults
+v6.12	torvalds/linux	Documentation/filesystems/proc.rst	345	maj_flt       number of major faults
+v6.12	torvalds/linux	Documentation/admin-guide/sysctl/vm.rst	830	page-cluster controls the number of pages up to which consecutive pages
+v6.12	torvalds/linux	Documentation/admin-guide/sysctl/vm.rst	831	are read in from swap in a single attempt.
+v12.6.1	sysstat/sysstat	man/sar.in	145	.IP majflt/s
+v12.6.1	sysstat/sysstat	man/sar.in	146	Number of major faults the system has made per second, those which
+v12.6.1	sysstat/sysstat	man/sar.in	1539	.IP pswpin/s
+v12.6.1	sysstat/sysstat	man/sar.in	1540	Total number of swap pages the system brought in per second.
+v12.6.1	sysstat/sysstat	man/sar.in	1541	.IP pswpout/s
+v12.6.1	sysstat/sysstat	man/sar.in	1542	Total number of swap pages the system brought out per second.

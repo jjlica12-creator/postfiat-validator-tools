@@ -1,0 +1,114 @@
+unchanged copy: exit=0 checks=237 failed=0
+killed         limit swapin_rate watch raised | failed=4 | FAIL swapin_rate 9000 in 900 s at watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_ra
+killed         limit swapin_rate watch lowered | failed=2 | FAIL swapin_rate 8999 in 900 s below watch grades got={'swapin_rate': 'WATCH', 'swapout_rate': 'OK', 'proc_maj
+killed         limit swapin_rate high raised | failed=7 | FAIL swapin_rate 90000 in 900 s at high grades got={'swapin_rate': 'WATCH', 'swapout_rate': 'OK', 'proc_majflt
+killed         limit swapin_rate high lowered | failed=2 | FAIL swapin_rate 89999 in 900 s below high grades got={'swapin_rate': 'HIGH', 'swapout_rate': 'OK', 'proc_majf
+killed         limit swapout_rate watch raised | failed=2 | FAIL swapout_rate 90000 at watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'O
+killed         limit swapout_rate watch lowered | failed=2 | FAIL swapout_rate 89999 below watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'WATCH', 'proc_majflt_rat
+killed         limit swapout_rate high raised | failed=2 | FAIL swapout_rate 900000 at high grades got={'swapin_rate': 'OK', 'swapout_rate': 'WATCH', 'proc_majflt_rate':
+killed         limit swapout_rate high lowered | failed=2 | FAIL swapout_rate 899999 below high grades got={'swapin_rate': 'OK', 'swapout_rate': 'HIGH', 'proc_majflt_rate
+killed         limit proc_majflt_rate watch raised | failed=3 | FAIL proc_majflt_rate 9000 in 900 s at watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majf
+killed         limit proc_majflt_rate watch lowered | failed=2 | FAIL proc_majflt_rate 8999 in 900 s below watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_m
+killed         limit proc_majflt_rate high raised | failed=2 | FAIL proc_majflt_rate 90000 in 900 s at high grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majf
+killed         limit proc_majflt_rate high lowered | failed=2 | FAIL proc_majflt_rate 89999 in 900 s below high grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_m
+killed         limit cg_refault_anon_rate watch raised | failed=2 | FAIL cg_refault_anon_rate 9000 in 900 s at watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_
+killed         limit cg_refault_anon_rate watch lowered | failed=2 | FAIL cg_refault_anon_rate 8999 in 900 s below watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'pr
+killed         limit cg_refault_anon_rate high raised | failed=2 | FAIL cg_refault_anon_rate 90000 in 900 s at high grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_
+killed         limit cg_refault_anon_rate high lowered | failed=2 | FAIL cg_refault_anon_rate 89999 in 900 s below high grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'pr
+killed         limit psi_mem_some_pct watch raised | failed=2 | FAIL psi_some 9000000 us at 1 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK
+killed         limit psi_mem_some_pct watch lowered | failed=2 | FAIL psi_some 8999999 us below 1 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 
+killed         limit psi_mem_some_pct high raised | failed=2 | FAIL psi_some 90000000 us at 10 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': '
+killed         limit psi_mem_some_pct high lowered | failed=2 | FAIL psi_some 89999999 us below 10 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate'
+killed         limit psi_mem_full_pct watch raised | failed=2 | FAIL psi_full 4500000 us at 0.5 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': '
+killed         limit psi_mem_full_pct watch lowered | failed=2 | FAIL psi_full 4499999 us below 0.5 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate'
+killed         limit psi_mem_full_pct high raised | failed=2 | FAIL psi_full 45000000 us at 5 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'O
+killed         limit psi_mem_full_pct high lowered | failed=2 | FAIL psi_full 44999999 us below 5 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate':
+killed         limit stall_ms_per_ledger watch raised | failed=2 | FAIL stall 4500000 us over 150 ledgers at 30 ms grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_m
+killed         limit stall_ms_per_ledger watch lowered | failed=2 | FAIL stall 4499999 us over 150 ledgers below 30 ms grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'pro
+killed         limit stall_ms_per_ledger high raised | failed=2 | FAIL stall 45000000 us over 150 ledgers at 300 ms grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc
+killed         limit stall_ms_per_ledger high lowered | failed=2 | FAIL stall 44999999 us over 150 ledgers below 300 ms grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'p
+killed         limit swap_free_pct watch raised | failed=2 | FAIL swap_free 2000000 of 8000000 at 25 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_
+killed         limit swap_free_pct watch lowered | failed=2 | FAIL swap_free 1999999 below 25 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': '
+killed         limit swap_free_pct high raised | failed=2 | FAIL swap_free 800000 at 10 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK',
+killed         limit swap_free_pct high lowered | failed=2 | FAIL swap_free 799999 below 10 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'O
+killed         limit hist_swapin_max watch raised | failed=3 | FAIL hist_swapin_max 10.00 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'c
+killed         limit hist_swapin_max watch lowered | failed=3 | FAIL hist_swapin_max 9.99 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'cg
+killed         limit hist_swapin_max high raised | failed=2 | FAIL hist_swapin_max 100.00 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', '
+killed         limit hist_swapin_max high lowered | failed=2 | FAIL hist_swapin_max 99.99 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'c
+killed         limit hist_majflt_max watch raised | failed=2 | FAIL hist_majflt_max 10.00 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'c
+killed         limit hist_majflt_max watch lowered | failed=2 | FAIL hist_majflt_max 9.99 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'cg
+killed         limit hist_majflt_max high raised | failed=2 | FAIL hist_majflt_max 100.00 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', '
+killed         limit hist_majflt_max high lowered | failed=2 | FAIL hist_majflt_max 99.99 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'c
+killed         grade up: high needs more than the limit | failed=23 | FAIL swapin_rate 90000 in 900 s at high grades got={'swapin_rate': 'WATCH', 'swapout_rate': 'OK', 'proc_majflt
+killed         grade up: watch needs more than the limit | failed=21 | FAIL swapin_rate 9000 in 900 s at watch grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_ra
+killed         grade down: high at the limit | failed=2 | FAIL swap_free 800000 at 10 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK',
+killed         grade down: watch at the limit | failed=2 | FAIL swap_free 2000000 of 8000000 at 25 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_
+killed         grade: missing value is OK | failed=73 | FAIL missing vm.pswpin in last sample grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate
+killed         delta: still counter is missing | failed=127 | FAIL base all still grades got={'swapin_rate': 'UNKNOWN', 'swapout_rate': 'UNKNOWN', 'proc_majflt_rate': 'UNKN
+killed         delta: backwards counter accepted | failed=14 | FAIL vm.pswpin goes backwards grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK',
+killed         delta: one sample accepted | failed=1 | FAIL one sample has no differences got={0} want={None}
+killed         window: last sample is the second | failed=2 | FAIL middle sample is not an end point grades got={'swapin_rate': 'UNKNOWN', 'swapout_rate': 'UNKNOWN', 'proc_
+killed         window: equal times accepted | failed=2 | FAIL sample times go backwards grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK'
+killed         rate: wrong time unit | failed=38 | FAIL value swapin_rate 450/900 got='0.001' want='0.500'
+killed         pct: not a percentage | failed=15 | FAIL value psi some 1.8s of 900s got='0.002' want='0.200'
+killed         ledger: zero ledgers accepted as one | failed=2 | FAIL ledger did not move grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'cg_
+killed         s_per_ledger: wrong unit | failed=3 | FAIL base s_per_ledger got='3000.000' want='3.000'
+killed         per ledger: not divided | failed=3 | FAIL counter row vm.pswpin got=((50000, 50450, 450), '0.500000', '450.000000') want=((50000, 50450, 450), '0.5
+killed         stall: microseconds given as ms | failed=14 | FAIL value stall 1800ms over 300 ledgers got='6000.000' want='6.000'
+killed         stall: not per ledger | failed=14 | FAIL value stall 1800ms over 300 ledgers got='1800.000' want='6.000'
+killed         swap used: total | failed=2 | FAIL base reconcile R5 R6 figures got=[(3200000, 3276800), (3276800, 8000000)] want=[(3200000, 3276800), (3276
+killed         cgroup swap: 1000 not 1024 | failed=5 | FAIL base reconcile R5 R6 figures got=[(3200000, 3355443), (3355443, 4000000)] want=[(3200000, 3276800), (3276
+killed         reconcile: equal is violated | failed=15 | FAIL base reconcile got=['VIOLATED', 'VIOLATED', 'VIOLATED', 'VIOLATED', 'OK', 'OK'] want=['OK', 'OK', 'OK', '
+killed         reconcile: never violated | failed=7 | FAIL R1 violated got=['OK', 'OK', 'OK', 'OK', 'OK', 'OK'] want=['VIOLATED', 'OK', 'OK', 'OK', 'OK', 'OK']
+killed         reconcile R1 compares host with itself | failed=2 | FAIL R1 violated got=['OK', 'OK', 'OK', 'OK', 'OK', 'OK'] want=['VIOLATED', 'OK', 'OK', 'OK', 'OK', 'OK']
+killed         reconcile R2 sides swapped | failed=1 | FAIL R2 violated, R3 ok got=['OK', 'OK', 'OK', 'OK', 'OK', 'OK'] want=['OK', 'VIOLATED', 'OK', 'OK', 'OK', 'OK
+killed         reconcile R3 uses host faults | failed=1 | FAIL R2 R3 unknown got=['OK', 'UNKNOWN', 'OK', 'OK', 'OK', 'OK'] want=['OK', 'UNKNOWN', 'UNKNOWN', 'OK', 'OK',
+killed         reconcile R5 uses VmRSS | failed=3 | FAIL base reconcile R5 R6 figures got=[(1500000, 3276800), (3276800, 4000000)] want=[(3200000, 3276800), (3276
+killed         reconcile R6 uses SwapTotal | failed=2 | FAIL base reconcile R5 R6 figures got=[(3200000, 3276800), (3276800, 8000000)] want=[(3200000, 3276800), (3276
+killed         swap_free: used share | failed=6 | FAIL swap_free 1999999 below 25 % grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': '
+killed         swap_free: zero total accepted | failed=2 | FAIL SwapTotal 0 grades got={'swapin_rate': 'OK', 'swapout_rate': 'OK', 'proc_majflt_rate': 'OK', 'cg_refault_
+killed         history: smallest swap-in | failed=9 | FAIL base hist_swapin_max got='0.000' want='0.040'
+killed         history: smallest major faults | failed=7 | FAIL base hist_majflt_max got='0.010' want='2.500'
+killed         history: count above, not at, the limit | failed=1 | FAIL hist_swapin_max 10.00 count at or above watch got=0 want=1
+killed         history: zero counts as swap-in | failed=2 | FAIL base hist counts got=(1, 3, 3, 3, 0) want=(1, 3, 3, 2, 0)
+killed         history: day mean not divided | failed=2 | FAIL base day rows got=[('2026-12-20', 2, '0.060', '0.04', '1.500', '1.50', 2, '2.50'), ('2026-12-21', 1, '0.0
+killed         history: days grouped by month | failed=4 | FAIL base day rows got=[('2026-12', 3, '0.020', '0.04', '0.500', '1.50', 0, 'n/a'), ('2026-12-20', 0, 'n/a', '
+killed         history: swap-out column read as swap-in | failed=3 | FAIL base day rows got=[('2026-12-20', 2, '0.030', '0.04', '0.030', '0.04', 2, '2.50'), ('2026-12-21', 1, '0.0
+killed         history: paging file not counted | failed=1 | FAIL history file count got=1 want=2
+killed         check swapin reads cgroup | failed=22 | FAIL value swapin_rate 450/900 got='0.000' want='0.500'
+killed         check swapout reads swap-in | failed=21 | FAIL value swapout_rate 1350/900 got='0.500' want='1.500'
+killed         check majflt reads cgroup | failed=14 | FAIL value proc_majflt_rate 90/900 got='0.000' want='0.100'
+killed         check refault reads host | failed=13 | FAIL value cg_refault 225/900 got='0.000' want='0.250'
+killed         check psi some reads cgroup | failed=11 | FAIL value psi some 1.8s of 900s got='0.000' want='0.200'
+killed         check psi full reads some | failed=25 | FAIL value psi full 0.9s of 900s got='0.200' want='0.100'
+killed         stall reads full | failed=16 | FAIL value stall 1800ms over 300 ledgers got='3.000' want='6.000'
+killed         overall: UNKNOWN before HIGH | failed=1 | FAIL HIGH beats UNKNOWN overall got=('UNKNOWN', 3) want=('HIGH', 2)
+killed         overall: WATCH before UNKNOWN | failed=1 | FAIL UNKNOWN beats WATCH overall got=('WATCH', 1) want=('UNKNOWN', 3)
+killed         exit: UNKNOWN exits 0 | failed=36 | FAIL missing vm.pswpin in last sample overall got=('UNKNOWN', 0) want=('UNKNOWN', 3)
+killed         exit: WATCH exits 0 | failed=21 | FAIL swapin_rate 9000 in 900 s at watch overall got=('WATCH', 0) want=('WATCH', 1)
+killed         parse: any source name accepted | failed=1 | FAIL unreadable sample lines counted got=3 want=4
+killed         parse: four-word line accepted | failed=1 | FAIL unreadable sample lines counted got=3 want=4
+killed         parse: restart mark not recognised | failed=1 | FAIL restart mark got=(0, 1, 3) want=(1, 0, 3)
+killed         parse: short history row accepted | failed=1 | FAIL short history row is unreadable got=(0, 3, '0.040') want=(1, 2, '0.020')
+killed         parse: history columns by position | failed=1 | FAIL history column found by name got='2.500' want='1.000'
+killed         parse: unknown @ line not counted | failed=1 | FAIL unreadable lines outside a block got=1 want=2
+killed         parse: stray line not counted | failed=1 | FAIL unreadable lines outside a block got=1 want=2
+killed         parse: end mark ignored | failed=3 | FAIL base unreadable complete got=(0, False, 2) want=(0, True, 2)
+killed         parse: unreadable time is zero | failed=1 | FAIL unreadable first time got=(['OK', 'OK', 'OK', 'OK', 'OK', 'OK'], 'OK') want=(['UNKNOWN', 'UNKNOWN', 'UNKN
+killed         fmt: rounds down | failed=1 | FAIL fmt half up got=['0.12', '-0.12', '0.333', '0.000', '0.000', 'n/a', '3', '12.3'] want=['0.13', '-0.13', '
+killed         fmt: minus zero | failed=1 | FAIL fmt half up got=['0.13', '-0.13', '0.333', '0.001', '-0.000', 'n/a', '4', '12.3'] want=['0.13', '-0.13', 
+killed         render: limits shown with the wrong sign | failed=4 | FAIL render check line up got=False want=True
+killed         render: container always unchanged | failed=1 | FAIL container change shown got=False want=True
+killed         cli: exit code always 0 | failed=1 | FAIL cli exit codes got=[(0, 'overall=OK exit=0', ''), (0, 'overall=WATCH exit=1', ''), (0, 'overall=HIGH exit
+killed         collector: major faults from the wrong field | failed=1 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: minor faults from the wrong field | failed=1 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: name cut at the first bracket | failed=1 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: pressure average instead of total | failed=2 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: cgroup pressure read from the host file | failed=1 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: cgroup counters read from the host file | failed=1 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: counter names matched as prefixes | failed=1 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: status names matched as prefixes | failed=1 | FAIL collector sample values got={('vm', 'pswpin'): 11, ('vm', 'pswpout'): 12, ('vm', 'pgmajfault'): 13, ('vm'
+killed         collector: one sample too many | failed=1 | FAIL collector shape got=(3, True, 1, 1, ['after', 'before'], '2', '1') want=(2, True, 1, 1, ['after', 'before
+killed         collector: no end mark | failed=1 | FAIL collector shape got=(2, False, 1, 1, ['after', 'before'], '2', '1') want=(2, True, 1, 1, ['after', 'befor
+killed         collector: writes a file in the tree | failed=1 | FAIL collector writes nothing in the tree got=['left-behind', 'proc', 'sa', 'seq', 'sys'] want=['proc', 'sa', 
+mutants=112 killed=112 survived=0 not_found=0 killed_by_crash=0
