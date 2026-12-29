@@ -350,8 +350,8 @@ The last line of each output file in this folder, copied by the commands that bu
 - Grades in section 3 are about the measurement (complete, same process,
   counters moving forward, threads adding up to the process). There is no
   grade for "too much I/O": no documented limit exists to grade against.
-- The 26-minute rotation interval is from thread start times in this run, not
-  from the node's configuration, which was not read for this report.
+- The 26-minute rotation interval is worked out from thread start times in
+  this run. No configuration value is shown or used in this report.
 - Sharing: the thread ids, the container start time and the kernel version are
   in `collect.txt`. No address, host name or key is.
 
