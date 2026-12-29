@@ -1,0 +1,70 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1790	3.3  /proc/<pid>/io - Display the IO accounting fields
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1821	is simply the sum of bytes which this process passed to read() and pread().
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1823	physical disk IO was required (the read might have been satisfied from
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1831	The number of bytes which this task has caused, or shall cause to be written
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1838	I/O counter: read syscalls
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1846	I/O counter: write syscalls
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1856	be fetched from the storage layer. Done at the submit_bio() level, so it is
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1865	Attempt to count the number of bytes which this process caused to be sent to
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1866	the storage layer. This is done at page-dirtying time.
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1873	then deletes the file, it will in fact perform no writeout. But it will have
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1876	by truncating pagecache. A task can cause "negative" IO too. If this task
+v7.0	torvalds/linux	fs/proc/base.c	3032	static int do_io_accounting(struct task_struct *task, struct seq_file *m, int whole)
+v7.0	torvalds/linux	fs/proc/base.c	3041	if (!ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
+v7.0	torvalds/linux	fs/proc/base.c	3052	acct = sig->ioac;
+v7.0	torvalds/linux	fs/proc/base.c	3054	task_io_accounting_add(&acct, &t->ioac);
+v7.0	torvalds/linux	fs/proc/base.c	3058	acct = task->ioac;
+v7.0	torvalds/linux	fs/proc/base.c	3086	return do_io_accounting(task, m, 0);
+v7.0	torvalds/linux	fs/proc/base.c	3092	return do_io_accounting(task, m, 1);
+v7.0	torvalds/linux	fs/proc/base.c	3396	proc_tgid_io_accounting),
+v7.0	torvalds/linux	fs/proc/base.c	3737	proc_tid_io_accounting),
+v7.0	torvalds/linux	kernel/exit.c	209	task_io_accounting_add(&sig->ioac, &tsk->ioac);
+v7.0	torvalds/linux	kernel/fork.c	2142	task_io_accounting_init(&p->ioac);
+v7.0	torvalds/linux	include/linux/task_io_accounting_ops.h	13	current->ioac.read_bytes += bytes;
+v7.0	torvalds/linux	include/linux/task_io_accounting_ops.h	27	current->ioac.write_bytes += bytes;
+v7.0	torvalds/linux	include/linux/task_io_accounting_ops.h	41	current->ioac.cancelled_write_bytes += bytes;
+v1.0.9	postfiatorg/postfiatd	conanfile.py	29	'nudb/2.0.9',
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	55	nudb::store db_;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	396	keyBytes, keyValues, burstSize, scheduler, journal);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	256	db_.insert(e.getKey(), result.first, result.second, ec);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	280	do_insert(e);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/BatchWriter.cpp	55	m_scheduler.scheduleTask(*this);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/BatchWriter.cpp	105	m_callback.writeBatch(set);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/NodeStoreScheduler.cpp	34	if (!jobQueue_.addJob(jtWRITE, "NodeObject::store", [&task]() {
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	291	beast::setCurrentThreadName("SHAMapStore");
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	331	validatedSeq >= lastRotated + deleteInterval_ &&
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	344	clearPrior(lastRotated);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	355	&SHAMapStoreImp::copyNode,
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	399	auto newBackend = makeBackendRotating();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	409	dbRotating_->rotate(
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	539	auto backend{NodeStore::Manager::instance().make_Backend(
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	642	[db](LedgerIndex min) -> void { db->deleteBeforeLedgerSeq(min); });
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	656	db->deleteTransactionsBeforeLedgerSeq(min);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	63	archiveBackend_->setDeletePath();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	64	oldArchiveBackend = std::move(archiveBackend_);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	66	archiveBackend_ = std::move(writableBackend_);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	69	writableBackend_ = std::move(newBackend);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/ledger/Ledger.cpp	1005	auto const res = db->saveValidatedLedger(ledger, current);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/ledger/Ledger.cpp	1053	isCurrent ? jtPUBLEDGER : jtPUBOLDLEDGER,
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/basics/Log.cpp	200	std::lock_guard lock(mutex_);
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/basics/Log.cpp	201	file_.writeln(s);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/Workers.cpp	171	thread_ = std::thread{&Workers::Worker::run, this};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/Workers.cpp	212	beast::setCurrentThreadName(threadName_);
+2.0.9	cppalliance/NuDB	include/nudb/basic_store.hpp	138	basic_store() : ctx_(new context, true)
+2.0.9	cppalliance/NuDB	include/nudb/basic_store.hpp	140	ctx_->start();
+2.0.9	cppalliance/NuDB	include/nudb/impl/context.ipp	31	t_ = std::thread(&context::run, this);
+2.0.9	cppalliance/NuDB	include/nudb/impl/context.ipp	77	cv_f_.wait_until(lock, when + std::chrono::seconds{1});
+2.0.9	cppalliance/NuDB	include/nudb/impl/context.ipp	207	store->flush();
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	336	s_->p1.insert(h, key, data, size);
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	774	commit(m, work, ec_);
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	649	write(os, e.first.data, e.first.size);      // Data
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	732	e.second.write(s_->kf,
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/basics/Log.cpp	127	(*m_stream) << text;
+v7.0	torvalds/linux	kernel/fork.c	897	*dst = *src;
+v7.0	torvalds/linux	kernel/fork.c	920	err = arch_dup_task_struct(tsk, orig);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/Database.cpp	62	"db prefetch #" + std::to_string(i));
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/Database.cpp	104	fetchNodeObject(hash, seqn, FetchType::async);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/SociDB.cpp	253	jtWAL,
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/SociDB.cpp	262	self->checkpoint();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/SociDB.cpp	279	int ret = sqlite3_wal_checkpoint_v2(

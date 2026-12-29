@@ -1,0 +1,88 @@
+MATCH    samples tool=16 awk=16
+MATCH    elapsed_s tool=900.708 awk=900.708
+MATCH    ledgers tool=299 awk=299
+MATCH    max_threads tool=23 awk=23
+MATCH    process.rchar tool=281939636 awk=281939636
+MATCH    process.wchar tool=33044413 awk=33044413
+MATCH    process.syscr tool=88180 awk=88180
+MATCH    process.syscw tool=44183 awk=44183
+MATCH    process.read_bytes tool=0 awk=0
+MATCH    process.write_bytes tool=35569664 awk=35569664
+MATCH    process.cancelled_write_bytes tool=0 awk=0
+MATCH    attributed.rchar tool=281939636 awk=281939636
+MATCH    attributed.wchar tool=33044413 awk=33044413
+MATCH    attributed.syscr tool=88180 awk=88180
+MATCH    attributed.syscw tool=44183 awk=44183
+MATCH    attributed.read_bytes tool=0 awk=0
+MATCH    attributed.write_bytes tool=35569664 awk=35569664
+MATCH    attributed.cancelled_write_bytes tool=0 awk=0
+MATCH    exited_lo.rchar tool=20702057255 awk=20702057255
+MATCH    exited_lo.wchar tool=43750429261 awk=43750429261
+MATCH    exited_lo.syscr tool=5032274 awk=5032274
+MATCH    exited_lo.syscw tool=7947419 awk=7947419
+MATCH    exited_lo.read_bytes tool=135671808 awk=135671808
+MATCH    exited_lo.write_bytes tool=53023670272 awk=53023670272
+MATCH    exited_lo.cancelled_write_bytes tool=0 awk=0
+MATCH    exited_hi.rchar tool=20702057255 awk=20702057255
+MATCH    exited_hi.wchar tool=43750429261 awk=43750429261
+MATCH    exited_hi.syscr tool=5032274 awk=5032274
+MATCH    exited_hi.syscw tool=7947419 awk=7947419
+MATCH    exited_hi.read_bytes tool=135671808 awk=135671808
+MATCH    exited_hi.write_bytes tool=53023670272 awk=53023670272
+MATCH    exited_hi.cancelled_write_bytes tool=0 awk=0
+MATCH    growth_lo.write_bytes tool=35250176 awk=35250176
+MATCH    growth_hi.write_bytes tool=35250176 awk=35250176
+MATCH    persistent tool=22 awk=22
+MATCH    born tool=1 awk=1
+MATCH    exited tool=1 awk=1
+MATCH    transient tool=0 awk=0
+MATCH    gone_lines tool=0 awk=0
+MATCH    write 1131314/217953830 tool=0 awk=0
+MATCH    wchar 1131314/217953830 tool=0 awk=0
+MATCH    write 1135047/218110223 tool=11186176 awk=11186176
+MATCH    wchar 1135047/218110223 tool=10042171 awk=10042171
+MATCH    write 1178/957 tool=0 awk=0
+MATCH    wchar 1178/957 tool=0 awk=0
+MATCH    write 1465/1208 tool=49152 awk=49152
+MATCH    wchar 1465/1208 tool=46377 awk=46377
+MATCH    write 1466/1208 tool=0 awk=0
+MATCH    wchar 1466/1208 tool=0 awk=0
+MATCH    write 1467/1208 tool=2736128 awk=2736128
+MATCH    wchar 1467/1208 tool=3196058 awk=3196058
+MATCH    write 1468/1208 tool=2908160 awk=2908160
+MATCH    wchar 1468/1208 tool=3518324 awk=3518324
+MATCH    write 1469/1208 tool=2588672 awk=2588672
+MATCH    wchar 1469/1208 tool=3122482 awk=3122482
+MATCH    write 1470/1208 tool=3178496 awk=3178496
+MATCH    wchar 1470/1208 tool=3451222 awk=3451222
+MATCH    write 1471/1211 tool=0 awk=0
+MATCH    wchar 1471/1211 tool=0 awk=0
+MATCH    write 1472/1211 tool=0 awk=0
+MATCH    wchar 1472/1211 tool=0 awk=0
+MATCH    write 1475/1212 tool=0 awk=0
+MATCH    wchar 1475/1212 tool=0 awk=0
+MATCH    write 1476/1212 tool=0 awk=0
+MATCH    wchar 1476/1212 tool=0 awk=0
+MATCH    write 1477/1212 tool=0 awk=0
+MATCH    wchar 1477/1212 tool=0 awk=0
+MATCH    write 1478/1212 tool=0 awk=0
+MATCH    wchar 1478/1212 tool=0 awk=0
+MATCH    write 1479/1214 tool=0 awk=0
+MATCH    wchar 1479/1214 tool=0 awk=0
+MATCH    write 1486/1231 tool=0 awk=0
+MATCH    wchar 1486/1231 tool=0 awk=0
+MATCH    write 1487/1231 tool=1589248 awk=1589248
+MATCH    wchar 1487/1231 tool=1553728 awk=1553728
+MATCH    write 1488/1232 tool=0 awk=0
+MATCH    wchar 1488/1232 tool=0 awk=0
+MATCH    write 1489/1232 tool=0 awk=0
+MATCH    wchar 1489/1232 tool=0 awk=0
+MATCH    write 1490/1233 tool=0 awk=0
+MATCH    wchar 1490/1233 tool=0 awk=0
+MATCH    write 1491/1236 tool=0 awk=0
+MATCH    wchar 1491/1236 tool=0 awk=0
+MATCH    write 1492/1236 tool=0 awk=0
+MATCH    wchar 1492/1236 tool=0 awk=0
+MATCH    write 1139342/218264905 tool=11333632 awk=11333632
+MATCH    wchar 1139342/218264905 tool=8114051 awk=8114051
+figures=87 mismatches=0
