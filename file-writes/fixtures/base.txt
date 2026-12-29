@@ -1,0 +1,74 @@
+@begin collector=1 kernel=test n=3 interval=60
+@container before StartedAt=2026-01-01T00:00:00Z RestartCount=0
+@sample 1 t_ns=1000000000000
+p 1000 50000 10 100 0 40960 0
+f 0 0100002 0 5 5 0 0 /dev/null
+f 3 0102001 1000 8 101 1000 8 /var/log/postfiatd/debug.log
+f 4 02500002 0 8 102 8192 16 /var/lib/postfiatd/db/ledger.db
+f 5 02500002 0 8 103 4000 8 /var/lib/postfiatd/db/ledger.db-wal
+f 6 02500002 0 8 104 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 7 0102002 0 8 105 10000 24 /var/lib/postfiatd/db/nudb/a/nudb.dat
+f 8 0100002 0 8 106 8192 16 /var/lib/postfiatd/db/nudb/a/nudb.key
+f 9 0102002 0 8 107 0 0 /var/lib/postfiatd/db/nudb/a/nudb.log
+f 10 02500002 0 8 108 4096 8 /var/lib/postfiatd/db/wallet.db
+f 11 02500002 0 8 108 4096 8 /var/lib/postfiatd/db/wallet.db
+f 12 0100002 0 8 109 500 8 /var/lib/x/old file.tmp (deleted)
+f 16 0102001 700 8 110 700 8 /var/log/postfiatd/audit.log
+o 1 01 pipe
+o 2 02004002 socket
+o 17 02004002 socket
+o 18 04002 socket
+o 19 02000002 anon_inode
+o 20 02004002 anon_inode
+q 1000 50100 10 101 0 45056 0 1000000150000
+led 500
+@sample 2 t_ns=1060500000000
+p 1500 90000 15 300 0 81920 0
+f 0 0100002 0 5 5 0 0 /dev/null
+f 3 0102001 3000 8 101 3100 8 /var/log/postfiatd/debug.log
+f 4 02500002 0 8 102 8192 16 /var/lib/postfiatd/db/ledger.db
+f 5 02500002 0 8 103 12000 24 /var/lib/postfiatd/db/ledger.db-wal
+f 6 02500002 0 8 104 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 7 0102002 0 8 105 15000 32 /var/lib/postfiatd/db/nudb/a/nudb.dat
+f 8 0100002 0 8 106 8192 16 /var/lib/postfiatd/db/nudb/a/nudb.key
+f 9 0102002 0 8 107 2048 8 /var/lib/postfiatd/db/nudb/a/nudb.log
+f 10 02500002 0 8 108 4096 8 /var/lib/postfiatd/db/wallet.db
+f 11 02500002 0 8 108 4096 8 /var/lib/postfiatd/db/wallet.db
+f 12 0100002 0 8 109 300 8 /var/lib/x/old file.tmp (deleted)
+f 13 0102002 0 8 120 92 8 /var/lib/postfiatd/db/nudb/b/nudb.dat
+f 14 0100002 0 9 5 100 8 /tmp/scratch.bin
+gone 15
+f 16 0102001 900 8 110 900 8 /var/log/postfiatd/audit.log
+o 1 01 pipe
+o 2 02004002 socket
+o 17 02004002 socket
+o 18 04002 socket
+o 19 02000002 anon_inode
+o 20 02004002 anon_inode
+q 1500 90500 15 303 0 83968 0 1060500150000
+led 520
+@sample 3 t_ns=1121250000000
+p 2100 140000 21 520 0 122880 0
+f 0 0100002 0 5 5 0 0 /dev/null
+f 3 0102001 6000 8 101 6000 16 /var/log/postfiatd/debug.log
+f 4 02500002 0 8 102 12288 24 /var/lib/postfiatd/db/ledger.db
+f 5 02500002 0 8 103 4000 8 /var/lib/postfiatd/db/ledger.db-wal
+f 6 02500002 0 8 104 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 7 0102002 0 8 105 21000 48 /var/lib/postfiatd/db/nudb/a/nudb.dat
+f 8 0100002 0 8 106 8192 16 /var/lib/postfiatd/db/nudb/a/nudb.key
+f 9 0102002 0 8 107 0 0 /var/lib/postfiatd/db/nudb/a/nudb.log
+f 10 02500002 0 8 108 4096 8 /var/lib/postfiatd/db/wallet.db
+f 11 02500002 0 8 108 4096 8 /var/lib/postfiatd/db/wallet.db
+f 13 0102002 0 8 120 5092 16 /var/lib/postfiatd/db/nudb/b/nudb.dat
+f 16 0102001 50 8 131 50 8 /var/log/postfiatd/audit.log
+o 1 01 pipe
+o 2 02004002 socket
+o 17 02004002 socket
+o 18 04002 socket
+o 21 04002 socket
+o 19 02000002 anon_inode
+o 20 02004002 anon_inode
+q 2100 140200 21 521 0 126976 0 1121250150000
+led 540
+@container after StartedAt=2026-01-01T00:00:00Z RestartCount=0
+@end

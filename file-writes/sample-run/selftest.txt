@@ -1,0 +1,267 @@
+PASS base: exit code (WATCH) = 1
+PASS base: window = window samples=3 expected=3 elapsed_s=121.250 ledgers=40 first_ledger=500 last_ledger=540
+PASS base: descriptors, first sample = descriptors sample=first total=18 files=12 anon_inode=2 pipe=1 socket=3
+PASS base: descriptors, last sample = descriptors sample=last total=19 files=12 anon_inode=2 pipe=1 socket=4
+PASS base: file 8:101 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = log persistent 0 1 1 1000 6000 5000 0 5000 4096 4096 5000 125.0 14.15
+PASS base: file 8:101 path = /var/log/postfiatd/debug.log
+PASS base: file 8:102 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = sqlite-db persistent 0 1 0 8192 12288 4096 0 4096 4096 4096 n/a 102.4 11.59
+PASS base: file 8:102 path = /var/lib/postfiatd/db/ledger.db
+PASS base: file 8:103 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = sqlite-wal persistent 0 1 0 4000 4000 8000 8000 0 8192 0 n/a 200.0 22.63
+PASS base: file 8:103 path = /var/lib/postfiatd/db/ledger.db-wal
+PASS base: file 8:104 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = sqlite-shm persistent 0 1 0 32768 32768 0 0 0 0 0 n/a 0.0 0.00
+PASS base: file 8:104 path = /var/lib/postfiatd/db/ledger.db-shm
+PASS base: file 8:105 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = nudb-data persistent 0 1 1 10000 21000 11000 0 11000 12288 12288 0 275.0 31.12
+PASS base: file 8:105 path = /var/lib/postfiatd/db/nudb/a/nudb.dat
+PASS base: file 8:106 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = nudb-key persistent 0 1 0 8192 8192 0 0 0 0 0 n/a 0.0 0.00
+PASS base: file 8:106 path = /var/lib/postfiatd/db/nudb/a/nudb.key
+PASS base: file 8:107 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = nudb-log persistent 0 1 1 0 0 2048 2048 0 4096 0 0 51.2 5.79
+PASS base: file 8:107 path = /var/lib/postfiatd/db/nudb/a/nudb.log
+PASS base: file 8:108 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = sqlite-db persistent 0 2 0 4096 4096 0 0 0 0 0 n/a 0.0 0.00
+PASS base: file 8:108 path = /var/lib/postfiatd/db/wallet.db
+PASS base: file 8:109 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = other closed 1 1 0 500 300 0 200 -200 0 0 n/a 0.0 0.00
+PASS base: file 8:109 path = /var/lib/x/old file.tmp
+PASS base: file 8:110 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = log closed 0 1 1 700 900 200 0 200 0 0 200 5.0 0.57
+PASS base: file 8:110 path = /var/log/postfiatd/audit.log
+PASS base: file 8:120 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = nudb-data opened 0 1 1 92 5092 5000 0 5000 4096 4096 0 125.0 14.15
+PASS base: file 8:120 path = /var/lib/postfiatd/db/nudb/b/nudb.dat
+PASS base: file 8:131 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = log opened 0 1 1 50 50 0 0 0 0 0 0 0.0 0.00
+PASS base: file 8:131 path = /var/log/postfiatd/audit.log
+PASS base: file 9:5 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = other transient 0 1 0 100 100 0 0 0 0 0 n/a 0.0 0.00
+PASS base: file 9:5 path = /tmp/scratch.bin
+PASS base: file 5:5 (kind life deleted fds append size_first size_last grown shrunk net alloc_grown alloc_net pos_delta per_ledger share) = device persistent 0 1 0 0 0 0 0 0 0 0 n/a 0.0 n/a
+PASS base: file 5:5 path = /dev/null
+PASS base: file order is by growth, then path, then id = ['8:105', '8:103', '8:120', '8:101', '8:102', '8:107', '8:110', '5:5', '9:5', '8:104', '8:106', '8:108', '8:109', '8:131']
+PASS base: kind log (files grown shrunk net alloc_grown alloc_net per_ledger share) = 3 5200 0 5200 4096 4096 130.0 14.71
+PASS base: kind sqlite-db (files grown shrunk net alloc_grown alloc_net per_ledger share) = 2 4096 0 4096 4096 4096 102.4 11.59
+PASS base: kind sqlite-wal (files grown shrunk net alloc_grown alloc_net per_ledger share) = 1 8000 8000 0 8192 0 200.0 22.63
+PASS base: kind sqlite-shm (files grown shrunk net alloc_grown alloc_net per_ledger share) = 1 0 0 0 0 0 0.0 0.00
+PASS base: kind nudb-data (files grown shrunk net alloc_grown alloc_net per_ledger share) = 2 16000 0 16000 16384 16384 400.0 45.27
+PASS base: kind nudb-key (files grown shrunk net alloc_grown alloc_net per_ledger share) = 1 0 0 0 0 0 0.0 0.00
+PASS base: kind nudb-log (files grown shrunk net alloc_grown alloc_net per_ledger share) = 1 2048 2048 0 4096 0 51.2 5.79
+PASS base: kind other (files grown shrunk net alloc_grown alloc_net per_ledger share) = 2 0 200 -200 0 0 0.0 0.00
+PASS base: kind lines in the fixed order, no device line = ['log', 'sqlite-db', 'sqlite-wal', 'sqlite-shm', 'nudb-data', 'nudb-key', 'nudb-log', 'other']
+PASS base: total = total files=13 grown=35344 shrunk=10248 net=25096 alloc_grown=36864 alloc_net=24576 per_ledger=883.6
+PASS base: process = process rchar=1100 wchar=90000 syscr=11 syscw=420 read_bytes=0 write_bytes=81920 cancelled_write_bytes=0
+PASS base: process_lo (first q to last p) = process_lo rchar=1100 wchar=89900 syscr=11 syscw=419 read_bytes=0 write_bytes=77824 cancelled_write_bytes=0
+PASS base: process_hi (first p to last q) = process_hi rchar=1100 wchar=90200 syscr=11 syscw=421 read_bytes=0 write_bytes=86016 cancelled_write_bytes=0
+PASS base: reconcile = reconcile grown=35344 write_bytes=81920 visible_pct=43.14 not_visible=46576 not_visible_pct=56.86 visible_pct_lo=41.09 visible_pct_hi=45.42 alloc_grown_pct=45.00 write_bytes_of_wchar_pct=91.02 write_bytes_per_ledger=2048.0
+PASS base: lifecycle = lifecycle persistent=8 opened=2 closed=2 transient=1 replaced_paths=1 gone_lines=1
+PASS base: checks = ['check name=complete grade=OK samples=3 expected=3 end=1 unreadable=0', 'check name=restart grade=OK before_equals_after=1', 'check name=counters grade=OK backward_steps=0', 'check name=descriptors grade=WATCH gone_lines=1', 'check name=stable_set grade=WATCH opened=2 closed=2 transient=1 replaced_paths=1', 'check name=append grade=OK append_files=6 position_past_size=0', 'check name=coverage grade=OK grown=35344 write_bytes_hi=86016', 'check name=ledgers grade=OK ledgers=40']
+PASS base: overall = overall WATCH reasons=descriptors,stable_set
+PASS base: first line names the tool version = filewrites 1.0
+PASS two descriptors on one file, sizes differ within a sample: the last line read counts (grown, alloc_grown, size_last) = 904 4096 5000 2
+PASS file not seen in the middle sample: growth is taken between its two sightings = persistent 4096 4096 8192 12288
+PASS ... and the total is unchanged = 35344
+PASS growth of a device node is shown on its line but not in the totals = ('77 n/a', '35344', '13')
+PASS same device and inode as another line: one file (the device number is part of the identity) = ('12', '0', '100')
+PASS a new inode under another path is not a replaced path = 0
+PASS ... stable_set is still WATCH for the opened and closed files = WATCH
+PASS deleted mark is taken from the last sighting = 1
+PASS '(deleted)' counts only at the end of the path = 0 /var/lib/x/old file.tmp (deleted) x
+PASS mini: exit code (OK) = 0
+PASS mini: overall = overall OK reasons=none
+PASS mini: window = window samples=2 expected=2 elapsed_s=10.000 ledgers=4 first_ledger=100 last_ledger=104
+PASS mini: log file = log persistent 0 1 1 500 1500 1000 0 1000 0 0 1000 250.0 100.00
+PASS mini: key file = nudb-key persistent 0 1 0 4096 4096 0 0 0 0 0 n/a 0.0 0.00
+PASS mini: reconcile = reconcile grown=1000 write_bytes=12288 visible_pct=8.14 not_visible=11288 not_visible_pct=91.86 visible_pct_lo=8.14 visible_pct_hi=8.14 alloc_grown_pct=0.00 write_bytes_of_wchar_pct=175.54 write_bytes_per_ledger=3072.0
+PASS mini: all eight checks OK = ['OK', 'OK', 'OK', 'OK', 'OK', 'OK', 'OK', 'OK']
+PASS no @end line: overall = overall UNKNOWN reasons=complete
+PASS no @end line: exit code = 3
+PASS no @end line: detail = 0
+PASS header says 3 samples, 2 present: overall = overall UNKNOWN reasons=complete
+PASS header says 3 samples, 2 present: exit code = 3
+PASS header says 3 samples, 2 present: detail = 2 3
+PASS header without n: overall = overall UNKNOWN reasons=complete
+PASS header without n: exit code = 3
+PASS a line the tool cannot read: overall = overall UNKNOWN reasons=complete
+PASS a line the tool cannot read: exit code = 3
+PASS a line the tool cannot read: detail = 1
+PASS a line before the first sample: overall = overall UNKNOWN reasons=complete
+PASS a line before the first sample: exit code = 3
+PASS file line without a path: overall = overall UNKNOWN reasons=complete
+PASS file line without a path: exit code = 3
+PASS file line with a negative size: overall = overall UNKNOWN reasons=complete
+PASS file line with a negative size: exit code = 3
+PASS file line with a negative block count: overall = overall UNKNOWN reasons=complete
+PASS file line with a negative block count: exit code = 3
+PASS file line with a negative position: overall = overall UNKNOWN reasons=complete
+PASS file line with a negative position: exit code = 3
+PASS file line with flags that are not octal: overall = overall UNKNOWN reasons=complete
+PASS file line with flags that are not octal: exit code = 3
+PASS other-descriptor line with five words: overall = overall UNKNOWN reasons=complete
+PASS other-descriptor line with five words: exit code = 3
+PASS other-descriptor line with flags that are not octal: overall = overall UNKNOWN reasons=complete
+PASS other-descriptor line with flags that are not octal: exit code = 3
+PASS second p line in one sample: overall = overall UNKNOWN reasons=complete
+PASS second p line in one sample: exit code = 3
+PASS p line with a negative counter: overall = overall UNKNOWN reasons=complete,no_window
+PASS p line with a negative counter: exit code = 3
+PASS p line with eight counters: overall = overall UNKNOWN reasons=complete,no_window
+PASS p line with eight counters: exit code = 3
+PASS gone line with three words: overall = overall UNKNOWN reasons=complete
+PASS gone line with three words: exit code = 3
+PASS q line missing in the last sample: overall = overall UNKNOWN reasons=no_window
+PASS q line missing in the last sample: exit code = 3
+PASS p line missing in the last sample: overall = overall UNKNOWN reasons=no_window
+PASS p line missing in the last sample: exit code = 3
+PASS no file line in the last sample: overall = overall UNKNOWN reasons=no_window
+PASS no file line in the last sample: exit code = 3
+PASS both samples carry the same time: overall = overall UNKNOWN reasons=no_window
+PASS both samples carry the same time: exit code = 3
+PASS one sample only: overall = overall UNKNOWN reasons=no_window
+PASS one sample only: exit code = 3
+PASS no window: the output is three lines = ['filewrites 1.0', 'window samples=2 expected=2', 'overall UNKNOWN reasons=no_window']
+PASS container line differs after the run: overall = overall UNKNOWN reasons=restart
+PASS container line differs after the run: exit code = 3
+PASS container line differs after the run: detail = 0
+PASS start time differs after the run: overall = overall UNKNOWN reasons=restart
+PASS start time differs after the run: exit code = 3
+PASS no container line after the run: overall = overall UNKNOWN reasons=restart
+PASS no container line after the run: exit code = 3
+PASS no container line at all: overall = overall UNKNOWN reasons=restart
+PASS no container line at all: exit code = 3
+PASS wchar goes backward between samples: overall = overall UNKNOWN reasons=counters
+PASS wchar goes backward between samples: exit code = 3
+PASS wchar goes backward between samples: detail = 1
+PASS write_bytes lower at the end of a sample than at its start: overall = overall UNKNOWN reasons=counters
+PASS write_bytes lower at the end of a sample than at its start: exit code = 3
+PASS write_bytes lower at the end of a sample than at its start: detail = 1
+PASS two counters go backward: overall = overall UNKNOWN reasons=counters
+PASS two counters go backward: exit code = 3
+PASS two counters go backward: detail = 2
+PASS counters equal in both samples (nothing written) is not a reset: overall = overall WATCH reasons=coverage
+PASS counters equal in both samples (nothing written) is not a reset: exit code = 1
+PASS counters equal in both samples (nothing written) is not a reset: visible share = n/a
+PASS counters equal in both samples (nothing written) is not a reset: write_bytes of wchar = n/a
+PASS counters equal in both samples (nothing written) is not a reset: counters = OK
+PASS no ledger number in the last sample: overall = overall UNKNOWN reasons=ledgers
+PASS no ledger number in the last sample: exit code = 3
+PASS no ledger number in the last sample: detail = n/a
+PASS no ledger number in the last sample: per ledger = n/a
+PASS no ledger number in the last sample: window = n/a
+PASS no ledger number in the last sample: write bytes per ledger = n/a
+PASS ledger number did not move: overall = overall UNKNOWN reasons=ledgers
+PASS ledger number did not move: exit code = 3
+PASS ledger number did not move: detail = 0
+PASS ledger number did not move: per ledger = n/a
+PASS ledger number went backward: overall = overall UNKNOWN reasons=ledgers
+PASS ledger number went backward: exit code = 3
+PASS ledger number went backward: detail = -1
+PASS ledger number went backward: per ledger = n/a
+PASS one ledger: overall = overall OK reasons=none
+PASS one ledger: exit code = 0
+PASS one ledger: per ledger = 1000.0
+PASS one gone line: overall = overall WATCH reasons=descriptors
+PASS one gone line: exit code = 1
+PASS one gone line: detail = 1
+PASS two gone lines: overall = overall WATCH reasons=descriptors
+PASS two gone lines: exit code = 1
+PASS two gone lines: detail = 2
+PASS append file: position past the size: overall = overall WATCH reasons=append
+PASS append file: position past the size: exit code = 1
+PASS append file: position past the size: detail = 1 1
+PASS append file: position past the size: position change = 999
+PASS append file: position equal to the size is fine: overall = overall OK reasons=none
+PASS append file: position equal to the size is fine: exit code = 0
+PASS file without the append flag: position past the size is not judged: overall = overall OK reasons=none
+PASS file without the append flag: position past the size is not judged: exit code = 0
+PASS file without the append flag: position past the size is not judged: detail = 1 0
+PASS second descriptor on the log without the append flag: overall = overall OK reasons=none
+PASS second descriptor on the log without the append flag: exit code = 0
+PASS second descriptor on the log without the append flag: append kept, position from the append descriptor = 1 1000 2
+PASS position past the size on the first of two descriptors is kept: overall = overall WATCH reasons=append
+PASS position past the size on the first of two descriptors is kept: exit code = 1
+PASS position past the size on the first of two descriptors is kept: detail = 1
+PASS second descriptor without the append flag far past the size is not judged: overall = overall OK reasons=none
+PASS second descriptor without the append flag far past the size is not judged: exit code = 0
+PASS second descriptor without the append flag far past the size is not judged: detail = 1 0
+PASS append descriptor read second: overall = overall OK reasons=none
+PASS append descriptor read second: exit code = 0
+PASS append descriptor read second: detail = 1 1000 2
+PASS growth equal to the upper write_bytes bound: overall = overall OK reasons=none
+PASS growth equal to the upper write_bytes bound: exit code = 0
+PASS growth equal to the upper write_bytes bound: detail = check name=coverage grade=OK grown=12288 write_bytes_hi=12288
+PASS growth equal to the upper write_bytes bound: visible share = 100.00 0 0.00
+PASS growth one byte above the upper bound: overall = overall WATCH reasons=coverage
+PASS growth one byte above the upper bound: exit code = 1
+PASS growth one byte above the upper bound: detail = check name=coverage grade=WATCH grown=12289 above write_bytes_hi=12288
+PASS growth one byte above the upper bound: not visible is negative = 100.01 -1 -0.01
+PASS the upper bound uses the last q line: overall = overall OK reasons=none
+PASS the upper bound uses the last q line: exit code = 0
+PASS the upper bound uses the last q line: bounds = 75.01 100.01
+PASS the lower bound uses the first q line: overall = overall OK reasons=none
+PASS the lower bound uses the first q line: exit code = 0
+PASS the lower bound uses the first q line: bounds = 8.14 8.14 12.21
+PASS the lower bound uses the first q line: process_lo = 6900 5 8192
+PASS blocks grow, size does not: overall = overall OK reasons=none
+PASS blocks grow, size does not: exit code = 0
+PASS blocks grow, size does not: allocation = 0 8192 8192
+PASS blocks grow, size does not: share of write_bytes = 66.67
+PASS blocks shrink: overall = overall OK reasons=none
+PASS blocks shrink: exit code = 0
+PASS blocks shrink: allocation = 0 -4096
+PASS a file seen only in the last sample: overall = overall WATCH reasons=stable_set
+PASS a file seen only in the last sample: exit code = 1
+PASS a file seen only in the last sample: detail = check name=stable_set grade=WATCH opened=1 closed=0 transient=0 replaced_paths=0
+PASS a file seen only in the first sample: overall = overall WATCH reasons=stable_set
+PASS a file seen only in the first sample: exit code = 1
+PASS a file seen only in the first sample: detail = check name=stable_set grade=WATCH opened=0 closed=1 transient=0 replaced_paths=0
+PASS a file seen only in the middle sample: overall = overall WATCH reasons=stable_set
+PASS a file seen only in the middle sample: exit code = 1
+PASS a file seen only in the middle sample: detail = check name=stable_set grade=WATCH opened=0 closed=0 transient=1 replaced_paths=0
+PASS a file seen only in the middle sample: window = window samples=3 expected=3 elapsed_s=10.000 ledgers=4 first_ledger=100 last_ledger=104
+PASS UNKNOWN first, WATCH later: UNKNOWN stays: overall = overall UNKNOWN reasons=complete
+PASS UNKNOWN first, WATCH later: UNKNOWN stays: exit code = 3
+PASS WATCH and UNKNOWN together: UNKNOWN wins and only its reasons are named: overall = overall UNKNOWN reasons=ledgers
+PASS WATCH and UNKNOWN together: UNKNOWN wins and only its reasons are named: exit code = 3
+PASS two UNKNOWN reasons: overall = overall UNKNOWN reasons=complete,ledgers
+PASS two UNKNOWN reasons: exit code = 3
+PASS empty lines are skipped: overall = overall OK reasons=none
+PASS empty lines are skipped: exit code = 0
+PASS kind of /var/log/postfiatd/debug.log = log
+PASS kind of /x/ledger.db = sqlite-db
+PASS kind of /x/peerfinder.sqlite = sqlite-db
+PASS kind of /x/ledger.db-wal = sqlite-wal
+PASS kind of /x/ledger.db-shm = sqlite-shm
+PASS kind of /x/ledger.db-journal = sqlite-journal
+PASS kind of /x/nudb/a/nudb.dat = nudb-data
+PASS kind of /x/nudb/a/nudb.key = nudb-key
+PASS kind of /x/nudb/a/nudb.log = nudb-log
+PASS kind of /dev/null = device
+PASS kind of /dev/x.log = device
+PASS kind of /x/dev/y = other
+PASS kind of /x.db/y = other
+PASS kind of /x/mynudb.dat = other
+PASS kind of /x/a.log/nudb.key = nudb-key
+PASS kind of /x/a-wal/b = other
+PASS kind of /x/db = other
+PASS kind of /x/a.db-wal.log = log
+PASS kind of /x/nudb.log-shm = sqlite-shm
+PASS kind of /device/a.log = log
+PASS kind of /x/a-shm.db = sqlite-db
+PASS kind of /x/a-journal.db = sqlite-db
+PASS kind of /x/my.key = other
+PASS kind of /x/mynudb.log = log
+PASS kind of /x/a.log.1 = other
+PASS kind of /x/a.sqlite = sqlite-db
+PASS kind of /x/a.sqlite3 = other
+PASS compare.sh on the base fixture: last line = figures=63 mismatches=0
+PASS compare.sh on the base fixture: exit code = 0
+PASS collector: whole output on a made-up tree (file, socket, pipe, two anon inodes, a path with a space, a missing target, missing fdinfo, fdinfo without pos, fdinfo without flags) = ['@begin collector=1 kernel=25.6.0 n=2 interval=0', '@container before StartedAt=test RestartCount=0', '@sample 1 t_ns=1700000000123456789', 'p 1 2 3 4 5 6 7', 'o 10 02 anon_inode', 'gone 11', 'gone 12', 'f 3 0102001 11 D I 11 8 /data/debug.log', 'o 4 04002 socket', 'gone 5', 'gone 6', 'f 8 0100002 2 D I 3 8 /data/old (deleted)', 'o 9 01 pipe', 'q 1 2 3 4 5 6 7 1700000000123456789', 'led 500', '@sample 2 t_ns=1700000000123456789', 'p 1 2 3 4 5 6 7', 'o 10 02 anon_inode', 'gone 11', 'gone 12', 'f 3 0102001 11 D I 11 8 /data/debug.log', 'o 4 04002 socket', 'gone 5', 'gone 6', 'f 8 0100002 2 D I 3 8 /data/old (deleted)', 'o 9 01 pipe', 'q 1 2 3 4 5 6 7 1700000000123456789', 'led 500', '@container after StartedAt=test RestartCount=0', '@end']
+PASS collector: nothing on stderr but the hash line (or nothing) = []
+PASS collector: device and inode of the log are the ones stat gives = ['16777224', '148222570']
+PASS collector: default is 16 samples, 60 seconds, container postfiatd = 1
+PASS collector: 3 samples asked, 3 written = ['1', '2', '3']
+PASS collector: the tool reads its output with no unreadable line = (0, 3, True, 12)
+PASS collector: the tool sees two files and three other kinds = (2, {'anon_inode': 1, 'socket': 1, 'pipe': 1})
+PASS collector: same time stamp in every sample means no window = overall UNKNOWN reasons=no_window
+PASS collector: io counters and fdinfo fields are read by name, not by position = ('p 1 2 3 4 5 6 7', 'f 3 0102001 5 D I 5000')
+PASS collector: process io file without rchar leaves out the p and q lines = ['@begin', '@container', '@sample', 'f', 'led', '@container', '@end']
+PASS collector: process io file without wchar leaves out the p and q lines = ['@begin', '@container', '@sample', 'f', 'led', '@container', '@end']
+PASS collector: process io file without syscr leaves out the p and q lines = ['@begin', '@container', '@sample', 'f', 'led', '@container', '@end']
+PASS collector: process io file without syscw leaves out the p and q lines = ['@begin', '@container', '@sample', 'f', 'led', '@container', '@end']
+PASS collector: process io file without read_bytes leaves out the p and q lines = ['@begin', '@container', '@sample', 'f', 'led', '@container', '@end']
+PASS collector: process io file without write_bytes leaves out the p and q lines = ['@begin', '@container', '@sample', 'f', 'led', '@container', '@end']
+PASS collector: process io file without cancelled_write_bytes leaves out the p and q lines = ['@begin', '@container', '@sample', 'f', 'led', '@container', '@end']
+PASS collector: the tool then reports no window = overall UNKNOWN reasons=no_window
+checks=266 passed=266 failed=0

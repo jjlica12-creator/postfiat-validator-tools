@@ -1,0 +1,46 @@
+filewrites 1.0
+window samples=16 expected=16 elapsed_s=902.414 ledgers=299 first_ledger=9329404 last_ledger=9329703
+descriptors sample=first total=52 files=17 anon_inode=5 pipe=4 socket=26
+descriptors sample=last total=52 files=17 anon_inode=5 pipe=4 socket=26
+file id=66305:2621442 kind=nudb-data life=persistent deleted=0 fds=1 append=1 size_first=5047313 size_last=8581124 grown=3533811 shrunk=0 net=3533811 alloc_grown=3534848 alloc_net=3534848 pos_delta=0 per_ledger=11818.8 share=24.39 path=/var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+file id=66305:337204 kind=sqlite-wal life=persistent deleted=0 fds=1 append=0 size_first=2286632 size_last=3164192 grown=3300152 shrunk=2422592 net=877560 alloc_grown=3297280 alloc_net=876544 pos_delta=n/a per_ledger=11037.3 share=22.78 path=/var/lib/postfiatd/db/ledger.db-wal
+file id=66305:334309 kind=log life=persistent deleted=0 fds=1 append=1 size_first=1437522 size_last=4613790 grown=3176268 shrunk=0 net=3176268 alloc_grown=3178496 alloc_net=3178496 pos_delta=3176268 per_ledger=10623.0 share=21.92 path=/var/log/postfiatd/debug.log
+file id=66305:2621444 kind=nudb-data life=opened deleted=0 fds=1 append=1 size_first=105177 size_last=2708088 grown=2602911 shrunk=0 net=2602911 alloc_grown=2605056 alloc_net=2605056 pos_delta=0 per_ledger=8705.4 share=17.96 path=/var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+file id=66305:337208 kind=sqlite-wal life=persistent deleted=0 fds=1 append=0 size_first=3860472 size_last=2830472 grown=1446152 shrunk=2476152 net=-1030000 alloc_grown=1445888 alloc_net=-1028096 pos_delta=n/a per_ledger=4836.6 share=9.98 path=/var/lib/postfiatd/db/transaction.db-wal
+file id=66305:2621455 kind=nudb-key life=persistent deleted=0 fds=1 append=0 size_first=155648 size_last=512000 grown=356352 shrunk=0 net=356352 alloc_grown=356352 alloc_net=356352 pos_delta=n/a per_ledger=1191.8 share=2.46 path=/var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+file id=66305:2621453 kind=nudb-key life=opened deleted=0 fds=1 append=0 size_first=12288 size_last=86016 grown=73728 shrunk=0 net=73728 alloc_grown=77824 alloc_net=77824 pos_delta=n/a per_ledger=246.6 share=0.51 path=/var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+file id=61:5 kind=device life=persistent deleted=0 fds=1 append=0 size_first=0 size_last=0 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=n/a path=/dev/null
+file id=66305:334310 kind=sqlite-db life=persistent deleted=0 fds=1 append=0 size_first=454656 size_last=454656 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/ledger.db
+file id=66305:337207 kind=sqlite-shm life=persistent deleted=0 fds=1 append=0 size_first=32768 size_last=32768 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/ledger.db-shm
+file id=66305:2621454 kind=nudb-log life=opened deleted=0 fds=1 append=1 size_first=0 size_last=0 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=0 per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+file id=66305:2621458 kind=nudb-data life=closed deleted=0 fds=1 append=1 size_first=8534484 size_last=8534484 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=0 per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.dat
+file id=66305:2621459 kind=nudb-key life=closed deleted=0 fds=1 append=0 size_first=507904 size_last=507904 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.key
+file id=66305:2621460 kind=nudb-log life=closed deleted=0 fds=1 append=1 size_first=0 size_last=0 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=0 per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.log
+file id=66305:2621456 kind=nudb-log life=persistent deleted=0 fds=1 append=1 size_first=0 size_last=0 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=0 per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+file id=66305:334317 kind=sqlite-db life=persistent deleted=0 fds=1 append=0 size_first=40960 size_last=40960 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/peerfinder.sqlite
+file id=66305:334283 kind=sqlite-db life=persistent deleted=0 fds=1 append=0 size_first=12288 size_last=12288 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/state.db
+file id=66305:334313 kind=sqlite-db life=persistent deleted=0 fds=1 append=0 size_first=1499136 size_last=1499136 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/transaction.db
+file id=66305:337266 kind=sqlite-shm life=persistent deleted=0 fds=1 append=0 size_first=32768 size_last=32768 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/transaction.db-shm
+file id=66305:334316 kind=sqlite-db life=persistent deleted=0 fds=1 append=0 size_first=36864 size_last=36864 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 pos_delta=n/a per_ledger=0.0 share=0.00 path=/var/lib/postfiatd/db/wallet.db
+kind name=log files=1 grown=3176268 shrunk=0 net=3176268 alloc_grown=3178496 alloc_net=3178496 per_ledger=10623.0 share=21.92
+kind name=sqlite-db files=5 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 per_ledger=0.0 share=0.00
+kind name=sqlite-wal files=2 grown=4746304 shrunk=4898744 net=-152440 alloc_grown=4743168 alloc_net=-151552 per_ledger=15873.9 share=32.76
+kind name=sqlite-shm files=2 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 per_ledger=0.0 share=0.00
+kind name=nudb-data files=3 grown=6136722 shrunk=0 net=6136722 alloc_grown=6139904 alloc_net=6139904 per_ledger=20524.2 share=42.35
+kind name=nudb-key files=3 grown=430080 shrunk=0 net=430080 alloc_grown=434176 alloc_net=434176 per_ledger=1438.4 share=2.97
+kind name=nudb-log files=3 grown=0 shrunk=0 net=0 alloc_grown=0 alloc_net=0 per_ledger=0.0 share=0.00
+total files=19 grown=14489374 shrunk=4898744 net=9590630 alloc_grown=14495744 alloc_net=9601024 per_ledger=48459.4
+process rchar=279350119 wchar=32794954 syscr=87936 syscw=45871 read_bytes=0 write_bytes=34906112 cancelled_write_bytes=0
+process_lo rchar=279350119 wchar=32794954 syscr=87936 syscw=45871 read_bytes=0 write_bytes=34906112 cancelled_write_bytes=0
+process_hi rchar=279350119 wchar=32794954 syscr=87936 syscw=45871 read_bytes=0 write_bytes=34906112 cancelled_write_bytes=0
+reconcile grown=14489374 write_bytes=34906112 visible_pct=41.51 not_visible=20416738 not_visible_pct=58.49 visible_pct_lo=41.51 visible_pct_hi=41.51 alloc_grown_pct=41.53 write_bytes_of_wchar_pct=106.44 write_bytes_per_ledger=116742.8
+lifecycle persistent=13 opened=3 closed=3 transient=0 replaced_paths=0 gone_lines=0
+check name=complete grade=OK samples=16 expected=16 end=1 unreadable=0
+check name=restart grade=OK before_equals_after=1
+check name=counters grade=OK backward_steps=0
+check name=descriptors grade=OK gone_lines=0
+check name=stable_set grade=WATCH opened=3 closed=3 transient=0 replaced_paths=0
+check name=append grade=OK append_files=7 position_past_size=0
+check name=coverage grade=OK grown=14489374 write_bytes_hi=34906112
+check name=ledgers grade=OK ledgers=299
+overall WATCH reasons=stable_set

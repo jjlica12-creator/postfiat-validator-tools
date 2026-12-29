@@ -1,0 +1,74 @@
+MATCH    samples tool=16 awk=16
+MATCH    elapsed_s tool=902.414 awk=902.414
+MATCH    ledgers tool=299 awk=299
+MATCH    grown 66305:334309 tool=3176268 awk=3176268
+MATCH    shrunk 66305:334309 tool=0 awk=0
+MATCH    grown 66305:334310 tool=0 awk=0
+MATCH    shrunk 66305:334310 tool=0 awk=0
+MATCH    grown 66305:337204 tool=3300152 awk=3300152
+MATCH    shrunk 66305:337204 tool=2422592 awk=2422592
+MATCH    grown 66305:337207 tool=0 awk=0
+MATCH    shrunk 66305:337207 tool=0 awk=0
+MATCH    grown 66305:334313 tool=0 awk=0
+MATCH    shrunk 66305:334313 tool=0 awk=0
+MATCH    grown 66305:337208 tool=1446152 awk=1446152
+MATCH    shrunk 66305:337208 tool=2476152 awk=2476152
+MATCH    grown 66305:337266 tool=0 awk=0
+MATCH    shrunk 66305:337266 tool=0 awk=0
+MATCH    grown 66305:334316 tool=0 awk=0
+MATCH    shrunk 66305:334316 tool=0 awk=0
+MATCH    grown 66305:334317 tool=0 awk=0
+MATCH    shrunk 66305:334317 tool=0 awk=0
+MATCH    grown 66305:334283 tool=0 awk=0
+MATCH    shrunk 66305:334283 tool=0 awk=0
+MATCH    grown 66305:2621442 tool=3533811 awk=3533811
+MATCH    shrunk 66305:2621442 tool=0 awk=0
+MATCH    grown 66305:2621455 tool=356352 awk=356352
+MATCH    shrunk 66305:2621455 tool=0 awk=0
+MATCH    grown 66305:2621456 tool=0 awk=0
+MATCH    shrunk 66305:2621456 tool=0 awk=0
+MATCH    grown 66305:2621458 tool=0 awk=0
+MATCH    shrunk 66305:2621458 tool=0 awk=0
+MATCH    grown 66305:2621459 tool=0 awk=0
+MATCH    shrunk 66305:2621459 tool=0 awk=0
+MATCH    grown 66305:2621460 tool=0 awk=0
+MATCH    shrunk 66305:2621460 tool=0 awk=0
+MATCH    grown 66305:2621444 tool=2602911 awk=2602911
+MATCH    shrunk 66305:2621444 tool=0 awk=0
+MATCH    grown 66305:2621453 tool=73728 awk=73728
+MATCH    shrunk 66305:2621453 tool=0 awk=0
+MATCH    grown 66305:2621454 tool=0 awk=0
+MATCH    shrunk 66305:2621454 tool=0 awk=0
+MATCH    total.files tool=19 awk=19
+MATCH    total.grown tool=14489374 awk=14489374
+MATCH    total.shrunk tool=4898744 awk=4898744
+MATCH    total.alloc_grown tool=14495744 awk=14495744
+MATCH    kind.log.files tool=1 awk=1
+MATCH    kind.log.grown tool=3176268 awk=3176268
+MATCH    kind.sqlite-db.files tool=5 awk=5
+MATCH    kind.sqlite-db.grown tool=0 awk=0
+MATCH    kind.sqlite-wal.files tool=2 awk=2
+MATCH    kind.sqlite-wal.grown tool=4746304 awk=4746304
+MATCH    kind.sqlite-shm.files tool=2 awk=2
+MATCH    kind.sqlite-shm.grown tool=0 awk=0
+MATCH    kind.nudb-data.files tool=3 awk=3
+MATCH    kind.nudb-data.grown tool=6136722 awk=6136722
+MATCH    kind.nudb-key.files tool=3 awk=3
+MATCH    kind.nudb-key.grown tool=430080 awk=430080
+MATCH    kind.nudb-log.files tool=3 awk=3
+MATCH    kind.nudb-log.grown tool=0 awk=0
+MATCH    process.write_bytes tool=34906112 awk=34906112
+MATCH    process.wchar tool=32794954 awk=32794954
+MATCH    process.syscw tool=45871 awk=45871
+MATCH    lo.write_bytes tool=34906112 awk=34906112
+MATCH    hi.write_bytes tool=34906112 awk=34906112
+MATCH    visible_pct tool=41.51 awk=41.51
+MATCH    not_visible tool=20416738 awk=20416738
+MATCH    grown_per_ledger tool=48459.4 awk=48459.4
+MATCH    persistent tool=13 awk=13
+MATCH    opened tool=3 awk=3
+MATCH    closed tool=3 awk=3
+MATCH    transient tool=0 awk=0
+MATCH    replaced_paths tool=0 awk=0
+MATCH    gone_lines tool=0 awk=0
+figures=73 mismatches=0

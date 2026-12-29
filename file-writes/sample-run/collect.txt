@@ -1,0 +1,900 @@
+@begin collector=1 kernel=7.0.0-1018-aws n=16 interval=60
+@container before StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@sample 1 t_ns=1798556808856959185
+p 506506694645 82092241466 157756949 114447784 589684736 86978965504 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 1437522 66305 334309 1437522 2808 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 2286632 4472 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 3860472 7544 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 5047313 9872 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 155648 312 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 46 0102002 0 66305 2621458 8534484 16680 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.dat
+o 48 04002 socket
+f 49 0100002 0 66305 2621459 507904 1000 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.key
+o 5 04002 socket
+f 50 0102002 0 66305 2621460 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.log
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506506694645 82092241466 157756949 114447784 589684736 86978965504 0 1798556809002729004
+led 9329404
+@sample 2 t_ns=1798556869017969288
+p 506513592097 82094263487 157759068 114450788 589684736 86981115904 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 1641045 66305 334309 1641045 3208 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 2570912 5024 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 4058232 7928 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 5256082 10280 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 159744 320 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 46 0102002 0 66305 2621458 8534484 16680 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.dat
+o 48 04002 socket
+f 49 0100002 0 66305 2621459 507904 1000 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.key
+o 5 04002 socket
+f 50 0102002 0 66305 2621460 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.log
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506513592097 82094263487 157759068 114450788 589684736 86981115904 0 1798556869154152549
+led 9329423
+@sample 3 t_ns=1798556929168372158
+p 506517667212 82096589949 157760103 114453745 589684736 86983561216 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 1841909 66305 334309 1841909 3600 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 2855192 5584 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 1582080 3096 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 5471986 10696 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 167936 336 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 46 0102002 0 66305 2621458 8534484 16680 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.dat
+o 48 04002 socket
+f 49 0100002 0 66305 2621459 507904 1000 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.key
+o 5 04002 socket
+f 50 0102002 0 66305 2621460 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.b3fe/nudb.log
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506517667212 82096589949 157760103 114453745 589684736 86983561216 0 1798556929306922291
+led 9329443
+@sample 4 t_ns=1798556989320891143
+p 506716794119 82103567301 157825715 114457557 589684736 86990716928 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 2047043 66305 334309 2047043 4000 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 4004672 7824 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 1582080 3096 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 105177 216 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 12288 24 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506716794119 82103570787 157825715 114457560 589684736 86990721024 0 1798556989461922321
+led 9329463
+@sample 5 t_ns=1798557049477581070
+p 506722021185 82105370128 157827083 114460473 589684736 86992805888 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 2253769 66305 334309 2253769 4408 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 1582080 3096 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 1582080 3096 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 322030 640 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 16384 32 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506722021185 82105370128 157827083 114460473 589684736 86992805888 0 1798557049623048891
+led 9329483
+@sample 6 t_ns=1798557109637763595
+p 506726813786 82106956508 157828319 114463338 589684736 86994653184 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 2459104 66305 334309 2459104 4808 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 1582080 3096 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 1582080 3096 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 536732 1064 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 24576 56 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506726813786 82106956508 157828319 114463338 589684736 86994653184 0 1798557109781555411
+led 9329503
+@sample 7 t_ns=1798557169797455411
+p 506732665252 82108669999 157829855 114466196 589684736 86996561920 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 2664169 66305 334309 2664169 5208 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 1582080 3096 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 1582080 3096 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 762135 1504 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 28672 64 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506732665252 82108669999 157829855 114466196 589684736 86996561920 0 1798557169947463773
+led 9329523
+@sample 8 t_ns=1798557229963052634
+p 506738251797 82110331925 157831370 114469155 589684736 86998290432 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 2878123 66305 334309 2878123 5624 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 1582080 3096 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 1713952 3352 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 980091 1928 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 36864 80 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506738251797 82110331925 157831370 114469155 589684736 86998290432 0 1798557230108176561
+led 9329543
+@sample 9 t_ns=1798557290123538182
+p 506743616172 82112037151 157832870 114472053 589684736 87000064000 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 3091894 66305 334309 3091894 6040 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 1582080 3096 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 1858152 3632 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 1195054 2344 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 40960 88 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506743616172 82112037151 157832870 114472053 589684736 87000064000 0 1798557290266303887
+led 9329563
+@sample 10 t_ns=1798557350282048101
+p 506749535023 82113885458 157834535 114474972 589684736 87001972736 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 3303569 66305 334309 3303569 6456 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 1582080 3096 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 2051792 4008 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 1414249 2776 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 49152 104 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506749535023 82113885458 157834535 114474972 589684736 87001972736 0 1798557350434538763
+led 9329583
+@sample 11 t_ns=1798557410450055075
+p 506755003333 82115678086 157836061 114477975 589684736 87003832320 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 3520211 66305 334309 3520211 6880 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 1804592 3528 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 2195992 4296 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 1629211 3192 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 57344 120 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506755003333 82115678086 157836061 114477975 589684736 87003832320 0 1798557410590154090
+led 9329603
+@sample 12 t_ns=1798557470604939144
+p 506761045390 82117488502 157837774 114481107 589684736 87005700096 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 3740875 66305 334309 3740875 7312 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 2064152 4032 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 2323712 4544 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 1844923 3616 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 61440 128 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506761045390 82117492140 157837774 114481110 589684736 87005700096 0 1798557470755379958
+led 9329623
+@sample 13 t_ns=1798557530770469513
+p 506766562392 82119330420 157839304 114484281 589684736 87007633408 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 3963010 66305 334309 3963010 7744 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 2336072 4568 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 2476152 4840 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 2062101 4040 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 69632 144 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506766562392 82119330420 157839304 114484281 589684736 87007633408 0 1798557530922377380
+led 9329643
+@sample 14 t_ns=1798557590937680593
+p 506772229870 82121254248 157840877 114487457 589684736 87009693696 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 4181871 66305 334309 4181871 8168 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 2595632 5072 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 2640952 5160 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 2280074 4464 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 73728 152 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506772229870 82121254248 157840877 114487457 589684736 87009693696 0 1798557591085232650
+led 9329663
+@sample 15 t_ns=1798557651100457074
+p 506781104133 82123157248 157843578 114490578 589684736 87011758080 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 4399357 66305 334309 4399357 8600 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 2879912 5632 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 2743952 5360 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 2496410 4888 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 81920 168 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506781104133 82123157248 157843578 114490578 589684736 87011758080 0 1798557651256150400
+led 9329683
+@sample 16 t_ns=1798557711271619086
+p 506786044764 82125036420 157844885 114493655 589684736 87013871616 0
+f 0 0100002 0 61 5 0 0 /dev/null
+o 1 01 pipe
+o 10 02004002 anon_inode
+o 11 02000002 anon_inode
+o 12 02000002 anon_inode
+o 13 02004000 pipe
+o 14 02004001 pipe
+f 15 0102001 4613790 66305 334309 4613790 9016 /var/log/postfiatd/debug.log
+f 16 02500002 0 66305 334310 454656 888 /var/lib/postfiatd/db/ledger.db
+f 17 02500002 0 66305 337204 3164192 6184 /var/lib/postfiatd/db/ledger.db-wal
+f 18 02500002 0 66305 337207 32768 64 /var/lib/postfiatd/db/ledger.db-shm
+f 19 02500002 0 66305 334313 1499136 2928 /var/lib/postfiatd/db/transaction.db
+o 2 01 pipe
+f 20 02500002 0 66305 337208 2830472 5536 /var/lib/postfiatd/db/transaction.db-wal
+f 21 02500002 0 66305 337266 32768 64 /var/lib/postfiatd/db/transaction.db-shm
+f 22 02500002 0 66305 334316 36864 72 /var/lib/postfiatd/db/wallet.db
+o 23 04002 socket
+o 24 04002 socket
+o 25 04002 socket
+o 26 04002 socket
+f 27 02500002 0 66305 334317 40960 80 /var/lib/postfiatd/db/peerfinder.sqlite
+o 28 02000002 anon_inode
+o 29 02004002 socket
+f 3 02500002 0 66305 334283 12288 24 /var/lib/postfiatd/db/state.db
+o 30 02004002 anon_inode
+f 31 0102002 0 66305 2621442 8581124 16776 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.dat
+f 32 0102002 0 66305 2621444 2708088 5304 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.dat
+o 33 04002 socket
+o 34 04002 socket
+o 35 04002 socket
+o 36 04002 socket
+o 37 04002 socket
+f 38 0100002 0 66305 2621455 512000 1008 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.key
+o 39 04002 socket
+o 4 04002 socket
+o 40 04002 socket
+o 41 04002 socket
+f 42 0100002 0 66305 2621453 86016 176 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.key
+o 43 04002 socket
+o 44 04002 socket
+f 45 0102002 0 66305 2621456 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.cecb/nudb.log
+f 47 0102002 0 66305 2621454 0 0 /var/lib/postfiatd/db/nudb/postfiatdb.19a5/nudb.log
+o 48 04002 socket
+o 5 04002 socket
+o 53 04002 socket
+o 57 04002 socket
+o 58 04002 socket
+o 59 04002 socket
+o 6 04002 socket
+o 7 04002 socket
+o 8 04002 socket
+o 9 04002 socket
+q 506786044764 82125036420 157844885 114493655 589684736 87013871616 0 1798557711431671053
+led 9329703
+@container after StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@end

@@ -1,0 +1,65 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	2006	/proc/<pid>/fdinfo/<fd> - Information about opened file
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	2010	The 'pos' represents the current offset of the opened file in decimal
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	2011	form [see lseek(2) for details], 'flags' denotes the octal O_xxx mask the
+v7.0	torvalds/linux	fs/proc/fd.c	57	seq_printf(m, "pos:\t%lli\nflags:\t0%o\nmnt_id:\t%i\nino:\t%lu\n",
+v7.0	torvalds/linux	include/uapi/asm-generic/fcntl.h	35	#define O_APPEND	00002000
+v7.0	torvalds/linux	fs/read_write.c	1749	if (iocb->ki_flags & IOCB_APPEND)
+v7.0	torvalds/linux	fs/read_write.c	1750	iocb->ki_pos = i_size_read(inode);
+v7.0	torvalds/linux	fs/read_write.c	729	ssize_t ksys_write(unsigned int fd, const char __user *buf, size_t count)
+v7.0	torvalds/linux	fs/read_write.c	740	ret = vfs_write(fd_file(f), buf, count, ppos);
+v7.0	torvalds/linux	fs/read_write.c	742	fd_file(f)->f_pos = pos;
+v7.0	torvalds/linux	fs/read_write.c	784	ssize_t ksys_pwrite64(unsigned int fd, const char __user *buf,
+v7.0	torvalds/linux	fs/read_write.c	795	return vfs_write(fd_file(f), buf, count, &pos);
+v7.0	torvalds/linux	include/uapi/linux/stat.h	131	/* Number of 512-byte blocks allocated */
+v7.0	torvalds/linux	mm/page-writeback.c	2637	task_io_account_write(nr * PAGE_SIZE);
+v7.0	torvalds/linux	mm/page-writeback.c	2656	task_io_account_cancelled_write(nr * PAGE_SIZE);
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1830	I/O counter: chars written
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1831	The number of bytes which this task has caused, or shall cause to be written
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1865	Attempt to count the number of bytes which this process caused to be sent to
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1866	the storage layer. This is done at page-dirtying time.
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/basics/Log.cpp	87	new std::ofstream(path.c_str(), std::fstream::app));
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/basics/Log.cpp	213	bool const wasOpened = file_.closeAndReopen();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	128	std::string journal_mode = "wal";
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	129	std::string synchronous = "normal";
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	249	setPragma(setup.lgrPragma[0], "journal_size_limit", 1582080);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	252	int64_t page_size = 4096;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	253	int64_t journal_size_limit = 1582080;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/SociDB.cpp	40	static auto checkpointPageCount = 1000;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/SociDB.cpp	317	if (walSize >= checkpointPageCount)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/SociDB.cpp	280	conn, nullptr, SQLITE_CHECKPOINT_PASSIVE, &log, &ckpt);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/DBInit.h	43	inline constexpr auto LgrDBName{"ledger.db"};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/DBInit.h	70	inline constexpr auto TxDBName{"transaction.db"};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/DBInit.h	105	inline constexpr auto WalletDBName{"wallet.db"};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	133	auto const dp = (folder / "nudb.dat").string();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	134	auto const kp = (folder / "nudb.key").string();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	135	auto const lp = (folder / "nudb.log").string();
+v1.0.9	postfiatorg/postfiatd	conanfile.py	29	'nudb/2.0.9',
+v1.0.9	postfiatorg/postfiatd	conanfile.py	111	self.requires('sqlite3/3.49.1', force=True)
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	141	df.open(file_mode::append, dat_path, ec);
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	144	kf.open(file_mode::write, key_path, ec);
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	147	lf.create(file_mode::append, log_path, ec);
+2.0.9	cppalliance/NuDB	include/nudb/impl/posix_file.ipp	225	case file_mode::append:
+2.0.9	cppalliance/NuDB	include/nudb/impl/posix_file.ipp	228	O_APPEND;
+2.0.9	cppalliance/NuDB	include/nudb/impl/posix_file.ipp	155	auto const n = ::pwrite(fd_, buffer, amount, offset);
+2.0.9	cppalliance/NuDB	include/nudb/impl/posix_file.ipp	192	if(::ftruncate(fd_, length) == 0)
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	626	// Append data and spills to data file
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	702	// Write clean buckets to log file
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	729	// Write new buckets to key file
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	744	s_->lf.trunc(0, ec);
+version-3.49.1	sqlite/sqlite	src/wal.c	511	i64 mxWalSize;             /* Truncate WAL to this size upon reset */
+version-3.49.1	sqlite/sqlite	src/wal.c	2330	** the next process to write to the database restarts the wal file.
+version-3.49.1	sqlite/sqlite	src/wal.c	4173	** if PRAGMA journal_size_limit is set, then truncate the WAL to the
+version-3.49.1	sqlite/sqlite	src/wal.c	4176	if( isCommit && pWal->truncateOnCommit && pWal->mxWalSize>=0 ){
+version-3.49.1	sqlite/sqlite	src/os_unix.c	4504	int shmsz = 32*1024;            /* SHM region size */
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	269	setPragma(setup.txPragma[1], "journal_size_limit", journal_size_limit);
+version-3.49.1	sqlite/sqlite	src/wal.c	477	#define WAL_FRAME_HDRSIZE 24
+version-3.49.1	sqlite/sqlite	src/wal.c	480	#define WAL_HDRSIZE 32
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	331	validatedSeq >= lastRotated + deleteInterval_ &&
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	399	auto newBackend = makeBackendRotating();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	409	dbRotating_->rotate(
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	63	archiveBackend_->setDeletePath();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	64	oldArchiveBackend = std::move(archiveBackend_);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	66	archiveBackend_ = std::move(writableBackend_);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	69	writableBackend_ = std::move(newBackend);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	355	&SHAMapStoreImp::copyNode,
