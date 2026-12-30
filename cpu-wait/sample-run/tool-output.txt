@@ -1,0 +1,79 @@
+cpuwait 1.0
+window samples=16 elapsed_s=900.799 ledgers=299 clk_tck=100 cpus=2 max_threads=23
+container before=StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0 after=StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+cgroup quota=none weight=100 procs=2-2 threads=24-24
+process cpu_s=48.73 run_s=48.568 wait_s=2.518 wait_pct=4.93 window_pct=0.280 slices=347950 wait_us_per_slice=7.2 vol=334661 invol=13289 invol_pct=3.82 vol_per_ledger=1119.3 invol_per_ledger=44.4
+thread tid=1465 start=1208 life=persistent samples=16 run_s=39.650 wait_s=0.950 wait_pct=2.34 wait_share_pct=37.74 slices=281157 wait_us_per_slice=3.4 vol=278183 invol=2974 invol_pct=1.06 sw_per_ledger=940.3 grade=OK name=io svc #0
+thread tid=1469 start=1208 life=persistent samples=16 run_s=2.142 wait_s=0.378 wait_pct=15.01 wait_share_pct=15.02 slices=14047 wait_us_per_slice=26.9 vol=11366 invol=2681 invol_pct=19.09 sw_per_ledger=47.0 grade=OK name=JobQueue
+thread tid=1467 start=1208 life=persistent samples=16 run_s=2.118 wait_s=0.368 wait_pct=14.79 wait_share_pct=14.60 slices=13808 wait_us_per_slice=26.6 vol=11292 invol=2516 invol_pct=18.22 sw_per_ledger=46.2 grade=OK name=JobQueue
+thread tid=1468 start=1208 life=persistent samples=16 run_s=2.113 wait_s=0.358 wait_pct=14.48 wait_share_pct=14.21 slices=13794 wait_us_per_slice=25.9 vol=11275 invol=2519 invol_pct=18.26 sw_per_ledger=46.1 grade=OK name=JobQueue
+thread tid=1470 start=1208 life=persistent samples=16 run_s=2.110 wait_s=0.351 wait_pct=14.28 wait_share_pct=13.96 slices=13732 wait_us_per_slice=25.6 vol=11302 invol=2430 invol_pct=17.70 sw_per_ledger=45.9 grade=OK name=JobQueue
+thread tid=1487 start=1231 life=persistent samples=16 run_s=0.004 wait_s=0.035 wait_pct=90.77 wait_share_pct=1.40 slices=324 wait_us_per_slice=108.5 vol=299 invol=25 invol_pct=7.72 sw_per_ledger=1.1 grade=OK name=SHAMapStore
+thread tid=1350609 start=226936925 life=persistent samples=16 run_s=0.208 wait_s=0.027 wait_pct=11.55 wait_share_pct=1.08 slices=4151 wait_us_per_slice=6.5 vol=4139 invol=12 invol_pct=0.29 sw_per_ledger=13.9 grade=OK name=SHAMapStore
+thread tid=1476 start=1212 life=persistent samples=16 run_s=0.011 wait_s=0.008 wait_pct=43.73 wait_share_pct=0.33 slices=373 wait_us_per_slice=22.3 vol=350 invol=23 invol_pct=6.17 sw_per_ledger=1.2 grade=OK name=db prefetch #3
+thread tid=1478 start=1212 life=persistent samples=16 run_s=0.011 wait_s=0.008 wait_pct=43.47 wait_share_pct=0.33 slices=358 wait_us_per_slice=23.0 vol=344 invol=14 invol_pct=3.91 sw_per_ledger=1.2 grade=OK name=db prefetch #1
+thread tid=1477 start=1212 life=persistent samples=16 run_s=0.012 wait_s=0.008 wait_pct=40.32 wait_share_pct=0.32 slices=414 wait_us_per_slice=19.2 vol=343 invol=71 invol_pct=17.15 sw_per_ledger=1.4 grade=OK name=db prefetch #2
+thread tid=1475 start=1212 life=persistent samples=16 run_s=0.010 wait_s=0.008 wait_pct=42.25 wait_share_pct=0.30 slices=371 wait_us_per_slice=20.5 vol=349 invol=22 invol_pct=5.93 sw_per_ledger=1.2 grade=OK name=db prefetch #4
+thread tid=1466 start=1208 life=persistent samples=16 run_s=0.029 wait_s=0.006 wait_pct=17.06 wait_share_pct=0.24 slices=901 wait_us_per_slice=6.6 vol=901 invol=0 invol_pct=0.00 sw_per_ledger=3.0 grade=OK name=postfiatd
+thread tid=1472 start=1211 life=persistent samples=16 run_s=0.029 wait_s=0.003 wait_pct=10.10 wait_share_pct=0.13 slices=901 wait_us_per_slice=3.6 vol=901 invol=0 invol_pct=0.00 sw_per_ledger=3.0 grade=OK name=postfiatd
+thread tid=1486 start=1231 life=persistent samples=16 run_s=0.029 wait_s=0.003 wait_pct=8.92 wait_share_pct=0.11 slices=901 wait_us_per_slice=3.1 vol=901 invol=0 invol_pct=0.00 sw_per_ledger=3.0 grade=OK name=LoadManager
+thread tid=1471 start=1211 life=persistent samples=16 run_s=0.028 wait_s=0.003 wait_pct=8.77 wait_share_pct=0.11 slices=901 wait_us_per_slice=3.0 vol=900 invol=1 invol_pct=0.11 sw_per_ledger=3.0 grade=OK name=postfiatd
+thread tid=1490 start=1233 life=persistent samples=16 run_s=0.032 wait_s=0.002 wait_pct=6.57 wait_share_pct=0.09 slices=900 wait_us_per_slice=2.5 vol=900 invol=0 invol_pct=0.00 sw_per_ledger=3.0 grade=OK name=grpc_global_tim
+thread tid=1346620 start=226782050 life=persistent samples=16 run_s=0.032 wait_s=0.001 wait_pct=3.65 wait_share_pct=0.05 slices=901 wait_us_per_slice=1.3 vol=901 invol=0 invol_pct=0.00 sw_per_ledger=3.0 grade=OK name=SHAMapStore
+thread tid=1479 start=1214 life=persistent samples=16 run_s=0.002 wait_s=0.000 wait_pct=17.67 wait_share_pct=0.01 slices=16 wait_us_per_slice=23.5 vol=15 invol=1 invol_pct=6.25 sw_per_ledger=0.1 grade=OK name=io svc #0
+thread tid=1178 start=957 life=persistent samples=16 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a vol=0 invol=0 invol_pct=n/a sw_per_ledger=0.0 grade=OK name=postfiatd
+thread tid=1488 start=1232 life=persistent samples=16 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a vol=0 invol=0 invol_pct=n/a sw_per_ledger=0.0 grade=OK name=default-executo
+thread tid=1489 start=1232 life=persistent samples=16 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a vol=0 invol=0 invol_pct=n/a sw_per_ledger=0.0 grade=OK name=resolver-execut
+thread tid=1491 start=1236 life=persistent samples=16 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a vol=0 invol=0 invol_pct=n/a sw_per_ledger=0.0 grade=OK name=postfiatd: grpc
+thread tid=1492 start=1236 life=persistent samples=16 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a vol=0 invol=0 invol_pct=n/a sw_per_ledger=0.0 grade=OK name=LedgerCleaner
+name threads=4 run_s=8.483 wait_s=1.455 wait_pct=14.64 wait_share_pct=57.78 slices=55381 wait_us_per_slice=26.3 name=JobQueue
+name threads=2 run_s=39.652 wait_s=0.951 wait_pct=2.34 wait_share_pct=37.75 slices=281173 wait_us_per_slice=3.4 name=io svc #0
+name threads=3 run_s=0.243 wait_s=0.063 wait_pct=20.70 wait_share_pct=2.52 slices=5376 wait_us_per_slice=11.8 name=SHAMapStore
+name threads=4 run_s=0.086 wait_s=0.012 wait_pct=12.18 wait_share_pct=0.47 slices=2703 wait_us_per_slice=4.4 name=postfiatd
+name threads=1 run_s=0.011 wait_s=0.008 wait_pct=43.73 wait_share_pct=0.33 slices=373 wait_us_per_slice=22.3 name=db prefetch #3
+name threads=1 run_s=0.011 wait_s=0.008 wait_pct=43.47 wait_share_pct=0.33 slices=358 wait_us_per_slice=23.0 name=db prefetch #1
+name threads=1 run_s=0.012 wait_s=0.008 wait_pct=40.32 wait_share_pct=0.32 slices=414 wait_us_per_slice=19.2 name=db prefetch #2
+name threads=1 run_s=0.010 wait_s=0.008 wait_pct=42.25 wait_share_pct=0.30 slices=371 wait_us_per_slice=20.5 name=db prefetch #4
+name threads=1 run_s=0.029 wait_s=0.003 wait_pct=8.92 wait_share_pct=0.11 slices=901 wait_us_per_slice=3.1 name=LoadManager
+name threads=1 run_s=0.032 wait_s=0.002 wait_pct=6.57 wait_share_pct=0.09 slices=900 wait_us_per_slice=2.5 name=grpc_global_tim
+name threads=1 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a name=LedgerCleaner
+name threads=1 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a name=default-executo
+name threads=1 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a name=postfiatd: grpc
+name threads=1 run_s=0.000 wait_s=0.000 wait_pct=n/a wait_share_pct=0.00 slices=0 wait_us_per_slice=n/a name=resolver-execut
+interval i=1 elapsed_s=60.050 run_s=3.315 wait_s=0.146 wait_pct=4.20 psi_cgroup_some_pct=0.32
+interval i=2 elapsed_s=60.052 run_s=3.320 wait_s=0.151 wait_pct=4.34 psi_cgroup_some_pct=0.31
+interval i=3 elapsed_s=60.058 run_s=3.483 wait_s=0.175 wait_pct=4.79 psi_cgroup_some_pct=0.35
+interval i=4 elapsed_s=60.053 run_s=3.311 wait_s=0.184 wait_pct=5.26 psi_cgroup_some_pct=0.33
+interval i=5 elapsed_s=60.054 run_s=3.228 wait_s=0.183 wait_pct=5.38 psi_cgroup_some_pct=0.33
+interval i=6 elapsed_s=60.057 run_s=3.227 wait_s=0.185 wait_pct=5.42 psi_cgroup_some_pct=0.34
+interval i=7 elapsed_s=60.051 run_s=3.203 wait_s=0.145 wait_pct=4.32 psi_cgroup_some_pct=0.30
+interval i=8 elapsed_s=60.053 run_s=3.110 wait_s=0.188 wait_pct=5.71 psi_cgroup_some_pct=0.35
+interval i=9 elapsed_s=60.052 run_s=3.019 wait_s=0.137 wait_pct=4.34 psi_cgroup_some_pct=0.29
+interval i=10 elapsed_s=60.053 run_s=3.158 wait_s=0.155 wait_pct=4.67 psi_cgroup_some_pct=0.31
+interval i=11 elapsed_s=60.054 run_s=3.098 wait_s=0.153 wait_pct=4.71 psi_cgroup_some_pct=0.30
+interval i=12 elapsed_s=60.053 run_s=3.240 wait_s=0.167 wait_pct=4.91 psi_cgroup_some_pct=0.33
+interval i=13 elapsed_s=60.060 run_s=3.383 wait_s=0.237 wait_pct=6.54 psi_cgroup_some_pct=0.38
+interval i=14 elapsed_s=60.051 run_s=3.178 wait_s=0.146 wait_pct=4.40 psi_cgroup_some_pct=0.32
+interval i=15 elapsed_s=60.050 run_s=3.294 wait_s=0.166 wait_pct=4.81 psi_cgroup_some_pct=0.33
+throttle periods=0 throttled=0 throttled_s=0.000
+pressure scope=cgroup some_s=2.931 some_pct=0.33 full_s=2.348 full_pct=0.26
+pressure scope=host some_s=5.199 some_pct=0.58 full_s=0.000 full_pct=0.00
+host busy_pct=3.57 steal_pct=0.14 iowait_pct=0.19 load1_first=0.08 load1_last=0.11 load1_max=0.38
+lifecycle persistent=23 born=0 exited=0 transient=0 gone_lines=0
+reconcile process_ticks=4873 attributed_ticks=4856 unattributed_ticks=17 tolerance_ticks=47 ended_threads=0 run_ticks=4856.8
+reconcile_cgroup cgroup_s=49.082 process_s=48.730 other_s=0.352 tolerance_s=0.050
+check complete value=yes limit=- grade=OK
+check same_process value=yes limit=- grade=OK
+check counters_forward value=0 limit=- grade=OK
+check wait_share value=4.93 limit=10.0 grade=OK
+check wait_per_slice value=7.2 limit=1000.0 grade=OK
+check threads_waiting value=0 limit=20.0/0.1 grade=OK
+check involuntary value=3.82 limit=50.0 grade=OK
+check throttling value=0 limit=0 grade=OK
+check pressure_cgroup value=0.33 limit=5.0 grade=OK
+check pressure_host value=0.58 limit=5.0 grade=OK
+check steal value=0.14 limit=2.0 grade=OK
+check reconcile_run value=0.8 limit=46 grade=OK
+check reconcile_process value=17 limit=47 grade=OK
+check cgroup_other value=0.72 limit=5.0 grade=OK
+overall OK

@@ -1,0 +1,29 @@
+@begin collector=1 kernel=test clk_tck=100 cpus=4 n=2 interval=100
+@container before StartedAt=a RestartCount=0
+@cgroup max=200000,100000 weight=100
+@sample 1 t_ns=5000000000
+p 500 300 2 40
+t 1 40 300 200 5000000000 100000000 50 40 10 main
+t 2 41 100 60 1600000000 300000000 70 20 50 work er: 1
+q 500 300 2 5001000000
+cg usage_usec=50000000 user_usec=1 system_usec=1 nr_periods=100 nr_throttled=5 throttled_usec=9000
+cgn procs=1 threads=2
+psi cgroup some=1000000 full=0
+psi host some=3000000 full=0
+hst user=1000 nice=0 system=500 idle=90000 iowait=10 irq=0 softirq=20 steal=5
+load 0.10 0.10 0.10 1/50
+led 100
+@sample 2 t_ns=105000000000
+p 557 338 2 40
+t 1 40 340 215 5550000000 120000000 161 140 20 main
+t 2 41 115 85 2000000000 330000000 159 80 80 work er: 1
+q 557 338 2 105001000000
+cg usage_usec=50960000 user_usec=1 system_usec=1 nr_periods=1100 nr_throttled=5 throttled_usec=9000
+cgn procs=1 threads=2
+psi cgroup some=2000000 full=500000
+psi host some=5000000 full=0
+hst user=1600 nice=0 system=800 idle=129000 iowait=30 irq=0 softirq=60 steal=45
+load 0.20 0.10 0.10 1/50
+led 125
+@container after StartedAt=a RestartCount=0
+@end

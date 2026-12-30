@@ -1,0 +1,645 @@
+PASS base first line = cpuwait 1.0
+PASS base window samples = 3
+PASS base window elapsed_s = 120.000
+PASS base window ledgers = 50
+PASS base window clk_tck = 100
+PASS base window cpus = 2
+PASS base window max_threads = 6
+PASS base container line = container before=StartedAt=a RestartCount=0 after=StartedAt=a RestartCount=0
+PASS base cgroup quota = 150000/100000
+PASS base cgroup weight = 100
+PASS base cgroup procs = 2-3
+PASS base cgroup threads = 5-8
+PASS base process cpu_s = 9.25
+PASS base process run_s = 9.200
+PASS base process wait_s = 2.586
+PASS base process wait_pct = 21.94
+PASS base process window_pct = 2.155
+PASS base process slices = 13140
+PASS base process wait_us_per_slice = 196.8
+PASS base process vol = 8673
+PASS base process invol = 4468
+PASS base process invol_pct = 34.00
+PASS base process vol_per_ledger = 173.5
+PASS base process invol_per_ledger = 89.4
+PASS base thread tid=11 tid = 11
+PASS base thread tid=11 start = 51
+PASS base thread tid=11 life = persistent
+PASS base thread tid=11 samples = 3
+PASS base thread tid=11 run_s = 7.030
+PASS base thread tid=11 wait_s = 2.000
+PASS base thread tid=11 wait_pct = 22.15
+PASS base thread tid=11 wait_share_pct = 77.34
+PASS base thread tid=11 slices = 10000
+PASS base thread tid=11 wait_us_per_slice = 200.0
+PASS base thread tid=11 vol = 6000
+PASS base thread tid=11 invol = 4000
+PASS base thread tid=11 invol_pct = 40.00
+PASS base thread tid=11 sw_per_ledger = 200.0
+PASS base thread tid=11 grade = WATCH
+PASS base thread tid=11 name = io svc #0
+PASS base thread tid=13 tid = 13
+PASS base thread tid=13 start = 53
+PASS base thread tid=13 life = exited
+PASS base thread tid=13 samples = 2
+PASS base thread tid=13 run_s = 0.300
+PASS base thread tid=13 wait_s = 0.300
+PASS base thread tid=13 wait_pct = 50.00
+PASS base thread tid=13 wait_share_pct = 11.60
+PASS base thread tid=13 slices = 600
+PASS base thread tid=13 wait_us_per_slice = 500.0
+PASS base thread tid=13 vol = 400
+PASS base thread tid=13 invol = 200
+PASS base thread tid=13 invol_pct = 33.33
+PASS base thread tid=13 sw_per_ledger = 12.0
+PASS base thread tid=13 grade = WATCH
+PASS base thread tid=13 name = JobQueue
+PASS base thread tid=12 tid = 12
+PASS base thread tid=12 start = 52
+PASS base thread tid=12 life = persistent
+PASS base thread tid=12 samples = 3
+PASS base thread tid=12 run_s = 1.400
+PASS base thread tid=12 wait_s = 0.150
+PASS base thread tid=12 wait_pct = 9.68
+PASS base thread tid=12 wait_share_pct = 5.80
+PASS base thread tid=12 slices = 2000
+PASS base thread tid=12 wait_us_per_slice = 75.0
+PASS base thread tid=12 vol = 1800
+PASS base thread tid=12 invol = 200
+PASS base thread tid=12 invol_pct = 10.00
+PASS base thread tid=12 sw_per_ledger = 40.0
+PASS base thread tid=12 grade = OK
+PASS base thread tid=12 name = JobQueue
+PASS base thread tid=14 tid = 14
+PASS base thread tid=14 start = 900
+PASS base thread tid=14 life = born
+PASS base thread tid=14 samples = 2
+PASS base thread tid=14 run_s = 0.400
+PASS base thread tid=14 wait_s = 0.130
+PASS base thread tid=14 wait_pct = 24.53
+PASS base thread tid=14 wait_share_pct = 5.03
+PASS base thread tid=14 slices = 500
+PASS base thread tid=14 wait_us_per_slice = 260.0
+PASS base thread tid=14 vol = 440
+PASS base thread tid=14 invol = 60
+PASS base thread tid=14 invol_pct = 12.00
+PASS base thread tid=14 sw_per_ledger = 10.0
+PASS base thread tid=14 grade = WATCH
+PASS base thread tid=14 name = JobQueue
+PASS base thread tid=15 tid = 15
+PASS base thread tid=15 start = 950
+PASS base thread tid=15 life = transient
+PASS base thread tid=15 samples = 1
+PASS base thread tid=15 run_s = 0.040
+PASS base thread tid=15 wait_s = 0.005
+PASS base thread tid=15 wait_pct = 11.11
+PASS base thread tid=15 wait_share_pct = 0.19
+PASS base thread tid=15 slices = 20
+PASS base thread tid=15 wait_us_per_slice = 250.0
+PASS base thread tid=15 vol = 15
+PASS base thread tid=15 invol = 5
+PASS base thread tid=15 invol_pct = 25.00
+PASS base thread tid=15 sw_per_ledger = 0.4
+PASS base thread tid=15 grade = OK
+PASS base thread tid=15 name = SHAMapStore
+PASS base thread tid=10 tid = 10
+PASS base thread tid=10 start = 50
+PASS base thread tid=10 life = persistent
+PASS base thread tid=10 samples = 3
+PASS base thread tid=10 run_s = 0.030
+PASS base thread tid=10 wait_s = 0.001
+PASS base thread tid=10 wait_pct = 3.23
+PASS base thread tid=10 wait_share_pct = 0.04
+PASS base thread tid=10 slices = 20
+PASS base thread tid=10 wait_us_per_slice = 50.0
+PASS base thread tid=10 vol = 18
+PASS base thread tid=10 invol = 3
+PASS base thread tid=10 invol_pct = 14.29
+PASS base thread tid=10 sw_per_ledger = 0.4
+PASS base thread tid=10 grade = OK
+PASS base thread tid=10 name = main
+PASS base name io svc #0 threads = 1
+PASS base name io svc #0 run_s = 7.030
+PASS base name io svc #0 wait_s = 2.000
+PASS base name io svc #0 wait_pct = 22.15
+PASS base name io svc #0 wait_share_pct = 77.34
+PASS base name io svc #0 slices = 10000
+PASS base name io svc #0 wait_us_per_slice = 200.0
+PASS base name io svc #0 name = io svc #0
+PASS base name JobQueue threads = 3
+PASS base name JobQueue run_s = 2.100
+PASS base name JobQueue wait_s = 0.580
+PASS base name JobQueue wait_pct = 21.64
+PASS base name JobQueue wait_share_pct = 22.43
+PASS base name JobQueue slices = 3100
+PASS base name JobQueue wait_us_per_slice = 187.1
+PASS base name JobQueue name = JobQueue
+PASS base name SHAMapStore threads = 1
+PASS base name SHAMapStore run_s = 0.040
+PASS base name SHAMapStore wait_s = 0.005
+PASS base name SHAMapStore wait_pct = 11.11
+PASS base name SHAMapStore wait_share_pct = 0.19
+PASS base name SHAMapStore slices = 20
+PASS base name SHAMapStore wait_us_per_slice = 250.0
+PASS base name SHAMapStore name = SHAMapStore
+PASS base name main threads = 1
+PASS base name main run_s = 0.030
+PASS base name main wait_s = 0.001
+PASS base name main wait_pct = 3.23
+PASS base name main wait_share_pct = 0.04
+PASS base name main slices = 20
+PASS base name main wait_us_per_slice = 50.0
+PASS base name main name = main
+PASS base interval i=1 i = 1
+PASS base interval i=1 elapsed_s = 60.000
+PASS base interval i=1 run_s = 5.120
+PASS base interval i=1 wait_s = 1.415
+PASS base interval i=1 wait_pct = 21.66
+PASS base interval i=1 psi_cgroup_some_pct = 1.67
+PASS base interval i=2 i = 2
+PASS base interval i=2 elapsed_s = 60.000
+PASS base interval i=2 run_s = 4.080
+PASS base interval i=2 wait_s = 1.171
+PASS base interval i=2 wait_pct = 22.29
+PASS base interval i=2 psi_cgroup_some_pct = 2.33
+PASS base throttle periods = 1200
+PASS base throttle throttled = 3
+PASS base throttle throttled_s = 0.240
+PASS base pressure scope=cgroup scope = cgroup
+PASS base pressure scope=cgroup some_s = 2.400
+PASS base pressure scope=cgroup some_pct = 2.00
+PASS base pressure scope=cgroup full_s = 0.600
+PASS base pressure scope=cgroup full_pct = 0.50
+PASS base pressure scope=host scope = host
+PASS base pressure scope=host some_s = 12.000
+PASS base pressure scope=host some_pct = 10.00
+PASS base pressure scope=host full_s = 0.000
+PASS base pressure scope=host full_pct = 0.00
+PASS base host busy_pct = 7.67
+PASS base host steal_pct = 2.50
+PASS base host iowait_pct = 0.25
+PASS base host load1_first = 0.50
+PASS base host load1_last = 0.75
+PASS base host load1_max = 1.25
+PASS base lifecycle persistent = 3
+PASS base lifecycle born = 1
+PASS base lifecycle exited = 1
+PASS base lifecycle transient = 1
+PASS base lifecycle gone_lines = 1
+PASS base reconcile process_ticks = 925
+PASS base reconcile attributed_ticks = 917
+PASS base reconcile unattributed_ticks = 8
+PASS base reconcile tolerance_ticks = 14
+PASS base reconcile ended_threads = 3
+PASS base reconcile run_ticks = 920.0
+PASS base reconcile_cgroup cgroup_s = 9.600
+PASS base reconcile_cgroup process_s = 9.250
+PASS base reconcile_cgroup other_s = 0.350
+PASS base reconcile_cgroup tolerance_s = 0.060
+PASS base check complete value = yes
+PASS base check complete limit = -
+PASS base check complete grade = OK
+PASS base check same_process value = yes
+PASS base check same_process limit = -
+PASS base check same_process grade = OK
+PASS base check counters_forward value = 0
+PASS base check counters_forward limit = -
+PASS base check counters_forward grade = OK
+PASS base check wait_share value = 21.94
+PASS base check wait_share limit = 10.0
+PASS base check wait_share grade = WATCH
+PASS base check wait_per_slice value = 196.8
+PASS base check wait_per_slice limit = 1000.0
+PASS base check wait_per_slice grade = OK
+PASS base check threads_waiting value = 3
+PASS base check threads_waiting limit = 20.0/0.1
+PASS base check threads_waiting grade = WATCH
+PASS base check involuntary value = 34.00
+PASS base check involuntary limit = 50.0
+PASS base check involuntary grade = OK
+PASS base check throttling value = 3
+PASS base check throttling limit = 0
+PASS base check throttling grade = WATCH
+PASS base check pressure_cgroup value = 2.00
+PASS base check pressure_cgroup limit = 5.0
+PASS base check pressure_cgroup grade = OK
+PASS base check pressure_host value = 10.00
+PASS base check pressure_host limit = 5.0
+PASS base check pressure_host grade = WATCH
+PASS base check steal value = 2.50
+PASS base check steal limit = 2.0
+PASS base check steal grade = WATCH
+PASS base check reconcile_run value = 3.0
+PASS base check reconcile_run limit = 12
+PASS base check reconcile_run grade = OK
+PASS base check reconcile_process value = 8
+PASS base check reconcile_process limit = 14
+PASS base check reconcile_process grade = OK
+PASS base check cgroup_other value = 3.65
+PASS base check cgroup_other limit = 5.0
+PASS base check cgroup_other grade = OK
+PASS base overall overall = WATCH
+PASS base line order = ['window', 'container', 'cgroup', 'process', 'thread tid=11', 'thread tid=13', 'thread tid=12', 'thread tid=14', 'thread tid=15', 'thread tid=10', 'name io svc #0', 'name JobQueue', 'name SHAMapStore', 'name main', 'interval i=1', 'interval i=2', 'throttle', 'pressure scope=cgroup', 'pressure scope=host', 'host', 'lifecycle', 'reconcile', 'reconcile_cgroup', 'check complete', 'check same_process', 'check counters_forward', 'check wait_share', 'check wait_per_slice', 'check threads_waiting', 'check involuntary', 'check throttling', 'check pressure_cgroup', 'check pressure_host', 'check steal', 'check reconcile_run', 'check reconcile_process', 'check cgroup_other', 'overall']
+PASS base exit = 1
+PASS base line count = 39
+PASS mini window samples = 2
+PASS mini window elapsed_s = 100.000
+PASS mini window ledgers = 25
+PASS mini window clk_tck = 100
+PASS mini window cpus = 4
+PASS mini window max_threads = 2
+PASS mini cgroup quota = 200000/100000
+PASS mini cgroup weight = 100
+PASS mini cgroup procs = 1-1
+PASS mini cgroup threads = 2-2
+PASS mini process cpu_s = 0.95
+PASS mini process run_s = 0.950
+PASS mini process wait_s = 0.050
+PASS mini process wait_pct = 5.00
+PASS mini process window_pct = 0.050
+PASS mini process slices = 200
+PASS mini process wait_us_per_slice = 250.0
+PASS mini process vol = 160
+PASS mini process invol = 40
+PASS mini process invol_pct = 20.00
+PASS mini process vol_per_ledger = 6.4
+PASS mini process invol_per_ledger = 1.6
+PASS mini thread tid=2 tid = 2
+PASS mini thread tid=2 start = 41
+PASS mini thread tid=2 life = persistent
+PASS mini thread tid=2 samples = 2
+PASS mini thread tid=2 run_s = 0.400
+PASS mini thread tid=2 wait_s = 0.030
+PASS mini thread tid=2 wait_pct = 6.98
+PASS mini thread tid=2 wait_share_pct = 60.00
+PASS mini thread tid=2 slices = 89
+PASS mini thread tid=2 wait_us_per_slice = 337.1
+PASS mini thread tid=2 vol = 60
+PASS mini thread tid=2 invol = 30
+PASS mini thread tid=2 invol_pct = 33.33
+PASS mini thread tid=2 sw_per_ledger = 3.6
+PASS mini thread tid=2 grade = OK
+PASS mini thread tid=2 name = work er: 1
+PASS mini thread tid=1 tid = 1
+PASS mini thread tid=1 start = 40
+PASS mini thread tid=1 life = persistent
+PASS mini thread tid=1 samples = 2
+PASS mini thread tid=1 run_s = 0.550
+PASS mini thread tid=1 wait_s = 0.020
+PASS mini thread tid=1 wait_pct = 3.51
+PASS mini thread tid=1 wait_share_pct = 40.00
+PASS mini thread tid=1 slices = 111
+PASS mini thread tid=1 wait_us_per_slice = 180.2
+PASS mini thread tid=1 vol = 100
+PASS mini thread tid=1 invol = 10
+PASS mini thread tid=1 invol_pct = 9.09
+PASS mini thread tid=1 sw_per_ledger = 4.4
+PASS mini thread tid=1 grade = OK
+PASS mini thread tid=1 name = main
+PASS mini interval i=1 i = 1
+PASS mini interval i=1 elapsed_s = 100.000
+PASS mini interval i=1 run_s = 0.950
+PASS mini interval i=1 wait_s = 0.050
+PASS mini interval i=1 wait_pct = 5.00
+PASS mini interval i=1 psi_cgroup_some_pct = 1.00
+PASS mini throttle periods = 1000
+PASS mini throttle throttled = 0
+PASS mini throttle throttled_s = 0.000
+PASS mini pressure scope=cgroup scope = cgroup
+PASS mini pressure scope=cgroup some_s = 1.000
+PASS mini pressure scope=cgroup some_pct = 1.00
+PASS mini pressure scope=cgroup full_s = 0.500
+PASS mini pressure scope=cgroup full_pct = 0.50
+PASS mini pressure scope=host scope = host
+PASS mini pressure scope=host some_s = 2.000
+PASS mini pressure scope=host some_pct = 2.00
+PASS mini pressure scope=host full_s = 0.000
+PASS mini pressure scope=host full_pct = 0.00
+PASS mini host busy_pct = 2.45
+PASS mini host steal_pct = 0.10
+PASS mini host iowait_pct = 0.05
+PASS mini host load1_first = 0.10
+PASS mini host load1_last = 0.20
+PASS mini host load1_max = 0.20
+PASS mini lifecycle persistent = 2
+PASS mini lifecycle born = 0
+PASS mini lifecycle exited = 0
+PASS mini lifecycle transient = 0
+PASS mini lifecycle gone_lines = 0
+PASS mini reconcile process_ticks = 95
+PASS mini reconcile attributed_ticks = 95
+PASS mini reconcile unattributed_ticks = 0
+PASS mini reconcile tolerance_ticks = 4
+PASS mini reconcile ended_threads = 0
+PASS mini reconcile run_ticks = 95.0
+PASS mini reconcile_cgroup cgroup_s = 0.960
+PASS mini reconcile_cgroup process_s = 0.950
+PASS mini reconcile_cgroup other_s = 0.010
+PASS mini reconcile_cgroup tolerance_s = 0.040
+PASS mini check wait_share value = 5.00
+PASS mini check wait_share limit = 10.0
+PASS mini check wait_share grade = OK
+PASS mini check wait_per_slice value = 250.0
+PASS mini check wait_per_slice limit = 1000.0
+PASS mini check wait_per_slice grade = OK
+PASS mini check threads_waiting value = 0
+PASS mini check threads_waiting limit = 20.0/0.1
+PASS mini check threads_waiting grade = OK
+PASS mini check involuntary value = 20.00
+PASS mini check involuntary limit = 50.0
+PASS mini check involuntary grade = OK
+PASS mini check throttling value = 0
+PASS mini check throttling limit = 0
+PASS mini check throttling grade = OK
+PASS mini check pressure_cgroup value = 1.00
+PASS mini check pressure_cgroup limit = 5.0
+PASS mini check pressure_cgroup grade = OK
+PASS mini check pressure_host value = 2.00
+PASS mini check pressure_host limit = 5.0
+PASS mini check pressure_host grade = OK
+PASS mini check steal value = 0.10
+PASS mini check steal limit = 2.0
+PASS mini check steal grade = OK
+PASS mini check reconcile_run value = 0.0
+PASS mini check reconcile_run limit = 4
+PASS mini check reconcile_run grade = OK
+PASS mini check reconcile_process value = 0
+PASS mini check reconcile_process limit = 4
+PASS mini check reconcile_process grade = OK
+PASS mini check cgroup_other value = 1.04
+PASS mini check cgroup_other limit = 5.0
+PASS mini check cgroup_other grade = OK
+PASS mini overall overall = OK
+PASS mini line order = ['window', 'cgroup', 'process', 'thread tid=2', 'thread tid=1', 'interval i=1', 'throttle', 'pressure scope=cgroup', 'pressure scope=host', 'host', 'lifecycle', 'reconcile', 'reconcile_cgroup', 'check wait_share', 'check wait_per_slice', 'check threads_waiting', 'check involuntary', 'check throttling', 'check pressure_cgroup', 'check pressure_host', 'check steal', 'check reconcile_run', 'check reconcile_process', 'check cgroup_other', 'overall']
+PASS mini exit = 0
+PASS at_least 10 of 100 at 10 = True
+PASS at_least 9 of 100 at 10 = False
+PASS at_least 0 of 0 = True
+PASS LIM = {'wait_share': 10.0, 'thread_wait': 20.0, 'thread_floor': 0.1, 'slice_us': 1000.0, 'involuntary': 50.0, 'pressure': 5.0, 'steal': 2.0, 'cgroup_other': 5.0}
+PASS tgrade share 20 %, wait at the floor = WATCH
+PASS tgrade share 20 %, wait just under the floor = OK
+PASS tgrade share 19 %, wait over the floor = OK
+PASS tgrade share 100 %, wait at the floor = WATCH
+PASS tgrade share 50 %, wait far under the floor = OK
+PASS tgrade idle thread = OK
+PASS tgrade counter went backwards = UNKNOWN
+PASS tgrade backwards and idle = UNKNOWN
+PASS limit wait_share at 10 % = ('10.00', 'WATCH')
+PASS limit wait_share at 9.9 % = ('9.90', 'OK')
+PASS limit wait_share nothing ran = ('n/a', 'UNKNOWN')
+PASS limit wait_per_slice at 1000 us = ('1000.0', 'WATCH')
+PASS limit wait_per_slice at 999 us = ('999.0', 'OK')
+PASS limit wait_per_slice no slices = ('n/a', 'UNKNOWN')
+PASS limit threads_waiting one = (1, 'WATCH')
+PASS limit involuntary at 50 % = ('50.00', 'WATCH')
+PASS limit involuntary at 49 % = ('49.00', 'OK')
+PASS limit involuntary no switches = ('n/a', 'UNKNOWN')
+PASS limit throttling one period = (1, 'WATCH')
+PASS limit throttling time without a period = (0, 'WATCH')
+PASS limit pressure_cgroup at 5 % = ('5.00', 'WATCH')
+PASS limit pressure_cgroup at 4.9 % = ('4.90', 'OK')
+PASS limit pressure_cgroup full is not graded = ('1.00', 'OK')
+PASS limit pressure_host at 5 % = ('5.00', 'WATCH')
+PASS limit pressure_host at 4.9 % = ('4.90', 'OK')
+PASS limit steal at 2 % = ('2.00', 'WATCH')
+PASS limit steal at 1.9 % = ('1.90', 'OK')
+PASS limit steal no host time = ('n/a', 'UNKNOWN')
+PASS limit reconcile_run at the tolerance = ('4.0', 'OK')
+PASS limit reconcile_run over = ('4.5', 'UNKNOWN')
+PASS limit reconcile_run under = ('-4.5', 'UNKNOWN')
+PASS limit reconcile_process at the tolerance = (4, 'OK')
+PASS limit reconcile_process over = (5, 'UNKNOWN')
+PASS limit reconcile_process under = (-5, 'UNKNOWN')
+PASS limit cgroup_other at 5 % = ('5.00', 'WATCH')
+PASS limit cgroup_other at 4.9 % = ('4.90', 'OK')
+PASS limit cgroup_other at minus the tolerance = ('-4.17', 'OK')
+PASS limit cgroup_other below minus the tolerance = ('-4.17', 'UNKNOWN')
+PASS limit cgroup_other no cgroup time = ('n/a', 'UNKNOWN')
+PASS window no @end: complete = UNKNOWN
+PASS window no @end: exit = 3
+PASS window fewer samples than announced: complete = UNKNOWN
+PASS window fewer samples than announced: exit = 3
+PASS window a line nobody knows: complete = UNKNOWN
+PASS window a line nobody knows: exit = 3
+PASS window a thread line before the first sample: complete = UNKNOWN
+PASS window a thread line before the first sample: exit = 3
+PASS window a thread twice in one sample: complete = UNKNOWN
+PASS window a thread twice in one sample: exit = 3
+PASS window a negative thread counter: complete = UNKNOWN
+PASS window a negative thread counter: exit = 3
+PASS window a short thread line: complete = UNKNOWN
+PASS window a short thread line: exit = 3
+PASS window a p line with a word too many: complete = UNKNOWN
+PASS window a p line with a word too many: exit = 3
+PASS window a q line with a word too many: complete = UNKNOWN
+PASS window a q line with a word too many: exit = 3
+PASS window a gone line with a word too many: complete = UNKNOWN
+PASS window a gone line with a word too many: exit = 3
+PASS window a cg line without usage_usec: complete = UNKNOWN
+PASS window a cg line without usage_usec: exit = 3
+PASS window a number that is not one: complete = UNKNOWN
+PASS window a number that is not one: exit = 3
+PASS window a psi line for another scope: complete = UNKNOWN
+PASS window a psi line for another scope: exit = 3
+PASS window a @cgroup line without weight: complete = UNKNOWN
+PASS window a @cgroup line without weight: exit = 3
+PASS window empty lines are skipped = ('OK', 0)
+PASS no window no p line: lines = 3
+PASS no window no p line: last line starts = overall UNKNOWN
+PASS no window no p line: reason = True
+PASS no window no p line: exit = 3
+PASS no window no q line: lines = 3
+PASS no window no q line: last line starts = overall UNKNOWN
+PASS no window no q line: reason = True
+PASS no window no q line: exit = 3
+PASS no window no samples: lines = 3
+PASS no window no samples: last line starts = overall UNKNOWN
+PASS no window no samples: reason = True
+PASS no window no samples: exit = 3
+PASS no window clk_tck 0: lines = 3
+PASS no window clk_tck 0: last line starts = overall UNKNOWN
+PASS no window clk_tck 0: reason = True
+PASS no window clk_tck 0: exit = 3
+PASS no window clk_tck absent: lines = 3
+PASS no window clk_tck absent: last line starts = overall UNKNOWN
+PASS no window clk_tck absent: reason = True
+PASS no window clk_tck absent: exit = 3
+PASS no window no time passed: lines = 3
+PASS no window no time passed: last line starts = overall UNKNOWN
+PASS no window no time passed: reason = True
+PASS no window no time passed: exit = 3
+PASS no window time went backwards: lines = 3
+PASS no window time went backwards: last line starts = overall UNKNOWN
+PASS no window time went backwards: reason = True
+PASS no window time went backwards: exit = 3
+PASS no window and incomplete: reasons = overall UNKNOWN reasons=incomplete,no_window
+PASS same process container line changed = ('UNKNOWN', 3)
+PASS same process restart count changed = ('UNKNOWN', 3)
+PASS same process no container lines = ('UNKNOWN', 3)
+PASS same process process start time changed = ('UNKNOWN', 3)
+PASS no ledger number: window = n/a
+PASS no ledger number: process = ('n/a', 'n/a')
+PASS no ledger number: thread = n/a
+PASS no ledger number: still complete = ('OK', 0)
+PASS no first ledger number = n/a
+PASS no ledger closed = ('0', 'n/a')
+PASS thread wait went backwards: counters_forward = ('1', 'UNKNOWN')
+PASS thread wait went backwards: its grade = UNKNOWN
+PASS thread wait went backwards: the other thread = OK
+PASS thread wait went backwards: threads_waiting = 0
+PASS two thread counters went backwards = 2
+PASS process user time went backwards = ('1', 'UNKNOWN')
+PASS process system time went backwards = 1
+PASS one waiting thread: grade = WATCH
+PASS one waiting thread: check = ('1', 'WATCH')
+PASS one waiting thread: exit = 1
+PASS one waiting thread: sorted first = ['thread tid=2', 'thread tid=1']
+PASS equal waits sort by thread id = ['thread tid=1', 'thread tid=2']
+PASS equal waits sort names by name = ['name work er: 1', 'name zz']
+PASS reused thread id: lifecycle = ('1', '1', '1')
+PASS reused thread id: the new one counts from zero = [('77', '0.330', 'born'), ('41', '0.000', 'exited')]
+PASS missed in the middle: thread figure = ('0.150', '2')
+PASS missed in the middle: intervals leave it out = ('1.315', '1.121')
+PASS missed in the middle: process total keeps it = 2.586
+PASS name seen most wins = main
+PASS name tie: the earliest wins = early
+PASS gone lines are counted = ('2', '2')
+PASS cg first: throttling = ('n/a', 'UNKNOWN')
+PASS cg first: cgroup_other = ('n/a', 'UNKNOWN')
+PASS cg first: lines = ('n/a', 'n/a', 'n/a')
+PASS cg first: complete stays OK, exit 3 = ('OK', 3)
+PASS cg last: throttling = ('n/a', 'UNKNOWN')
+PASS cg last: cgroup_other = ('n/a', 'UNKNOWN')
+PASS cg last: lines = ('n/a', 'n/a', 'n/a')
+PASS cg last: complete stays OK, exit 3 = ('OK', 3)
+PASS cg line absent: throttling = ('n/a', 'UNKNOWN')
+PASS cg line absent: cgroup_other = ('n/a', 'UNKNOWN')
+PASS cg line absent: lines = ('n/a', 'n/a', 'n/a')
+PASS cg line absent: complete stays OK, exit 3 = ('OK', 3)
+PASS cg usage went backwards: throttling = ('n/a', 'UNKNOWN')
+PASS cg usage went backwards: cgroup_other = ('n/a', 'UNKNOWN')
+PASS cg usage went backwards: lines = ('n/a', 'n/a', 'n/a')
+PASS cg usage went backwards: complete stays OK, exit 3 = ('OK', 3)
+PASS cg throttled count went backwards: throttling = ('n/a', 'UNKNOWN')
+PASS cg throttled count went backwards: cgroup_other = ('n/a', 'UNKNOWN')
+PASS cg throttled count went backwards: lines = ('n/a', 'n/a', 'n/a')
+PASS cg throttled count went backwards: complete stays OK, exit 3 = ('OK', 3)
+PASS cg throttled time went backwards: throttling = ('n/a', 'UNKNOWN')
+PASS cg throttled time went backwards: cgroup_other = ('n/a', 'UNKNOWN')
+PASS cg throttled time went backwards: lines = ('n/a', 'n/a', 'n/a')
+PASS cg throttled time went backwards: complete stays OK, exit 3 = ('OK', 3)
+PASS cg periods went backwards: throttling = ('n/a', 'UNKNOWN')
+PASS cg periods went backwards: cgroup_other = ('n/a', 'UNKNOWN')
+PASS cg periods went backwards: lines = ('n/a', 'n/a', 'n/a')
+PASS cg periods went backwards: complete stays OK, exit 3 = ('OK', 3)
+PASS @cgroup missing: throttling = ('n/a', 'UNKNOWN')
+PASS @cgroup missing: line = ('n/a', 'n/a')
+PASS @cgroup missing: cgroup_other is still graded = OK
+PASS @cgroup line absent: throttling = UNKNOWN
+PASS no quota: line = none
+PASS no quota: throttling is graded = ('0', 'OK')
+PASS psi cgroup first: grade = ('n/a', 'UNKNOWN')
+PASS psi cgroup first: line = ('n/a', 'n/a')
+PASS psi cgroup first: the other scope = OK
+PASS psi cgroup first: exit = 3
+PASS psi cgroup last: grade = ('n/a', 'UNKNOWN')
+PASS psi cgroup last: line = ('n/a', 'n/a')
+PASS psi cgroup last: the other scope = OK
+PASS psi cgroup last: exit = 3
+PASS psi cgroup some went backwards: grade = ('n/a', 'UNKNOWN')
+PASS psi cgroup some went backwards: line = ('n/a', 'n/a')
+PASS psi cgroup some went backwards: the other scope = OK
+PASS psi cgroup some went backwards: exit = 3
+PASS psi cgroup full went backwards: grade = ('n/a', 'UNKNOWN')
+PASS psi cgroup full went backwards: line = ('n/a', 'n/a')
+PASS psi cgroup full went backwards: the other scope = OK
+PASS psi cgroup full went backwards: exit = 3
+PASS psi host first: grade = ('n/a', 'UNKNOWN')
+PASS psi host first: line = ('n/a', 'n/a')
+PASS psi host first: the other scope = OK
+PASS psi host first: exit = 3
+PASS psi host last: grade = ('n/a', 'UNKNOWN')
+PASS psi host last: line = ('n/a', 'n/a')
+PASS psi host last: the other scope = OK
+PASS psi host last: exit = 3
+PASS psi host some went backwards: grade = ('n/a', 'UNKNOWN')
+PASS psi host some went backwards: line = ('n/a', 'n/a')
+PASS psi host some went backwards: the other scope = OK
+PASS psi host some went backwards: exit = 3
+PASS psi host full went backwards: grade = ('n/a', 'UNKNOWN')
+PASS psi host full went backwards: line = ('n/a', 'n/a')
+PASS psi host full went backwards: the other scope = OK
+PASS psi host full went backwards: exit = 3
+PASS psi cgroup missing: interval = n/a
+PASS hst first: steal = ('n/a', 'UNKNOWN')
+PASS hst first: line = ('n/a', 'n/a', 'n/a')
+PASS hst first: load is still there = 0.20
+PASS hst last: steal = ('n/a', 'UNKNOWN')
+PASS hst last: line = ('n/a', 'n/a', 'n/a')
+PASS hst last: load is still there = 0.20
+PASS hst idle went backwards: steal = ('n/a', 'UNKNOWN')
+PASS hst idle went backwards: line = ('n/a', 'n/a', 'n/a')
+PASS hst idle went backwards: load is still there = 0.20
+PASS hst steal went backwards: steal = ('n/a', 'UNKNOWN')
+PASS hst steal went backwards: line = ('n/a', 'n/a', 'n/a')
+PASS hst steal went backwards: load is still there = 0.20
+PASS hst no host time passed: steal = ('n/a', 'UNKNOWN')
+PASS hst no host time passed: line = ('n/a', 'n/a', 'n/a')
+PASS hst no host time passed: load is still there = 0.20
+PASS load first missing = ('n/a', 'n/a', 'n/a', 0)
+PASS load last missing = ('n/a', 'n/a', 'n/a', 0)
+PASS load missing in the middle = ('0.50', '0.75', '0.75')
+PASS cgn missing everywhere = ('n/a', 'n/a', 0)
+PASS cgn missing in the middle = ('2-2', '5-5')
+PASS cgn smallest and largest = ('1-3', '5-9')
+PASS process ticks beyond the threads = ('5', 'UNKNOWN', 3)
+PASS read skew widens the tolerance = ('5', 'OK')
+PASS read skew widens the cgroup tolerance = 0.050
+PASS read skew of the first sample counts = 6
+PASS run time beyond the ticks = ('5.0', 'UNKNOWN')
+PASS other processes in the cgroup = ('0.050', '5.00', 'WATCH', 1)
+PASS cgroup below the process = ('-0.050', 'UNKNOWN')
+PASS command base: exit = 1
+PASS command base: last line = overall WATCH
+PASS command mini: exit = 0
+PASS command mini: last line = overall OK
+PASS command broken: exit = 3
+PASS command broken: last line = overall UNKNOWN
+PASS command without a file: exit = 64
+PASS recount base: exit = 0
+PASS recount base: last line = figures=41 mismatches=0
+PASS recount mini: exit = 0
+PASS recount mini: last line = figures=32 mismatches=0
+PASS collector exit = 0
+PASS collector line count = 33
+PASS collector @begin = @begin collector=1 n=2 interval=0
+PASS collector @container before = @container before StartedAt=test RestartCount=0
+PASS collector @cgroup = @cgroup max=150000,100000 weight=100
+PASS collector sample 1 line 1 = @sample 1 t_ns=1700000000123456789
+PASS collector sample 1 line 2 = p 500 300 2 40
+PASS collector sample 1 line 3 = gone 11
+PASS collector sample 1 line 4 = gone 12
+PASS collector sample 1 line 5 = t 7 47 70 21 7000000 7000 7 14 7 io svc #7
+PASS collector sample 1 line 6 = t 9 49 90 27 9000000 9000 9 18 9 io svc #9
+PASS collector sample 1 line 7 = q 500 300 2 1700000000123456789
+PASS collector sample 1 line 8 = cg usage_usec=1000 user_usec=700 system_usec=300 nr_periods=8 nr_throttled=2 throttled_usec=55
+PASS collector sample 1 line 9 = cgn procs=2 threads=3
+PASS collector sample 1 line 10 = psi cgroup some=717 full=559
+PASS collector sample 1 line 11 = psi host some=124 full=3
+PASS collector sample 1 line 12 = hst user=97 nice=42 system=25 idle=433 iowait=10 irq=1 softirq=17 steal=6
+PASS collector sample 1 line 13 = load 0.25 0.16 0.05 1/266
+PASS collector sample 1 line 14 = led 555
+PASS collector sample 2 header = @sample 2 t_ns=1700000000123456789
+PASS collector sample 2 body equals sample 1 = ['p 500 300 2 40', 'gone 11', 'gone 12', 't 7 47 70 21 7000000 7000 7 14 7 io svc #7', 't 9 49 90 27 9000000 9000 9 18 9 io svc #9', 'q 500 300 2 1700000000123456789', 'cg usage_usec=1000 user_usec=700 system_usec=300 nr_periods=8 nr_throttled=2 throttled_usec=55', 'cgn procs=2 threads=3', 'psi cgroup some=717 full=559', 'psi host some=124 full=3', 'hst user=97 nice=42 system=25 idle=433 iowait=10 irq=1 softirq=17 steal=6', 'load 0.25 0.16 0.05 1/266', 'led 555']
+PASS collector end = ['@container after StartedAt=test RestartCount=0', '@end']
+PASS collector hash line on stderr = True
+PASS collector output parses = (0, 4, 2, True)
+PASS collector output: cgroup header = {'max': '150000,100000', 'weight': 100}
+PASS collector output: thread = ((90, 27, 9000000, 9000, 9, 18, 9), 'io svc #9')
+PASS collector output: cg = {'usage_usec': 1000, 'nr_periods': 8, 'nr_throttled': 2, 'throttled_usec': 55}
+PASS collector output: hst = 6
+PASS collector without cgroup and host files: header = @cgroup missing
+PASS collector without cgroup and host files: lines = ['cg missing', 'cgn missing', 'psi cgroup missing', 'psi host missing', 'hst missing', 'load missing']
+PASS collector without cgroup and host files: parses = (0, None, None, None)
+PASS collector without the process's cgroup file = @cgroup missing
+checks=644 passed=644 failed=0

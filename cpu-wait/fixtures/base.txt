@@ -1,0 +1,50 @@
+@begin collector=1 kernel=test clk_tck=100 cpus=2 n=3 interval=60
+@container before StartedAt=a RestartCount=0
+@cgroup max=150000,100000 weight=100
+@sample 1 t_ns=1000000000000
+p 6000 1500 4 50
+t 10 50 100 50 1500000000 20000000 300 280 20 main
+t 11 51 4000 1000 50000000000 6000000000 90000 80000 10000 io svc #0
+t 12 52 600 200 8000000000 500000000 20000 19000 1000 JobQueue
+t 13 53 300 100 4000000000 100000000 5000 4900 100 JobQueue
+q 6001 1500 4 1000001000000
+cg usage_usec=100000000 user_usec=70000000 system_usec=30000000 nr_periods=1000 nr_throttled=10 throttled_usec=500000
+cgn procs=2 threads=5
+psi cgroup some=5000000 full=1000000
+psi host some=20000000 full=0
+hst user=1000 nice=10 system=400 idle=20000 iowait=100 irq=0 softirq=50 steal=40
+load 0.50 0.40 0.30 1/200
+led 100
+@sample 2 t_ns=1060000000000
+p 6300 1620 6 50
+t 10 50 101 50 1510000000 20400000 310 289 21 main
+t 11 51 4300 1100 54000000000 7000000000 96000 84000 12000 io svc #0
+t 12 52 650 220 8700000000 600000000 21000 19900 1100 JobQueue
+t 13 53 320 110 4300000000 400000000 5600 5300 300 JobQueue
+t 14 900 5 2 70000000 10000000 100 90 10 JobQueue
+t 15 950 3 1 40000000 5000000 20 15 5 SHAMapStore
+q 6300 1620 6 1060001000000
+cg usage_usec=104000000 user_usec=73000000 system_usec=31000000 nr_periods=1600 nr_throttled=12 throttled_usec=700000
+cgn procs=3 threads=8
+psi cgroup some=6000000 full=1300000
+psi host some=25000000 full=0
+hst user=1500 nice=10 system=550 idle=31000 iowait=130 irq=0 softirq=70 steal=300
+load 1.25 0.60 0.35 3/203
+led 125
+@sample 3 t_ns=1120000000000
+p 6660 1765 4 50
+t 10 50 102 51 1530000000 21000000 320 298 23 main
+t 11 51 4500 1200 57030000000 8000000000 100000 86000 14000 io svc #0
+t 12 52 700 240 9400000000 650000000 22000 20800 1200 JobQueue
+t 14 900 30 10 400000000 130000000 500 440 60 JobQueue
+gone 16
+q 6660 1766 4 1120001000000
+cg usage_usec=109600000 user_usec=77000000 system_usec=32600000 nr_periods=2200 nr_throttled=13 throttled_usec=740000
+cgn procs=2 threads=5
+psi cgroup some=7400000 full=1600000
+psi host some=32000000 full=0
+hst user=1900 nice=10 system=700 idle=42100 iowait=160 irq=0 softirq=90 steal=640
+load 0.75 0.65 0.40 1/200
+led 150
+@container after StartedAt=a RestartCount=0
+@end

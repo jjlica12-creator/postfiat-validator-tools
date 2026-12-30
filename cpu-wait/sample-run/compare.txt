@@ -1,0 +1,89 @@
+MATCH    samples tool=16 awk=16
+MATCH    elapsed_s tool=900.799 awk=900.799
+MATCH    ledgers tool=299 awk=299
+MATCH    process_ticks tool=4873 awk=4873
+MATCH    run_s tool=48.568 awk=48.568
+MATCH    wait_s tool=2.518 awk=2.518
+MATCH    wait_pct tool=4.93 awk=4.93
+MATCH    window_pct tool=0.280 awk=0.280
+MATCH    slices tool=347950 awk=347950
+MATCH    wait_us_per_slice tool=7.2 awk=7.2
+MATCH    vol tool=334661 awk=334661
+MATCH    invol tool=13289 awk=13289
+MATCH    invol_pct tool=3.82 awk=3.82
+MATCH    threads_waiting tool=0 awk=0
+MATCH    gone_lines tool=0 awk=0
+MATCH    throttle.periods tool=0 awk=0
+MATCH    throttle.throttled tool=0 awk=0
+MATCH    throttle.throttled_s tool=0.000 awk=0.000
+MATCH    cgroup_s tool=49.082 awk=49.082
+MATCH    other_s tool=0.352 awk=0.352
+MATCH    cgroup.some_s tool=2.931 awk=2.931
+MATCH    cgroup.some_pct tool=0.33 awk=0.33
+MATCH    cgroup.full_s tool=2.348 awk=2.348
+MATCH    host.some_s tool=5.199 awk=5.199
+MATCH    host.some_pct tool=0.58 awk=0.58
+MATCH    steal_pct tool=0.14 awk=0.14
+MATCH    busy_pct tool=3.57 awk=3.57
+MATCH    interval.1 tool=0.146 awk=0.146
+MATCH    interval.2 tool=0.151 awk=0.151
+MATCH    interval.3 tool=0.175 awk=0.175
+MATCH    interval.4 tool=0.184 awk=0.184
+MATCH    interval.5 tool=0.183 awk=0.183
+MATCH    interval.6 tool=0.185 awk=0.185
+MATCH    interval.7 tool=0.145 awk=0.145
+MATCH    interval.8 tool=0.188 awk=0.188
+MATCH    interval.9 tool=0.137 awk=0.137
+MATCH    interval.10 tool=0.155 awk=0.155
+MATCH    interval.11 tool=0.153 awk=0.153
+MATCH    interval.12 tool=0.167 awk=0.167
+MATCH    interval.13 tool=0.237 awk=0.237
+MATCH    interval.14 tool=0.146 awk=0.146
+MATCH    interval.15 tool=0.166 awk=0.166
+MATCH    thread.wait 1178/957 tool=0.000 awk=0.000
+MATCH    thread.wait 1346620/226782050 tool=0.001 awk=0.001
+MATCH    thread.wait 1350609/226936925 tool=0.027 awk=0.027
+MATCH    thread.wait 1465/1208 tool=0.950 awk=0.950
+MATCH    thread.wait 1466/1208 tool=0.006 awk=0.006
+MATCH    thread.wait 1467/1208 tool=0.368 awk=0.368
+MATCH    thread.wait 1468/1208 tool=0.358 awk=0.358
+MATCH    thread.wait 1469/1208 tool=0.378 awk=0.378
+MATCH    thread.wait 1470/1208 tool=0.351 awk=0.351
+MATCH    thread.wait 1471/1211 tool=0.003 awk=0.003
+MATCH    thread.wait 1472/1211 tool=0.003 awk=0.003
+MATCH    thread.wait 1475/1212 tool=0.008 awk=0.008
+MATCH    thread.wait 1476/1212 tool=0.008 awk=0.008
+MATCH    thread.wait 1477/1212 tool=0.008 awk=0.008
+MATCH    thread.wait 1478/1212 tool=0.008 awk=0.008
+MATCH    thread.wait 1479/1214 tool=0.000 awk=0.000
+MATCH    thread.wait 1486/1231 tool=0.003 awk=0.003
+MATCH    thread.wait 1487/1231 tool=0.035 awk=0.035
+MATCH    thread.wait 1488/1232 tool=0.000 awk=0.000
+MATCH    thread.wait 1489/1232 tool=0.000 awk=0.000
+MATCH    thread.wait 1490/1233 tool=0.002 awk=0.002
+MATCH    thread.wait 1491/1236 tool=0.000 awk=0.000
+MATCH    thread.wait 1492/1236 tool=0.000 awk=0.000
+MATCH    thread.run 1178/957 tool=0.000 awk=0.000
+MATCH    thread.run 1346620/226782050 tool=0.032 awk=0.032
+MATCH    thread.run 1350609/226936925 tool=0.208 awk=0.208
+MATCH    thread.run 1465/1208 tool=39.650 awk=39.650
+MATCH    thread.run 1466/1208 tool=0.029 awk=0.029
+MATCH    thread.run 1467/1208 tool=2.118 awk=2.118
+MATCH    thread.run 1468/1208 tool=2.113 awk=2.113
+MATCH    thread.run 1469/1208 tool=2.142 awk=2.142
+MATCH    thread.run 1470/1208 tool=2.110 awk=2.110
+MATCH    thread.run 1471/1211 tool=0.028 awk=0.028
+MATCH    thread.run 1472/1211 tool=0.029 awk=0.029
+MATCH    thread.run 1475/1212 tool=0.010 awk=0.010
+MATCH    thread.run 1476/1212 tool=0.011 awk=0.011
+MATCH    thread.run 1477/1212 tool=0.012 awk=0.012
+MATCH    thread.run 1478/1212 tool=0.011 awk=0.011
+MATCH    thread.run 1479/1214 tool=0.002 awk=0.002
+MATCH    thread.run 1486/1231 tool=0.029 awk=0.029
+MATCH    thread.run 1487/1231 tool=0.004 awk=0.004
+MATCH    thread.run 1488/1232 tool=0.000 awk=0.000
+MATCH    thread.run 1489/1232 tool=0.000 awk=0.000
+MATCH    thread.run 1490/1233 tool=0.032 awk=0.032
+MATCH    thread.run 1491/1236 tool=0.000 awk=0.000
+MATCH    thread.run 1492/1236 tool=0.000 awk=0.000
+figures=88 mismatches=0

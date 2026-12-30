@@ -1,0 +1,67 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v7.0	torvalds/linux	Documentation/scheduler/sched-stats.rst	196	1) time spent on the cpu (in nanoseconds)
+v7.0	torvalds/linux	Documentation/scheduler/sched-stats.rst	197	2) time spent waiting on a runqueue (in nanoseconds)
+v7.0	torvalds/linux	Documentation/scheduler/sched-stats.rst	198	3) # of timeslices run on this cpu
+v7.0	torvalds/linux	fs/proc/base.c	514	if (unlikely(!sched_info_on()))
+v7.0	torvalds/linux	fs/proc/base.c	515	seq_puts(m, "0 0 0\n");
+v7.0	torvalds/linux	fs/proc/base.c	518	(unsigned long long)task->se.sum_exec_runtime,
+v7.0	torvalds/linux	fs/proc/base.c	519	(unsigned long long)task->sched_info.run_delay,
+v7.0	torvalds/linux	fs/proc/base.c	520	task->sched_info.pcount);
+v7.0	torvalds/linux	kernel/sched/stats.h	298	static inline void sched_info_enqueue(struct rq *rq, struct task_struct *t)
+v7.0	torvalds/linux	kernel/sched/stats.h	301	t->sched_info.last_queued = rq_clock(rq);
+v7.0	torvalds/linux	kernel/sched/stats.h	266	 * Called when a task finally hits the CPU.  We can now calculate how
+v7.0	torvalds/linux	kernel/sched/stats.h	278	delta = now - t->sched_info.last_queued;
+v7.0	torvalds/linux	kernel/sched/stats.h	280	t->sched_info.run_delay += delta;
+v7.0	torvalds/linux	kernel/sched/stats.h	282	t->sched_info.pcount++;
+v7.0	torvalds/linux	kernel/sched/stats.h	253	delta = rq_clock(rq) - t->sched_info.last_queued;
+v7.0	torvalds/linux	kernel/sched/stats.h	255	t->sched_info.run_delay += delta;
+v7.0	torvalds/linux	kernel/sched/stats.h	318	if (task_is_running(t))
+v7.0	torvalds/linux	kernel/sched/stats.h	319	sched_info_enqueue(rq, t);
+v7.0	torvalds/linux	kernel/sched/stats.h	336	sched_info_depart(rq, prev);
+v7.0	torvalds/linux	kernel/sched/stats.h	339	sched_info_arrive(rq, next);
+v7.0	torvalds/linux	kernel/sched/core.c	2112	sched_info_enqueue(rq, p);
+v7.0	torvalds/linux	kernel/sched/core.c	2130	sched_info_dequeue(rq, p);
+v7.0	torvalds/linux	kernel/sched/core.c	6822	switch_count = &prev->nivcsw;
+v7.0	torvalds/linux	kernel/sched/core.c	6848	switch_count = &prev->nvcsw;
+v7.0	torvalds/linux	fs/proc/array.c	400	seq_put_decimal_ull(m, "voluntary_ctxt_switches:\t", p->nvcsw);
+v7.0	torvalds/linux	fs/proc/array.c	401	seq_put_decimal_ull(m, "\nnonvoluntary_ctxt_switches:\t", p->nivcsw);
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1147	It always reports the following three stats, which account for all the
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1148	processes in the cgroup:
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1150	- usage_usec
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1157	- nr_periods
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1158	- nr_throttled
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1159	- throttled_usec
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1165	cgroups.  The default is "100".
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1195	The default is "max 100000".
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1202	$PERIOD duration.  "max" for $MAX indicates no limit.  If only
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1218	Shows pressure stall information for CPU. See
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	886	When read, it lists the PIDs of all processes which belong to
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	912	When read, it lists the TIDs of all threads which belong to
+v7.0	torvalds/linux	kernel/cgroup/rstat.c	734	seq_printf(seq, "usage_usec %llu\n"
+v7.0	torvalds/linux	kernel/sched/core.c	9446	seq_puts(sf, "max\n");
+v7.0	torvalds/linux	kernel/sched/core.c	10043	"nr_throttled %d\n"
+v7.0	torvalds/linux	kernel/sched/core.c	10044	"throttled_usec %llu\n"
+v7.0	torvalds/linux	kernel/sched/fair.c	6066	cfs_b->throttled_time += rq_clock(rq) - cfs_rq->throttled_clock;
+v7.0	torvalds/linux	kernel/sched/fair.c	6263	cfs_b->nr_periods += overrun;
+v7.0	torvalds/linux	kernel/sched/fair.c	6282	cfs_b->nr_throttled += overrun;
+v7.0	torvalds/linux	Documentation/accounting/psi.rst	45	The "some" line indicates the share of time in which at least some
+v7.0	torvalds/linux	Documentation/accounting/psi.rst	46	tasks are stalled on a given resource.
+v7.0	torvalds/linux	Documentation/accounting/psi.rst	48	The "full" line indicates the share of time in which all non-idle
+v7.0	torvalds/linux	Documentation/accounting/psi.rst	57	CPU full is undefined at the system level, but has been reported
+v7.0	torvalds/linux	Documentation/accounting/psi.rst	62	as well as medium and long term trends. The total absolute stall time
+v7.0	torvalds/linux	Documentation/accounting/psi.rst	63	(in us) is tracked and exported as well, to allow detection of latency
+v7.0	torvalds/linux	kernel/sched/psi.c	259	if (tasks[NR_RUNNING] > oncpu)
+v7.0	torvalds/linux	kernel/sched/psi.c	260	state_mask |= BIT(PSI_CPU_SOME);
+v7.0	torvalds/linux	kernel/sched/psi.c	262	if (tasks[NR_RUNNING] && !oncpu)
+v7.0	torvalds/linux	kernel/sched/psi.c	263	state_mask |= BIT(PSI_CPU_FULL);
+v7.0	torvalds/linux	kernel/sched/psi.c	1280	total = div_u64(group->total[PSI_AVGS][res * 2 + full],
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1592	- steal: involuntary wait
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	745	loadavg      Load average of last 1, 5 & 15 minutes;
+v7.0	torvalds/linux	fs/proc/stat.c	134	seq_put_decimal_ull(p, " ", nsec_to_clock_t(steal));
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	263	if ((cores == 1) || ((config.NODE_SIZE == 0) && (cores == 2)))
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	264	return 1;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	267	return 6;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	322	count = 2 + std::min(count, 4);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/BasicApp.cpp	33	"io svc #" + std::to_string(numberOfThreads));
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/JobQueue.cpp	39	, m_workers(*this, &perfLog, "JobQueue", threadCount)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/Database.cpp	62	"db prefetch #" + std::to_string(i));
