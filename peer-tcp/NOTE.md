@@ -135,6 +135,18 @@ are given in order of first appearance, so `peer03` of one run is not `peer03` o
 runs cannot be joined by label, by design. Port numbers are kept; they are needed to tell
 inbound from outbound and one connection from the next.
 
+The table is a plain shell string (`MAP`, not an array, so the script also runs under bash 3.2),
+and it is never printed; only the two counts go out, in the `@labels` line. One thing can
+still put addresses on disk for a moment, and it is bash, not the script: each sample's raw
+socket listing is handed to the labelling loop as a here-document. bash 5.1 and later pass a
+here-document through a pipe when it fits the pipe buffer, and otherwise (and always, before
+5.1) through a temporary file under `/tmp` that is unlinked as soon as it is opened. On the host
+of the sample run (bash 5.2.21) a test with filler text gave a pipe up to 60,000 bytes and a
+deleted temp file at 70,000; the listing of 21 connections is about 13,000 bytes, so no file was
+used there. With roughly 90 or more connections, or an older bash, the raw listing would pass
+through such an unlinked root-only file. If that matters to you, replace the here-document in
+`main` by `sockets < <(printf '%s\n' "$out")`.
+
 ### The checks and their limits
 
 Only the 300 ms comes from the node's source. The other limits are this tool's own choices, set
