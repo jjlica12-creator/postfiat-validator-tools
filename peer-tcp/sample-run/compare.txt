@@ -1,0 +1,112 @@
+MATCH    samples tool=16 awk=16
+MATCH    elapsed_s tool=900.802 awk=900.802
+MATCH    ledgers tool=297 awk=297
+MATCH    conns_peer tool=21 awk=21
+MATCH    stable tool=21 awk=21
+MATCH    opened tool=0 awk=0
+MATCH    closed tool=0 awk=0
+MATCH    tx_bytes tool=123953271 awk=123953271
+MATCH    rx_bytes tool=127610153 awk=127610153
+MATCH    retrans_bytes tool=9241 awk=9241
+MATCH    retrans_pct tool=0.007 awk=0.007
+MATCH    tx_per_ledger tool=417351.1 awk=417351.1
+MATCH    rx_per_ledger tool=429663.8 awk=429663.8
+MATCH    in.tx tool=64429054 awk=64429054
+MATCH    in.rx tool=64005597 awk=64005597
+MATCH    out.tx tool=59524217 awk=59524217
+MATCH    out.rx tool=63604556 awk=63604556
+MATCH    conn.tx peer01:2559/49650 tool=5542496 awk=5542496
+MATCH    conn.rx peer01:2559/49650 tool=6379971 awk=6379971
+MATCH    conn.retrans_pct peer01:2559/49650 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer01:2559/49650 tool=273 awk=273
+MATCH    conn.tx peer02:53742/2559 tool=5822442 awk=5822442
+MATCH    conn.rx peer02:53742/2559 tool=7050509 awk=7050509
+MATCH    conn.retrans_pct peer02:53742/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer02:53742/2559 tool=239 awk=239
+MATCH    conn.tx peer03:2559/57266 tool=6061330 awk=6061330
+MATCH    conn.rx peer03:2559/57266 tool=6047544 awk=6047544
+MATCH    conn.retrans_pct peer03:2559/57266 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer03:2559/57266 tool=409 awk=409
+MATCH    conn.tx peer04:34906/2559 tool=5506951 awk=5506951
+MATCH    conn.rx peer04:34906/2559 tool=6640409 awk=6640409
+MATCH    conn.retrans_pct peer04:34906/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer04:34906/2559 tool=247 awk=247
+MATCH    conn.tx peer05:2559/59048 tool=5511032 awk=5511032
+MATCH    conn.rx peer05:2559/59048 tool=6960885 awk=6960885
+MATCH    conn.retrans_pct peer05:2559/59048 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer05:2559/59048 tool=271 awk=271
+MATCH    conn.tx peer06:2559/33672 tool=6005363 awk=6005363
+MATCH    conn.rx peer06:2559/33672 tool=6035070 awk=6035070
+MATCH    conn.retrans_pct peer06:2559/33672 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer06:2559/33672 tool=606 awk=606
+MATCH    conn.tx peer07:2559/53834 tool=6041703 awk=6041703
+MATCH    conn.rx peer07:2559/53834 tool=6210895 awk=6210895
+MATCH    conn.retrans_pct peer07:2559/53834 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer07:2559/53834 tool=223 awk=223
+MATCH    conn.tx peer08:2559/52882 tool=6001843 awk=6001843
+MATCH    conn.rx peer08:2559/52882 tool=8233828 awk=8233828
+MATCH    conn.retrans_pct peer08:2559/52882 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer08:2559/52882 tool=221 awk=221
+MATCH    conn.tx peer09:47636/2559 tool=6019897 awk=6019897
+MATCH    conn.rx peer09:47636/2559 tool=5864565 awk=5864565
+MATCH    conn.retrans_pct peer09:47636/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer09:47636/2559 tool=599 awk=599
+MATCH    conn.tx peer10:2559/36298 tool=6185836 awk=6185836
+MATCH    conn.rx peer10:2559/36298 tool=4874074 awk=4874074
+MATCH    conn.retrans_pct peer10:2559/36298 tool=0.129 awk=0.129
+MATCH    conn.lastrcv peer10:2559/36298 tool=656 awk=656
+MATCH    conn.tx peer11:2559/39314 tool=6088006 awk=6088006
+MATCH    conn.rx peer11:2559/39314 tool=6250445 awk=6250445
+MATCH    conn.retrans_pct peer11:2559/39314 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer11:2559/39314 tool=220 awk=220
+MATCH    conn.tx peer12:39168/2559 tool=6022511 awk=6022511
+MATCH    conn.rx peer12:39168/2559 tool=6623002 awk=6623002
+MATCH    conn.retrans_pct peer12:39168/2559 tool=0.009 awk=0.009
+MATCH    conn.lastrcv peer12:39168/2559 tool=207 awk=207
+MATCH    conn.tx peer13:2559/39396 tool=6022240 awk=6022240
+MATCH    conn.rx peer13:2559/39396 tool=6626976 awk=6626976
+MATCH    conn.retrans_pct peer13:2559/39396 tool=0.012 awk=0.012
+MATCH    conn.lastrcv peer13:2559/39396 tool=247 awk=247
+MATCH    conn.tx peer14:53840/2559 tool=6107521 awk=6107521
+MATCH    conn.rx peer14:53840/2559 tool=60184 awk=60184
+MATCH    conn.retrans_pct peer14:53840/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer14:53840/2559 tool=23955 awk=23955
+MATCH    conn.tx peer15:2559/49358 tool=6064368 awk=6064368
+MATCH    conn.rx peer15:2559/49358 tool=5984868 awk=5984868
+MATCH    conn.retrans_pct peer15:2559/49358 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer15:2559/49358 tool=571 awk=571
+MATCH    conn.tx peer16:47760/2559 tool=5586031 awk=5586031
+MATCH    conn.rx peer16:47760/2559 tool=5971473 awk=5971473
+MATCH    conn.retrans_pct peer16:47760/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer16:47760/2559 tool=267 awk=267
+MATCH    conn.tx peer17:56276/2559 tool=6042401 awk=6042401
+MATCH    conn.rx peer17:56276/2559 tool=6567399 awk=6567399
+MATCH    conn.retrans_pct peer17:56276/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer17:56276/2559 tool=213 awk=213
+MATCH    conn.tx peer18:55090/2559 tool=5733987 awk=5733987
+MATCH    conn.rx peer18:55090/2559 tool=6506008 awk=6506008
+MATCH    conn.retrans_pct peer18:55090/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer18:55090/2559 tool=243 awk=243
+MATCH    conn.tx peer19:45840/2559 tool=5530454 awk=5530454
+MATCH    conn.rx peer19:45840/2559 tool=6215987 awk=6215987
+MATCH    conn.retrans_pct peer19:45840/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer19:45840/2559 tool=269 awk=269
+MATCH    conn.tx peer20:44524/2559 tool=6127688 awk=6127688
+MATCH    conn.rx peer20:44524/2559 tool=6358510 awk=6358510
+MATCH    conn.retrans_pct peer20:44524/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer20:44524/2559 tool=213 awk=213
+MATCH    conn.tx peer21:47646/2559 tool=5929171 awk=5929171
+MATCH    conn.rx peer21:47646/2559 tool=6147551 awk=6147551
+MATCH    conn.retrans_pct peer21:47646/2559 tool=0.000 awk=0.000
+MATCH    conn.lastrcv peer21:47646/2559 tool=599 awk=599
+MATCH    out_segs tool=368780 awk=368780
+MATCH    retrans_segs tool=15 awk=15
+MATCH    conn_segs_out tool=368473 awk=368473
+MATCH    conn_retrans_segs tool=15 awk=15
+MATCH    coverage_pct tool=99.92 awk=99.92
+MATCH    iface.tx eth0 tool=148341427 awk=148341427
+MATCH    iface.rx eth0 tool=152181088 awk=152181088
+MATCH    silence_max tool=23955 awk=23955
+MATCH    rwnd_max_pct tool=0.00 awk=0.00
+MATCH    sndbuf_max_pct tool=0.00 awk=0.00
+figures=111 mismatches=0

@@ -1,0 +1,87 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v6.1.0	iproute2/iproute2	misc/ss.c	2610	out(" rto:%g", s->rto);
+v6.1.0	iproute2/iproute2	misc/ss.c	2614	out(" rtt:%g/%g", s->rtt, s->rttvar);
+v6.1.0	iproute2/iproute2	misc/ss.c	2632	out(" cwnd:%u", s->cwnd);
+v6.1.0	iproute2/iproute2	misc/ss.c	2636	if (s->bytes_sent)
+v6.1.0	iproute2/iproute2	misc/ss.c	2637	out(" bytes_sent:%llu", s->bytes_sent);
+v6.1.0	iproute2/iproute2	misc/ss.c	2638	if (s->bytes_retrans)
+v6.1.0	iproute2/iproute2	misc/ss.c	2639	out(" bytes_retrans:%llu", s->bytes_retrans);
+v6.1.0	iproute2/iproute2	misc/ss.c	2641	out(" bytes_acked:%llu", s->bytes_acked);
+v6.1.0	iproute2/iproute2	misc/ss.c	2643	out(" bytes_received:%llu", s->bytes_received);
+v6.1.0	iproute2/iproute2	misc/ss.c	2645	out(" segs_out:%u", s->segs_out);
+v6.1.0	iproute2/iproute2	misc/ss.c	2649	out(" data_segs_out:%u", s->data_segs_out);
+v6.1.0	iproute2/iproute2	misc/ss.c	2683	out(" send %sbps", sprint_bw(b1, s->send_bps));
+v6.1.0	iproute2/iproute2	misc/ss.c	2687	out(" lastrcv:%u", s->lastrcv);
+v6.1.0	iproute2/iproute2	misc/ss.c	2698	out(" delivery_rate %sbps", sprint_bw(b1, s->delivery_rate));
+v6.1.0	iproute2/iproute2	misc/ss.c	2704	out(" app_limited");
+v6.1.0	iproute2/iproute2	misc/ss.c	2706	if (s->busy_time) {
+v6.1.0	iproute2/iproute2	misc/ss.c	2707	out(" busy:%llums", s->busy_time / 1000);
+v6.1.0	iproute2/iproute2	misc/ss.c	2709	out(" rwnd_limited:%llums(%.1f%%)",
+v6.1.0	iproute2/iproute2	misc/ss.c	2713	out(" sndbuf_limited:%llums(%.1f%%)",
+v6.1.0	iproute2/iproute2	misc/ss.c	2720	if (s->retrans || s->retrans_total)
+v6.1.0	iproute2/iproute2	misc/ss.c	2721	out(" retrans:%u/%u", s->retrans, s->retrans_total);
+v6.1.0	iproute2/iproute2	misc/ss.c	2743	out(" minrtt:%g", s->min_rtt);
+v6.1.0	iproute2/iproute2	misc/ss.c	3091	if (info->tcpi_rto && info->tcpi_rto != 3000000)
+v6.1.0	iproute2/iproute2	misc/ss.c	3095	= (double)info->tcpi_rtt / 1000;
+v6.1.0	iproute2/iproute2	misc/ss.c	3096	= (double)info->tcpi_rttvar / 1000;
+v6.1.0	iproute2/iproute2	misc/ss.c	3104	= info->tcpi_last_data_recv;
+v6.1.0	iproute2/iproute2	misc/ss.c	3108	= info->tcpi_total_retrans;
+v6.1.0	iproute2/iproute2	misc/ss.c	3156	s.send_bps = (double) info->tcpi_snd_cwnd *
+v6.1.0	iproute2/iproute2	misc/ss.c	3176	s.min_rtt = (double) info->tcpi_min_rtt / 1000;
+v6.1.0	iproute2/iproute2	misc/ss.c	3179	s.busy_time = info->tcpi_busy_time;
+v6.1.0	iproute2/iproute2	misc/ss.c	3186	s.bytes_sent = info->tcpi_bytes_sent;
+v6.1.0	iproute2/iproute2	misc/ss.c	3187	s.bytes_retrans = info->tcpi_bytes_retrans;
+v6.1.0	iproute2/iproute2	misc/ss.c	2526	sprintf(buf, "%.0f", bw);
+v6.1.0	iproute2/iproute2	misc/ss.c	3357	= r->idiag_wqueue;
+v6.1.0	iproute2/iproute2	misc/ss.c	3358	= r->idiag_rqueue;
+v6.1.0	iproute2/iproute2	misc/ss.c	1456	out("%-6d", s->rq);
+v7.0	torvalds/linux	net/ipv4/tcp.c	4238	info->tcpi_busy_time = total;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4239	info->tcpi_rwnd_limited = stats[TCP_CHRONO_RWND_LIMITED];
+v7.0	torvalds/linux	net/ipv4/tcp.c	4240	info->tcpi_sndbuf_limited = stats[TCP_CHRONO_SNDBUF_LIMITED];
+v7.0	torvalds/linux	net/ipv4/tcp.c	4312	info->tcpi_rto = jiffies_to_usecs(icsk->icsk_rto);
+v7.0	torvalds/linux	net/ipv4/tcp.c	4326	info->tcpi_last_data_recv = jiffies_to_msecs(now - icsk->icsk_ack.lrcvtime);
+v7.0	torvalds/linux	net/ipv4/tcp.c	4331	info->tcpi_rtt = tp->srtt_us >> 3;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4332	info->tcpi_rttvar = tp->mdev_us >> 2;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4339	info->tcpi_total_retrans = tp->total_retrans;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4341	info->tcpi_bytes_acked = tp->bytes_acked;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4342	info->tcpi_bytes_received = tp->bytes_received;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4346	info->tcpi_segs_out = tp->segs_out;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4352	info->tcpi_min_rtt = tcp_min_rtt(tp);
+v7.0	torvalds/linux	net/ipv4/tcp.c	4355	info->tcpi_delivery_rate_app_limited = tp->rate_app_limited ? 1 : 0;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4361	info->tcpi_bytes_sent = tp->bytes_sent;
+v7.0	torvalds/linux	net/ipv4/tcp.c	4362	info->tcpi_bytes_retrans = tp->bytes_retrans;
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	287	__u32	tcpi_total_retrans;
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	291	tcpi_bytes_acked;    /* RFC4898 tcpEStatsAppHCThruOctetsAcked */
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	292	tcpi_bytes_received; /* RFC4898 tcpEStatsAppHCThruOctetsReceived */
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	303	tcpi_busy_time;      /* Time (usec) busy sending data */
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	304	tcpi_rwnd_limited;   /* Time (usec) limited by receive window */
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	305	tcpi_sndbuf_limited; /* Time (usec) limited by send buffer */
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	310	tcpi_bytes_sent;     /* RFC4898 tcpEStatsPerfHCDataOctetsOut */
+v7.0	torvalds/linux	include/uapi/linux/tcp.h	311	tcpi_bytes_retrans;  /* RFC4898 tcpEStatsPerfOctetsRetrans */
+v7.0	torvalds/linux	include/linux/tcp.h	257	u32	segs_out;	/* RFC4898 tcpEStatsPerfSegsOut
+v7.0	torvalds/linux	include/linux/tcp.h	263	u64	bytes_sent;	/* RFC4898 tcpEStatsPerfHCDataOctetsOut
+v7.0	torvalds/linux	include/linux/tcp.h	456	u32	total_retrans;	/* Total retransmits for entire connection */
+v7.0	torvalds/linux	net/ipv4/tcp_diag.c	32	r->idiag_rqueue = max_t(int, READ_ONCE(tp->rcv_nxt) -
+v7.0	torvalds/linux	net/ipv4/tcp_diag.c	34	r->idiag_wqueue = READ_ONCE(tp->write_seq) - tp->snd_una;
+v7.0	torvalds/linux	net/ipv4/tcp_output.c	1672	tp->bytes_sent += skb->len - tcp_header_size;
+v7.0	torvalds/linux	net/ipv4/tcp_output.c	3648	TCP_ADD_STATS(sock_net(sk), TCP_MIB_RETRANSSEGS, segs);
+v7.0	torvalds/linux	net/ipv4/tcp_output.c	3651	tp->total_retrans += segs;
+v7.0	torvalds/linux	net/ipv4/tcp_output.c	3652	tp->bytes_retrans += skb->len;
+v7.0	torvalds/linux	net/ipv4/tcp_input.c	3913	tp->bytes_acked += delta;
+v7.0	torvalds/linux	net/ipv4/tcp_input.c	3941	tp->bytes_received += delta;
+v7.0	torvalds/linux	net/ipv4/proc.c	147	SNMP_MIB_ITEM("ActiveOpens", TCP_MIB_ACTIVEOPENS),
+v7.0	torvalds/linux	net/ipv4/proc.c	148	SNMP_MIB_ITEM("PassiveOpens", TCP_MIB_PASSIVEOPENS),
+v7.0	torvalds/linux	net/ipv4/proc.c	153	SNMP_MIB_ITEM("OutSegs", TCP_MIB_OUTSEGS),
+v7.0	torvalds/linux	net/ipv4/proc.c	154	SNMP_MIB_ITEM("RetransSegs", TCP_MIB_RETRANSSEGS),
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/PeerImp.cpp	59	std::chrono::milliseconds constexpr peerHighLatency{300};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/PeerImp.cpp	62	std::chrono::seconds constexpr peerTimerInterval{60};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/PeerImp.cpp	3664	return latency_ >= peerHighLatency;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/PeerImp.cpp	678	timer_.expires_from_now(peerTimerInterval, ec);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/Tuning.h	49	dropSendQueue = 192,
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/Tuning.h	52	targetSendQueue = 128,
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/Tuning.h	65	std::size_t constexpr readBufferBytes = 16384;
+v1.0.9	postfiatorg/postfiatd	include/xrpl/server/detail/Door.h	256	boost::asio::ip::tcp::acceptor::reuse_address(true), ec);
+v1.0.9	postfiatorg/postfiatd	include/xrpl/server/detail/Door.h	272	acceptor_.listen(boost::asio::socket_base::max_connections, ec);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/ConnectAttempt.cpp	81	stream_.next_layer().async_connect(
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/PeerImp.cpp	730	fail("Large send queue");
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/Tuning.h	46	sendqIntervals = 4,

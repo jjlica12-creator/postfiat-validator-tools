@@ -1,0 +1,50 @@
+@begin collector=1 kernel=fixture n=4 interval=60
+@container before StartedAt=a RestartCount=0
+@sample 1 t_ns=1000000000000000000
+ssrc 0
+s self01:40001 peer01:2559 recvq=0 sendq=264 cubic wscale:10,9 rto:230 rtt:20/5 ato:40 mss:1448 cwnd:10 bytes_sent:1000000 bytes_retrans:1000 bytes_acked:999000 bytes_received:2000000 segs_out:1000 segs_in:900 data_segs_out:800 data_segs_in:700 send 3873729bps lastrcv:100 pacing_rate 7747392bps delivery_rate 4109496bps delivered:800 app_limited busy:10000ms retrans:0/10 minrtt:18.5
+s self01:2559 peer02:51000 recvq=0 sendq=0 cubic rto:500 rtt:310/20 bytes_sent:500000 bytes_acked:500000 bytes_received:100000 segs_out:2000 segs_in:2100 data_segs_out:1500 lastrcv:16000 minrtt:290
+s self01:40002 peer03:2559 recvq=0 sendq=0 cubic rtt:40/4 bytes_sent:50000 bytes_acked:50000 bytes_received:10000 segs_out:10 segs_in:12 data_segs_out:9 lastrcv:300 minrtt:35
+s self01:40003 peer05:2559 recvq=0 sendq=0 cubic rtt:100/1 bytes_sent:1000 bytes_acked:1000 bytes_received:500 segs_out:5 segs_in:5 data_segs_out:3 lastrcv:14999 minrtt:99
+sn 4
+snmp ActiveOpens=100 PassiveOpens=200 AttemptFails=30 EstabResets=4 CurrEstab=4 InSegs=50000 OutSegs=60000 RetransSegs=700 InErrs=0 OutRsts=9
+dev eth0 rx_bytes=9000000 rx_packets=50000 tx_bytes=8000000 tx_packets=60000
+led 1000
+q t_ns=1000000000050000000
+@sample 2 t_ns=1000000060250000000
+ssrc 0
+s self01:40001 peer01:2559 recvq=0 sendq=0 cubic wscale:10,9 rto:230 rtt:22/5 ato:40 mss:1448 cwnd:10 bytes_sent:1200000 bytes_retrans:2000 bytes_acked:1199000 bytes_received:2300000 segs_out:1150 segs_in:1000 data_segs_out:900 data_segs_in:800 send 3873729bps lastrcv:250 pacing_rate 7747392bps delivery_rate 4109496bps delivered:900 app_limited busy:40000ms rwnd_limited:1000ms(2.5%) retrans:1/11 minrtt:18.5
+s self01:2559 peer02:51000 recvq=0 sendq=0 cubic rto:500 rtt:320/20 bytes_sent:560000 bytes_acked:560000 bytes_received:200000 segs_out:2100 segs_in:2200 data_segs_out:1600 lastrcv:9000 busy:6000ms sndbuf_limited:200ms(3.3%) minrtt:290
+s self01:40002 peer03:2559 recvq=0 sendq=0 cubic rtt:44/4 bytes_sent:250000 bytes_retrans:12000 bytes_acked:238000 bytes_received:110000 segs_out:110 segs_in:90 data_segs_out:100 lastrcv:120 busy:12050ms retrans:2/8 minrtt:35
+s self01:40003 peer05:2559 recvq=0 sendq=0 cubic rtt:100/1 bytes_sent:1030 bytes_acked:1030 bytes_received:505 segs_out:6 segs_in:6 data_segs_out:4 lastrcv:5000 minrtt:99
+s self02:5005 self02:33000 recvq=0 sendq=0 cubic rtt:0.1/0.05 bytes_sent:400 bytes_acked:400 bytes_received:200 segs_out:4 segs_in:4
+sn 5
+snmp ActiveOpens=100 PassiveOpens=201 AttemptFails=30 EstabResets=4 CurrEstab=5 InSegs=50400 OutSegs=60300 RetransSegs=705 InErrs=0 OutRsts=9
+dev eth0 rx_bytes=9450000 rx_packets=50400 tx_bytes=8350000 tx_packets=60300
+led 1020
+q t_ns=1000000060300000000
+@sample 3 t_ns=1000000120500000000
+ssrc 0
+s self01:40001 peer01:2559 recvq=5 sendq=100 cubic wscale:10,9 rto:230 rtt:30/5 ato:40 mss:1448 cwnd:10 bytes_sent:1400000 bytes_retrans:3000 bytes_acked:1398000 bytes_received:2600000 segs_out:1300 segs_in:1100 data_segs_out:1000 data_segs_in:900 send 3873729bps lastrcv:90 pacing_rate 7747392bps delivery_rate 4109496bps delivered:1000 app_limited busy:70000ms rwnd_limited:2500ms(3.6%) retrans:0/12 minrtt:18.25
+s self01:2559 peer02:51000 recvq=0 sendq=0 cubic rto:500 rtt:305/20 bytes_sent:640000 bytes_acked:640000 bytes_received:300000 segs_out:2200 segs_in:2300 data_segs_out:1700 lastrcv:800 busy:12000ms sndbuf_limited:500ms(4.2%) minrtt:290
+s self01:2559 peer04:52000 recvq=0 sendq=0 cubic rtt:55/9 bytes_received:5000 segs_in:6 lastrcv:400 minrtt:50
+s self01:40003 peer05:2559 recvq=0 sendq=0 cubic rtt:100/1 bytes_sent:1060 bytes_retrans:45 bytes_acked:1060 bytes_received:508 segs_out:7 segs_in:7 data_segs_out:5 lastrcv:3000 retrans:0/1 minrtt:99
+sn 4
+snmp ActiveOpens=100 PassiveOpens=202 AttemptFails=31 EstabResets=5 CurrEstab=4 InSegs=50800 OutSegs=60650 RetransSegs=715 InErrs=0 OutRsts=10
+dev eth0 rx_bytes=9900000 rx_packets=50800 tx_bytes=8750000 tx_packets=60650
+led 1040
+q t_ns=1000000120550000000
+@sample 4 t_ns=1000000180750000000
+ssrc 0
+s self01:40001 peer01:2559 recvq=0 sendq=0 cubic wscale:10,9 rto:230 rtt:24/5 ato:40 mss:1448 cwnd:10 bytes_sent:1600000 bytes_retrans:4000 bytes_acked:1598500 bytes_received:2900000 segs_out:1500 segs_in:1200 data_segs_out:1100 data_segs_in:1000 send 3873729bps lastrcv:120 pacing_rate 7747392bps delivery_rate 4109496bps delivered:1100 app_limited busy:100375ms rwnd_limited:3615ms(3.6%) retrans:0/13 minrtt:18.25
+s self01:2559 peer02:51000 recvq=0 sendq=0 cubic rto:500 rtt:330/20 bytes_sent:700000 bytes_acked:700000 bytes_received:400000 segs_out:2300 segs_in:2400 data_segs_out:1800 lastrcv:700 busy:18075ms sndbuf_limited:723ms(4.0%) minrtt:290
+s self01:2559 peer04:52000 recvq=0 sendq=0 cubic rtt:65/9 bytes_sent:80000 bytes_acked:80000 bytes_received:25000 segs_out:80 segs_in:70 data_segs_out:60 lastrcv:350 busy:6025ms minrtt:50
+s self01:40003 peer05:2559 recvq=0 sendq=0 cubic rtt:100/1 bytes_sent:1090 bytes_retrans:45 bytes_acked:1090 bytes_received:510 segs_out:7 segs_in:8 data_segs_out:5 lastrcv:2000 retrans:0/1 minrtt:99
+sn 4
+snmp ActiveOpens=100 PassiveOpens=202 AttemptFails=31 EstabResets=5 CurrEstab=4 InSegs=51200 OutSegs=61000 RetransSegs=720 InErrs=0 OutRsts=10
+dev eth0 rx_bytes=10400000 rx_packets=51200 tx_bytes=9150000 tx_packets=61000
+led 1060
+q t_ns=1000000180800000000
+@container after StartedAt=a RestartCount=0
+@labels peers=5 selves=2
+@end

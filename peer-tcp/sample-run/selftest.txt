@@ -1,0 +1,473 @@
+PASS base: number of output lines
+PASS base line 1 starts window
+PASS base window: samples=4
+PASS base window: expected=4
+PASS base window: elapsed_s=180.750
+PASS base window: ledgers=60
+PASS base window: complete=yes
+PASS base window: container_same=yes
+PASS base line 2 starts conns
+PASS base conns: all=6
+PASS base conns: peer=5
+PASS base conns: other=1
+PASS base conns: stable=3
+PASS base conns: opened=1
+PASS base conns: closed=1
+PASS base conns: brief=0
+PASS base conns: gap=0
+PASS base conns: reset=0
+PASS base conns: inbound=2
+PASS base conns: outbound=3
+PASS base conns: peers=5
+PASS base line 3 starts total
+PASS base total: tx_bytes=1080090
+PASS base total: rx_bytes=1320010
+PASS base total: retrans_bytes=15045
+PASS base total: retrans_pct=1.393
+PASS base total: tx_per_ledger=18001.5
+PASS base total: rx_per_ledger=22000.2
+PASS base total: tx_bps=47805
+PASS base total: rx_bps=58424
+PASS base line 4 starts direction
+PASS base direction dir=in: dir=in
+PASS base direction dir=in: conns=2
+PASS base direction dir=in: tx_bytes=280000
+PASS base direction dir=in: rx_bytes=320000
+PASS base direction dir=in: tx_share=25.92
+PASS base direction dir=in: rx_share=24.24
+PASS base line 5 starts direction
+PASS base direction dir=out: dir=out
+PASS base direction dir=out: conns=3
+PASS base direction dir=out: tx_bytes=800090
+PASS base direction dir=out: rx_bytes=1000010
+PASS base direction dir=out: tx_share=74.08
+PASS base direction dir=out: rx_share=75.76
+PASS base line 6 starts concentration
+PASS base concentration: top=peer01:2559/40001
+PASS base concentration: top_share=62.50
+PASS base concentration: conns_for_half=1
+PASS base line 7 starts conn
+PASS base conn id=peer01:2559/40001 dir=out: id=peer01:2559/40001
+PASS base conn id=peer01:2559/40001 dir=out: dir=out
+PASS base conn id=peer01:2559/40001 dir=out: status=stable
+PASS base conn id=peer01:2559/40001 dir=out: seen=4
+PASS base conn id=peer01:2559/40001 dir=out: reset=no
+PASS base conn id=peer01:2559/40001 dir=out: tx_bytes=600000
+PASS base conn id=peer01:2559/40001 dir=out: rx_bytes=900000
+PASS base conn id=peer01:2559/40001 dir=out: acked_bytes=599500
+PASS base conn id=peer01:2559/40001 dir=out: retrans_bytes=3000
+PASS base conn id=peer01:2559/40001 dir=out: retrans_segs=3
+PASS base conn id=peer01:2559/40001 dir=out: retrans_pct=0.500
+PASS base conn id=peer01:2559/40001 dir=out: tx_share=55.55
+PASS base conn id=peer01:2559/40001 dir=out: rx_share=68.18
+PASS base conn id=peer01:2559/40001 dir=out: tx_per_ledger=10000.0
+PASS base conn id=peer01:2559/40001 dir=out: rx_per_ledger=15000.0
+PASS base conn id=peer01:2559/40001 dir=out: rtt_min=20.000
+PASS base conn id=peer01:2559/40001 dir=out: rtt_med=23.000
+PASS base conn id=peer01:2559/40001 dir=out: rtt_max=30.000
+PASS base conn id=peer01:2559/40001 dir=out: minrtt=18.250
+PASS base conn id=peer01:2559/40001 dir=out: lastrcv_max_ms=250
+PASS base conn id=peer01:2559/40001 dir=out: busy_pct=50.00
+PASS base conn id=peer01:2559/40001 dir=out: rwnd_pct=2.00
+PASS base conn id=peer01:2559/40001 dir=out: sndbuf_pct=0.00
+PASS base conn id=peer01:2559/40001 dir=out: recvq_samples=1
+PASS base conn id=peer01:2559/40001 dir=out: sendq_samples=2
+PASS base line 8 starts conn
+PASS base conn id=peer02:51000/2559 dir=in: id=peer02:51000/2559
+PASS base conn id=peer02:51000/2559 dir=in: dir=in
+PASS base conn id=peer02:51000/2559 dir=in: status=stable
+PASS base conn id=peer02:51000/2559 dir=in: seen=4
+PASS base conn id=peer02:51000/2559 dir=in: reset=no
+PASS base conn id=peer02:51000/2559 dir=in: tx_bytes=200000
+PASS base conn id=peer02:51000/2559 dir=in: rx_bytes=300000
+PASS base conn id=peer02:51000/2559 dir=in: acked_bytes=200000
+PASS base conn id=peer02:51000/2559 dir=in: retrans_bytes=0
+PASS base conn id=peer02:51000/2559 dir=in: retrans_segs=0
+PASS base conn id=peer02:51000/2559 dir=in: retrans_pct=0.000
+PASS base conn id=peer02:51000/2559 dir=in: tx_share=18.52
+PASS base conn id=peer02:51000/2559 dir=in: rx_share=22.73
+PASS base conn id=peer02:51000/2559 dir=in: tx_per_ledger=3333.3
+PASS base conn id=peer02:51000/2559 dir=in: rx_per_ledger=5000.0
+PASS base conn id=peer02:51000/2559 dir=in: rtt_min=305.000
+PASS base conn id=peer02:51000/2559 dir=in: rtt_med=315.000
+PASS base conn id=peer02:51000/2559 dir=in: rtt_max=330.000
+PASS base conn id=peer02:51000/2559 dir=in: minrtt=290.000
+PASS base conn id=peer02:51000/2559 dir=in: lastrcv_max_ms=16000
+PASS base conn id=peer02:51000/2559 dir=in: busy_pct=10.00
+PASS base conn id=peer02:51000/2559 dir=in: rwnd_pct=0.00
+PASS base conn id=peer02:51000/2559 dir=in: sndbuf_pct=0.40
+PASS base conn id=peer02:51000/2559 dir=in: recvq_samples=0
+PASS base conn id=peer02:51000/2559 dir=in: sendq_samples=0
+PASS base line 9 starts conn
+PASS base conn id=peer03:2559/40002 dir=out: id=peer03:2559/40002
+PASS base conn id=peer03:2559/40002 dir=out: dir=out
+PASS base conn id=peer03:2559/40002 dir=out: status=closed
+PASS base conn id=peer03:2559/40002 dir=out: seen=2
+PASS base conn id=peer03:2559/40002 dir=out: reset=no
+PASS base conn id=peer03:2559/40002 dir=out: tx_bytes=200000
+PASS base conn id=peer03:2559/40002 dir=out: rx_bytes=100000
+PASS base conn id=peer03:2559/40002 dir=out: acked_bytes=188000
+PASS base conn id=peer03:2559/40002 dir=out: retrans_bytes=12000
+PASS base conn id=peer03:2559/40002 dir=out: retrans_segs=8
+PASS base conn id=peer03:2559/40002 dir=out: retrans_pct=6.000
+PASS base conn id=peer03:2559/40002 dir=out: tx_share=18.52
+PASS base conn id=peer03:2559/40002 dir=out: rx_share=7.58
+PASS base conn id=peer03:2559/40002 dir=out: tx_per_ledger=n/a
+PASS base conn id=peer03:2559/40002 dir=out: rx_per_ledger=n/a
+PASS base conn id=peer03:2559/40002 dir=out: rtt_min=40.000
+PASS base conn id=peer03:2559/40002 dir=out: rtt_med=42.000
+PASS base conn id=peer03:2559/40002 dir=out: rtt_max=44.000
+PASS base conn id=peer03:2559/40002 dir=out: minrtt=35.000
+PASS base conn id=peer03:2559/40002 dir=out: lastrcv_max_ms=300
+PASS base conn id=peer03:2559/40002 dir=out: busy_pct=20.00
+PASS base conn id=peer03:2559/40002 dir=out: rwnd_pct=0.00
+PASS base conn id=peer03:2559/40002 dir=out: sndbuf_pct=0.00
+PASS base conn id=peer03:2559/40002 dir=out: recvq_samples=0
+PASS base conn id=peer03:2559/40002 dir=out: sendq_samples=0
+PASS base line 10 starts conn
+PASS base conn id=peer04:52000/2559 dir=in: id=peer04:52000/2559
+PASS base conn id=peer04:52000/2559 dir=in: dir=in
+PASS base conn id=peer04:52000/2559 dir=in: status=opened
+PASS base conn id=peer04:52000/2559 dir=in: seen=2
+PASS base conn id=peer04:52000/2559 dir=in: reset=no
+PASS base conn id=peer04:52000/2559 dir=in: tx_bytes=80000
+PASS base conn id=peer04:52000/2559 dir=in: rx_bytes=20000
+PASS base conn id=peer04:52000/2559 dir=in: acked_bytes=80000
+PASS base conn id=peer04:52000/2559 dir=in: retrans_bytes=0
+PASS base conn id=peer04:52000/2559 dir=in: retrans_segs=0
+PASS base conn id=peer04:52000/2559 dir=in: retrans_pct=0.000
+PASS base conn id=peer04:52000/2559 dir=in: tx_share=7.41
+PASS base conn id=peer04:52000/2559 dir=in: rx_share=1.52
+PASS base conn id=peer04:52000/2559 dir=in: tx_per_ledger=n/a
+PASS base conn id=peer04:52000/2559 dir=in: rx_per_ledger=n/a
+PASS base conn id=peer04:52000/2559 dir=in: rtt_min=55.000
+PASS base conn id=peer04:52000/2559 dir=in: rtt_med=60.000
+PASS base conn id=peer04:52000/2559 dir=in: rtt_max=65.000
+PASS base conn id=peer04:52000/2559 dir=in: minrtt=50.000
+PASS base conn id=peer04:52000/2559 dir=in: lastrcv_max_ms=400
+PASS base conn id=peer04:52000/2559 dir=in: busy_pct=10.00
+PASS base conn id=peer04:52000/2559 dir=in: rwnd_pct=0.00
+PASS base conn id=peer04:52000/2559 dir=in: sndbuf_pct=0.00
+PASS base conn id=peer04:52000/2559 dir=in: recvq_samples=0
+PASS base conn id=peer04:52000/2559 dir=in: sendq_samples=0
+PASS base line 11 starts conn
+PASS base conn id=peer05:2559/40003 dir=out: id=peer05:2559/40003
+PASS base conn id=peer05:2559/40003 dir=out: dir=out
+PASS base conn id=peer05:2559/40003 dir=out: status=stable
+PASS base conn id=peer05:2559/40003 dir=out: seen=4
+PASS base conn id=peer05:2559/40003 dir=out: reset=no
+PASS base conn id=peer05:2559/40003 dir=out: tx_bytes=90
+PASS base conn id=peer05:2559/40003 dir=out: rx_bytes=10
+PASS base conn id=peer05:2559/40003 dir=out: acked_bytes=90
+PASS base conn id=peer05:2559/40003 dir=out: retrans_bytes=45
+PASS base conn id=peer05:2559/40003 dir=out: retrans_segs=1
+PASS base conn id=peer05:2559/40003 dir=out: retrans_pct=50.000
+PASS base conn id=peer05:2559/40003 dir=out: tx_share=0.01
+PASS base conn id=peer05:2559/40003 dir=out: rx_share=0.00
+PASS base conn id=peer05:2559/40003 dir=out: tx_per_ledger=1.5
+PASS base conn id=peer05:2559/40003 dir=out: rx_per_ledger=0.2
+PASS base conn id=peer05:2559/40003 dir=out: rtt_min=100.000
+PASS base conn id=peer05:2559/40003 dir=out: rtt_med=100.000
+PASS base conn id=peer05:2559/40003 dir=out: rtt_max=100.000
+PASS base conn id=peer05:2559/40003 dir=out: minrtt=99.000
+PASS base conn id=peer05:2559/40003 dir=out: lastrcv_max_ms=14999
+PASS base conn id=peer05:2559/40003 dir=out: busy_pct=0.00
+PASS base conn id=peer05:2559/40003 dir=out: rwnd_pct=0.00
+PASS base conn id=peer05:2559/40003 dir=out: sndbuf_pct=0.00
+PASS base conn id=peer05:2559/40003 dir=out: recvq_samples=0
+PASS base conn id=peer05:2559/40003 dir=out: sendq_samples=0
+PASS base line 12 starts conn
+PASS base conn id=self02:33000/5005 dir=other: id=self02:33000/5005
+PASS base conn id=self02:33000/5005 dir=other: dir=other
+PASS base conn id=self02:33000/5005 dir=other: status=brief
+PASS base conn id=self02:33000/5005 dir=other: seen=1
+PASS base conn id=self02:33000/5005 dir=other: reset=no
+PASS base conn id=self02:33000/5005 dir=other: tx_bytes=n/a
+PASS base conn id=self02:33000/5005 dir=other: rx_bytes=n/a
+PASS base conn id=self02:33000/5005 dir=other: acked_bytes=n/a
+PASS base conn id=self02:33000/5005 dir=other: retrans_bytes=n/a
+PASS base conn id=self02:33000/5005 dir=other: retrans_segs=n/a
+PASS base conn id=self02:33000/5005 dir=other: retrans_pct=n/a
+PASS base conn id=self02:33000/5005 dir=other: tx_share=n/a
+PASS base conn id=self02:33000/5005 dir=other: rx_share=n/a
+PASS base conn id=self02:33000/5005 dir=other: tx_per_ledger=n/a
+PASS base conn id=self02:33000/5005 dir=other: rx_per_ledger=n/a
+PASS base conn id=self02:33000/5005 dir=other: rtt_min=0.100
+PASS base conn id=self02:33000/5005 dir=other: rtt_med=0.100
+PASS base conn id=self02:33000/5005 dir=other: rtt_max=0.100
+PASS base conn id=self02:33000/5005 dir=other: minrtt=n/a
+PASS base conn id=self02:33000/5005 dir=other: lastrcv_max_ms=0
+PASS base conn id=self02:33000/5005 dir=other: busy_pct=n/a
+PASS base conn id=self02:33000/5005 dir=other: rwnd_pct=n/a
+PASS base conn id=self02:33000/5005 dir=other: sndbuf_pct=n/a
+PASS base conn id=self02:33000/5005 dir=other: recvq_samples=0
+PASS base conn id=self02:33000/5005 dir=other: sendq_samples=0
+PASS base line 13 starts namespace
+PASS base namespace: out_segs=1000
+PASS base namespace: retrans_segs=20
+PASS base namespace: in_segs=1200
+PASS base namespace: active_opens=0
+PASS base namespace: passive_opens=2
+PASS base namespace: attempt_fails=1
+PASS base namespace: estab_resets=1
+PASS base namespace: conn_segs_out=982
+PASS base namespace: conn_retrans_segs=12
+PASS base namespace: coverage_pct=98.20
+PASS base namespace: ns_retrans_pct=2.000
+PASS base line 14 starts interface
+PASS base interface name=eth0: name=eth0
+PASS base interface name=eth0: tx_bytes=1150000
+PASS base interface name=eth0: rx_bytes=1400000
+PASS base interface name=eth0: tx_packets=1000
+PASS base interface name=eth0: rx_packets=1200
+PASS base line 15 starts check
+PASS base check input: grade=OK
+PASS base check input: value=4/4
+PASS base line 16 starts check
+PASS base check container: grade=OK
+PASS base check container: value=same
+PASS base line 17 starts check
+PASS base check ledgers: grade=OK
+PASS base check ledgers: value=60
+PASS base line 18 starts check
+PASS base check counter_resets: grade=OK
+PASS base check counter_resets: value=0
+PASS base line 19 starts check
+PASS base check retrans_total: grade=WARN
+PASS base check retrans_total: value=1.393
+PASS base line 20 starts check
+PASS base check retrans_worst: grade=FAIL
+PASS base check retrans_worst: value=6.000
+PASS base check retrans_worst: conn=peer03:2559/40002
+PASS base line 21 starts check
+PASS base check silence: grade=WARN
+PASS base check silence: value=16000
+PASS base check silence: conn=peer02:51000/2559
+PASS base line 22 starts check
+PASS base check peer_window: grade=WARN
+PASS base check peer_window: value=2.00
+PASS base check peer_window: conn=peer01:2559/40001
+PASS base line 23 starts check
+PASS base check send_buffer: grade=OK
+PASS base check send_buffer: value=0.40
+PASS base check send_buffer: conn=peer02:51000/2559
+PASS base line 24 starts check
+PASS base check unread_data: grade=OK
+PASS base check unread_data: value=0
+PASS base line 25 starts check
+PASS base check churn: grade=OK
+PASS base check churn: value=1
+PASS base line 26 starts check
+PASS base check high_latency: grade=WARN
+PASS base check high_latency: value=1
+PASS base line 27 starts check
+PASS base check coverage: grade=OK
+PASS base check coverage: value=98.20
+PASS base line 28 starts verdict
+PASS base verdict FAIL: ok=8
+PASS base verdict FAIL: warn=4
+PASS base verdict FAIL: fail=1
+PASS base verdict FAIL: unknown=0
+PASS base: verdict returned
+PASS base: conn lines in order
+PASS socket line: local
+PASS socket line: lport
+PASS socket line: peer
+PASS socket line: pport
+PASS socket line: recvq
+PASS socket line: sendq
+PASS socket line: rtt
+PASS socket line: minrtt
+PASS socket line: lastrcv
+PASS socket line: bytes_sent
+PASS socket line: bytes_retrans
+PASS socket line: bytes_acked
+PASS socket line: bytes_received
+PASS socket line: segs_out
+PASS socket line: segs_in
+PASS socket line: data_segs_out
+PASS socket line: retrans_total
+PASS socket line: busy_ms
+PASS socket line: rwnd_ms
+PASS socket line: sndbuf_ms
+PASS socket line with no counters: every counter is 0
+PASS ms() reads '16ms(0.0%)'
+PASS ms() reads '299702920ms'
+PASS median of 3
+PASS median of 4
+PASS median of 1
+PASS pct with zero base
+PASS grade below warn
+PASS grade at warn
+PASS grade at fail
+PASS grade of nothing
+PASS retrans_total 4999 of 1000000
+PASS retrans_total 5000 of 1000000
+PASS retrans_total 19999 of 1000000
+PASS retrans_total 20000 of 1000000
+PASS retrans_worst 9999 of 1000000
+PASS retrans_worst 10000 of 1000000
+PASS retrans_worst 49999 of 1000000
+PASS retrans_worst 50000 of 1000000
+PASS retrans_worst: 99999 bytes sent is too little to grade alone
+PASS retrans_worst: 100000 bytes sent is graded
+PASS silence 14999 ms
+PASS silence 15000 ms
+PASS silence 59999 ms
+PASS silence 60000 ms
+PASS silence counts the first sample too
+PASS silence of a connection seen once still counts
+PASS peer_window 999 ms of 100 s
+PASS peer_window 1000 ms of 100 s
+PASS peer_window 9999 ms of 100 s
+PASS peer_window 10000 ms of 100 s
+PASS send_buffer 999 ms of 100 s
+PASS send_buffer 1000 ms of 100 s
+PASS send_buffer 9999 ms of 100 s
+PASS send_buffer 10000 ms of 100 s
+PASS time held by the peer's window does not count as send buffer
+PASS busy share of the time
+PASS high_latency: median 299.999
+PASS high_latency: median 300
+PASS unread data in all of 3 samples
+PASS unread data in 2 of 3 samples
+PASS unread data in all of 2 samples is too short to grade
+PASS churn 0 closed
+PASS churn 1 closed
+PASS churn 2 closed
+PASS churn 4 closed
+PASS churn 5 closed
+PASS churn counts connections seen only in the middle
+PASS status of a connection seen only in the middle
+PASS a connection seen once has no figures
+PASS conns line counts brief
+PASS coverage 899 of 1000 segments
+PASS coverage 900 of 1000 segments
+PASS coverage without the namespace counters
+PASS coverage when a namespace counter went down
+PASS namespace counter went down while segments were sent (InSegs=5 OutSegs=5000 RetransSegs=7)
+PASS namespace counter went down while segments were sent (InSegs=10 OutSegs=5000 RetransSegs=5)
+PASS coverage counts every sampled connection, peers or not
+PASS coverage when the namespace sent nothing
+PASS clean two-sample collection is OK
+PASS UNKNOWN: no @end line
+PASS UNKNOWN: no @end line: verdict
+PASS UNKNOWN: no @end line: one check unknown
+PASS UNKNOWN: fewer samples than announced
+PASS UNKNOWN: fewer samples than announced: verdict
+PASS UNKNOWN: fewer samples than announced: one check unknown
+PASS UNKNOWN: socket listing failed in one sample
+PASS UNKNOWN: socket listing failed in one sample: verdict
+PASS UNKNOWN: socket listing failed in one sample: one check unknown
+PASS UNKNOWN: no socket listing result in one sample
+PASS UNKNOWN: no socket listing result in one sample: verdict
+PASS UNKNOWN: no socket listing result in one sample: one check unknown
+PASS UNKNOWN: socket count differs from the lines
+PASS UNKNOWN: socket count differs from the lines: verdict
+PASS UNKNOWN: socket count differs from the lines: one check unknown
+PASS UNKNOWN: no socket count line
+PASS UNKNOWN: no socket count line: verdict
+PASS UNKNOWN: no socket count line: one check unknown
+PASS UNKNOWN: a line the collector could not read
+PASS UNKNOWN: a line the collector could not read: verdict
+PASS UNKNOWN: a line the collector could not read: one check unknown
+PASS UNKNOWN: a socket line with a damaged number
+PASS UNKNOWN: a socket line with a damaged number: verdict
+PASS UNKNOWN: a socket line with a damaged number: one check unknown
+PASS UNKNOWN: the same connection twice in a sample
+PASS UNKNOWN: the same connection twice in a sample: verdict
+PASS UNKNOWN: the same connection twice in a sample: one check unknown
+PASS UNKNOWN: container restarted
+PASS UNKNOWN: container restarted: verdict
+PASS UNKNOWN: container restarted: one check unknown
+PASS UNKNOWN: restart count changed
+PASS UNKNOWN: restart count changed: verdict
+PASS UNKNOWN: restart count changed: one check unknown
+PASS UNKNOWN: no container line after
+PASS UNKNOWN: no container line after: verdict
+PASS UNKNOWN: no container line after: one check unknown
+PASS UNKNOWN: no ledger numbers
+PASS UNKNOWN: no ledger numbers: verdict
+PASS UNKNOWN: no ledger numbers: one check unknown
+PASS UNKNOWN: ledger number went backwards
+PASS UNKNOWN: ledger number went backwards: verdict
+PASS UNKNOWN: ledger number went backwards: one check unknown
+PASS UNKNOWN: ledger number did not move
+PASS UNKNOWN: ledger number did not move: verdict
+PASS UNKNOWN: ledger number did not move: one check unknown
+PASS UNKNOWN: one ledger number missing
+PASS UNKNOWN: one ledger number missing: verdict
+PASS UNKNOWN: one ledger number missing: one check unknown
+PASS no ledgers: per-ledger figures are n/a
+PASS no ledgers: byte totals still shown
+PASS reset of bytes_sent
+PASS reset of bytes_acked
+PASS reset of bytes_received
+PASS reset of bytes_retrans
+PASS reset of segs_out
+PASS reset of segs_in
+PASS reset of data_segs_out
+PASS reset of retransmitted segments
+PASS reset of busy time
+PASS reset of window-limited time
+PASS reset of buffer-limited time
+PASS a counter that dips in the middle and ends higher is still a reset
+PASS a connection that vanishes and returns
+PASS a reset on a connection that is not a peer does not count
+PASS no peer connection at all
+PASS not a collection: no @begin
+PASS not a collection: no sample
+PASS one sample only
+PASS direction by port
+PASS a local address on the peer port is not a peer
+PASS totals leave out connections that are not peers
+PASS counts by direction
+PASS direction shares
+PASS no share for a connection that is not a peer
+PASS bits per second
+PASS per ledger
+PASS another listening port
+PASS concentration: top and connections for half
+PASS concentration: one connection with exactly half
+PASS order of conn lines by bytes
+PASS one peer, two connections
+PASS span of a connection that opened late
+PASS exit 0 on OK
+PASS exit 1 on WARN
+PASS exit 2 on FAIL
+PASS exit 3 on UNKNOWN
+PASS exit 4 on a file that is not a collection
+PASS exit 4 on a missing file
+PASS exit 4 without arguments
+PASS command line prints the same lines
+PASS --listen on the command line
+PASS --other-ports on the command line
+PASS compare.sh on the fixture: exit
+PASS compare.sh on the fixture: no mismatch
+PASS compare.sh on the fixture: last line
+PASS awk recount of the fixture: samples 4
+PASS awk recount of the fixture: elapsed_s 180.750
+PASS awk recount of the fixture: ledgers 60
+PASS awk recount of the fixture: tx_bytes 1080090
+PASS awk recount of the fixture: rx_bytes 1320010
+PASS awk recount of the fixture: retrans_bytes 15045
+PASS awk recount of the fixture: retrans_pct 1.393
+PASS awk recount of the fixture: conn.tx peer01:2559/40001 600000
+PASS awk recount of the fixture: conn.retrans_pct peer03:2559/40002 6.000
+PASS awk recount of the fixture: coverage_pct 98.20
+PASS awk recount of the fixture: closed 1
+PASS awk recount of the fixture: opened 1
+PASS collector: header
+PASS collector: sample 1
+PASS collector: sample 2 keeps each address's label, IPv4 shown as IPv6 is the same peer
+PASS collector: sample 3 has no socket file
+PASS collector: end
+PASS collector: no address in the output
+PASS collector: hash line on stderr
+PASS collector output parses
+PASS collector output: socket
+PASS collector output: namespace and interface
+PASS collector output: verdict is UNKNOWN (a listing failed)
+PASS collector without namespace files and ledger: lines
+PASS collector without namespace files and ledger: parses
+checks=472 passed=472 failed=0
