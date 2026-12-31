@@ -1,0 +1,115 @@
+MATCH    samples tool=16 awk=16
+MATCH    elapsed_s tool=900.509 awk=900.509
+MATCH    ledgers tool=298 awk=298
+MATCH    process.min tool=609 awk=609
+MATCH    process.maj tool=2 awk=2
+MATCH    process.faults tool=611 awk=611
+MATCH    process.maj_pct tool=0.33 awk=0.33
+MATCH    process.per_s tool=0.679 awk=0.679
+MATCH    process.maj_per_s tool=0.002 awk=0.002
+MATCH    process.per_ledger tool=2.050 awk=2.050
+MATCH    attributed.min tool=609 awk=609
+MATCH    attributed.maj tool=2 awk=2
+MATCH    unattributed tool=0 awk=0
+MATCH    lifecycle.full tool=22 awk=22
+MATCH    lifecycle.appeared tool=1 awk=1
+MATCH    lifecycle.vanished tool=1 awk=1
+MATCH    lifecycle.passing tool=0 awk=0
+MATCH    gone_lines tool=0 awk=0
+MATCH    thread.faults 1178/957 tool=0 awk=0
+MATCH    thread.faults 1465/1208 tool=0 awk=0
+MATCH    thread.faults 1466/1208 tool=0 awk=0
+MATCH    thread.faults 1467/1208 tool=154 awk=154
+MATCH    thread.faults 1468/1208 tool=165 awk=165
+MATCH    thread.faults 1469/1208 tool=84 awk=84
+MATCH    thread.faults 1470/1208 tool=137 awk=137
+MATCH    thread.faults 1471/1211 tool=0 awk=0
+MATCH    thread.faults 1472/1211 tool=0 awk=0
+MATCH    thread.faults 1475/1212 tool=0 awk=0
+MATCH    thread.faults 1476/1212 tool=0 awk=0
+MATCH    thread.faults 1477/1212 tool=0 awk=0
+MATCH    thread.faults 1478/1212 tool=0 awk=0
+MATCH    thread.faults 1479/1214 tool=0 awk=0
+MATCH    thread.faults 1486/1231 tool=0 awk=0
+MATCH    thread.faults 1487/1231 tool=1 awk=1
+MATCH    thread.faults 1488/1232 tool=0 awk=0
+MATCH    thread.faults 1489/1232 tool=0 awk=0
+MATCH    thread.faults 1490/1233 tool=0 awk=0
+MATCH    thread.faults 1491/1236 tool=0 awk=0
+MATCH    thread.faults 1492/1236 tool=0 awk=0
+MATCH    thread.faults 1591214/236688866 tool=0 awk=0
+MATCH    thread.faults 1594913/236843409 tool=70 awk=70
+MATCH    thread.faults 1599088/236997743 tool=0 awk=0
+MATCH    name.faults resolver-execut tool=0 awk=0
+MATCH    name.maj resolver-execut tool=0 awk=0
+MATCH    name.faults postfiatd tool=0 awk=0
+MATCH    name.maj postfiatd tool=0 awk=0
+MATCH    name.faults SHAMapStore tool=71 awk=71
+MATCH    name.maj SHAMapStore tool=0 awk=0
+MATCH    name.faults LedgerCleaner tool=0 awk=0
+MATCH    name.maj LedgerCleaner tool=0 awk=0
+MATCH    name.faults LoadManager tool=0 awk=0
+MATCH    name.maj LoadManager tool=0 awk=0
+MATCH    name.faults db_prefetch_#1 tool=0 awk=0
+MATCH    name.maj db_prefetch_#1 tool=0 awk=0
+MATCH    name.faults db_prefetch_#2 tool=0 awk=0
+MATCH    name.maj db_prefetch_#2 tool=0 awk=0
+MATCH    name.faults default-executo tool=0 awk=0
+MATCH    name.maj default-executo tool=0 awk=0
+MATCH    name.faults db_prefetch_#3 tool=0 awk=0
+MATCH    name.maj db_prefetch_#3 tool=0 awk=0
+MATCH    name.faults db_prefetch_#4 tool=0 awk=0
+MATCH    name.maj db_prefetch_#4 tool=0 awk=0
+MATCH    name.faults JobQueue tool=540 awk=540
+MATCH    name.maj JobQueue tool=2 awk=2
+MATCH    name.faults io_svc_#0 tool=0 awk=0
+MATCH    name.maj io_svc_#0 tool=0 awk=0
+MATCH    name.faults postfiatd:_grpc tool=0 awk=0
+MATCH    name.maj postfiatd:_grpc tool=0 awk=0
+MATCH    name.faults grpc_global_tim tool=0 awk=0
+MATCH    name.maj grpc_global_tim tool=0 awk=0
+MATCH    interval.min 2 tool=30 awk=30
+MATCH    interval.maj 2 tool=0 awk=0
+MATCH    interval.min 3 tool=43 awk=43
+MATCH    interval.maj 3 tool=0 awk=0
+MATCH    interval.min 4 tool=35 awk=35
+MATCH    interval.maj 4 tool=0 awk=0
+MATCH    interval.min 5 tool=41 awk=41
+MATCH    interval.maj 5 tool=0 awk=0
+MATCH    interval.min 6 tool=35 awk=35
+MATCH    interval.maj 6 tool=0 awk=0
+MATCH    interval.min 7 tool=42 awk=42
+MATCH    interval.maj 7 tool=0 awk=0
+MATCH    interval.min 8 tool=39 awk=39
+MATCH    interval.maj 8 tool=1 awk=1
+MATCH    interval.min 9 tool=74 awk=74
+MATCH    interval.maj 9 tool=0 awk=0
+MATCH    interval.min 10 tool=46 awk=46
+MATCH    interval.maj 10 tool=0 awk=0
+MATCH    interval.min 11 tool=33 awk=33
+MATCH    interval.maj 11 tool=0 awk=0
+MATCH    interval.min 12 tool=37 awk=37
+MATCH    interval.maj 12 tool=1 awk=1
+MATCH    interval.min 13 tool=43 awk=43
+MATCH    interval.maj 13 tool=0 awk=0
+MATCH    interval.min 14 tool=41 awk=41
+MATCH    interval.maj 14 tool=0 awk=0
+MATCH    interval.min 15 tool=51 awk=51
+MATCH    interval.maj 15 tool=0 awk=0
+MATCH    interval.min 16 tool=19 awk=19
+MATCH    interval.maj 16 tool=0 awk=0
+MATCH    exited_min.first_lo tool=180280 awk=180280
+MATCH    exited_min.last_hi tool=180309 awk=180309
+MATCH    exited_min.seen_exit tool=29 awk=29
+MATCH    exited_maj.first_lo tool=2470 awk=2470
+MATCH    exited_maj.last_hi tool=2470 awk=2470
+MATCH    exited_maj.seen_exit tool=0 awk=0
+MATCH    cgroup.pgfault tool=10307 awk=10307
+MATCH    cgroup.pgmajfault tool=2 awk=2
+MATCH    cgroup.pswpin tool=2 awk=2
+MATCH    cgroup.workingset_refault_anon tool=2 awk=2
+MATCH    cgroup.workingset_refault_file tool=0 awk=0
+MATCH    cgroup_minus_process tool=9696 awk=9696
+MATCH    host.pgfault tool=143866 awk=143866
+MATCH    host.pgmajfault tool=5 awk=5
+figures=114 mismatches=0

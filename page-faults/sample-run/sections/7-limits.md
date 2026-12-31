@@ -1,0 +1,10 @@
+## 7. Limits and deviations
+
+- One node, one 15-minute window at a quiet time. Sampled once a minute; a burst inside a minute is averaged.
+- Counter limitations (NOTE.md sections 2, 3 and 7): "major" at thread level includes retried faults that read nothing; the cgroup's `pgfault` includes failed faults, other processes in the container and faults other processes take on the node's memory; `memory.stat` can lag by up to 64 updates per CPU (128 here), which the reconciliation checks allow for; the reads of one sample are a few milliseconds apart. Counters cannot say which file or address a fault was for or how long it took.
+- "Coincide with a page read back from swap" (finding 3) is at one-minute resolution: the three cgroup counters and the thread's counter moved in the same interval. It is not a per-fault trace.
+- The cause of the cgroup-only bursts (finding 5) was not measured. The tick rate behind finding 7 was not recorded.
+- The kernel references are to mainline Linux v7.0. The host runs Ubuntu's 7.0.0-1018-aws; its source was not compared with the tag.
+- The limits behind the grades (5 % coverage, 10 and 100 major faults a second, any swap-in) are this tool's working values, not kernel or postfiatd constants.
+- Tool history, said plainly: the self-test's first run had 8 failed checks of 890, all wrong expectations of mine about the collector's line positions; the hand-worked fixture figures matched the tool on the first run. The first error-injection run found 158 of 166 faults; of the 8 it missed, 2 were not applied (the text occurred twice), 5 showed gaps in the self-test (ordering of the per-name lines, appeared against vanished counts in the tool and in the awk recount, the sign of a negative remainder's percentage, a too-short test line for the collector's field count) and 1 stopped the self-test instead of failing it. Checks were added for each, and the complete outputs of the final runs are in this folder.
+- Work done by Claude Code (an AI coding agent) under the operator's direction. No IP address, host name, secret or validator key is in this folder.

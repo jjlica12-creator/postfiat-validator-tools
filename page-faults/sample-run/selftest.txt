@@ -1,0 +1,980 @@
+ok   A base lines = 40
+ok   A base line 1 words = 2
+ok   A base line 1 word0 = pagefaults.py
+ok   A base line 1 word1 = 1.0
+ok   A base line 2 words = 9
+ok   A base line 2 word0 = window
+ok   A base line 2 samples = samples=3
+ok   A base line 2 elapsed_s = elapsed_s=120.000
+ok   A base line 2 ledgers = ledgers=40
+ok   A base line 2 first_ledger = first_ledger=1000
+ok   A base line 2 last_ledger = last_ledger=1040
+ok   A base line 2 kernel = kernel=test
+ok   A base line 2 page_size = page_size=4096
+ok   A base line 2 cpus = cpus=2
+ok   A base line 3 words = 8
+ok   A base line 3 word0 = check
+ok   A base line 3 word1 = input
+ok   A base line 3 value = value=begin=yes
+ok   A base line 3 end = end=yes
+ok   A base line 3 bad_lines = bad_lines=0
+ok   A base line 3 samples = samples=3
+ok   A base line 3 limit = limit=complete,2+_samples
+ok   A base line 3 grade = grade=OK
+ok   A base line 4 words = 3
+ok   A base line 4 word0 = container
+ok   A base line 4 before = before=StartedAt=test
+ok   A base line 4 RestartCount = RestartCount=0
+ok   A base line 5 words = 3
+ok   A base line 5 word0 = container
+ok   A base line 5 after = after=StartedAt=test
+ok   A base line 5 RestartCount = RestartCount=0
+ok   A base line 6 words = 5
+ok   A base line 6 word0 = check
+ok   A base line 6 word1 = container_unchanged
+ok   A base line 6 value = value=yes
+ok   A base line 6 limit = limit=same_start_and_restart_count
+ok   A base line 6 grade = grade=OK
+ok   A base line 7 words = 10
+ok   A base line 7 word0 = process
+ok   A base line 7 min = min=784
+ok   A base line 7 maj = maj=21
+ok   A base line 7 faults = faults=805
+ok   A base line 7 maj_pct = maj_pct=2.61
+ok   A base line 7 per_s = per_s=6.708
+ok   A base line 7 maj_per_s = maj_per_s=0.175
+ok   A base line 7 per_ledger = per_ledger=20.125
+ok   A base line 7 threads_first = threads_first=5
+ok   A base line 7 threads_last = threads_last=5
+ok   A base line 8 words = 5
+ok   A base line 8 word0 = process_counters
+ok   A base line 8 min_first = min_first=5010
+ok   A base line 8 min_last = min_last=5794
+ok   A base line 8 maj_first = maj_first=301
+ok   A base line 8 maj_last = maj_last=322
+ok   A base line 9 words = 10
+ok   A base line 9 word0 = thread
+ok   A base line 9 tid = tid=10
+ok   A base line 9 start = start=77
+ok   A base line 9 life = life=full
+ok   A base line 9 min = min=4
+ok   A base line 9 maj = maj=0
+ok   A base line 9 faults = faults=4
+ok   A base line 9 share_pct = share_pct=0.51
+ok   A base line 9 maj_pct = maj_pct=0.00
+ok   A base line 9 name = name=postfiatd
+ok   A base line 10 words = 10
+ok   A base line 10 word0 = thread
+ok   A base line 10 tid = tid=11
+ok   A base line 10 start = start=80
+ok   A base line 10 life = life=full
+ok   A base line 10 min = min=500
+ok   A base line 10 maj = maj=10
+ok   A base line 10 faults = faults=510
+ok   A base line 10 share_pct = share_pct=65.47
+ok   A base line 10 maj_pct = maj_pct=1.96
+ok   A base line 10 name = name=JobQueue
+ok   A base line 11 words = 10
+ok   A base line 11 word0 = thread
+ok   A base line 11 tid = tid=12
+ok   A base line 11 start = start=80
+ok   A base line 11 life = life=full
+ok   A base line 11 min = min=100
+ok   A base line 11 maj = maj=6
+ok   A base line 11 faults = faults=106
+ok   A base line 11 share_pct = share_pct=13.61
+ok   A base line 11 maj_pct = maj_pct=5.66
+ok   A base line 11 name = name=JobQueue
+ok   A base line 12 words = 10
+ok   A base line 12 word0 = thread
+ok   A base line 12 tid = tid=13
+ok   A base line 12 start = start=81
+ok   A base line 12 life = life=full
+ok   A base line 12 min = min=40
+ok   A base line 12 maj = maj=2
+ok   A base line 12 faults = faults=42
+ok   A base line 12 share_pct = share_pct=5.39
+ok   A base line 12 maj_pct = maj_pct=4.76
+ok   A base line 12 name = name=io_svc_#0
+ok   A base line 13 words = 10
+ok   A base line 13 word0 = thread
+ok   A base line 13 tid = tid=14
+ok   A base line 13 start = start=90
+ok   A base line 13 life = life=vanished
+ok   A base line 13 min = min=30
+ok   A base line 13 maj = maj=1
+ok   A base line 13 faults = faults=31
+ok   A base line 13 share_pct = share_pct=3.98
+ok   A base line 13 maj_pct = maj_pct=3.23
+ok   A base line 13 name = name=SHAMapStore
+ok   A base line 14 words = 10
+ok   A base line 14 word0 = thread
+ok   A base line 14 tid = tid=20
+ok   A base line 14 start = start=500
+ok   A base line 14 life = life=passing
+ok   A base line 14 min = min=60
+ok   A base line 14 maj = maj=1
+ok   A base line 14 faults = faults=61
+ok   A base line 14 share_pct = share_pct=7.83
+ok   A base line 14 maj_pct = maj_pct=1.64
+ok   A base line 14 name = name=SHAMapStore
+ok   A base line 15 words = 10
+ok   A base line 15 word0 = thread
+ok   A base line 15 tid = tid=21
+ok   A base line 15 start = start=600
+ok   A base line 15 life = life=appeared
+ok   A base line 15 min = min=25
+ok   A base line 15 maj = maj=0
+ok   A base line 15 faults = faults=25
+ok   A base line 15 share_pct = share_pct=3.21
+ok   A base line 15 maj_pct = maj_pct=0.00
+ok   A base line 15 name = name=db_prefetch_#1
+ok   A base line 16 words = 9
+ok   A base line 16 word0 = name
+ok   A base line 16 threads = threads=2
+ok   A base line 16 min = min=600
+ok   A base line 16 maj = maj=16
+ok   A base line 16 faults = faults=616
+ok   A base line 16 share_pct = share_pct=79.08
+ok   A base line 16 maj_pct = maj_pct=2.60
+ok   A base line 16 per_ledger = per_ledger=15.400
+ok   A base line 16 name = name=JobQueue
+ok   A base line 17 words = 9
+ok   A base line 17 word0 = name
+ok   A base line 17 threads = threads=2
+ok   A base line 17 min = min=90
+ok   A base line 17 maj = maj=2
+ok   A base line 17 faults = faults=92
+ok   A base line 17 share_pct = share_pct=11.81
+ok   A base line 17 maj_pct = maj_pct=2.17
+ok   A base line 17 per_ledger = per_ledger=2.300
+ok   A base line 17 name = name=SHAMapStore
+ok   A base line 18 words = 9
+ok   A base line 18 word0 = name
+ok   A base line 18 threads = threads=1
+ok   A base line 18 min = min=40
+ok   A base line 18 maj = maj=2
+ok   A base line 18 faults = faults=42
+ok   A base line 18 share_pct = share_pct=5.39
+ok   A base line 18 maj_pct = maj_pct=4.76
+ok   A base line 18 per_ledger = per_ledger=1.050
+ok   A base line 18 name = name=io_svc_#0
+ok   A base line 19 words = 9
+ok   A base line 19 word0 = name
+ok   A base line 19 threads = threads=1
+ok   A base line 19 min = min=25
+ok   A base line 19 maj = maj=0
+ok   A base line 19 faults = faults=25
+ok   A base line 19 share_pct = share_pct=3.21
+ok   A base line 19 maj_pct = maj_pct=0.00
+ok   A base line 19 per_ledger = per_ledger=0.625
+ok   A base line 19 name = name=db_prefetch_#1
+ok   A base line 20 words = 9
+ok   A base line 20 word0 = name
+ok   A base line 20 threads = threads=1
+ok   A base line 20 min = min=4
+ok   A base line 20 maj = maj=0
+ok   A base line 20 faults = faults=4
+ok   A base line 20 share_pct = share_pct=0.51
+ok   A base line 20 maj_pct = maj_pct=0.00
+ok   A base line 20 per_ledger = per_ledger=0.100
+ok   A base line 20 name = name=postfiatd
+ok   A base line 21 words = 6
+ok   A base line 21 word0 = lifecycle
+ok   A base line 21 full = full=4
+ok   A base line 21 appeared = appeared=1
+ok   A base line 21 vanished = vanished=1
+ok   A base line 21 passing = passing=1
+ok   A base line 21 gone_lines = gone_lines=0
+ok   A base line 22 words = 8
+ok   A base line 22 word0 = attributed
+ok   A base line 22 min = min=759
+ok   A base line 22 maj = maj=20
+ok   A base line 22 faults = faults=779
+ok   A base line 22 unattributed_min = unattributed_min=25
+ok   A base line 22 unattributed_maj = unattributed_maj=1
+ok   A base line 22 unattributed = unattributed=26
+ok   A base line 22 unattributed_pct = unattributed_pct=3.23
+ok   A base line 23 words = 8
+ok   A base line 23 word0 = interval
+ok   A base line 23 i = i=2
+ok   A base line 23 s = s=60.000
+ok   A base line 23 ledgers = ledgers=20
+ok   A base line 23 min = min=390
+ok   A base line 23 maj = maj=9
+ok   A base line 23 cgroup_pgfault = cgroup_pgfault=800
+ok   A base line 23 cgroup_pgmajfault = cgroup_pgmajfault=12
+ok   A base line 24 words = 8
+ok   A base line 24 word0 = interval
+ok   A base line 24 i = i=3
+ok   A base line 24 s = s=60.000
+ok   A base line 24 ledgers = ledgers=20
+ok   A base line 24 min = min=394
+ok   A base line 24 maj = maj=12
+ok   A base line 24 cgroup_pgfault = cgroup_pgfault=1200
+ok   A base line 24 cgroup_pgmajfault = cgroup_pgmajfault=18
+ok   A base line 25 words = 7
+ok   A base line 25 word0 = exited_min
+ok   A base line 25 first_lo = first_lo=100
+ok   A base line 25 first_hi = first_hi=110
+ok   A base line 25 last_lo = last_lo=321
+ok   A base line 25 last_hi = last_hi=325
+ok   A base line 25 growth_max = growth_max=225
+ok   A base line 25 seen_exit = seen_exit=190
+ok   A base line 26 words = 5
+ok   A base line 26 word0 = check
+ok   A base line 26 word1 = thread_process_min
+ok   A base line 26 value = value=100..325
+ok   A base line 26 limit = limit=exited_counter_never_falls,growth>=190
+ok   A base line 26 grade = grade=OK
+ok   A base line 27 words = 7
+ok   A base line 27 word0 = exited_maj
+ok   A base line 27 first_lo = first_lo=3
+ok   A base line 27 first_hi = first_hi=4
+ok   A base line 27 last_lo = last_lo=9
+ok   A base line 27 last_hi = last_hi=9
+ok   A base line 27 growth_max = growth_max=6
+ok   A base line 27 seen_exit = seen_exit=4
+ok   A base line 28 words = 5
+ok   A base line 28 word0 = check
+ok   A base line 28 word1 = thread_process_maj
+ok   A base line 28 value = value=3..9
+ok   A base line 28 limit = limit=exited_counter_never_falls,growth>=4
+ok   A base line 28 grade = grade=OK
+ok   A base line 29 words = 5
+ok   A base line 29 word0 = check
+ok   A base line 29 word1 = counters_monotonic
+ok   A base line 29 value = value=yes
+ok   A base line 29 limit = limit=no_counter_falls
+ok   A base line 29 grade = grade=OK
+ok   A base line 30 words = 5
+ok   A base line 30 word0 = check
+ok   A base line 30 word1 = coverage
+ok   A base line 30 value = value=3.23
+ok   A base line 30 limit = limit=<5.00
+ok   A base line 30 grade = grade=OK
+ok   A base line 31 words = 9
+ok   A base line 31 word0 = cgroup
+ok   A base line 31 pgfault = pgfault=2000
+ok   A base line 31 pgmajfault = pgmajfault=30
+ok   A base line 31 workingset_refault_anon = workingset_refault_anon=2
+ok   A base line 31 workingset_refault_file = workingset_refault_file=15
+ok   A base line 31 pswpin = pswpin=2
+ok   A base line 31 thp_fault_alloc = thp_fault_alloc=1
+ok   A base line 31 procs_min = procs_min=2
+ok   A base line 31 procs_max = procs_max=3
+ok   A base line 32 words = 7
+ok   A base line 32 word0 = host
+ok   A base line 32 pgfault = pgfault=25000
+ok   A base line 32 pgmajfault = pgmajfault=80
+ok   A base line 32 workingset_refault_anon = workingset_refault_anon=3
+ok   A base line 32 workingset_refault_file = workingset_refault_file=400
+ok   A base line 32 pswpin = pswpin=3
+ok   A base line 32 thp_fault_alloc = thp_fault_alloc=1
+ok   A base line 33 words = 9
+ok   A base line 33 word0 = reconcile
+ok   A base line 33 process_faults = process_faults=805
+ok   A base line 33 cgroup_pgfault = cgroup_pgfault=2000
+ok   A base line 33 cgroup_minus_process = cgroup_minus_process=1195
+ok   A base line 33 process_maj = process_maj=21
+ok   A base line 33 cgroup_pgmajfault = cgroup_pgmajfault=30
+ok   A base line 33 host_pgfault = host_pgfault=25000
+ok   A base line 33 cgroup_pct_of_host = cgroup_pct_of_host=8.00
+ok   A base line 33 tolerance = tolerance=128
+ok   A base line 34 words = 5
+ok   A base line 34 word0 = check
+ok   A base line 34 word1 = process_cgroup
+ok   A base line 34 value = value=805<=2000
+ok   A base line 34 limit = limit=process<=cgroup+128
+ok   A base line 34 grade = grade=OK
+ok   A base line 35 words = 5
+ok   A base line 35 word0 = check
+ok   A base line 35 word1 = cgroup_host_pgfault
+ok   A base line 35 value = value=2000<=25000
+ok   A base line 35 limit = limit=cgroup<=host+128
+ok   A base line 35 grade = grade=OK
+ok   A base line 36 words = 5
+ok   A base line 36 word0 = check
+ok   A base line 36 word1 = cgroup_host_pgmajfault
+ok   A base line 36 value = value=30<=80
+ok   A base line 36 limit = limit=cgroup<=host+128
+ok   A base line 36 grade = grade=OK
+ok   A base line 37 words = 5
+ok   A base line 37 word0 = check
+ok   A base line 37 word1 = major_rate
+ok   A base line 37 value = value=0.175
+ok   A base line 37 limit = limit=watch>=10/s,alert>=100/s
+ok   A base line 37 grade = grade=OK
+ok   A base line 38 words = 5
+ok   A base line 38 word0 = check
+ok   A base line 38 word1 = swap_in
+ok   A base line 38 value = value=2
+ok   A base line 38 limit = limit=0_pages
+ok   A base line 38 grade = grade=WATCH
+ok   A base line 39 words = 7
+ok   A base line 39 word0 = cause
+ok   A base line 39 value = value=swap_seen
+ok   A base line 39 process_maj = process_maj=21
+ok   A base line 39 cgroup_pgmajfault = cgroup_pgmajfault=30
+ok   A base line 39 pswpin = pswpin=2
+ok   A base line 39 refault_anon = refault_anon=2
+ok   A base line 39 refault_file = refault_file=15
+ok   A base line 40 words = 7
+ok   A base line 40 word0 = verdict
+ok   A base line 40 grade = grade=WATCH
+ok   A base line 40 checks = checks=11
+ok   A base line 40 ok = ok=10
+ok   A base line 40 watch = watch=1
+ok   A base line 40 alert = alert=0
+ok   A base line 40 unknown = unknown=0
+ok   A base exit code = 1
+ok   A base command line: exit = 1
+ok   A base command line: output is the expected file = pagefaults.py 1.0
+window samples=3 elapsed_s=120.000 ledgers=40 first_ledger=1000 last_ledger=1040 kernel=test page_size=4096 cpus=2
+check input value=begin=yes end=yes bad_lines=0 samples=3 limit=complete,2+_samples grade=OK
+container before=StartedAt=test RestartCount=0
+container after=StartedAt=test RestartCount=0
+check container_unchanged value=yes limit=same_start_and_restart_count grade=OK
+process min=784 maj=21 faults=805 maj_pct=2.61 per_s=6.708 maj_per_s=0.175 per_ledger=20.125 threads_first=5 threads_last=5
+process_counters min_first=5010 min_last=5794 maj_first=301 maj_last=322
+thread tid=10 start=77 life=full min=4 maj=0 faults=4 share_pct=0.51 maj_pct=0.00 name=postfiatd
+thread tid=11 start=80 life=full min=500 maj=10 faults=510 share_pct=65.47 maj_pct=1.96 name=JobQueue
+thread tid=12 start=80 life=full min=100 maj=6 faults=106 share_pct=13.61 maj_pct=5.66 name=JobQueue
+thread tid=13 start=81 life=full min=40 maj=2 faults=42 share_pct=5.39 maj_pct=4.76 name=io_svc_#0
+thread tid=14 start=90 life=vanished min=30 maj=1 faults=31 share_pct=3.98 maj_pct=3.23 name=SHAMapStore
+thread tid=20 start=500 life=passing min=60 maj=1 faults=61 share_pct=7.83 maj_pct=1.64 name=SHAMapStore
+thread tid=21 start=600 life=appeared min=25 maj=0 faults=25 share_pct=3.21 maj_pct=0.00 name=db_prefetch_#1
+name threads=2 min=600 maj=16 faults=616 share_pct=79.08 maj_pct=2.60 per_ledger=15.400 name=JobQueue
+name threads=2 min=90 maj=2 faults=92 share_pct=11.81 maj_pct=2.17 per_ledger=2.300 name=SHAMapStore
+name threads=1 min=40 maj=2 faults=42 share_pct=5.39 maj_pct=4.76 per_ledger=1.050 name=io_svc_#0
+name threads=1 min=25 maj=0 faults=25 share_pct=3.21 maj_pct=0.00 per_ledger=0.625 name=db_prefetch_#1
+name threads=1 min=4 maj=0 faults=4 share_pct=0.51 maj_pct=0.00 per_ledger=0.100 name=postfiatd
+lifecycle full=4 appeared=1 vanished=1 passing=1 gone_lines=0
+attributed min=759 maj=20 faults=779 unattributed_min=25 unattributed_maj=1 unattributed=26 unattributed_pct=3.23
+interval i=2 s=60.000 ledgers=20 min=390 maj=9 cgroup_pgfault=800 cgroup_pgmajfault=12
+interval i=3 s=60.000 ledgers=20 min=394 maj=12 cgroup_pgfault=1200 cgroup_pgmajfault=18
+exited_min first_lo=100 first_hi=110 last_lo=321 last_hi=325 growth_max=225 seen_exit=190
+check thread_process_min value=100..325 limit=exited_counter_never_falls,growth>=190 grade=OK
+exited_maj first_lo=3 first_hi=4 last_lo=9 last_hi=9 growth_max=6 seen_exit=4
+check thread_process_maj value=3..9 limit=exited_counter_never_falls,growth>=4 grade=OK
+check counters_monotonic value=yes limit=no_counter_falls grade=OK
+check coverage value=3.23 limit=<5.00 grade=OK
+cgroup pgfault=2000 pgmajfault=30 workingset_refault_anon=2 workingset_refault_file=15 pswpin=2 thp_fault_alloc=1 procs_min=2 procs_max=3
+host pgfault=25000 pgmajfault=80 workingset_refault_anon=3 workingset_refault_file=400 pswpin=3 thp_fault_alloc=1
+reconcile process_faults=805 cgroup_pgfault=2000 cgroup_minus_process=1195 process_maj=21 cgroup_pgmajfault=30 host_pgfault=25000 cgroup_pct_of_host=8.00 tolerance=128
+check process_cgroup value=805<=2000 limit=process<=cgroup+128 grade=OK
+check cgroup_host_pgfault value=2000<=25000 limit=cgroup<=host+128 grade=OK
+check cgroup_host_pgmajfault value=30<=80 limit=cgroup<=host+128 grade=OK
+check major_rate value=0.175 limit=watch>=10/s,alert>=100/s grade=OK
+check swap_in value=2 limit=0_pages grade=WATCH
+cause value=swap_seen process_maj=21 cgroup_pgmajfault=30 pswpin=2 refault_anon=2 refault_file=15
+verdict grade=WATCH checks=11 ok=10 watch=1 alert=0 unknown=0
+
+ok   A mini lines = 31
+ok   A mini line 1 words = 2
+ok   A mini line 1 word0 = pagefaults.py
+ok   A mini line 1 word1 = 1.0
+ok   A mini line 2 words = 9
+ok   A mini line 2 word0 = window
+ok   A mini line 2 samples = samples=2
+ok   A mini line 2 elapsed_s = elapsed_s=30.000
+ok   A mini line 2 ledgers = ledgers=8
+ok   A mini line 2 first_ledger = first_ledger=500
+ok   A mini line 2 last_ledger = last_ledger=508
+ok   A mini line 2 kernel = kernel=test
+ok   A mini line 2 page_size = page_size=4096
+ok   A mini line 2 cpus = cpus=1
+ok   A mini line 3 words = 8
+ok   A mini line 3 word0 = check
+ok   A mini line 3 word1 = input
+ok   A mini line 3 value = value=begin=yes
+ok   A mini line 3 end = end=yes
+ok   A mini line 3 bad_lines = bad_lines=0
+ok   A mini line 3 samples = samples=2
+ok   A mini line 3 limit = limit=complete,2+_samples
+ok   A mini line 3 grade = grade=OK
+ok   A mini line 4 words = 3
+ok   A mini line 4 word0 = container
+ok   A mini line 4 before = before=StartedAt=test
+ok   A mini line 4 RestartCount = RestartCount=0
+ok   A mini line 5 words = 3
+ok   A mini line 5 word0 = container
+ok   A mini line 5 after = after=StartedAt=test
+ok   A mini line 5 RestartCount = RestartCount=0
+ok   A mini line 6 words = 5
+ok   A mini line 6 word0 = check
+ok   A mini line 6 word1 = container_unchanged
+ok   A mini line 6 value = value=yes
+ok   A mini line 6 limit = limit=same_start_and_restart_count
+ok   A mini line 6 grade = grade=OK
+ok   A mini line 7 words = 10
+ok   A mini line 7 word0 = process
+ok   A mini line 7 min = min=30
+ok   A mini line 7 maj = maj=3
+ok   A mini line 7 faults = faults=33
+ok   A mini line 7 maj_pct = maj_pct=9.09
+ok   A mini line 7 per_s = per_s=1.100
+ok   A mini line 7 maj_per_s = maj_per_s=0.100
+ok   A mini line 7 per_ledger = per_ledger=4.125
+ok   A mini line 7 threads_first = threads_first=2
+ok   A mini line 7 threads_last = threads_last=2
+ok   A mini line 8 words = 5
+ok   A mini line 8 word0 = process_counters
+ok   A mini line 8 min_first = min_first=800
+ok   A mini line 8 min_last = min_last=830
+ok   A mini line 8 maj_first = maj_first=20
+ok   A mini line 8 maj_last = maj_last=23
+ok   A mini line 9 words = 10
+ok   A mini line 9 word0 = thread
+ok   A mini line 9 tid = tid=5
+ok   A mini line 9 start = start=50
+ok   A mini line 9 life = life=full
+ok   A mini line 9 min = min=10
+ok   A mini line 9 maj = maj=1
+ok   A mini line 9 faults = faults=11
+ok   A mini line 9 share_pct = share_pct=33.33
+ok   A mini line 9 maj_pct = maj_pct=9.09
+ok   A mini line 9 name = name=postfiatd
+ok   A mini line 10 words = 10
+ok   A mini line 10 word0 = thread
+ok   A mini line 10 tid = tid=6
+ok   A mini line 10 start = start=55
+ok   A mini line 10 life = life=full
+ok   A mini line 10 min = min=20
+ok   A mini line 10 maj = maj=2
+ok   A mini line 10 faults = faults=22
+ok   A mini line 10 share_pct = share_pct=66.67
+ok   A mini line 10 maj_pct = maj_pct=9.09
+ok   A mini line 10 name = name=JobQueue
+ok   A mini line 11 words = 9
+ok   A mini line 11 word0 = name
+ok   A mini line 11 threads = threads=1
+ok   A mini line 11 min = min=20
+ok   A mini line 11 maj = maj=2
+ok   A mini line 11 faults = faults=22
+ok   A mini line 11 share_pct = share_pct=66.67
+ok   A mini line 11 maj_pct = maj_pct=9.09
+ok   A mini line 11 per_ledger = per_ledger=2.750
+ok   A mini line 11 name = name=JobQueue
+ok   A mini line 12 words = 9
+ok   A mini line 12 word0 = name
+ok   A mini line 12 threads = threads=1
+ok   A mini line 12 min = min=10
+ok   A mini line 12 maj = maj=1
+ok   A mini line 12 faults = faults=11
+ok   A mini line 12 share_pct = share_pct=33.33
+ok   A mini line 12 maj_pct = maj_pct=9.09
+ok   A mini line 12 per_ledger = per_ledger=1.375
+ok   A mini line 12 name = name=postfiatd
+ok   A mini line 13 words = 6
+ok   A mini line 13 word0 = lifecycle
+ok   A mini line 13 full = full=2
+ok   A mini line 13 appeared = appeared=0
+ok   A mini line 13 vanished = vanished=0
+ok   A mini line 13 passing = passing=0
+ok   A mini line 13 gone_lines = gone_lines=0
+ok   A mini line 14 words = 8
+ok   A mini line 14 word0 = attributed
+ok   A mini line 14 min = min=30
+ok   A mini line 14 maj = maj=3
+ok   A mini line 14 faults = faults=33
+ok   A mini line 14 unattributed_min = unattributed_min=0
+ok   A mini line 14 unattributed_maj = unattributed_maj=0
+ok   A mini line 14 unattributed = unattributed=0
+ok   A mini line 14 unattributed_pct = unattributed_pct=0.00
+ok   A mini line 15 words = 8
+ok   A mini line 15 word0 = interval
+ok   A mini line 15 i = i=2
+ok   A mini line 15 s = s=30.000
+ok   A mini line 15 ledgers = ledgers=8
+ok   A mini line 15 min = min=30
+ok   A mini line 15 maj = maj=3
+ok   A mini line 15 cgroup_pgfault = cgroup_pgfault=33
+ok   A mini line 15 cgroup_pgmajfault = cgroup_pgmajfault=3
+ok   A mini line 16 words = 7
+ok   A mini line 16 word0 = exited_min
+ok   A mini line 16 first_lo = first_lo=50
+ok   A mini line 16 first_hi = first_hi=50
+ok   A mini line 16 last_lo = last_lo=50
+ok   A mini line 16 last_hi = last_hi=50
+ok   A mini line 16 growth_max = growth_max=0
+ok   A mini line 16 seen_exit = seen_exit=0
+ok   A mini line 17 words = 5
+ok   A mini line 17 word0 = check
+ok   A mini line 17 word1 = thread_process_min
+ok   A mini line 17 value = value=50..50
+ok   A mini line 17 limit = limit=exited_counter_never_falls,growth>=0
+ok   A mini line 17 grade = grade=OK
+ok   A mini line 18 words = 7
+ok   A mini line 18 word0 = exited_maj
+ok   A mini line 18 first_lo = first_lo=0
+ok   A mini line 18 first_hi = first_hi=0
+ok   A mini line 18 last_lo = last_lo=0
+ok   A mini line 18 last_hi = last_hi=0
+ok   A mini line 18 growth_max = growth_max=0
+ok   A mini line 18 seen_exit = seen_exit=0
+ok   A mini line 19 words = 5
+ok   A mini line 19 word0 = check
+ok   A mini line 19 word1 = thread_process_maj
+ok   A mini line 19 value = value=0..0
+ok   A mini line 19 limit = limit=exited_counter_never_falls,growth>=0
+ok   A mini line 19 grade = grade=OK
+ok   A mini line 20 words = 5
+ok   A mini line 20 word0 = check
+ok   A mini line 20 word1 = counters_monotonic
+ok   A mini line 20 value = value=yes
+ok   A mini line 20 limit = limit=no_counter_falls
+ok   A mini line 20 grade = grade=OK
+ok   A mini line 21 words = 5
+ok   A mini line 21 word0 = check
+ok   A mini line 21 word1 = coverage
+ok   A mini line 21 value = value=0.00
+ok   A mini line 21 limit = limit=<5.00
+ok   A mini line 21 grade = grade=OK
+ok   A mini line 22 words = 9
+ok   A mini line 22 word0 = cgroup
+ok   A mini line 22 pgfault = pgfault=33
+ok   A mini line 22 pgmajfault = pgmajfault=3
+ok   A mini line 22 workingset_refault_anon = workingset_refault_anon=0
+ok   A mini line 22 workingset_refault_file = workingset_refault_file=3
+ok   A mini line 22 pswpin = pswpin=0
+ok   A mini line 22 thp_fault_alloc = thp_fault_alloc=0
+ok   A mini line 22 procs_min = procs_min=1
+ok   A mini line 22 procs_max = procs_max=1
+ok   A mini line 23 words = 7
+ok   A mini line 23 word0 = host
+ok   A mini line 23 pgfault = pgfault=100
+ok   A mini line 23 pgmajfault = pgmajfault=5
+ok   A mini line 23 workingset_refault_anon = workingset_refault_anon=0
+ok   A mini line 23 workingset_refault_file = workingset_refault_file=10
+ok   A mini line 23 pswpin = pswpin=0
+ok   A mini line 23 thp_fault_alloc = thp_fault_alloc=0
+ok   A mini line 24 words = 9
+ok   A mini line 24 word0 = reconcile
+ok   A mini line 24 process_faults = process_faults=33
+ok   A mini line 24 cgroup_pgfault = cgroup_pgfault=33
+ok   A mini line 24 cgroup_minus_process = cgroup_minus_process=0
+ok   A mini line 24 process_maj = process_maj=3
+ok   A mini line 24 cgroup_pgmajfault = cgroup_pgmajfault=3
+ok   A mini line 24 host_pgfault = host_pgfault=100
+ok   A mini line 24 cgroup_pct_of_host = cgroup_pct_of_host=33.00
+ok   A mini line 24 tolerance = tolerance=64
+ok   A mini line 25 words = 5
+ok   A mini line 25 word0 = check
+ok   A mini line 25 word1 = process_cgroup
+ok   A mini line 25 value = value=33<=33
+ok   A mini line 25 limit = limit=process<=cgroup+64
+ok   A mini line 25 grade = grade=OK
+ok   A mini line 26 words = 5
+ok   A mini line 26 word0 = check
+ok   A mini line 26 word1 = cgroup_host_pgfault
+ok   A mini line 26 value = value=33<=100
+ok   A mini line 26 limit = limit=cgroup<=host+64
+ok   A mini line 26 grade = grade=OK
+ok   A mini line 27 words = 5
+ok   A mini line 27 word0 = check
+ok   A mini line 27 word1 = cgroup_host_pgmajfault
+ok   A mini line 27 value = value=3<=5
+ok   A mini line 27 limit = limit=cgroup<=host+64
+ok   A mini line 27 grade = grade=OK
+ok   A mini line 28 words = 5
+ok   A mini line 28 word0 = check
+ok   A mini line 28 word1 = major_rate
+ok   A mini line 28 value = value=0.100
+ok   A mini line 28 limit = limit=watch>=10/s,alert>=100/s
+ok   A mini line 28 grade = grade=OK
+ok   A mini line 29 words = 5
+ok   A mini line 29 word0 = check
+ok   A mini line 29 word1 = swap_in
+ok   A mini line 29 value = value=0
+ok   A mini line 29 limit = limit=0_pages
+ok   A mini line 29 grade = grade=OK
+ok   A mini line 30 words = 7
+ok   A mini line 30 word0 = cause
+ok   A mini line 30 value = value=file_only
+ok   A mini line 30 process_maj = process_maj=3
+ok   A mini line 30 cgroup_pgmajfault = cgroup_pgmajfault=3
+ok   A mini line 30 pswpin = pswpin=0
+ok   A mini line 30 refault_anon = refault_anon=0
+ok   A mini line 30 refault_file = refault_file=3
+ok   A mini line 31 words = 7
+ok   A mini line 31 word0 = verdict
+ok   A mini line 31 grade = grade=OK
+ok   A mini line 31 checks = checks=11
+ok   A mini line 31 ok = ok=11
+ok   A mini line 31 watch = watch=0
+ok   A mini line 31 alert = alert=0
+ok   A mini line 31 unknown = unknown=0
+ok   A mini exit code = 0
+ok   A mini command line: exit = 0
+ok   A mini command line: output is the expected file = pagefaults.py 1.0
+window samples=2 elapsed_s=30.000 ledgers=8 first_ledger=500 last_ledger=508 kernel=test page_size=4096 cpus=1
+check input value=begin=yes end=yes bad_lines=0 samples=2 limit=complete,2+_samples grade=OK
+container before=StartedAt=test RestartCount=0
+container after=StartedAt=test RestartCount=0
+check container_unchanged value=yes limit=same_start_and_restart_count grade=OK
+process min=30 maj=3 faults=33 maj_pct=9.09 per_s=1.100 maj_per_s=0.100 per_ledger=4.125 threads_first=2 threads_last=2
+process_counters min_first=800 min_last=830 maj_first=20 maj_last=23
+thread tid=5 start=50 life=full min=10 maj=1 faults=11 share_pct=33.33 maj_pct=9.09 name=postfiatd
+thread tid=6 start=55 life=full min=20 maj=2 faults=22 share_pct=66.67 maj_pct=9.09 name=JobQueue
+name threads=1 min=20 maj=2 faults=22 share_pct=66.67 maj_pct=9.09 per_ledger=2.750 name=JobQueue
+name threads=1 min=10 maj=1 faults=11 share_pct=33.33 maj_pct=9.09 per_ledger=1.375 name=postfiatd
+lifecycle full=2 appeared=0 vanished=0 passing=0 gone_lines=0
+attributed min=30 maj=3 faults=33 unattributed_min=0 unattributed_maj=0 unattributed=0 unattributed_pct=0.00
+interval i=2 s=30.000 ledgers=8 min=30 maj=3 cgroup_pgfault=33 cgroup_pgmajfault=3
+exited_min first_lo=50 first_hi=50 last_lo=50 last_hi=50 growth_max=0 seen_exit=0
+check thread_process_min value=50..50 limit=exited_counter_never_falls,growth>=0 grade=OK
+exited_maj first_lo=0 first_hi=0 last_lo=0 last_hi=0 growth_max=0 seen_exit=0
+check thread_process_maj value=0..0 limit=exited_counter_never_falls,growth>=0 grade=OK
+check counters_monotonic value=yes limit=no_counter_falls grade=OK
+check coverage value=0.00 limit=<5.00 grade=OK
+cgroup pgfault=33 pgmajfault=3 workingset_refault_anon=0 workingset_refault_file=3 pswpin=0 thp_fault_alloc=0 procs_min=1 procs_max=1
+host pgfault=100 pgmajfault=5 workingset_refault_anon=0 workingset_refault_file=10 pswpin=0 thp_fault_alloc=0
+reconcile process_faults=33 cgroup_pgfault=33 cgroup_minus_process=0 process_maj=3 cgroup_pgmajfault=3 host_pgfault=100 cgroup_pct_of_host=33.00 tolerance=64
+check process_cgroup value=33<=33 limit=process<=cgroup+64 grade=OK
+check cgroup_host_pgfault value=33<=100 limit=cgroup<=host+64 grade=OK
+check cgroup_host_pgmajfault value=3<=5 limit=cgroup<=host+64 grade=OK
+check major_rate value=0.100 limit=watch>=10/s,alert>=100/s grade=OK
+check swap_in value=0 limit=0_pages grade=OK
+cause value=file_only process_maj=3 cgroup_pgmajfault=3 pswpin=0 refault_anon=0 refault_file=3
+verdict grade=OK checks=11 ok=11 watch=0 alert=0 unknown=0
+
+ok   A command line without a file: exit = 3
+ok   A command line without a file: no output = 
+ok   B input no @end: grade = UNKNOWN
+ok   B input no @end: value = begin=yes end=no bad_lines=0 samples=2
+ok   B input no @end: verdict = UNKNOWN
+ok   B input no @end: lines = 3
+ok   B input no @begin: grade = UNKNOWN
+ok   B input no @begin: value = begin=no end=yes bad_lines=0 samples=2
+ok   B input no @begin: verdict = UNKNOWN
+ok   B input no @begin: lines = 3
+ok   B input unknown line: grade = UNKNOWN
+ok   B input unknown line: value = begin=yes end=yes bad_lines=1 samples=2
+ok   B input unknown line: verdict = UNKNOWN
+ok   B input unknown line: lines = 3
+ok   B input bad number: grade = UNKNOWN
+ok   B input bad number: value = begin=yes end=yes bad_lines=1 samples=2
+ok   B input bad number: verdict = UNKNOWN
+ok   B input bad number: lines = 3
+ok   B input thread twice: grade = UNKNOWN
+ok   B input thread twice: value = begin=yes end=yes bad_lines=1 samples=2
+ok   B input thread twice: verdict = UNKNOWN
+ok   B input thread twice: lines = 3
+ok   B input thread without name: grade = UNKNOWN
+ok   B input thread without name: value = begin=yes end=yes bad_lines=1 samples=2
+ok   B input thread without name: verdict = UNKNOWN
+ok   B input thread without name: lines = 3
+ok   B input line before first sample: grade = UNKNOWN
+ok   B input line before first sample: value = begin=yes end=yes bad_lines=1 samples=2
+ok   B input line before first sample: verdict = UNKNOWN
+ok   B input line before first sample: lines = 3
+ok   B input one sample: grade = UNKNOWN
+ok   B input one sample: value = begin=yes end=yes bad_lines=0 samples=1
+ok   B input one sample: verdict = UNKNOWN
+ok   B input one sample: lines = 3
+ok   B input sample without q: grade = UNKNOWN
+ok   B input sample without q: value = begin=yes end=yes bad_lines=0 samples=2
+ok   B input sample without q: verdict = UNKNOWN
+ok   B input sample without q: lines = 3
+ok   B input sample without p: grade = UNKNOWN
+ok   B input sample without p: value = begin=yes end=yes bad_lines=0 samples=2
+ok   B input sample without p: verdict = UNKNOWN
+ok   B input sample without p: lines = 3
+ok   B input sample without threads: grade = UNKNOWN
+ok   B input sample without threads: value = begin=yes end=yes bad_lines=0 samples=2
+ok   B input sample without threads: verdict = UNKNOWN
+ok   B input sample without threads: lines = 3
+ok   B input empty file: grade = UNKNOWN
+ok   B input empty file: value = begin=no end=no bad_lines=0 samples=0
+ok   B input empty file: verdict = UNKNOWN
+ok   B input empty file: lines = 3
+ok   B blank lines are skipped = OK
+ok   B container restart count: grade = UNKNOWN
+ok   B container restart count: value = no
+ok   B container restart count: verdict = UNKNOWN
+ok   B container restart count: other checks still run = OK
+ok   B container start time: grade = UNKNOWN
+ok   B container start time: value = no
+ok   B container start time: verdict = UNKNOWN
+ok   B container start time: other checks still run = OK
+ok   B container no after line: grade = UNKNOWN
+ok   B container no after line: value = no
+ok   B container no after line: verdict = UNKNOWN
+ok   B container no after line: other checks still run = OK
+ok   B container no before line: grade = UNKNOWN
+ok   B container no before line: value = no
+ok   B container no before line: verdict = UNKNOWN
+ok   B container no before line: other checks still run = OK
+ok   B container process start changes: grade = UNKNOWN
+ok   B container process start changes: value = no
+ok   B container process start changes: verdict = UNKNOWN
+ok   B container process start changes: other checks still run = OK
+ok   B falling thread min: grade = UNKNOWN
+ok   B falling thread min: value = no
+ok   B falling thread min: verdict = UNKNOWN
+ok   B falling thread maj: grade = UNKNOWN
+ok   B falling thread maj: value = no
+ok   B falling thread maj: verdict = UNKNOWN
+ok   B falling process min: grade = UNKNOWN
+ok   B falling process min: value = no
+ok   B falling process min: verdict = UNKNOWN
+ok   B falling process maj: grade = UNKNOWN
+ok   B falling process maj: value = no
+ok   B falling process maj: verdict = UNKNOWN
+ok   B falling q below p: grade = UNKNOWN
+ok   B falling q below p: value = no
+ok   B falling q below p: verdict = UNKNOWN
+ok   B falling cgroup pgfault: grade = UNKNOWN
+ok   B falling cgroup pgfault: value = no
+ok   B falling cgroup pgfault: verdict = UNKNOWN
+ok   B falling cgroup pswpin: grade = UNKNOWN
+ok   B falling cgroup pswpin: value = no
+ok   B falling cgroup pswpin: verdict = UNKNOWN
+ok   B falling host pgmajfault: grade = UNKNOWN
+ok   B falling host pgmajfault: value = no
+ok   B falling host pgmajfault: verdict = UNKNOWN
+ok   B falling host thp: grade = UNKNOWN
+ok   B falling host thp: value = no
+ok   B falling host thp: verdict = UNKNOWN
+ok   B falling in a middle sample: grade = UNKNOWN
+ok   B cgroup falls in a middle sample: grade = UNKNOWN
+ok   B cgroup falls in a middle sample: interval = -1
+ok   B gone line: lifecycle = 1
+ok   B gone line: min grade = UNKNOWN
+ok   B gone line: maj grade = UNKNOWN
+ok   B gone line: value = gone_lines
+ok   B gone line: verdict = UNKNOWN
+ok   B gone line: bad lines = OK
+ok   B R1 growth 180 under seen exits 190: grade = WATCH
+ok   B R1 growth 180: growth_max = 180
+ok   B R1 growth 180: maj still OK = OK
+ok   B R1 growth 180: verdict = WATCH
+ok   B R1 growth exactly 190: grade = OK
+ok   B R1 growth exactly 190: growth_max = 190
+ok   B R1 maj growth 0..3 under seen exits 4: grade = WATCH
+ok   B R1 maj growth: counters_monotonic = OK
+ok   B R1 threads above the process: grade = WATCH
+ok   B R1 threads above the process: last_hi = -10
+ok   B R1 threads above the process: value = 50..-10
+ok   B R1 exited counter falls in the middle sample (20 after 100..110): grade = WATCH
+ok   B R1 middle sample 100..110 overlaps first 100..110: grade = OK
+ok   B R1 middle sample hi 99 below first lo 100: grade = WATCH
+ok   B R1 middle sample hi 100 equals first lo 100: grade = OK
+ok   B coverage 5 of 100: value = 5.00
+ok   B coverage 5 of 100: grade = WATCH
+ok   B coverage 5 of 100: unattributed = 5
+ok   B coverage 4 of 100: value = 4.00
+ok   B coverage 4 of 100: grade = OK
+ok   B coverage -5 of 100: unattributed = -5
+ok   B coverage -5 of 100: value = 5.00
+ok   B coverage -5 of 100: grade = WATCH
+ok   B coverage -4 of 100: grade = OK
+ok   B process 97 against cgroup 33+64: grade = OK
+ok   B process 97 against cgroup 33+64: value = 97<=33
+ok   B process 98 against cgroup 33+64: grade = WATCH
+ok   B process 98 against cgroup 33+64: value = 98>33
+ok   B process 98: cgroup_minus_process = -65
+ok   B two CPUs double the tolerance: grade = OK
+ok   B two CPUs double the tolerance: figure = 128
+ok   B cgroup 164 against host 100+64: grade = OK
+ok   B cgroup 164 against host 100+64: value = 164<=100
+ok   B cgroup 164: share of host = 164.00
+ok   B cgroup 165 against host 100+64: grade = WATCH
+ok   B cgroup 165 against host 100+64: value = 165>100
+ok   B cgroup 165: major check untouched = OK
+ok   B cgroup major 69 against host 5+64: grade = OK
+ok   B cgroup major 70 against host 5+64: grade = WATCH
+ok   B cgroup major 70: value = 70>5
+ok   B cgroup major 70: pgfault check untouched = OK
+ok   B major rate 10.000: grade = WATCH
+ok   B major rate 10.000: value = 10.000
+ok   B major rate 9.967: grade = OK
+ok   B major rate 9.967: value = 9.967
+ok   B major rate 100.000: grade = ALERT
+ok   B major rate 100.000: value = 100.000
+ok   B major rate 99.967: grade = WATCH
+ok   B major rate 99.967: value = 99.967
+ok   B ALERT outranks UNKNOWN in the verdict = ALERT
+ok   B ALERT exit code = 2
+ok   B exit codes = (0, 1, 3)
+ok   B one page swapped in: grade = WATCH
+ok   B one page swapped in: value = 1
+ok   B one page swapped in: cause = swap_seen
+ok   B one page swapped in: verdict = WATCH
+ok   B anonymous refault without pswpin: cause = swap_seen
+ok   B anonymous refault without pswpin: swap_in grade = OK
+ok   B major faults without file refaults: cause = file_only
+ok   B no major faults: cause = none
+ok   B no major faults: maj_pct = 0.00
+ok   B no major faults: verdict = OK
+ok   B cgroup major fault from another process: cause = file_only
+ok   B process major fault the cgroup did not count: cause = file_only
+ok   B cgroup has no pgfault: process_cgroup = UNKNOWN
+ok   B cgroup has no pgfault: cgroup_host_pgfault = UNKNOWN
+ok   B cgroup has no pgfault: cgroup_host_pgmajfault = OK
+ok   B cgroup has no pgfault: swap_in = OK
+ok   B cgroup has no pgfault: cause = file_only
+ok   B cgroup has no pgfault: verdict = UNKNOWN
+ok   B cgroup has no pgfault: figure = -
+ok   B cgroup has no pgmajfault: process_cgroup = OK
+ok   B cgroup has no pgmajfault: cgroup_host_pgfault = OK
+ok   B cgroup has no pgmajfault: cgroup_host_pgmajfault = UNKNOWN
+ok   B cgroup has no pgmajfault: swap_in = OK
+ok   B cgroup has no pgmajfault: cause = unknown
+ok   B cgroup has no pgmajfault: verdict = UNKNOWN
+ok   B cgroup has no pgmajfault: figure = -
+ok   B cgroup has no workingset_refault_anon: process_cgroup = OK
+ok   B cgroup has no workingset_refault_anon: cgroup_host_pgfault = OK
+ok   B cgroup has no workingset_refault_anon: cgroup_host_pgmajfault = OK
+ok   B cgroup has no workingset_refault_anon: swap_in = OK
+ok   B cgroup has no workingset_refault_anon: cause = unknown
+ok   B cgroup has no workingset_refault_anon: verdict = OK
+ok   B cgroup has no workingset_refault_anon: figure = -
+ok   B cgroup has no workingset_refault_file: process_cgroup = OK
+ok   B cgroup has no workingset_refault_file: cgroup_host_pgfault = OK
+ok   B cgroup has no workingset_refault_file: cgroup_host_pgmajfault = OK
+ok   B cgroup has no workingset_refault_file: swap_in = OK
+ok   B cgroup has no workingset_refault_file: cause = unknown
+ok   B cgroup has no workingset_refault_file: verdict = OK
+ok   B cgroup has no workingset_refault_file: figure = -
+ok   B cgroup has no pswpin: process_cgroup = OK
+ok   B cgroup has no pswpin: cgroup_host_pgfault = OK
+ok   B cgroup has no pswpin: cgroup_host_pgmajfault = OK
+ok   B cgroup has no pswpin: swap_in = UNKNOWN
+ok   B cgroup has no pswpin: cause = unknown
+ok   B cgroup has no pswpin: verdict = UNKNOWN
+ok   B cgroup has no pswpin: figure = -
+ok   B cgroup has no thp_fault_alloc: process_cgroup = OK
+ok   B cgroup has no thp_fault_alloc: cgroup_host_pgfault = OK
+ok   B cgroup has no thp_fault_alloc: cgroup_host_pgmajfault = OK
+ok   B cgroup has no thp_fault_alloc: swap_in = OK
+ok   B cgroup has no thp_fault_alloc: cause = file_only
+ok   B cgroup has no thp_fault_alloc: verdict = OK
+ok   B cgroup has no thp_fault_alloc: figure = -
+ok   B pswpin missing in both samples: swap_in = UNKNOWN
+ok   B cg missing in the last sample: process_cgroup = UNKNOWN
+ok   B cg missing in the last sample: cgroup_host_pgfault = UNKNOWN
+ok   B cg missing in the last sample: swap_in = UNKNOWN
+ok   B cg missing in the last sample: cause = unknown
+ok   B cg missing in the last sample: interval = -
+ok   B cg missing in the last sample: share of host = -
+ok   B cg missing in the last sample: thread checks still run = OK
+ok   B cg missing in the last sample: verdict = UNKNOWN
+ok   B vm missing: cgroup_host_pgfault = UNKNOWN
+ok   B vm missing: cgroup_host_pgmajfault = UNKNOWN
+ok   B vm missing: process_cgroup still OK = OK
+ok   B vm missing: host figure = -
+ok   B cgn missing: procs = -
+ok   B cgn missing: verdict = OK
+ok   B no ledger number: ledgers = -
+ok   B no ledger number: per_ledger = -
+ok   B no ledger number: name per_ledger = -
+ok   B no ledger number: verdict = OK
+ok   B ledger did not advance: per_ledger = -
+ok   B procs range = ('1', '2')
+ok   B one thread appears: lifecycle = ['2', '1', '0', '0']
+ok   B one thread appears: its line = appeared
+ok   B one thread appears: verdict = OK
+ok   B one thread vanishes: lifecycle = ['2', '0', '1', '0']
+ok   B one thread vanishes: its line = vanished
+ok   B one thread vanishes: verdict = OK
+ok   B per-name lines are ordered by all faults, not by minor faults = ['JobQueue', 'io_svc_#0', 'SHAMapStore']
+ok   B coverage -5 of 100: unattributed_pct = 5.00
+ok   C base compare exit = 0
+ok   C base compare summary = figures=53 mismatches=0
+ok   C base compare MATCH lines = 53
+ok   C mini compare exit = 0
+ok   C mini compare summary = figures=40 mismatches=0
+ok   C mini compare MATCH lines = 40
+ok   C appear variant compare exit = 0
+ok   C appear variant compare summary = figures=43 mismatches=0
+ok   C vanish variant compare exit = 0
+ok   C vanish variant compare summary = figures=43 mismatches=0
+ok   C awk base: samples = True
+ok   C awk base: elapsed_s = True
+ok   C awk base: ledgers = True
+ok   C awk base: process.min = True
+ok   C awk base: process.maj = True
+ok   C awk base: process.faults = True
+ok   C awk base: process.maj_pct = True
+ok   C awk base: process.per_s = True
+ok   C awk base: process.maj_per_s = True
+ok   C awk base: process.per_ledger = True
+ok   C awk base: attributed.min = True
+ok   C awk base: attributed.maj = True
+ok   C awk base: unattributed = True
+ok   C awk base: lifecycle.full = True
+ok   C awk base: lifecycle.appeared = True
+ok   C awk base: lifecycle.vanished = True
+ok   C awk base: lifecycle.passing = True
+ok   C awk base: gone_lines = True
+ok   C awk base: thread.faults 10/77 = True
+ok   C awk base: thread.faults 11/80 = True
+ok   C awk base: thread.faults 12/80 = True
+ok   C awk base: thread.faults 13/81 = True
+ok   C awk base: thread.faults 14/90 = True
+ok   C awk base: thread.faults 20/500 = True
+ok   C awk base: thread.faults 21/600 = True
+ok   C awk base: name.faults JobQueue = True
+ok   C awk base: name.maj JobQueue = True
+ok   C awk base: name.faults SHAMapStore = True
+ok   C awk base: name.faults io_svc_#0 = True
+ok   C awk base: name.faults db_prefetch_#1 = True
+ok   C awk base: name.faults postfiatd = True
+ok   C awk base: interval.min 2 = True
+ok   C awk base: interval.maj 2 = True
+ok   C awk base: interval.min 3 = True
+ok   C awk base: interval.maj 3 = True
+ok   C awk base: exited_min.first_lo = True
+ok   C awk base: exited_min.last_hi = True
+ok   C awk base: exited_min.seen_exit = True
+ok   C awk base: exited_maj.first_lo = True
+ok   C awk base: exited_maj.last_hi = True
+ok   C awk base: exited_maj.seen_exit = True
+ok   C awk base: cgroup.pgfault = True
+ok   C awk base: cgroup.pgmajfault = True
+ok   C awk base: cgroup.pswpin = True
+ok   C awk base: cgroup.workingset_refault_anon = True
+ok   C awk base: cgroup.workingset_refault_file = True
+ok   C awk base: cgroup_minus_process = True
+ok   C awk base: host.pgfault = True
+ok   C awk base: host.pgmajfault = True
+ok   D line count = 28
+ok   D begin = ['@begin', 'collector=1', 'n=2', 'interval=0']
+ok   D begin has kernel, page size and cpus = ['kernel', 'page_size', 'cpus']
+ok   D container before = @container before StartedAt=test RestartCount=0
+ok   D sample line = @sample 1 t_ns=1000000000
+ok   D process line = p 800 20 3 50
+ok   D thread with ') ' in the stat name = t 42 50 500 12 postfiatd
+ok   D thread name with spaces = t 43 55 250 8 io svc #0
+ok   D thread without stat = gone 44
+ok   D thread with a short stat = gone 45
+ok   D thread without comm = gone 46
+ok   D second process line = q 800 20 3 2000000000
+ok   D cgroup line, missing key as - = cg pgfault=3000 pgmajfault=25 workingset_refault_anon=7 workingset_refault_file=30 pswpin=7 thp_fault_alloc=-
+ok   D cgroup procs = cgn procs=2
+ok   D host line = vm pgfault=50000 pgmajfault=90 workingset_refault_anon=9 workingset_refault_file=70 pswpin=9 thp_fault_alloc=0
+ok   D ledger line = led 777
+ok   D second sample = @sample 2 t_ns=3000000000
+ok   D second sample repeats the 11 lines = ['p 800 20 3 50', 't 42 50 500 12 postfiatd', 't 43 55 250 8 io svc #0', 'gone 44', 'gone 45', 'gone 46', 'cg pgfault=3000 pgmajfault=25 workingset_refault_anon=7 workingset_refault_file=30 pswpin=7 thp_fault_alloc=-', 'cgn procs=2', 'vm pgfault=50000 pgmajfault=90 workingset_refault_anon=9 workingset_refault_file=70 pswpin=9 thp_fault_alloc=0', 'led 777']
+ok   D container after = @container after StartedAt=test RestartCount=0
+ok   D end = @end
+ok   D tool on collector output: gone lines = 6
+ok   D tool on collector output: thread check = UNKNOWN
+ok   D tool on collector output: input = OK
+ok   D clean tree: lines = 22
+ok   D clean tree: elapsed = 2.000
+ok   D clean tree: faults = 0
+ok   D clean tree: exited = ('50', '0')
+ok   D clean tree: cause = none
+ok   D clean tree: thp missing in the cgroup = -
+ok   D clean tree: verdict = OK
+ok   D no memory.stat = cg missing
+ok   D no cgroup.procs = cgn missing
+ok   D no vmstat = vm missing
+ok   D no cgroup file = cg missing
+ok   D no cgroup file: procs too = cgn missing
+ok   D collector has no here-document = False
+ok   D collector writes no file = []
+checks=908 passed=908 failed=0

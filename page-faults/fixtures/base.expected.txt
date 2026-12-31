@@ -1,0 +1,40 @@
+pagefaults.py 1.0
+window samples=3 elapsed_s=120.000 ledgers=40 first_ledger=1000 last_ledger=1040 kernel=test page_size=4096 cpus=2
+check input value=begin=yes end=yes bad_lines=0 samples=3 limit=complete,2+_samples grade=OK
+container before=StartedAt=test RestartCount=0
+container after=StartedAt=test RestartCount=0
+check container_unchanged value=yes limit=same_start_and_restart_count grade=OK
+process min=784 maj=21 faults=805 maj_pct=2.61 per_s=6.708 maj_per_s=0.175 per_ledger=20.125 threads_first=5 threads_last=5
+process_counters min_first=5010 min_last=5794 maj_first=301 maj_last=322
+thread tid=10 start=77 life=full min=4 maj=0 faults=4 share_pct=0.51 maj_pct=0.00 name=postfiatd
+thread tid=11 start=80 life=full min=500 maj=10 faults=510 share_pct=65.47 maj_pct=1.96 name=JobQueue
+thread tid=12 start=80 life=full min=100 maj=6 faults=106 share_pct=13.61 maj_pct=5.66 name=JobQueue
+thread tid=13 start=81 life=full min=40 maj=2 faults=42 share_pct=5.39 maj_pct=4.76 name=io_svc_#0
+thread tid=14 start=90 life=vanished min=30 maj=1 faults=31 share_pct=3.98 maj_pct=3.23 name=SHAMapStore
+thread tid=20 start=500 life=passing min=60 maj=1 faults=61 share_pct=7.83 maj_pct=1.64 name=SHAMapStore
+thread tid=21 start=600 life=appeared min=25 maj=0 faults=25 share_pct=3.21 maj_pct=0.00 name=db_prefetch_#1
+name threads=2 min=600 maj=16 faults=616 share_pct=79.08 maj_pct=2.60 per_ledger=15.400 name=JobQueue
+name threads=2 min=90 maj=2 faults=92 share_pct=11.81 maj_pct=2.17 per_ledger=2.300 name=SHAMapStore
+name threads=1 min=40 maj=2 faults=42 share_pct=5.39 maj_pct=4.76 per_ledger=1.050 name=io_svc_#0
+name threads=1 min=25 maj=0 faults=25 share_pct=3.21 maj_pct=0.00 per_ledger=0.625 name=db_prefetch_#1
+name threads=1 min=4 maj=0 faults=4 share_pct=0.51 maj_pct=0.00 per_ledger=0.100 name=postfiatd
+lifecycle full=4 appeared=1 vanished=1 passing=1 gone_lines=0
+attributed min=759 maj=20 faults=779 unattributed_min=25 unattributed_maj=1 unattributed=26 unattributed_pct=3.23
+interval i=2 s=60.000 ledgers=20 min=390 maj=9 cgroup_pgfault=800 cgroup_pgmajfault=12
+interval i=3 s=60.000 ledgers=20 min=394 maj=12 cgroup_pgfault=1200 cgroup_pgmajfault=18
+exited_min first_lo=100 first_hi=110 last_lo=321 last_hi=325 growth_max=225 seen_exit=190
+check thread_process_min value=100..325 limit=exited_counter_never_falls,growth>=190 grade=OK
+exited_maj first_lo=3 first_hi=4 last_lo=9 last_hi=9 growth_max=6 seen_exit=4
+check thread_process_maj value=3..9 limit=exited_counter_never_falls,growth>=4 grade=OK
+check counters_monotonic value=yes limit=no_counter_falls grade=OK
+check coverage value=3.23 limit=<5.00 grade=OK
+cgroup pgfault=2000 pgmajfault=30 workingset_refault_anon=2 workingset_refault_file=15 pswpin=2 thp_fault_alloc=1 procs_min=2 procs_max=3
+host pgfault=25000 pgmajfault=80 workingset_refault_anon=3 workingset_refault_file=400 pswpin=3 thp_fault_alloc=1
+reconcile process_faults=805 cgroup_pgfault=2000 cgroup_minus_process=1195 process_maj=21 cgroup_pgmajfault=30 host_pgfault=25000 cgroup_pct_of_host=8.00 tolerance=128
+check process_cgroup value=805<=2000 limit=process<=cgroup+128 grade=OK
+check cgroup_host_pgfault value=2000<=25000 limit=cgroup<=host+128 grade=OK
+check cgroup_host_pgmajfault value=30<=80 limit=cgroup<=host+128 grade=OK
+check major_rate value=0.175 limit=watch>=10/s,alert>=100/s grade=OK
+check swap_in value=2 limit=0_pages grade=WATCH
+cause value=swap_seen process_maj=21 cgroup_pgmajfault=30 pswpin=2 refault_anon=2 refault_file=15
+verdict grade=WATCH checks=11 ok=10 watch=1 alert=0 unknown=0

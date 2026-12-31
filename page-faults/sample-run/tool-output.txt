@@ -1,0 +1,79 @@
+pagefaults.py 1.0
+window samples=16 elapsed_s=900.509 ledgers=298 first_ledger=9373837 last_ledger=9374135 kernel=7.0.0-1018-aws page_size=4096 cpus=2
+check input value=begin=yes end=yes bad_lines=0 samples=16 limit=complete,2+_samples grade=OK
+container before=StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+container after=StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+check container_unchanged value=yes limit=same_start_and_restart_count grade=OK
+process min=609 maj=2 faults=611 maj_pct=0.33 per_s=0.679 maj_per_s=0.002 per_ledger=2.050 threads_first=23 threads_last=23
+process_counters min_first=1912631 min_last=1913240 maj_first=48770 maj_last=48772
+thread tid=1178 start=957 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=postfiatd
+thread tid=1465 start=1208 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=io_svc_#0
+thread tid=1466 start=1208 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=postfiatd
+thread tid=1467 start=1208 life=full min=152 maj=2 faults=154 share_pct=25.20 maj_pct=1.30 name=JobQueue
+thread tid=1468 start=1208 life=full min=165 maj=0 faults=165 share_pct=27.00 maj_pct=0.00 name=JobQueue
+thread tid=1469 start=1208 life=full min=84 maj=0 faults=84 share_pct=13.75 maj_pct=0.00 name=JobQueue
+thread tid=1470 start=1208 life=full min=137 maj=0 faults=137 share_pct=22.42 maj_pct=0.00 name=JobQueue
+thread tid=1471 start=1211 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=postfiatd
+thread tid=1472 start=1211 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=postfiatd
+thread tid=1475 start=1212 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=db_prefetch_#4
+thread tid=1476 start=1212 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=db_prefetch_#3
+thread tid=1477 start=1212 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=db_prefetch_#2
+thread tid=1478 start=1212 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=db_prefetch_#1
+thread tid=1479 start=1214 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=io_svc_#0
+thread tid=1486 start=1231 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=LoadManager
+thread tid=1487 start=1231 life=full min=1 maj=0 faults=1 share_pct=0.16 maj_pct=0.00 name=SHAMapStore
+thread tid=1488 start=1232 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=default-executo
+thread tid=1489 start=1232 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=resolver-execut
+thread tid=1490 start=1233 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=grpc_global_tim
+thread tid=1491 start=1236 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=postfiatd:_grpc
+thread tid=1492 start=1236 life=full min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=LedgerCleaner
+thread tid=1591214 start=236688866 life=vanished min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=SHAMapStore
+thread tid=1594913 start=236843409 life=full min=70 maj=0 faults=70 share_pct=11.46 maj_pct=0.00 name=SHAMapStore
+thread tid=1599088 start=236997743 life=appeared min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 name=SHAMapStore
+name threads=4 min=538 maj=2 faults=540 share_pct=88.38 maj_pct=0.37 per_ledger=1.812 name=JobQueue
+name threads=4 min=71 maj=0 faults=71 share_pct=11.62 maj_pct=0.00 per_ledger=0.238 name=SHAMapStore
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=LedgerCleaner
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=LoadManager
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=db_prefetch_#1
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=db_prefetch_#2
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=db_prefetch_#3
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=db_prefetch_#4
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=default-executo
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=grpc_global_tim
+name threads=2 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=io_svc_#0
+name threads=4 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=postfiatd
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=postfiatd:_grpc
+name threads=1 min=0 maj=0 faults=0 share_pct=0.00 maj_pct=0.00 per_ledger=0.000 name=resolver-execut
+lifecycle full=22 appeared=1 vanished=1 passing=0 gone_lines=0
+attributed min=609 maj=2 faults=611 unattributed_min=0 unattributed_maj=0 unattributed=0 unattributed_pct=0.00
+interval i=2 s=60.033 ledgers=20 min=30 maj=0 cgroup_pgfault=30 cgroup_pgmajfault=0
+interval i=3 s=60.033 ledgers=20 min=43 maj=0 cgroup_pgfault=1076 cgroup_pgmajfault=0
+interval i=4 s=60.033 ledgers=20 min=35 maj=0 cgroup_pgfault=35 cgroup_pgmajfault=0
+interval i=5 s=60.036 ledgers=20 min=41 maj=0 cgroup_pgfault=1088 cgroup_pgmajfault=0
+interval i=6 s=60.036 ledgers=19 min=35 maj=0 cgroup_pgfault=35 cgroup_pgmajfault=0
+interval i=7 s=60.033 ledgers=20 min=42 maj=0 cgroup_pgfault=2158 cgroup_pgmajfault=0
+interval i=8 s=60.032 ledgers=20 min=39 maj=1 cgroup_pgfault=40 cgroup_pgmajfault=1
+interval i=9 s=60.034 ledgers=20 min=74 maj=0 cgroup_pgfault=74 cgroup_pgmajfault=0
+interval i=10 s=60.033 ledgers=20 min=46 maj=0 cgroup_pgfault=1118 cgroup_pgmajfault=0
+interval i=11 s=60.033 ledgers=20 min=33 maj=0 cgroup_pgfault=33 cgroup_pgmajfault=0
+interval i=12 s=60.034 ledgers=20 min=37 maj=1 cgroup_pgfault=2411 cgroup_pgmajfault=1
+interval i=13 s=60.034 ledgers=20 min=43 maj=0 cgroup_pgfault=43 cgroup_pgmajfault=0
+interval i=14 s=60.035 ledgers=20 min=41 maj=0 cgroup_pgfault=1073 cgroup_pgmajfault=0
+interval i=15 s=60.034 ledgers=20 min=51 maj=0 cgroup_pgfault=51 cgroup_pgmajfault=0
+interval i=16 s=60.035 ledgers=19 min=19 maj=0 cgroup_pgfault=1042 cgroup_pgmajfault=0
+exited_min first_lo=180280 first_hi=180280 last_lo=180309 last_hi=180309 growth_max=29 seen_exit=29
+check thread_process_min value=180280..180309 limit=exited_counter_never_falls,growth>=29 grade=OK
+exited_maj first_lo=2470 first_hi=2470 last_lo=2470 last_hi=2470 growth_max=0 seen_exit=0
+check thread_process_maj value=2470..2470 limit=exited_counter_never_falls,growth>=0 grade=OK
+check counters_monotonic value=yes limit=no_counter_falls grade=OK
+check coverage value=0.00 limit=<5.00 grade=OK
+cgroup pgfault=10307 pgmajfault=2 workingset_refault_anon=2 workingset_refault_file=0 pswpin=2 thp_fault_alloc=0 procs_min=2 procs_max=2
+host pgfault=143866 pgmajfault=5 workingset_refault_anon=2 workingset_refault_file=12 pswpin=2 thp_fault_alloc=0
+reconcile process_faults=611 cgroup_pgfault=10307 cgroup_minus_process=9696 process_maj=2 cgroup_pgmajfault=2 host_pgfault=143866 cgroup_pct_of_host=7.16 tolerance=128
+check process_cgroup value=611<=10307 limit=process<=cgroup+128 grade=OK
+check cgroup_host_pgfault value=10307<=143866 limit=cgroup<=host+128 grade=OK
+check cgroup_host_pgmajfault value=2<=5 limit=cgroup<=host+128 grade=OK
+check major_rate value=0.002 limit=watch>=10/s,alert>=100/s grade=OK
+check swap_in value=2 limit=0_pages grade=WATCH
+cause value=swap_seen process_maj=2 cgroup_pgmajfault=2 pswpin=2 refault_anon=2 refault_file=0
+verdict grade=WATCH checks=11 ok=10 watch=1 alert=0 unknown=0

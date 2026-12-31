@@ -1,0 +1,41 @@
+@begin collector=1 kernel=test page_size=4096 cpus=2 n=3 interval=60
+@container before StartedAt=test RestartCount=0
+@sample 1 t_ns=1000000000000
+p 5000 300 5 77
+t 10 77 1000 100 postfiatd
+t 11 80 2000 150 JobQueue
+t 12 80 1500 40 JobQueue
+t 13 81 300 5 io svc #0
+t 14 90 100 2 SHAMapStore
+q 5010 301 5 1000500000000
+cg pgfault=90000 pgmajfault=700 workingset_refault_anon=50 workingset_refault_file=900 pswpin=40 thp_fault_alloc=3
+cgn procs=2
+vm pgfault=4000000 pgmajfault=9000 workingset_refault_anon=60 workingset_refault_file=20000 pswpin=45 thp_fault_alloc=5
+led 1000
+@sample 2 t_ns=1060000000000
+p 5400 310 6 77
+t 10 77 1000 100 postfiatd
+t 11 80 2200 156 JobQueue
+t 12 80 1560 41 JobQueue
+t 13 81 330 5 io svc #0
+t 14 90 130 3 SHAMapStore
+t 20 500 60 1 SHAMapStore
+q 5400 310 6 1060500000000
+cg pgfault=90800 pgmajfault=712 workingset_refault_anon=50 workingset_refault_file=905 pswpin=40 thp_fault_alloc=3
+cgn procs=3
+vm pgfault=4010000 pgmajfault=9030 workingset_refault_anon=60 workingset_refault_file=20100 pswpin=45 thp_fault_alloc=5
+led 1020
+@sample 3 t_ns=1120000000000
+p 5790 322 5 77
+t 10 77 1004 100 postfiatd
+t 11 80 2500 160 JobQueue
+t 12 80 1600 46 JobQueue
+t 13 81 340 7 io svc #0
+t 21 600 25 0 db prefetch #1
+q 5794 322 5 1120500000000
+cg pgfault=92000 pgmajfault=730 workingset_refault_anon=52 workingset_refault_file=915 pswpin=42 thp_fault_alloc=4
+cgn procs=2
+vm pgfault=4025000 pgmajfault=9080 workingset_refault_anon=63 workingset_refault_file=20400 pswpin=48 thp_fault_alloc=6
+led 1040
+@container after StartedAt=test RestartCount=0
+@end

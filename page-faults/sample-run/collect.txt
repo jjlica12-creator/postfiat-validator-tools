@@ -1,0 +1,484 @@
+@begin collector=1 kernel=7.0.0-1018-aws page_size=4096 cpus=2 n=16 interval=60
+@container before StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@sample 1 t_ns=1798691162728824989
+p 1912631 48770 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421684 7310 JobQueue
+t 1468 1208 420416 8854 JobQueue
+t 1469 1208 421711 17297 JobQueue
+t 1470 1208 424931 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 105 0 SHAMapStore
+q 1912631 48770 23 1798691162736237776
+cg pgfault=34829902 pgmajfault=50941 workingset_refault_anon=57833 workingset_refault_file=1031195 pswpin=57251 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406733613 pgmajfault=182421 workingset_refault_anon=62321 workingset_refault_file=17625684 pswpin=61732 thp_fault_alloc=320
+led 9373837
+@sample 2 t_ns=1798691222762099722
+p 1912661 48770 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421692 7310 JobQueue
+t 1468 1208 420422 8854 JobQueue
+t 1469 1208 421716 17297 JobQueue
+t 1470 1208 424936 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 111 0 SHAMapStore
+q 1912661 48770 23 1798691222769713662
+cg pgfault=34829932 pgmajfault=50941 workingset_refault_anon=57833 workingset_refault_file=1031195 pswpin=57251 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406736534 pgmajfault=182421 workingset_refault_anon=62321 workingset_refault_file=17625684 pswpin=61732 thp_fault_alloc=320
+led 9373857
+@sample 3 t_ns=1798691282795304193
+p 1912704 48770 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421697 7310 JobQueue
+t 1468 1208 420431 8854 JobQueue
+t 1469 1208 421726 17297 JobQueue
+t 1470 1208 424945 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 121 0 SHAMapStore
+q 1912704 48770 23 1798691282802234370
+cg pgfault=34831008 pgmajfault=50941 workingset_refault_anon=57833 workingset_refault_file=1031195 pswpin=57251 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406749822 pgmajfault=182421 workingset_refault_anon=62321 workingset_refault_file=17625684 pswpin=61732 thp_fault_alloc=320
+led 9373877
+@sample 4 t_ns=1798691342828498310
+p 1912739 48770 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421712 7310 JobQueue
+t 1468 1208 420435 8854 JobQueue
+t 1469 1208 421734 17297 JobQueue
+t 1470 1208 424951 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 123 0 SHAMapStore
+q 1912739 48770 23 1798691342835562700
+cg pgfault=34831043 pgmajfault=50941 workingset_refault_anon=57833 workingset_refault_file=1031195 pswpin=57251 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406752173 pgmajfault=182421 workingset_refault_anon=62321 workingset_refault_file=17625684 pswpin=61732 thp_fault_alloc=320
+led 9373897
+@sample 5 t_ns=1798691402864171654
+p 1912780 48770 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421722 7310 JobQueue
+t 1468 1208 420444 8854 JobQueue
+t 1469 1208 421735 17297 JobQueue
+t 1470 1208 424960 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 135 0 SHAMapStore
+q 1912780 48770 23 1798691402871671014
+cg pgfault=34832131 pgmajfault=50941 workingset_refault_anon=57833 workingset_refault_file=1031195 pswpin=57251 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406765533 pgmajfault=182421 workingset_refault_anon=62321 workingset_refault_file=17625684 pswpin=61732 thp_fault_alloc=320
+led 9373917
+@sample 6 t_ns=1798691462900546149
+p 1912815 48770 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421730 7310 JobQueue
+t 1468 1208 420463 8854 JobQueue
+t 1469 1208 421736 17297 JobQueue
+t 1470 1208 424967 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 135 0 SHAMapStore
+q 1912815 48770 23 1798691462907487200
+cg pgfault=34832166 pgmajfault=50941 workingset_refault_anon=57833 workingset_refault_file=1031195 pswpin=57251 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406768882 pgmajfault=182423 workingset_refault_anon=62321 workingset_refault_file=17625684 pswpin=61732 thp_fault_alloc=320
+led 9373936
+@sample 7 t_ns=1798691522933556477
+p 1912857 48770 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421748 7310 JobQueue
+t 1468 1208 420469 8854 JobQueue
+t 1469 1208 421745 17297 JobQueue
+t 1470 1208 424968 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 143 0 SHAMapStore
+q 1912857 48770 23 1798691522940458461
+cg pgfault=34834324 pgmajfault=50941 workingset_refault_anon=57833 workingset_refault_file=1031195 pswpin=57251 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406796435 pgmajfault=182423 workingset_refault_anon=62321 workingset_refault_file=17625684 pswpin=61732 thp_fault_alloc=320
+led 9373956
+@sample 8 t_ns=1798691582966228274
+p 1912896 48771 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421755 7311 JobQueue
+t 1468 1208 420480 8854 JobQueue
+t 1469 1208 421748 17297 JobQueue
+t 1470 1208 424975 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 154 0 SHAMapStore
+q 1912896 48771 23 1798691582972860921
+cg pgfault=34834364 pgmajfault=50942 workingset_refault_anon=57834 workingset_refault_file=1031195 pswpin=57252 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406798828 pgmajfault=182424 workingset_refault_anon=62322 workingset_refault_file=17625684 pswpin=61733 thp_fault_alloc=320
+led 9373976
+@sample 9 t_ns=1798691642999023175
+p 1912970 48771 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421761 7311 JobQueue
+t 1468 1208 420496 8854 JobQueue
+t 1469 1208 421750 17297 JobQueue
+t 1470 1208 425007 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8867 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1591214 236688866 29 0 SHAMapStore
+t 1594913 236843409 172 0 SHAMapStore
+q 1912970 48771 23 1798691643006629786
+cg pgfault=34834438 pgmajfault=50942 workingset_refault_anon=57834 workingset_refault_file=1031195 pswpin=57252 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406801263 pgmajfault=182424 workingset_refault_anon=62322 workingset_refault_file=17625684 pswpin=61733 thp_fault_alloc=320
+led 9373996
+@sample 10 t_ns=1798691703032780794
+p 1913016 48771 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421773 7311 JobQueue
+t 1468 1208 420506 8854 JobQueue
+t 1469 1208 421758 17297 JobQueue
+t 1470 1208 425019 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8868 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1594913 236843409 175 0 SHAMapStore
+t 1599088 236997743 0 0 SHAMapStore
+q 1913016 48771 23 1798691703039817519
+cg pgfault=34835556 pgmajfault=50942 workingset_refault_anon=57834 workingset_refault_file=1031195 pswpin=57252 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406815298 pgmajfault=182424 workingset_refault_anon=62322 workingset_refault_file=17625684 pswpin=61733 thp_fault_alloc=320
+led 9374016
+@sample 11 t_ns=1798691763065274530
+p 1913049 48771 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421779 7311 JobQueue
+t 1468 1208 420524 8854 JobQueue
+t 1469 1208 421766 17297 JobQueue
+t 1470 1208 425020 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8868 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1594913 236843409 175 0 SHAMapStore
+t 1599088 236997743 0 0 SHAMapStore
+q 1913049 48771 23 1798691763072810066
+cg pgfault=34835589 pgmajfault=50942 workingset_refault_anon=57834 workingset_refault_file=1031195 pswpin=57252 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406817767 pgmajfault=182425 workingset_refault_anon=62322 workingset_refault_file=17625684 pswpin=61733 thp_fault_alloc=320
+led 9374036
+@sample 12 t_ns=1798691823099288328
+p 1913086 48772 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421792 7312 JobQueue
+t 1468 1208 420528 8854 JobQueue
+t 1469 1208 421778 17297 JobQueue
+t 1470 1208 425028 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8868 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1594913 236843409 175 0 SHAMapStore
+t 1599088 236997743 0 0 SHAMapStore
+q 1913086 48772 23 1798691823106765623
+cg pgfault=34838000 pgmajfault=50943 workingset_refault_anon=57835 workingset_refault_file=1031195 pswpin=57253 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406844919 pgmajfault=182426 workingset_refault_anon=62323 workingset_refault_file=17625696 pswpin=61734 thp_fault_alloc=320
+led 9374056
+@sample 13 t_ns=1798691883133774601
+p 1913129 48772 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421801 7312 JobQueue
+t 1468 1208 420545 8854 JobQueue
+t 1469 1208 421778 17297 JobQueue
+t 1470 1208 425045 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8868 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1594913 236843409 175 0 SHAMapStore
+t 1599088 236997743 0 0 SHAMapStore
+q 1913129 48772 23 1798691883141023473
+cg pgfault=34838043 pgmajfault=50943 workingset_refault_anon=57835 workingset_refault_file=1031195 pswpin=57253 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406847310 pgmajfault=182426 workingset_refault_anon=62323 workingset_refault_file=17625696 pswpin=61734 thp_fault_alloc=320
+led 9374076
+@sample 14 t_ns=1798691943168729388
+p 1913170 48772 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421810 7312 JobQueue
+t 1468 1208 420555 8854 JobQueue
+t 1469 1208 421783 17297 JobQueue
+t 1470 1208 425062 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8868 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1594913 236843409 175 0 SHAMapStore
+t 1599088 236997743 0 0 SHAMapStore
+q 1913170 48772 23 1798691943175877251
+cg pgfault=34839116 pgmajfault=50943 workingset_refault_anon=57835 workingset_refault_file=1031195 pswpin=57253 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406860728 pgmajfault=182426 workingset_refault_anon=62323 workingset_refault_file=17625696 pswpin=61734 thp_fault_alloc=320
+led 9374096
+@sample 15 t_ns=1798692003202734804
+p 1913221 48772 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421829 7312 JobQueue
+t 1468 1208 420576 8854 JobQueue
+t 1469 1208 421788 17297 JobQueue
+t 1470 1208 425068 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8868 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1594913 236843409 175 0 SHAMapStore
+t 1599088 236997743 0 0 SHAMapStore
+q 1913221 48772 23 1798692003210361344
+cg pgfault=34839167 pgmajfault=50943 workingset_refault_anon=57835 workingset_refault_file=1031195 pswpin=57253 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406863115 pgmajfault=182426 workingset_refault_anon=62323 workingset_refault_file=17625696 pswpin=61734 thp_fault_alloc=320
+led 9374116
+@sample 16 t_ns=1798692063238032040
+p 1913240 48772 23 957
+t 1178 957 3256 472 postfiatd
+t 1465 1208 28362 2837 io svc #0
+t 1466 1208 0 0 postfiatd
+t 1467 1208 421836 7312 JobQueue
+t 1468 1208 420581 8854 JobQueue
+t 1469 1208 421795 17297 JobQueue
+t 1470 1208 425068 9321 JobQueue
+t 1471 1211 3 0 postfiatd
+t 1472 1211 0 2 postfiatd
+t 1475 1212 724 3 db prefetch #4
+t 1476 1212 726 6 db prefetch #3
+t 1477 1212 664 7 db prefetch #2
+t 1478 1212 844 7 db prefetch #1
+t 1479 1214 19 7 io svc #0
+t 1486 1231 1 0 LoadManager
+t 1487 1231 8868 174 SHAMapStore
+t 1488 1232 3 2 default-executo
+t 1489 1232 2 0 resolver-execut
+t 1490 1233 1 0 grpc_global_tim
+t 1491 1236 3 1 postfiatd: grpc
+t 1492 1236 0 0 LedgerCleaner
+t 1594913 236843409 175 0 SHAMapStore
+t 1599088 236997743 0 0 SHAMapStore
+q 1913240 48772 23 1798692063245582894
+cg pgfault=34840209 pgmajfault=50943 workingset_refault_anon=57835 workingset_refault_file=1031195 pswpin=57253 thp_fault_alloc=230
+cgn procs=2
+vm pgfault=406877479 pgmajfault=182426 workingset_refault_anon=62323 workingset_refault_file=17625696 pswpin=61734 thp_fault_alloc=320
+led 9374135
+@container after StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@end

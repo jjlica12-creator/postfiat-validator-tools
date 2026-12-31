@@ -1,0 +1,22 @@
+@begin collector=1 kernel=test page_size=4096 cpus=1 n=2 interval=30
+@container before StartedAt=test RestartCount=0
+@sample 1 t_ns=2000000000000
+p 800 20 2 50
+t 5 50 500 12 postfiatd
+t 6 55 250 8 JobQueue
+q 800 20 2 2000250000000
+cg pgfault=3000 pgmajfault=25 workingset_refault_anon=7 workingset_refault_file=30 pswpin=7 thp_fault_alloc=0
+cgn procs=1
+vm pgfault=50000 pgmajfault=90 workingset_refault_anon=9 workingset_refault_file=70 pswpin=9 thp_fault_alloc=0
+led 500
+@sample 2 t_ns=2030000000000
+p 830 23 2 50
+t 5 50 510 13 postfiatd
+t 6 55 270 10 JobQueue
+q 830 23 2 2030250000000
+cg pgfault=3033 pgmajfault=28 workingset_refault_anon=7 workingset_refault_file=33 pswpin=7 thp_fault_alloc=0
+cgn procs=1
+vm pgfault=50100 pgmajfault=95 workingset_refault_anon=9 workingset_refault_file=80 pswpin=9 thp_fault_alloc=0
+led 508
+@container after StartedAt=test RestartCount=0
+@end

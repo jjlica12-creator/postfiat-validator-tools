@@ -1,0 +1,31 @@
+pagefaults.py 1.0
+window samples=2 elapsed_s=30.000 ledgers=8 first_ledger=500 last_ledger=508 kernel=test page_size=4096 cpus=1
+check input value=begin=yes end=yes bad_lines=0 samples=2 limit=complete,2+_samples grade=OK
+container before=StartedAt=test RestartCount=0
+container after=StartedAt=test RestartCount=0
+check container_unchanged value=yes limit=same_start_and_restart_count grade=OK
+process min=30 maj=3 faults=33 maj_pct=9.09 per_s=1.100 maj_per_s=0.100 per_ledger=4.125 threads_first=2 threads_last=2
+process_counters min_first=800 min_last=830 maj_first=20 maj_last=23
+thread tid=5 start=50 life=full min=10 maj=1 faults=11 share_pct=33.33 maj_pct=9.09 name=postfiatd
+thread tid=6 start=55 life=full min=20 maj=2 faults=22 share_pct=66.67 maj_pct=9.09 name=JobQueue
+name threads=1 min=20 maj=2 faults=22 share_pct=66.67 maj_pct=9.09 per_ledger=2.750 name=JobQueue
+name threads=1 min=10 maj=1 faults=11 share_pct=33.33 maj_pct=9.09 per_ledger=1.375 name=postfiatd
+lifecycle full=2 appeared=0 vanished=0 passing=0 gone_lines=0
+attributed min=30 maj=3 faults=33 unattributed_min=0 unattributed_maj=0 unattributed=0 unattributed_pct=0.00
+interval i=2 s=30.000 ledgers=8 min=30 maj=3 cgroup_pgfault=33 cgroup_pgmajfault=3
+exited_min first_lo=50 first_hi=50 last_lo=50 last_hi=50 growth_max=0 seen_exit=0
+check thread_process_min value=50..50 limit=exited_counter_never_falls,growth>=0 grade=OK
+exited_maj first_lo=0 first_hi=0 last_lo=0 last_hi=0 growth_max=0 seen_exit=0
+check thread_process_maj value=0..0 limit=exited_counter_never_falls,growth>=0 grade=OK
+check counters_monotonic value=yes limit=no_counter_falls grade=OK
+check coverage value=0.00 limit=<5.00 grade=OK
+cgroup pgfault=33 pgmajfault=3 workingset_refault_anon=0 workingset_refault_file=3 pswpin=0 thp_fault_alloc=0 procs_min=1 procs_max=1
+host pgfault=100 pgmajfault=5 workingset_refault_anon=0 workingset_refault_file=10 pswpin=0 thp_fault_alloc=0
+reconcile process_faults=33 cgroup_pgfault=33 cgroup_minus_process=0 process_maj=3 cgroup_pgmajfault=3 host_pgfault=100 cgroup_pct_of_host=33.00 tolerance=64
+check process_cgroup value=33<=33 limit=process<=cgroup+64 grade=OK
+check cgroup_host_pgfault value=33<=100 limit=cgroup<=host+64 grade=OK
+check cgroup_host_pgmajfault value=3<=5 limit=cgroup<=host+64 grade=OK
+check major_rate value=0.100 limit=watch>=10/s,alert>=100/s grade=OK
+check swap_in value=0 limit=0_pages grade=OK
+cause value=file_only process_maj=3 cgroup_pgmajfault=3 pswpin=0 refault_anon=0 refault_file=3
+verdict grade=OK checks=11 ok=11 watch=0 alert=0 unknown=0

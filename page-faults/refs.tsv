@@ -1,0 +1,88 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v7.0	torvalds/linux	fs/proc/array.c	466	static int do_task_stat(struct seq_file *m, struct pid_namespace *ns,
+v7.0	torvalds/linux	fs/proc/array.c	552	min_flt = sig->min_flt;
+v7.0	torvalds/linux	fs/proc/array.c	553	maj_flt = sig->maj_flt;
+v7.0	torvalds/linux	fs/proc/array.c	557	min_flt += t->min_flt;
+v7.0	torvalds/linux	fs/proc/array.c	558	maj_flt += t->maj_flt;
+v7.0	torvalds/linux	fs/proc/array.c	569	min_flt = task->min_flt;
+v7.0	torvalds/linux	fs/proc/array.c	570	maj_flt = task->maj_flt;
+v7.0	torvalds/linux	fs/proc/array.c	543	cmin_flt = sig->cmin_flt;
+v7.0	torvalds/linux	fs/proc/array.c	594	seq_put_decimal_ull(m, " ", min_flt);
+v7.0	torvalds/linux	fs/proc/array.c	595	seq_put_decimal_ull(m, " ", cmin_flt);
+v7.0	torvalds/linux	fs/proc/array.c	596	seq_put_decimal_ull(m, " ", maj_flt);
+v7.0	torvalds/linux	fs/proc/array.c	597	seq_put_decimal_ull(m, " ", cmaj_flt);
+v7.0	torvalds/linux	fs/proc/array.c	604	seq_put_decimal_ll(m, " ", num_threads);
+v7.0	torvalds/linux	fs/proc/array.c	668	return do_task_stat(m, ns, pid, task, 0);
+v7.0	torvalds/linux	fs/proc/array.c	674	return do_task_stat(m, ns, pid, task, 1);
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	334	min_flt       number of minor faults
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	335	cmin_flt      number of minor faults with child's
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	336	maj_flt       number of major faults
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	337	cmaj_flt      number of major faults with child's
+v7.0	torvalds/linux	mm/memory.c	6473	static inline void mm_account_fault(struct mm_struct *mm, struct pt_regs *regs,
+v7.0	torvalds/linux	mm/memory.c	6479	/* Incomplete faults will be accounted upon completion. */
+v7.0	torvalds/linux	mm/memory.c	6485	* both successful and failed faults, as opposed to perf counters,
+v7.0	torvalds/linux	mm/memory.c	6488	count_vm_event(PGFAULT);
+v7.0	torvalds/linux	mm/memory.c	6489	count_memcg_event_mm(mm, PGFAULT);
+v7.0	torvalds/linux	mm/memory.c	6492	* Do not account for unsuccessful faults (e.g. when the address wasn't
+v7.0	torvalds/linux	mm/memory.c	6502	* is VM_FAULT_MAJOR, or if it retried (which implies that we couldn't
+v7.0	torvalds/linux	mm/memory.c	6505	major = (ret & VM_FAULT_MAJOR) || (flags & FAULT_FLAG_TRIED);
+v7.0	torvalds/linux	mm/memory.c	6508	current->maj_flt++;
+v7.0	torvalds/linux	mm/memory.c	6510	current->min_flt++;
+v7.0	torvalds/linux	mm/memory.c	6513	* If the fault is done for GUP, regs will be NULL.  We only do the
+v7.0	torvalds/linux	mm/memory.c	6650	mm_account_fault(mm, regs, address, flags, ret);
+v7.0	torvalds/linux	mm/memory.c	4818	/* Had to read the page from swap area: Major fault */
+v7.0	torvalds/linux	mm/memory.c	4821	count_memcg_event_mm(vma->vm_mm, PGMAJFAULT);
+v7.0	torvalds/linux	mm/filemap.c	3550	/* No page in the page cache at all */
+v7.0	torvalds/linux	mm/filemap.c	3551	count_vm_event(PGMAJFAULT);
+v7.0	torvalds/linux	mm/filemap.c	3552	count_memcg_event_mm(vmf->vma->vm_mm, PGMAJFAULT);
+v7.0	torvalds/linux	mm/filemap.c	3253	* lock_folio_maybe_drop_mmap - lock the page, possibly dropping the mmap_lock
+v7.0	torvalds/linux	mm/filemap.c	3271	* NOTE! This will make us return with VM_FAULT_RETRY, but with
+v7.0	torvalds/linux	include/linux/mm_types.h	1601	* @VM_FAULT_MAJOR:		Page read from storage
+v7.0	torvalds/linux	include/linux/mm_types.h	1700	* @FAULT_FLAG_TRIED: The fault has been tried once.
+v7.0	torvalds/linux	kernel/exit.c	203	sig->min_flt += tsk->min_flt;
+v7.0	torvalds/linux	kernel/exit.c	204	sig->maj_flt += tsk->maj_flt;
+v7.0	torvalds/linux	kernel/exit.c	1239	psig->cmin_flt +=
+v7.0	torvalds/linux	kernel/fork.c	1560	tsk->min_flt = tsk->maj_flt = 0;
+v7.0	torvalds/linux	include/linux/memcontrol.h	332	#define MEMCG_CHARGE_BATCH 64U
+v7.0	torvalds/linux	include/linux/memcontrol.h	990	static inline void count_memcg_event_mm(struct mm_struct *mm,
+v7.0	torvalds/linux	mm/memcontrol.c	439	static const unsigned int memcg_vm_event_stat[] = {
+v7.0	torvalds/linux	mm/memcontrol.c	444	PSWPIN,
+v7.0	torvalds/linux	mm/memcontrol.c	454	PGFAULT,
+v7.0	torvalds/linux	mm/memcontrol.c	455	PGMAJFAULT,
+v7.0	torvalds/linux	mm/memcontrol.c	471	THP_FAULT_ALLOC,
+v7.0	torvalds/linux	mm/memcontrol.c	1391	{ "workingset_refault_anon",	WORKINGSET_REFAULT_ANON		},
+v7.0	torvalds/linux	mm/memcontrol.c	1392	{ "workingset_refault_file",	WORKINGSET_REFAULT_FILE		},
+v7.0	torvalds/linux	mm/memcontrol.c	551	*    (MEMCG_CHARGE_BATCH * nr_cpus) update events. Though this optimization
+v7.0	torvalds/linux	mm/memcontrol.c	552	*    will let stats be out of sync by atmost (MEMCG_CHARGE_BATCH * nr_cpus) but
+v7.0	torvalds/linux	mm/memcontrol.c	559	#define FLUSH_TIME (2UL*HZ)
+v7.0	torvalds/linux	mm/memcontrol.c	564	MEMCG_CHARGE_BATCH * num_online_cpus();
+v7.0	torvalds/linux	mm/memcontrol.c	606	if (!force && !needs_flush)
+v7.0	torvalds/linux	mm/memcontrol.c	1535	memcg_events(memcg, memcg_vm_event_stat[i]));
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1698	pgfault (npn)
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1699	Total number of page faults incurred
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1701	pgmajfault (npn)
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1702	Number of major page faults incurred
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1638	workingset_refault_anon
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1639	Number of refaults of previously evicted anonymous pages.
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1641	workingset_refault_file
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1642	Number of refaults of previously evicted file pages.
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1662	pswpin (npn)
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1663	Number of pages swapped into memory
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1737	thp_fault_alloc (npn)
+v7.0	torvalds/linux	mm/workingset.c	526	* workingset_refault - Evaluate the refault of a previously evicted folio.
+v7.0	torvalds/linux	mm/workingset.c	564	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + file, nr);
+v7.0	torvalds/linux	mm/filemap.c	981	workingset_refault(folio, shadow);
+v7.0	torvalds/linux	mm/swap_state.c	523	workingset_refault(folio, shadow);
+v7.0	torvalds/linux	mm/huge_memory.c	1318	count_vm_event(THP_FAULT_ALLOC);
+v7.0	torvalds/linux	mm/huge_memory.c	1320	count_memcg_event_mm(vma->vm_mm, THP_FAULT_ALLOC);
+v7.0	torvalds/linux	mm/vmstat.c	113	static void sum_vm_events(unsigned long *ret)
+v7.0	torvalds/linux	mm/vmstat.c	1317	[I(PGFAULT)]				= "pgfault",
+v7.0	torvalds/linux	mm/vmstat.c	1318	[I(PGMAJFAULT)]				= "pgmajfault",
+v7.0	torvalds/linux	mm/vmstat.c	1302	[I(PSWPIN)]				= "pswpin",
+v7.0	torvalds/linux	mm/vmstat.c	1397	[I(THP_FAULT_ALLOC)]			= "thp_fault_alloc",
+v7.0	torvalds/linux	mm/vmstat.c	1232	[I(WORKINGSET_REFAULT_ANON)]		= "workingset_refault_anon",
+v7.0	torvalds/linux	mm/vmstat.c	1233	[I(WORKINGSET_REFAULT_FILE)]		= "workingset_refault_file",
+v7.0	torvalds/linux	mm/vmstat.c	1916	all_vm_events(v);
+v7.0	torvalds/linux	include/linux/memcontrol.h	975	static inline void count_memcg_events_mm(struct mm_struct *mm,
+v7.0	torvalds/linux	include/linux/memcontrol.h	984	memcg = mem_cgroup_from_task(rcu_dereference(mm->owner));
+v7.0	torvalds/linux	mm/page_io.c	587	count_memcg_folio_events(folio, PSWPIN, folio_nr_pages(folio));
