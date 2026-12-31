@@ -1,0 +1,590 @@
+ok   base: number of lines
+ok   base: window samples=3
+ok   base: window expected=3
+ok   base: window complete=1
+ok   base: window elapsed_s=120.250
+ok   base: window ledgers=39
+ok   base: window page=4096
+ok   base: window method=cachestat
+ok   base: window fincore=present
+ok   base: container same=1
+ok   base: container StartedAt=test
+ok   base: container RestartCount=0
+ok   base: file id=d1/100 role=sqlite_db
+ok   base: file id=d1/100 name=ledger.db
+ok   base: file id=d1/100 src=fd+dir
+ok   base: file id=d1/100 via=direct
+ok   base: file id=d1/100 seen=3
+ok   base: file id=d1/100 first=1
+ok   base: file id=d1/100 last=3
+ok   base: file id=d1/100 size_first=40960
+ok   base: file id=d1/100 size_last=40960
+ok   base: file id=d1/100 pages_first=10
+ok   base: file id=d1/100 pages_last=10
+ok   base: file id=d1/100 delta=+0
+ok   base: file id=d1/100 pct_first=100.00
+ok   base: file id=d1/100 pct_last=100.00
+ok   base: file id=d1/100 pct_min=100.00
+ok   base: file id=d1/100 dirty_max=0
+ok   base: file id=d1/100 evicted_first=0
+ok   base: file id=d1/100 evicted_last=0
+ok   base: file id=d1/100 recent_max=0
+ok   base: file id=d1/101 role=sqlite_wal
+ok   base: file id=d1/101 name=ledger.db-wal
+ok   base: file id=d1/101 src=fd+dir
+ok   base: file id=d1/101 via=direct
+ok   base: file id=d1/101 seen=3
+ok   base: file id=d1/101 first=1
+ok   base: file id=d1/101 last=3
+ok   base: file id=d1/101 size_first=81920
+ok   base: file id=d1/101 size_last=16384
+ok   base: file id=d1/101 pages_first=20
+ok   base: file id=d1/101 pages_last=4
+ok   base: file id=d1/101 delta=-16
+ok   base: file id=d1/101 pct_first=100.00
+ok   base: file id=d1/101 pct_last=100.00
+ok   base: file id=d1/101 pct_min=93.33
+ok   base: file id=d1/101 dirty_max=10
+ok   base: file id=d1/101 evicted_first=0
+ok   base: file id=d1/101 evicted_last=0
+ok   base: file id=d1/101 recent_max=0
+ok   base: file id=d2/200 role=store_dat
+ok   base: file id=d2/200 name=nudb.dat
+ok   base: file id=d2/200 src=fd+dir
+ok   base: file id=d2/200 via=direct
+ok   base: file id=d2/200 seen=3
+ok   base: file id=d2/200 first=1
+ok   base: file id=d2/200 last=3
+ok   base: file id=d2/200 size_first=4096000
+ok   base: file id=d2/200 size_last=4104192
+ok   base: file id=d2/200 pages_first=950
+ok   base: file id=d2/200 pages_last=940
+ok   base: file id=d2/200 delta=-10
+ok   base: file id=d2/200 pct_first=95.00
+ok   base: file id=d2/200 pct_last=93.81
+ok   base: file id=d2/200 pct_min=93.81
+ok   base: file id=d2/200 dirty_max=1
+ok   base: file id=d2/200 evicted_first=50
+ok   base: file id=d2/200 evicted_last=62
+ok   base: file id=d2/200 recent_max=3
+ok   base: file id=d2/201 role=store_key
+ok   base: file id=d2/201 name=nudb.key
+ok   base: file id=d2/201 src=fd+dir
+ok   base: file id=d2/201 via=direct
+ok   base: file id=d2/201 seen=3
+ok   base: file id=d2/201 first=1
+ok   base: file id=d2/201 last=3
+ok   base: file id=d2/201 size_first=409600
+ok   base: file id=d2/201 size_last=409600
+ok   base: file id=d2/201 pages_first=100
+ok   base: file id=d2/201 pages_last=90
+ok   base: file id=d2/201 delta=-10
+ok   base: file id=d2/201 pct_first=100.00
+ok   base: file id=d2/201 pct_last=90.00
+ok   base: file id=d2/201 pct_min=90.00
+ok   base: file id=d2/201 dirty_max=0
+ok   base: file id=d2/201 evicted_first=0
+ok   base: file id=d2/201 evicted_last=10
+ok   base: file id=d2/201 recent_max=2
+ok   base: file id=d3/300 role=binary
+ok   base: file id=d3/300 name=postfiatd
+ok   base: file id=d3/300 src=map
+ok   base: file id=d3/300 via=lower2
+ok   base: file id=d3/300 seen=3
+ok   base: file id=d3/300 first=1
+ok   base: file id=d3/300 last=3
+ok   base: file id=d3/300 size_first=8192000
+ok   base: file id=d3/300 size_last=8192000
+ok   base: file id=d3/300 pages_first=300
+ok   base: file id=d3/300 pages_last=300
+ok   base: file id=d3/300 delta=+0
+ok   base: file id=d3/300 pct_first=15.00
+ok   base: file id=d3/300 pct_last=15.00
+ok   base: file id=d3/300 pct_min=15.00
+ok   base: file id=d3/300 dirty_max=0
+ok   base: file id=d3/300 evicted_first=1700
+ok   base: file id=d3/300 evicted_last=1700
+ok   base: file id=d3/300 recent_max=0
+ok   base: file id=d4/400 role=debug_log
+ok   base: file id=d4/400 name=debug.log
+ok   base: file id=d4/400 src=fd+dir
+ok   base: file id=d4/400 via=direct
+ok   base: file id=d4/400 seen=3
+ok   base: file id=d4/400 first=1
+ok   base: file id=d4/400 last=3
+ok   base: file id=d4/400 size_first=2048000
+ok   base: file id=d4/400 size_last=2056193
+ok   base: file id=d4/400 pages_first=500
+ok   base: file id=d4/400 pages_last=503
+ok   base: file id=d4/400 delta=+3
+ok   base: file id=d4/400 pct_first=100.00
+ok   base: file id=d4/400 pct_last=100.00
+ok   base: file id=d4/400 pct_min=100.00
+ok   base: file id=d4/400 dirty_max=3
+ok   base: file id=d4/400 evicted_first=0
+ok   base: file id=d4/400 evicted_last=0
+ok   base: file id=d4/400 recent_max=0
+ok   base: file id=d4/401 role=debug_log_old
+ok   base: file id=d4/401 name=debug.log-1.gz
+ok   base: file id=d4/401 src=dir
+ok   base: file id=d4/401 via=direct
+ok   base: file id=d4/401 seen=2
+ok   base: file id=d4/401 first=1
+ok   base: file id=d4/401 last=2
+ok   base: file id=d4/401 size_first=1228800
+ok   base: file id=d4/401 size_last=1228800
+ok   base: file id=d4/401 pages_first=300
+ok   base: file id=d4/401 pages_last=300
+ok   base: file id=d4/401 delta=+0
+ok   base: file id=d4/401 pct_first=100.00
+ok   base: file id=d4/401 pct_last=100.00
+ok   base: file id=d4/401 pct_min=100.00
+ok   base: file id=d4/401 dirty_max=0
+ok   base: file id=d4/401 evicted_first=0
+ok   base: file id=d4/401 evicted_last=0
+ok   base: file id=d4/401 recent_max=0
+ok   base: file id=d5/100 role=library
+ok   base: file id=d5/100 name=libc.so.6
+ok   base: file id=d5/100 src=map
+ok   base: file id=d5/100 via=lower1
+ok   base: file id=d5/100 seen=3
+ok   base: file id=d5/100 first=1
+ok   base: file id=d5/100 last=3
+ok   base: file id=d5/100 size_first=2000000
+ok   base: file id=d5/100 size_last=2000000
+ok   base: file id=d5/100 pages_first=400
+ok   base: file id=d5/100 pages_last=400
+ok   base: file id=d5/100 delta=+0
+ok   base: file id=d5/100 pct_first=81.80
+ok   base: file id=d5/100 pct_last=81.80
+ok   base: file id=d5/100 pct_min=81.80
+ok   base: file id=d5/100 dirty_max=0
+ok   base: file id=d5/100 evicted_first=80
+ok   base: file id=d5/100 evicted_last=80
+ok   base: file id=d5/100 recent_max=0
+ok   base: file id=d4/402 role=other
+ok   base: file id=d4/402 name=o1
+ok   base: file id=d4/402 src=dir
+ok   base: file id=d4/402 via=direct
+ok   base: file id=d4/402 seen=2
+ok   base: file id=d4/402 first=2
+ok   base: file id=d4/402 last=3
+ok   base: file id=d4/402 size_first=5000
+ok   base: file id=d4/402 size_last=5000
+ok   base: file id=d4/402 pages_first=1
+ok   base: file id=d4/402 pages_last=2
+ok   base: file id=d4/402 delta=+1
+ok   base: file id=d4/402 pct_first=50.00
+ok   base: file id=d4/402 pct_last=100.00
+ok   base: file id=d4/402 pct_min=50.00
+ok   base: file id=d4/402 dirty_max=0
+ok   base: file id=d4/402 evicted_first=0
+ok   base: file id=d4/402 evicted_last=0
+ok   base: file id=d4/402 recent_max=0
+ok   base: role role=sqlite_db files=1
+ok   base: role role=sqlite_db held=1
+ok   base: role role=sqlite_db pages_first=10
+ok   base: role role=sqlite_db pages_last=10
+ok   base: role role=sqlite_db delta=+0
+ok   base: role role=sqlite_db share_first_pct=0.37
+ok   base: role role=sqlite_db share_last_pct=0.43
+ok   base: role role=sqlite_db pct_min=100.00
+ok   base: role role=sqlite_wal files=1
+ok   base: role role=sqlite_wal held=1
+ok   base: role role=sqlite_wal pages_first=20
+ok   base: role role=sqlite_wal pages_last=4
+ok   base: role role=sqlite_wal delta=-16
+ok   base: role role=sqlite_wal share_first_pct=0.74
+ok   base: role role=sqlite_wal share_last_pct=0.17
+ok   base: role role=sqlite_wal pct_min=93.33
+ok   base: role role=store_dat files=1
+ok   base: role role=store_dat held=1
+ok   base: role role=store_dat pages_first=950
+ok   base: role role=store_dat pages_last=940
+ok   base: role role=store_dat delta=-10
+ok   base: role role=store_dat share_first_pct=35.19
+ok   base: role role=store_dat share_last_pct=40.87
+ok   base: role role=store_dat pct_min=93.81
+ok   base: role role=store_key files=1
+ok   base: role role=store_key held=1
+ok   base: role role=store_key pages_first=100
+ok   base: role role=store_key pages_last=90
+ok   base: role role=store_key delta=-10
+ok   base: role role=store_key share_first_pct=3.70
+ok   base: role role=store_key share_last_pct=3.91
+ok   base: role role=store_key pct_min=90.00
+ok   base: role role=binary files=1
+ok   base: role role=binary held=1
+ok   base: role role=binary pages_first=300
+ok   base: role role=binary pages_last=300
+ok   base: role role=binary delta=+0
+ok   base: role role=binary share_first_pct=11.11
+ok   base: role role=binary share_last_pct=13.04
+ok   base: role role=binary pct_min=15.00
+ok   base: role role=debug_log files=1
+ok   base: role role=debug_log held=1
+ok   base: role role=debug_log pages_first=500
+ok   base: role role=debug_log pages_last=503
+ok   base: role role=debug_log delta=+3
+ok   base: role role=debug_log share_first_pct=18.52
+ok   base: role role=debug_log share_last_pct=21.87
+ok   base: role role=debug_log pct_min=100.00
+ok   base: role role=debug_log_old files=1
+ok   base: role role=debug_log_old held=0
+ok   base: role role=debug_log_old pages_first=300
+ok   base: role role=debug_log_old pages_last=0
+ok   base: role role=debug_log_old delta=-300
+ok   base: role role=debug_log_old share_first_pct=11.11
+ok   base: role role=debug_log_old share_last_pct=0.00
+ok   base: role role=debug_log_old pct_min=100.00
+ok   base: role role=library files=1
+ok   base: role role=library held=1
+ok   base: role role=library pages_first=400
+ok   base: role role=library pages_last=400
+ok   base: role role=library delta=+0
+ok   base: role role=library share_first_pct=14.81
+ok   base: role role=library share_last_pct=17.39
+ok   base: role role=library pct_min=81.80
+ok   base: role role=other files=1
+ok   base: role role=other held=0
+ok   base: role role=other pages_first=0
+ok   base: role role=other pages_last=2
+ok   base: role role=other delta=+2
+ok   base: role role=other share_first_pct=0.00
+ok   base: role role=other share_last_pct=0.09
+ok   base: role role=other pct_min=50.00
+ok   base: sum sample=1 files=8
+ok   base: sum sample=1 held=2280
+ok   base: sum sample=1 listed=2580
+ok   base: sum sample=1 cgroup_file=2700
+ok   base: sum sample=1 host_file=259000
+ok   base: sum sample=1 cover_lo_pct=84.44
+ok   base: sum sample=1 cover_hi_pct=95.56
+ok   base: sum sample=1 node_of_host_pct=1.04
+ok   base: sum sample=1 listed_of_host_pct=1.00
+ok   base: sum sample=1 dirty=7
+ok   base: sum sample=2 files=9
+ok   base: sum sample=2 held=2290
+ok   base: sum sample=2 listed=2591
+ok   base: sum sample=2 cgroup_file=2720
+ok   base: sum sample=2 host_file=259100
+ok   base: sum sample=2 cover_lo_pct=84.19
+ok   base: sum sample=2 cover_hi_pct=95.26
+ok   base: sum sample=2 node_of_host_pct=1.05
+ok   base: sum sample=2 listed_of_host_pct=1.00
+ok   base: sum sample=2 dirty=13
+ok   base: sum sample=3 files=8
+ok   base: sum sample=3 held=2247
+ok   base: sum sample=3 listed=2249
+ok   base: sum sample=3 cgroup_file=2300
+ok   base: sum sample=3 host_file=256500
+ok   base: sum sample=3 cover_lo_pct=97.70
+ok   base: sum sample=3 cover_hi_pct=97.78
+ok   base: sum sample=3 node_of_host_pct=0.90
+ok   base: sum sample=3 listed_of_host_pct=0.88
+ok   base: sum sample=3 dirty=2
+ok   base: interval i=1 seconds=60.500
+ok   base: interval i=1 listed=+11
+ok   base: interval i=1 held=+10
+ok   base: interval i=1 cgroup_file=+20
+ok   base: interval i=1 host_file=+100
+ok   base: interval i=1 files_moved=4
+ok   base: interval i=1 ledgers=20
+ok   base: interval i=2 seconds=59.750
+ok   base: interval i=2 listed=-342
+ok   base: interval i=2 held=-43
+ok   base: interval i=2 cgroup_file=-420
+ok   base: interval i=2 host_file=-2600
+ok   base: interval i=2 files_moved=6
+ok   base: interval i=2 ledgers=19
+ok   base: cgroup anon=1000/1010
+ok   base: cgroup file=2710/2312
+ok   base: cgroup kernel=100/100
+ok   base: cgroup shmem=10/12
+ok   base: cgroup file_mapped=700/700
+ok   base: cgroup file_dirty=7/2
+ok   base: cgroup file_writeback=0/0
+ok   base: cgroup inactive_file=2000/1600
+ok   base: cgroup active_file=700/700
+ok   base: cgroup workingset_refault_file=1000/1090
+ok   base: cgroup workingset_activate_file=10/12
+ok   base: cgroup pgscan=5000/5600
+ok   base: cgroup pgsteal=4000/4500
+ok   base: host MemTotal=4000000/4000000
+ok   base: host MemFree=100000/200000
+ok   base: host MemAvailable=1100000/1100000
+ok   base: host Buffers=40000/40000
+ok   base: host Cached=1000000/990000
+ok   base: host SwapCached=5000/5000
+ok   base: host Active(file)=200000/200000
+ok   base: host Inactive(file)=800000/790000
+ok   base: host Dirty=100/40
+ok   base: host Writeback=0/0
+ok   base: host Mapped=150000/150000
+ok   base: host Shmem=4000/4000
+ok   base: check residency_read value=0
+ok   base: check residency_read limit=0
+ok   base: check residency_read grade=OK
+ok   base: check cgroup_read value=0
+ok   base: check cgroup_read limit=0
+ok   base: check cgroup_read grade=OK
+ok   base: check host_read value=0
+ok   base: check host_read limit=0
+ok   base: check host_read grade=OK
+ok   base: check store_cached value=93.47
+ok   base: check store_cached sample=3
+ok   base: check store_cached limit=90
+ok   base: check store_cached grade=OK
+ok   base: check recent_evictions value=5
+ok   base: check recent_evictions limit=0
+ok   base: check recent_evictions grade=WARN
+ok   base: check refault_rate value=0.748
+ok   base: check refault_rate pages=90
+ok   base: check refault_rate limit=1
+ok   base: check refault_rate grade=OK
+ok   base: check dirty_backlog value=0.48
+ok   base: check dirty_backlog sample=2
+ok   base: check dirty_backlog limit=10
+ok   base: check dirty_backlog grade=OK
+ok   base: check reconcile value=0
+ok   base: check reconcile held_max=97.70@3
+ok   base: check reconcile listed_min=95.26@2
+ok   base: check reconcile limit=10
+ok   base: check reconcile grade=OK
+ok   base: check fincore_crosscheck value=0
+ok   base: check fincore_crosscheck compared=16
+ok   base: check fincore_crosscheck missing=0
+ok   base: check fincore_crosscheck limit=8
+ok   base: check fincore_crosscheck grade=OK
+ok   base: verdict grade=WARN
+ok   base: verdict unknown_parts=none
+ok   base: verdict
+ok   pct rounds half up
+ok   pct without a base
+ok   pct above 100
+ok   window: no @end -> UNKNOWN incomplete
+ok   window: a sample short -> UNKNOWN incomplete
+ok   window: one sample only -> UNKNOWN incomplete
+ok   window: sample numbers out of order -> UNKNOWN incomplete
+ok   window: a sample without @done -> UNKNOWN incomplete
+ok   window: @done of another sample -> UNKNOWN incomplete,bad_lines
+ok   window: container restarted -> UNKNOWN container
+ok   window: both container lines missing -> UNKNOWN container
+ok   window: container line missing -> UNKNOWN container
+ok   window: a line the tool does not know -> UNKNOWN bad_lines
+ok   window: a line before the first sample -> UNKNOWN bad_lines
+ok   window: a file line with a key missing -> UNKNOWN bad_lines
+ok   window: a file line with a negative count -> UNKNOWN bad_lines
+ok   window: a file line with a word for a number -> UNKNOWN bad_lines
+ok   window: the same file twice in a sample -> UNKNOWN bad_lines
+ok   window: another method -> UNKNOWN method
+ok   window: page size missing -> UNKNOWN method
+ok   window: clock went back -> UNKNOWN clock
+ok   window: two reasons are both named
+ok   ledger missing in the first sample
+ok   a name with a space is kept whole
+ok   a file that could not be asked: residency_read UNKNOWN
+ok   a file that could not be asked: verdict UNKNOWN names the part
+ok   a file that could not be asked: the other figures are still printed
+ok   f line and x line of one file in a sample -> bad
+ok   x line and f line of one file in a sample -> bad
+ok   the short x line (file went away) counts as not read
+ok   a short x line with a word too many is a bad line
+ok   a short f line is a bad line
+ok   two x lines of one file in a sample -> bad
+ok   an unread file and no fincore: both parts are named
+ok   a descriptor that could not be read: residency_read value=2 UNKNOWN
+ok   a directory cut short: residency_read value=3 UNKNOWN
+ok   no scan line: residency_read value=1 UNKNOWN
+ok   a scan line with a word: residency_read value=1 UNKNOWN
+ok   descriptor list missing: residency_read value=1 UNKNOWN
+ok   map list missing: residency_read value=1 UNKNOWN
+ok   cgroup missing: cgroup_read UNKNOWN
+ok   cgroup missing: refault, dirty and reconcile UNKNOWN
+ok   cgroup missing: verdict lists them
+ok   cgroup missing: the sample's cgroup figures print as -
+ok   cgroup line short: cgroup_read UNKNOWN
+ok   cgroup line short: refault, dirty and reconcile UNKNOWN
+ok   cgroup line short: verdict lists them
+ok   cgroup line short: the sample's cgroup figures print as -
+ok   cgroup line with a negative number: cgroup_read UNKNOWN
+ok   cgroup line with a negative number: refault, dirty and reconcile UNKNOWN
+ok   cgroup line with a negative number: verdict lists them
+ok   cgroup line with a negative number: the sample's cgroup figures print as -
+ok   cgroup line with a word: cgroup_read UNKNOWN
+ok   cgroup line with a word: refault, dirty and reconcile UNKNOWN
+ok   cgroup line with a word: verdict lists them
+ok   cgroup line with a word: the sample's cgroup figures print as -
+ok   cgroup keys in another order: cgroup_read UNKNOWN
+ok   cgroup keys in another order: refault, dirty and reconcile UNKNOWN
+ok   cgroup keys in another order: verdict lists them
+ok   cgroup keys in another order: the sample's cgroup figures print as -
+ok   shmem larger than file: cgroup_read UNKNOWN
+ok   shmem larger than file: refault, dirty and reconcile UNKNOWN
+ok   shmem larger than file: verdict lists them
+ok   shmem larger than file: the sample's cgroup figures print as -
+ok   meminfo missing: host_read UNKNOWN and verdict
+ok   meminfo missing: host figures print as -
+ok   meminfo line short: host_read UNKNOWN and verdict
+ok   meminfo line short: host figures print as -
+ok   meminfo missing in the first sample: no host line
+ok   meminfo missing in the first sample: host line left out
+ok   cgroup missing in the last sample -> bad line, UNKNOWN
+ok   store exactly at 90 % -> OK
+ok   store one page below 90 % -> WARN
+ok   no node store file -> store_cached UNKNOWN
+ok   store key file alone is graded
+ok   an empty store file adds nothing
+ok   the lowest sample is the one graded (sample 2)
+ok   no recent eviction -> OK and verdict OK
+ok   a recent eviction in a file the node does not hold is not counted
+ok   one recent eviction in a mapped file -> WARN
+ok   the highest sample counts (7 in sample 1 against 5 in sample 3)
+ok   refaults exactly 1 a second -> WARN
+ok   refaults just under 1 a second -> OK
+ok   refault counter going down -> UNKNOWN
+ok   refaults use the first and the last sample only
+ok   dirty exactly 10 % -> OK
+ok   dirty one page over 10 % -> WARN
+ok   writeback alone counts
+ok   a sample with no file cache is left out of the dirty check
+ok   ... and makes reconcile UNKNOWN
+ok   listed exactly 90 % of the cgroup figure -> OK
+ok   listed one page under 90 % -> WARN
+ok   held exactly 110 % of the cgroup figure -> OK
+ok   held one page over 110 % -> WARN
+ok   two samples outside are both counted
+ok   shmem is taken off the cgroup figure
+ok   a file opened during the run counts as held in its role from then on
+ok   held follows the sample's own source field
+ok   host file cache = Cached + Buffers - Shmem
+ok   ... Shmem taken off
+ok   fincore missing -> that check UNKNOWN
+ok   fincore missing -> verdict keeps its grade and names the part
+ok   fincore missing, nothing else wrong -> OK with the part named
+ok   no @tools line -> treated as not present
+ok   fincore 9 pages off on a small file -> WARN
+ok   fincore 9 pages under -> WARN
+ok   fincore 10 pages off on a file of 940 pages -> WARN (1 % is 9)
+ok   fincore could not count one file -> UNKNOWN
+ok   a file without its fincore line -> UNKNOWN
+ok   the fincore line belongs to the next file line only
+ok   fincore disagreeing alone gives verdict WARN
+ok   two files with one inode number in two directories are kept apart
+ok   fincore present but no lines -> UNKNOWN
+ok   exit 1 on WARN, output equals the expected file
+ok   exit 0 on OK
+ok   exit 2 on UNKNOWN
+ok   exit 3 and a message when the file is missing
+ok   exit 3 without an argument
+ok   an empty file is UNKNOWN
+ok   collector ends with the call of main()
+ok   collector: number of lines
+ok   collector line 1: @begin collector=1 kernel=test page=4096 n=2 interval=0 method=cachest
+ok   collector line 2: @tools fincore=present
+ok   collector line 3: @overlay mounts=1 layers=3
+ok   collector line 4: @container before StartedAt=test RestartCount=0
+ok   collector line 5: @sample 1 t_ns=5000
+ok   collector line 6: fc ino=N pages=2
+ok   collector line 7: f ino=N role=sqlite_db dir=d1 src=fd+dir nfd=2 deleted=0 size=8192 via
+ok   collector line 8: fc ino=N pages=3
+ok   collector line 9: f ino=N role=sqlite_wal dir=d1 src=fd+map+dir nfd=1 deleted=0 size=122
+ok   collector line 10: fc ino=N pages=-
+ok   collector line 11: f ino=N role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=5000 via
+ok   collector line 12: fc ino=N pages=20
+ok   collector line 13: f ino=N role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=327
+ok   collector line 14: x ino=N role=other dir=d3 src=fd+dir nfd=1 deleted=0 size=100 via=over
+ok   collector line 15: fc ino=N pages=1
+ok   collector line 16: f ino=N role=sqlite_db dir=d1 src=fd nfd=1 deleted=1 size=4096 via=dir
+ok   collector line 17: fc ino=N pages=3
+ok   collector line 18: f ino=N role=binary dir=d4 src=map nfd=0 deleted=0 size=20000 via=lowe
+ok   collector line 19: fc ino=N pages=2
+ok   collector line 20: f ino=N role=library dir=d5 src=map nfd=0 deleted=0 size=9000 via=uppe
+ok   collector line 21: fc ino=N pages=1
+ok   collector line 22: f ino=N role=other dir=d1 src=dir nfd=0 deleted=0 size=10 via=direct c
+ok   collector line 23: fc ino=N pages=-
+ok   collector line 24: x ino=N role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=900 via
+ok   collector line 25: scan unreadable=4 dir_skipped=0
+ok   collector line 26: cg anon=4096 file=81920 kernel=1 shmem=0 file_mapped=2 file_dirty=3 fi
+ok   collector line 27: mi MemTotal=4000 MemFree=100 MemAvailable=200 Buffers=10 Cached=500 Sw
+ok   collector line 28: led 700
+ok   collector line 29: @done 1 t_ns=5001
+ok   collector line 30: @sample 2 t_ns=9000
+ok   collector line 31: fc ino=N pages=2
+ok   collector line 32: f ino=N role=sqlite_db dir=d1 src=fd+dir nfd=2 deleted=0 size=8192 via
+ok   collector line 33: fc ino=N pages=3
+ok   collector line 34: f ino=N role=sqlite_wal dir=d1 src=fd+map+dir nfd=1 deleted=0 size=122
+ok   collector line 35: fc ino=N pages=-
+ok   collector line 36: f ino=N role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=5000 via
+ok   collector line 37: fc ino=N pages=20
+ok   collector line 38: f ino=N role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=327
+ok   collector line 39: x ino=N role=other dir=d3 src=fd+dir nfd=1 deleted=0 size=100 via=over
+ok   collector line 40: fc ino=N pages=1
+ok   collector line 41: f ino=N role=sqlite_db dir=d1 src=fd nfd=1 deleted=1 size=4096 via=dir
+ok   collector line 42: fc ino=N pages=3
+ok   collector line 43: f ino=N role=binary dir=d4 src=map nfd=0 deleted=0 size=20000 via=lowe
+ok   collector line 44: fc ino=N pages=2
+ok   collector line 45: f ino=N role=library dir=d5 src=map nfd=0 deleted=0 size=9000 via=uppe
+ok   collector line 46: fc ino=N pages=-
+ok   collector line 47: f ino=N role=other dir=d1 src=dir nfd=0 deleted=0 size=2 via=direct ca
+ok   collector line 48: fc ino=N pages=-
+ok   collector line 49: x ino=N role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=900 via
+ok   collector line 50: scan unreadable=4 dir_skipped=0
+ok   collector line 51: cg anon=4096 file=81920 kernel=1 shmem=0 file_mapped=2 file_dirty=3 fi
+ok   collector line 52: mi MemTotal=4000 MemFree=100 MemAvailable=200 Buffers=10 Cached=500 Sw
+ok   collector line 53: led 701
+ok   collector line 54: @done 2 t_ns=9001
+ok   collector line 55: @container after StartedAt=test RestartCount=0
+ok   collector line 56: @end
+ok   collector: no path, private name or directory name is printed
+ok   collector: the hash on stderr is the hash of what was printed
+ok   collector output is read by the tool without a bad line
+ok   ... and graded UNKNOWN for what could not be read
+ok   ... with the fincore count compared where there is one
+ok   collector: a file that goes away while being looked at gets a short x line
+ok   ... which the tool reads as one more unread file
+ok   collector: fincore not installed is said
+ok   collector: without an upper layer the first lower layer is lower1
+ok   collector: one sample has no step and one @done
+ok   collector: a directory over the cap is cut and counted
+ok   collector: missing cgroup, meminfo, ledger and maps are said
+ok   collector: a short meminfo, no cgroup file and no fd list are said
+ok   collector: no mountinfo is said and files are asked where they are
+ok   collector: role of nudb.dat is store_dat
+ok   collector: role of nudb.key is store_key
+ok   collector: role of nudb.log is store_log
+ok   collector: role of ledger.db is sqlite_db
+ok   collector: role of a.db-wal is sqlite_wal
+ok   collector: role of a.db-shm is sqlite_shm
+ok   collector: role of a.db-journal is sqlite_journal
+ok   collector: role of debug.log is debug_log
+ok   collector: role of debug.log-20261230-180001 is debug_log_old
+ok   collector: role of debug.log.1.gz is debug_log_old
+ok   collector: role of debug.log extra is None
+ok   collector: role of libstdc++.so.6.0.33 is library
+ok   collector: role of libm.so is library
+ok   collector: role of x.so.conf is None
+ok   collector: role of postfiatd is binary
+ok   collector: role of rippled is binary
+ok   collector: role of validators.txt is None
+ok   collector: role of nudb.dat.bak is None
+ok   collector: role of db is None
+ok   collector: key lines are picked in the asked order
+ok   awk recount of the fixture: every figure matches
+ok   awk recount: held.1 tool=2280 awk=2280
+ok   awk recount: listed.3 tool=2249 awk=2249
+ok   awk recount: cover_lo.3 tool=97.70 awk=97.70
+ok   awk recount: cover_hi.2 tool=95.26 awk=95.26
+ok   awk recount: node_of_host.3 tool=0.90 awk=0.90
+ok   awk recount: role_share_last.store_dat tool=40.87 awk=40.87
+ok   awk recount: file_pct_last.d2/200 tool=93.81 awk=93.81
+ok   awk recount: store_cached tool=93.47 awk=93.47
+ok   awk recount: recent_evictions tool=5 awk=5
+ok   awk recount: refault_pages tool=90 awk=90
+ok   awk recount: dirty_backlog tool=0.48 awk=0.48
+ok   awk recount: reconcile_out tool=0 awk=0
+ok   awk recount: elapsed_s tool=120.250 awk=120.250
+ok   awk recount: ledgers tool=39 awk=39
+ok   awk recount of a changed fixture also matches (reconcile_out 1)
+ok   awk recount sees an unread file as the tool does
+checks=589 failed=0

@@ -1,0 +1,37 @@
+window samples=3 expected=3 complete=1 elapsed_s=120.250 ledgers=39 page=4096 method=cachestat fincore=present
+container same=1 StartedAt=test RestartCount=0
+file id=d1/100 role=sqlite_db name=ledger.db src=fd+dir via=direct seen=3 first=1 last=3 size_first=40960 size_last=40960 pages_first=10 pages_last=10 delta=+0 pct_first=100.00 pct_last=100.00 pct_min=100.00 dirty_max=0 evicted_first=0 evicted_last=0 recent_max=0
+file id=d1/101 role=sqlite_wal name=ledger.db-wal src=fd+dir via=direct seen=3 first=1 last=3 size_first=81920 size_last=16384 pages_first=20 pages_last=4 delta=-16 pct_first=100.00 pct_last=100.00 pct_min=93.33 dirty_max=10 evicted_first=0 evicted_last=0 recent_max=0
+file id=d2/200 role=store_dat name=nudb.dat src=fd+dir via=direct seen=3 first=1 last=3 size_first=4096000 size_last=4104192 pages_first=950 pages_last=940 delta=-10 pct_first=95.00 pct_last=93.81 pct_min=93.81 dirty_max=1 evicted_first=50 evicted_last=62 recent_max=3
+file id=d2/201 role=store_key name=nudb.key src=fd+dir via=direct seen=3 first=1 last=3 size_first=409600 size_last=409600 pages_first=100 pages_last=90 delta=-10 pct_first=100.00 pct_last=90.00 pct_min=90.00 dirty_max=0 evicted_first=0 evicted_last=10 recent_max=2
+file id=d3/300 role=binary name=postfiatd src=map via=lower2 seen=3 first=1 last=3 size_first=8192000 size_last=8192000 pages_first=300 pages_last=300 delta=+0 pct_first=15.00 pct_last=15.00 pct_min=15.00 dirty_max=0 evicted_first=1700 evicted_last=1700 recent_max=0
+file id=d4/400 role=debug_log name=debug.log src=fd+dir via=direct seen=3 first=1 last=3 size_first=2048000 size_last=2056193 pages_first=500 pages_last=503 delta=+3 pct_first=100.00 pct_last=100.00 pct_min=100.00 dirty_max=3 evicted_first=0 evicted_last=0 recent_max=0
+file id=d4/401 role=debug_log_old name=debug.log-1.gz src=dir via=direct seen=2 first=1 last=2 size_first=1228800 size_last=1228800 pages_first=300 pages_last=300 delta=+0 pct_first=100.00 pct_last=100.00 pct_min=100.00 dirty_max=0 evicted_first=0 evicted_last=0 recent_max=0
+file id=d5/100 role=library name=libc.so.6 src=map via=lower1 seen=3 first=1 last=3 size_first=2000000 size_last=2000000 pages_first=400 pages_last=400 delta=+0 pct_first=81.80 pct_last=81.80 pct_min=81.80 dirty_max=0 evicted_first=80 evicted_last=80 recent_max=0
+file id=d4/402 role=other name=o1 src=dir via=direct seen=2 first=2 last=3 size_first=5000 size_last=5000 pages_first=1 pages_last=2 delta=+1 pct_first=50.00 pct_last=100.00 pct_min=50.00 dirty_max=0 evicted_first=0 evicted_last=0 recent_max=0
+role role=sqlite_db files=1 held=1 pages_first=10 pages_last=10 delta=+0 share_first_pct=0.37 share_last_pct=0.43 pct_min=100.00
+role role=sqlite_wal files=1 held=1 pages_first=20 pages_last=4 delta=-16 share_first_pct=0.74 share_last_pct=0.17 pct_min=93.33
+role role=store_dat files=1 held=1 pages_first=950 pages_last=940 delta=-10 share_first_pct=35.19 share_last_pct=40.87 pct_min=93.81
+role role=store_key files=1 held=1 pages_first=100 pages_last=90 delta=-10 share_first_pct=3.70 share_last_pct=3.91 pct_min=90.00
+role role=binary files=1 held=1 pages_first=300 pages_last=300 delta=+0 share_first_pct=11.11 share_last_pct=13.04 pct_min=15.00
+role role=debug_log files=1 held=1 pages_first=500 pages_last=503 delta=+3 share_first_pct=18.52 share_last_pct=21.87 pct_min=100.00
+role role=debug_log_old files=1 held=0 pages_first=300 pages_last=0 delta=-300 share_first_pct=11.11 share_last_pct=0.00 pct_min=100.00
+role role=library files=1 held=1 pages_first=400 pages_last=400 delta=+0 share_first_pct=14.81 share_last_pct=17.39 pct_min=81.80
+role role=other files=1 held=0 pages_first=0 pages_last=2 delta=+2 share_first_pct=0.00 share_last_pct=0.09 pct_min=50.00
+sum sample=1 files=8 held=2280 listed=2580 cgroup_file=2700 host_file=259000 cover_lo_pct=84.44 cover_hi_pct=95.56 node_of_host_pct=1.04 listed_of_host_pct=1.00 dirty=7
+sum sample=2 files=9 held=2290 listed=2591 cgroup_file=2720 host_file=259100 cover_lo_pct=84.19 cover_hi_pct=95.26 node_of_host_pct=1.05 listed_of_host_pct=1.00 dirty=13
+sum sample=3 files=8 held=2247 listed=2249 cgroup_file=2300 host_file=256500 cover_lo_pct=97.70 cover_hi_pct=97.78 node_of_host_pct=0.90 listed_of_host_pct=0.88 dirty=2
+interval i=1 seconds=60.500 listed=+11 held=+10 cgroup_file=+20 host_file=+100 files_moved=4 ledgers=20
+interval i=2 seconds=59.750 listed=-342 held=-43 cgroup_file=-420 host_file=-2600 files_moved=6 ledgers=19
+cgroup anon=1000/1010 file=2710/2312 kernel=100/100 shmem=10/12 file_mapped=700/700 file_dirty=7/2 file_writeback=0/0 inactive_file=2000/1600 active_file=700/700 workingset_refault_file=1000/1090 workingset_activate_file=10/12 pgscan=5000/5600 pgsteal=4000/4500
+host MemTotal=4000000/4000000 MemFree=100000/200000 MemAvailable=1100000/1100000 Buffers=40000/40000 Cached=1000000/990000 SwapCached=5000/5000 Active(file)=200000/200000 Inactive(file)=800000/790000 Dirty=100/40 Writeback=0/0 Mapped=150000/150000 Shmem=4000/4000
+check residency_read value=0 limit=0 grade=OK
+check cgroup_read value=0 limit=0 grade=OK
+check host_read value=0 limit=0 grade=OK
+check store_cached value=93.47 sample=3 limit=90 grade=OK
+check recent_evictions value=5 limit=0 grade=WARN
+check refault_rate value=0.748 pages=90 limit=1 grade=OK
+check dirty_backlog value=0.48 sample=2 limit=10 grade=OK
+check reconcile value=0 held_max=97.70@3 listed_min=95.26@2 limit=10 grade=OK
+check fincore_crosscheck value=0 compared=16 missing=0 limit=8 grade=OK
+verdict grade=WARN unknown_parts=none

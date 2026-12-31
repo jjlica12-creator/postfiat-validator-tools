@@ -1,0 +1,88 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v7.0	torvalds/linux	mm/filemap.c	4712	SYSCALL_DEFINE4(cachestat, unsigned int, fd,
+v7.0	torvalds/linux	mm/filemap.c	4557	* filemap_cachestat() - compute the page cache statistics of a mapping
+v7.0	torvalds/linux	mm/filemap.c	4647	cs->nr_cache += nr_pages;
+v7.0	torvalds/linux	mm/filemap.c	4650	cs->nr_dirty += nr_pages;
+v7.0	torvalds/linux	mm/filemap.c	4653	cs->nr_writeback += nr_pages;
+v7.0	torvalds/linux	mm/filemap.c	4614	cs->nr_evicted += nr_pages;
+v7.0	torvalds/linux	mm/filemap.c	4641	cs->nr_recently_evicted += nr_pages;
+v7.0	torvalds/linux	mm/filemap.c	4640	if (workingset_test_recent(shadow, true, &workingset, false))
+v7.0	torvalds/linux	mm/filemap.c	4686	* An evicted page is a page that is previously in the page cache
+v7.0	torvalds/linux	mm/filemap.c	4689	* indicate that it is actively being used by the system, and that
+v7.0	torvalds/linux	mm/filemap.c	4694	* we will query in the range from `off` to the end of the file.
+v7.0	torvalds/linux	mm/filemap.c	4701	* Because the status of a page can change after cachestat() checks it
+v7.0	torvalds/linux	mm/filemap.c	4673	if (inode_owner_or_capable(file_mnt_idmap(f), file_inode(f)))
+v7.0	torvalds/linux	mm/filemap.c	4675	return file_permission(f, MAY_WRITE) == 0;
+v7.0	torvalds/linux	mm/filemap.c	4743	mapping = fd_file(f)->f_mapping;
+v7.0	torvalds/linux	mm/filemap.c	4730	if (is_file_hugepages(fd_file(f)))
+v7.0	torvalds/linux	mm/filemap.c	959	ret = mem_cgroup_charge(folio, NULL, gfp);
+v7.0	torvalds/linux	include/uapi/linux/mman.h	51	struct cachestat {
+v7.0	torvalds/linux	include/uapi/linux/mman.h	56	__u64 nr_recently_evicted;
+v7.0	torvalds/linux	include/uapi/linux/mman.h	46	struct cachestat_range {
+v7.0	torvalds/linux	include/uapi/asm-generic/unistd.h	815	#define __NR_cachestat 451
+v7.0	torvalds/linux	arch/x86/entry/syscalls/syscall_64.tbl	378	sys_cachestat
+v7.0	torvalds/linux	mm/mincore.c	9	* The mincore() system call.
+v7.0	torvalds/linux	mm/mincore.c	108	static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+v7.0	torvalds/linux	mm/mincore.c	146	vec[i] = mincore_page(vma->vm_file->f_mapping, pgoff);
+v7.0	torvalds/linux	mm/mincore.c	218	static inline bool can_do_mincore(struct vm_area_struct *vma)
+v7.0	torvalds/linux	mm/mincore.c	292	SYSCALL_DEFINE3(mincore, unsigned long, start, size_t, len,
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1547	Amount of memory used to cache filesystem data,
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1548	including tmpfs and shared memory.
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1577	Amount of cached filesystem data that is swap-backed,
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1587	Amount of cached filesystem data mapped with mmap(). Note
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1593	Amount of cached filesystem data that was modified but
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1598	is currently being written back to disk
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1616	inactive_anon, active_anon, inactive_file, active_file, unevictable
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1623	the value for the foo counter, since the foo counter is type-based, not
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1642	Number of refaults of previously evicted file pages.
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1961	A memory area is charged to the cgroup which instantiated it and stays
+v7.0	torvalds/linux	Documentation/admin-guide/cgroup-v2.rst	1967	To which cgroup the area will be charged is in-deterministic; however,
+v7.0	torvalds/linux	fs/proc/meminfo.c	48	cached = global_node_page_state(NR_FILE_PAGES) -
+v7.0	torvalds/linux	fs/proc/meminfo.c	49	total_swapcache_pages() - i.bufferram;
+v7.0	torvalds/linux	fs/proc/meminfo.c	63	show_val_kb(m, "Buffers:        ", i.bufferram);
+v7.0	torvalds/linux	fs/proc/meminfo.c	105	show_val_kb(m, "Shmem:          ", i.sharedram);
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1120	In-memory cache for files read from the disk (the
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1121	pagecache) as well as tmpfs & shmem.
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1117	Relatively temporary storage for raw disk blocks
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1160	Memory which is waiting to get written back to the disk
+v7.0	torvalds/linux	fs/overlayfs/file.c	468	static int ovl_mmap(struct file *file, struct vm_area_struct *vma)
+v7.0	torvalds/linux	fs/overlayfs/file.c	476	return backing_file_mmap(of->realfile, vma, &ctx);
+v7.0	torvalds/linux	fs/backing-file.c	337	vma_set_file(vma, file);
+v7.0	torvalds/linux	fs/overlayfs/file.c	51	realfile = backing_file_open(file_user_path(file),
+v7.0	torvalds/linux	mm/workingset.c	177	* slot of the evicted page.  This is called a shadow entry.
+v7.0	torvalds/linux	mm/workingset.c	261	* Tests if the shadow entry is for a folio that was recently evicted.
+v7.0	torvalds/linux	mm/workingset.c	300	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
+v7.0	torvalds/linux	mm/filemap.c	243	* filemap_remove_folio - Remove folio from page cache.
+v2.39.3	util-linux/util-linux	misc-utils/fincore.c	173	if (mincore (window, len, vec) < 0) {
+v2.39.3	util-linux/util-linux	misc-utils/fincore.c	208	window = mmap(window, len, PROT_READ, MAP_PRIVATE, fd, file_offset);
+v2.39.3	util-linux/util-linux	misc-utils/fincore.c	43	#define N_PAGES_IN_WINDOW ((size_t)(32 * 1024))
+v2.39.3	util-linux/util-linux	misc-utils/fincore.c	236	if ((fd = open (name, O_RDONLY)) < 0) {
+v2.39.3	util-linux/util-linux	misc-utils/fincore.c	183	(*count_incore)++;
+v2.39.3	util-linux/util-linux	misc-utils/fincore.c	61	N_("file data resident in memory in pages")},
+v2.40	util-linux/util-linux	misc-utils/fincore.c	49	#define SYS_cachestat 451
+v2.40	util-linux/util-linux	misc-utils/fincore.c	336	rc = cachestat(fd, &cstat_range, &st->cstat, 0);
+v2.40	util-linux/util-linux	misc-utils/fincore.c	348	return mincore_fd(ctl, fd, st);
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/basics/Log.cpp	87	new std::ofstream(path.c_str(), std::fstream::app));
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/basics/Log.cpp	213	bool const wasOpened = file_.closeAndReopen();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	128	std::string journal_mode = "wal";
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	249	setPragma(setup.lgrPragma[0], "journal_size_limit", 1582080);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/core/detail/DatabaseCon.cpp	269	setPragma(setup.txPragma[1], "journal_size_limit", journal_size_limit);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/DBInit.h	43	inline constexpr auto LgrDBName{"ledger.db"};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/DBInit.h	70	inline constexpr auto TxDBName{"transaction.db"};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/DBInit.h	105	inline constexpr auto WalletDBName{"wallet.db"};
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	133	auto const dp = (folder / "nudb.dat").string();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	134	auto const kp = (folder / "nudb.key").string();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	135	auto const lp = (folder / "nudb.log").string();
+v1.0.9	postfiatorg/postfiatd	conanfile.py	29	'nudb/2.0.9',
+v1.0.9	postfiatorg/postfiatd	conanfile.py	111	self.requires('sqlite3/3.49.1', force=True)
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	141	df.open(file_mode::append, dat_path, ec);
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	144	kf.open(file_mode::write, key_path, ec);
+2.0.9	cppalliance/NuDB	include/nudb/impl/basic_store.ipp	147	lf.create(file_mode::append, log_path, ec);
+2.0.9	cppalliance/NuDB	include/nudb/impl/posix_file.ipp	228	O_APPEND;
+version-3.49.1	sqlite/sqlite	src/wal.c	4173	** if PRAGMA journal_size_limit is set, then truncate the WAL to the
+version-3.49.1	sqlite/sqlite	src/os_unix.c	4504	int shmsz = 32*1024;            /* SHM region size */
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	331	validatedSeq >= lastRotated + deleteInterval_ &&
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	399	auto newBackend = makeBackendRotating();
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1822	It includes things like tty IO and it is unaffected by whether or not actual
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1855	Attempt to count the number of bytes which this process really did cause to
+v7.0	torvalds/linux	Documentation/filesystems/proc.rst	1856	be fetched from the storage layer. Done at the submit_bio() level, so it is

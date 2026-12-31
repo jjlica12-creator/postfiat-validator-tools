@@ -1,0 +1,566 @@
+@begin collector=1 kernel=7.0.0-1018-aws page=4096 n=16 interval=60 method=cachestat
+@tools fincore=missing
+@overlay mounts=1 layers=37
+@container before StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@sample 1 t_ns=1798676823120571282
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=82225159 via=direct cache=20075 dirty=11 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=28 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1882872 via=direct cache=460 dirty=28 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=2399410 via=direct cache=586 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=81920 via=direct cache=20 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2125475840 file=278900736 kernel=23793664 shmem=0 file_mapped=12103680 file_dirty=356352 file_writeback=0 inactive_file=267935744 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=137424 MemAvailable=1136184 Buffers=77584 Cached=1037988 SwapCached=190560 Active(file)=149628 Inactive(file)=942536 Dirty=3560 Writeback=0 Mapped=153752 Shmem=2792
+led 9369094
+@done 1 t_ns=1798676823190228034
+@sample 2 t_ns=1798676883190356381
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=82424466 via=direct cache=20124 dirty=8 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=23 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2027072 via=direct cache=495 dirty=29 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=2604569 via=direct cache=636 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=86016 via=direct cache=21 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2125574144 file=279453696 kernel=23810048 shmem=0 file_mapped=12103680 file_dirty=319488 file_writeback=0 inactive_file=268484608 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=128156 MemAvailable=1127692 Buffers=77584 Cached=1038780 SwapCached=190560 Active(file)=149624 Inactive(file)=943316 Dirty=472 Writeback=0 Mapped=153656 Shmem=2792
+led 9369113
+@done 2 t_ns=1798676883200356003
+@sample 3 t_ns=1798676943200487753
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=82629940 via=direct cache=20174 dirty=7 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=13 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=4 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2154792 via=direct cache=527 dirty=16 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=2819557 via=direct cache=689 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=94208 via=direct cache=23 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2125672448 file=280014848 kernel=23830528 shmem=0 file_mapped=12103680 file_dirty=217088 file_writeback=0 inactive_file=269045760 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=121692 MemAvailable=1123660 Buffers=77584 Cached=1041208 SwapCached=190560 Active(file)=150572 Inactive(file)=944800 Dirty=364 Writeback=0 Mapped=153664 Shmem=2792
+led 9369133
+@done 3 t_ns=1798676943209514584
+@sample 4 t_ns=1798677003209633453
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=82836411 via=direct cache=20224 dirty=6 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2364912 via=direct cache=578 dirty=20 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=3040582 via=direct cache=743 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=98304 via=direct cache=24 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2125762560 file=280653824 kernel=23846912 shmem=0 file_mapped=12103680 file_dirty=126976 file_writeback=0 inactive_file=269651968 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=139332 MemAvailable=1142196 Buffers=77584 Cached=1042096 SwapCached=190560 Active(file)=150572 Inactive(file)=945696 Dirty=232 Writeback=0 Mapped=153668 Shmem=2792
+led 9369153
+@done 4 t_ns=1798677003218312625
+@sample 5 t_ns=1798677063218439222
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=83042524 via=direct cache=20275 dirty=6 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=31 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2500872 via=direct cache=611 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=3252261 via=direct cache=795 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=106496 via=direct cache=26 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2125897728 file=281219072 kernel=23859200 shmem=0 file_mapped=12103680 file_dirty=208896 file_writeback=0 inactive_file=270245888 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=134740 MemAvailable=1138436 Buffers=77584 Cached=1042944 SwapCached=190560 Active(file)=150596 Inactive(file)=946504 Dirty=340 Writeback=0 Mapped=153668 Shmem=2792
+led 9369173
+@done 5 t_ns=1798677063227246207
+@sample 6 t_ns=1798677123227366866
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=83245894 via=direct cache=20324 dirty=5 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1816952 via=direct cache=444 dirty=25 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2669792 via=direct cache=652 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=3467016 via=direct cache=847 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=110592 via=direct cache=27 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2126024704 file=282038272 kernel=23883776 shmem=0 file_mapped=12103680 file_dirty=172032 file_writeback=0 inactive_file=271056896 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=130120 MemAvailable=1134868 Buffers=77584 Cached=1044004 SwapCached=190560 Active(file)=150596 Inactive(file)=947556 Dirty=1060 Writeback=0 Mapped=153672 Shmem=2792
+led 9369193
+@done 6 t_ns=1798677123237041418
+@sample 7 t_ns=1798677183237181619
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=83445200 via=direct cache=20373 dirty=2 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2076512 via=direct cache=507 dirty=16 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2851072 via=direct cache=697 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=3673825 via=direct cache=897 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=114688 via=direct cache=28 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2126249984 file=282890240 kernel=23908352 shmem=0 file_mapped=12103680 file_dirty=110592 file_writeback=0 inactive_file=271896576 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=181988 MemAvailable=1187808 Buffers=77584 Cached=1045084 SwapCached=190560 Active(file)=150596 Inactive(file)=948628 Dirty=460 Writeback=0 Mapped=153672 Shmem=2792
+led 9369212
+@done 7 t_ns=1798677183246678399
+@sample 8 t_ns=1798677243246802823
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=83650306 via=direct cache=20423 dirty=26 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2348432 via=direct cache=574 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=4 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3131232 via=direct cache=765 dirty=19 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=3899528 via=direct cache=953 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=122880 via=direct cache=30 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2126540800 file=283885568 kernel=23941120 shmem=0 file_mapped=12103680 file_dirty=221184 file_writeback=0 inactive_file=272855040 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=141344 MemAvailable=1148356 Buffers=77584 Cached=1046316 SwapCached=190560 Active(file)=150596 Inactive(file)=949820 Dirty=292 Writeback=0 Mapped=153680 Shmem=2792
+led 9369232
+@done 8 t_ns=1798677243255553258
+@sample 9 t_ns=1798677303255681982
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=83858538 via=direct cache=20474 dirty=22 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2620352 via=direct cache=640 dirty=28 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3399032 via=direct cache=830 dirty=53 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=4116028 via=direct cache=1005 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=131072 via=direct cache=32 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2126712832 file=284852224 kernel=23969792 shmem=0 file_mapped=12103680 file_dirty=503808 file_writeback=0 inactive_file=273866752 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=137200 MemAvailable=1145464 Buffers=77584 Cached=1047524 SwapCached=190560 Active(file)=150596 Inactive(file)=951072 Dirty=1028 Writeback=0 Mapped=153680 Shmem=2792
+led 9369252
+@done 9 t_ns=1798677303264177915
+@sample 10 t_ns=1798677363264281453
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=84068793 via=direct cache=20525 dirty=17 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=2904632 via=direct cache=710 dirty=19 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3559712 via=direct cache=870 dirty=34 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=4334389 via=direct cache=1059 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=135168 via=direct cache=33 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2126802944 file=285736960 kernel=23998464 shmem=0 file_mapped=12103680 file_dirty=352256 file_writeback=0 inactive_file=274714624 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=130788 MemAvailable=1140152 Buffers=77584 Cached=1048660 SwapCached=190560 Active(file)=150596 Inactive(file)=952172 Dirty=1188 Writeback=0 Mapped=153684 Shmem=2792
+led 9369272
+@done 10 t_ns=1798677363274105203
+@sample 11 t_ns=1798677423274200391
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=84279359 via=direct cache=20577 dirty=12 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3201272 via=direct cache=782 dirty=19 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3687432 via=direct cache=901 dirty=25 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=4546838 via=direct cache=1111 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=143360 via=direct cache=35 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2126852096 file=286593024 kernel=24023040 shmem=0 file_mapped=12103680 file_dirty=307200 file_writeback=0 inactive_file=275607552 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=127568 MemAvailable=1138068 Buffers=77584 Cached=1049760 SwapCached=190560 Active(file)=150596 Inactive(file)=953308 Dirty=360 Writeback=0 Mapped=153684 Shmem=2792
+led 9369292
+@done 11 t_ns=1798677423282695346
+@sample 12 t_ns=1798677483282809515
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=84488430 via=direct cache=20628 dirty=6 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3547352 via=direct cache=867 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3819272 via=direct cache=933 dirty=16 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=4761654 via=direct cache=1163 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=147456 via=direct cache=36 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2127015936 file=287498240 kernel=24047616 shmem=0 file_mapped=12103680 file_dirty=131072 file_writeback=0 inactive_file=276520960 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=123236 MemAvailable=1134892 Buffers=77584 Cached=1050908 SwapCached=190560 Active(file)=150596 Inactive(file)=954464 Dirty=1072 Writeback=0 Mapped=153688 Shmem=2792
+led 9369312
+@done 12 t_ns=1798677483292454260
+@sample 13 t_ns=1798677543292563220
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=84697525 via=direct cache=20679 dirty=5 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3843992 via=direct cache=939 dirty=31 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=4 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=3922272 via=direct cache=958 dirty=9 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=4 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=4974079 via=direct cache=1215 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=155648 via=direct cache=38 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2127089664 file=288325632 kernel=24072192 shmem=0 file_mapped=12103680 file_dirty=258048 file_writeback=0 inactive_file=277340160 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=172764 MemAvailable=1185480 Buffers=77584 Cached=1051976 SwapCached=190560 Active(file)=150596 Inactive(file)=955524 Dirty=1192 Writeback=0 Mapped=153692 Shmem=2792
+led 9369332
+@done 13 t_ns=1798677543301093563
+@sample 14 t_ns=1798677603301196572
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=84900679 via=direct cache=20728 dirty=3 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=4115912 via=direct cache=1005 dirty=19 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=6 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=4045872 via=direct cache=988 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=5184475 via=direct cache=1266 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=159744 via=direct cache=39 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2127163392 file=289132544 kernel=24096768 shmem=0 file_mapped=12103680 file_dirty=143360 file_writeback=0 inactive_file=278147072 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=146812 MemAvailable=1160568 Buffers=77584 Cached=1053020 SwapCached=190560 Active(file)=150596 Inactive(file)=956564 Dirty=1136 Writeback=0 Mapped=153692 Shmem=2792
+led 9369351
+@done 14 t_ns=1798677603311298051
+@sample 15 t_ns=1798677663311407216
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=85110622 via=direct cache=20779 dirty=1 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=10 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=0 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=5398768 via=direct cache=1319 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=163840 via=direct cache=40 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621444 role=store_dat dir=d4 src=fd+dir nfd=1 deleted=0 size=8569695 via=direct cache=2093 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621455 role=store_key dir=d4 src=fd+dir nfd=1 deleted=0 size=507904 via=direct cache=124 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621456 role=store_log dir=d4 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2127306752 file=284569600 kernel=23961600 shmem=0 file_mapped=12103680 file_dirty=86016 file_writeback=0 inactive_file=273600512 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=142348 MemAvailable=1151936 Buffers=77584 Cached=1048828 SwapCached=190560 Active(file)=150596 Inactive(file)=952396 Dirty=112 Writeback=0 Mapped=153696 Shmem=2792
+led 9369371
+@done 15 t_ns=1798677663320248702
+@sample 16 t_ns=1798677723320357013
+f ino=334283 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=12288 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=state.db
+f ino=334309 role=debug_log dir=d2 src=fd+dir nfd=1 deleted=0 size=85316729 via=direct cache=20830 dirty=22 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=334310 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=454656 via=direct cache=111 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=337204 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=239 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+f ino=337207 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-shm
+f ino=334313 role=sqlite_db dir=d1 src=fd+map+dir nfd=1 deleted=0 size=1499136 via=direct cache=251 dirty=0 writeback=0 evicted=115 recent=0 name=transaction.db
+f ino=337208 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=1582080 via=direct cache=387 dirty=198 writeback=0 evicted=0 recent=0 name=transaction.db-wal
+f ino=337266 role=sqlite_shm dir=d1 src=fd+map+dir nfd=1 deleted=0 size=32768 via=direct cache=8 dirty=5 writeback=0 evicted=0 recent=0 name=transaction.db-shm
+f ino=334316 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=36864 via=direct cache=0 dirty=0 writeback=0 evicted=9 recent=0 name=wallet.db
+f ino=334317 role=other dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=8 dirty=0 writeback=0 evicted=2 recent=0 name=o1
+f ino=2621458 role=store_dat dir=d3 src=fd+dir nfd=1 deleted=0 size=8598248 via=direct cache=2100 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621442 role=store_dat dir=d7 src=fd+dir nfd=1 deleted=0 size=10396 via=direct cache=3 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.dat
+f ino=2621453 role=store_key dir=d7 src=fd+dir nfd=1 deleted=0 size=8192 via=direct cache=2 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621459 role=store_key dir=d3 src=fd+dir nfd=1 deleted=0 size=512000 via=direct cache=125 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=2621454 role=store_log dir=d7 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=2621460 role=store_log dir=d3 src=fd+dir nfd=1 deleted=0 size=0 via=direct cache=0 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.log
+f ino=1573344 role=binary dir=d5 src=map nfd=0 deleted=0 size=729050584 via=lower11 cache=2630 dirty=0 writeback=0 evicted=175361 recent=0 name=postfiatd
+f ino=304571 role=library dir=d6 src=map nfd=0 deleted=0 size=183024 via=lower36 cache=37 dirty=0 writeback=0 evicted=8 recent=0 name=libgcc_s.so.1
+f ino=304546 role=library dir=d6 src=map nfd=0 deleted=0 size=2129424 via=lower36 cache=479 dirty=0 writeback=0 evicted=38 recent=0 name=libc.so.6
+f ino=304588 role=library dir=d6 src=map nfd=0 deleted=0 size=952616 via=lower36 cache=175 dirty=0 writeback=0 evicted=16 recent=0 name=libm.so.6
+f ino=304634 role=library dir=d6 src=map nfd=0 deleted=0 size=2592224 via=lower36 cache=413 dirty=0 writeback=0 evicted=111 recent=0 name=libstdc++.so.6.0.33
+f ino=304526 role=library dir=d6 src=map nfd=0 deleted=0 size=236616 via=lower36 cache=58 dirty=0 writeback=0 evicted=0 recent=0 name=ld-linux-x86-64.so.2
+f ino=334318 role=other dir=d1 src=dir nfd=0 deleted=0 size=14847 via=direct cache=4 dirty=0 writeback=0 evicted=0 recent=0 name=o2
+f ino=262416 role=other dir=d2 src=dir nfd=0 deleted=0 size=78 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o3
+f ino=262813 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7262027 via=direct cache=1773 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-060001.gz
+f ino=262415 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7291892 via=direct cache=1781 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261229-150001.gz
+f ino=262439 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7147005 via=direct cache=1745 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-000001.gz
+f ino=262438 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=7239793 via=direct cache=1768 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-090001.gz
+f ino=262398 role=debug_log_old dir=d2 src=dir nfd=0 deleted=0 size=115247377 via=direct cache=28137 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-20261230-180001
+scan unreadable=0 dir_skipped=0
+cg anon=2127400960 file=279265280 kernel=23822336 shmem=0 file_mapped=12103680 file_dirty=1998848 file_writeback=0 inactive_file=268296192 active_file=10964992 workingset_refault_file=1031195 workingset_activate_file=7059 pgscan=3347293 pgsteal=2397870
+mi MemTotal=3924164 MemFree=137780 MemAvailable=1142452 Buffers=77584 Cached=1043908 SwapCached=190560 Active(file)=150596 Inactive(file)=947480 Dirty=3240 Writeback=0 Mapped=153700 Shmem=2792
+led 9369390
+@done 16 t_ns=1798677723329431082
+@container after StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@end

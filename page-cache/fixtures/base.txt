@@ -1,0 +1,65 @@
+@begin collector=1 kernel=test page=4096 n=3 interval=60 method=cachestat
+@tools fincore=present
+@overlay mounts=1 layers=3
+@container before StartedAt=test RestartCount=0
+@sample 1 t_ns=1000000000000
+fc ino=100 pages=10
+f ino=100 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=10 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+fc ino=101 pages=20
+f ino=101 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=81920 via=direct cache=20 dirty=5 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+fc ino=200 pages=950
+f ino=200 role=store_dat dir=d2 src=fd+dir nfd=1 deleted=0 size=4096000 via=direct cache=950 dirty=1 writeback=0 evicted=50 recent=0 name=nudb.dat
+fc ino=201 pages=100
+f ino=201 role=store_key dir=d2 src=fd+dir nfd=1 deleted=0 size=409600 via=direct cache=100 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+fc ino=300 pages=300
+f ino=300 role=binary dir=d3 src=map nfd=0 deleted=0 size=8192000 via=lower2 cache=300 dirty=0 writeback=0 evicted=1700 recent=0 name=postfiatd
+fc ino=400 pages=500
+f ino=400 role=debug_log dir=d4 src=fd+dir nfd=2 deleted=0 size=2048000 via=direct cache=500 dirty=2 writeback=0 evicted=0 recent=0 name=debug.log
+fc ino=401 pages=300
+f ino=401 role=debug_log_old dir=d4 src=dir nfd=0 deleted=0 size=1228800 via=direct cache=300 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-1.gz
+fc ino=100 pages=400
+f ino=100 role=library dir=d5 src=map nfd=0 deleted=0 size=2000000 via=lower1 cache=400 dirty=0 writeback=0 evicted=80 recent=0 name=libc.so.6
+scan unreadable=0 dir_skipped=0
+cg anon=4096000 file=11100160 kernel=409600 shmem=40960 file_mapped=2867200 file_dirty=28672 file_writeback=0 inactive_file=8192000 active_file=2867200 workingset_refault_file=1000 workingset_activate_file=10 pgscan=5000 pgsteal=4000
+mi MemTotal=4000000 MemFree=100000 MemAvailable=1100000 Buffers=40000 Cached=1000000 SwapCached=5000 Active(file)=200000 Inactive(file)=800000 Dirty=100 Writeback=0 Mapped=150000 Shmem=4000
+led 5000
+@done 1 t_ns=1000050000000
+@sample 2 t_ns=1060500000000
+f ino=100 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=10 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+f ino=101 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=122880 via=direct cache=28 dirty=8 writeback=2 evicted=0 recent=0 name=ledger.db-wal
+f ino=200 role=store_dat dir=d2 src=fd+dir nfd=1 deleted=0 size=4100096 via=direct cache=951 dirty=0 writeback=0 evicted=50 recent=0 name=nudb.dat
+f ino=201 role=store_key dir=d2 src=fd+dir nfd=1 deleted=0 size=409600 via=direct cache=100 dirty=0 writeback=0 evicted=0 recent=0 name=nudb.key
+f ino=300 role=binary dir=d3 src=map nfd=0 deleted=0 size=8192000 via=lower2 cache=300 dirty=0 writeback=0 evicted=1700 recent=0 name=postfiatd
+f ino=400 role=debug_log dir=d4 src=fd+dir nfd=2 deleted=0 size=2052096 via=direct cache=501 dirty=3 writeback=0 evicted=0 recent=0 name=debug.log
+f ino=401 role=debug_log_old dir=d4 src=dir nfd=0 deleted=0 size=1228800 via=direct cache=300 dirty=0 writeback=0 evicted=0 recent=0 name=debug.log-1.gz
+f ino=100 role=library dir=d5 src=map nfd=0 deleted=0 size=2000000 via=lower1 cache=400 dirty=0 writeback=0 evicted=80 recent=0 name=libc.so.6
+f ino=402 role=other dir=d4 src=dir nfd=0 deleted=0 size=5000 via=direct cache=1 dirty=0 writeback=0 evicted=0 recent=0 name=o1
+scan unreadable=0 dir_skipped=0
+cg anon=4096000 file=11182080 kernel=409600 shmem=40960 file_mapped=2867200 file_dirty=45056 file_writeback=8192 inactive_file=8273920 active_file=2867200 workingset_refault_file=1000 workingset_activate_file=10 pgscan=5000 pgsteal=4000
+mi MemTotal=4000000 MemFree=90000 MemAvailable=1100000 Buffers=40000 Cached=1000400 SwapCached=5000 Active(file)=200000 Inactive(file)=800400 Dirty=120 Writeback=8 Mapped=150000 Shmem=4000
+led 5020
+@done 2 t_ns=1060550000000
+@sample 3 t_ns=1120250000000
+fc ino=100 pages=10
+f ino=100 role=sqlite_db dir=d1 src=fd+dir nfd=1 deleted=0 size=40960 via=direct cache=10 dirty=0 writeback=0 evicted=0 recent=0 name=ledger.db
+fc ino=101 pages=4
+f ino=101 role=sqlite_wal dir=d1 src=fd+dir nfd=1 deleted=0 size=16384 via=direct cache=4 dirty=1 writeback=0 evicted=0 recent=0 name=ledger.db-wal
+fc ino=200 pages=949
+f ino=200 role=store_dat dir=d2 src=fd+dir nfd=1 deleted=0 size=4104192 via=direct cache=940 dirty=0 writeback=0 evicted=62 recent=3 name=nudb.dat
+fc ino=201 pages=90
+f ino=201 role=store_key dir=d2 src=fd+dir nfd=1 deleted=0 size=409600 via=direct cache=90 dirty=0 writeback=0 evicted=10 recent=2 name=nudb.key
+fc ino=300 pages=308
+f ino=300 role=binary dir=d3 src=map nfd=0 deleted=0 size=8192000 via=lower2 cache=300 dirty=0 writeback=0 evicted=1700 recent=0 name=postfiatd
+fc ino=400 pages=503
+f ino=400 role=debug_log dir=d4 src=fd+dir nfd=2 deleted=0 size=2056193 via=direct cache=503 dirty=1 writeback=0 evicted=0 recent=0 name=debug.log
+fc ino=100 pages=400
+f ino=100 role=library dir=d5 src=map nfd=0 deleted=0 size=2000000 via=lower1 cache=400 dirty=0 writeback=0 evicted=80 recent=0 name=libc.so.6
+fc ino=402 pages=2
+f ino=402 role=other dir=d4 src=dir nfd=0 deleted=0 size=5000 via=direct cache=2 dirty=0 writeback=0 evicted=0 recent=0 name=o1
+scan unreadable=0 dir_skipped=0
+cg anon=4136960 file=9469952 kernel=409600 shmem=49152 file_mapped=2867200 file_dirty=8192 file_writeback=0 inactive_file=6553600 active_file=2867200 workingset_refault_file=1090 workingset_activate_file=12 pgscan=5600 pgsteal=4500
+mi MemTotal=4000000 MemFree=200000 MemAvailable=1100000 Buffers=40000 Cached=990000 SwapCached=5000 Active(file)=200000 Inactive(file)=790000 Dirty=40 Writeback=0 Mapped=150000 Shmem=4000
+led 5039
+@done 3 t_ns=1120300000000
+@container after StartedAt=test RestartCount=0
+@end

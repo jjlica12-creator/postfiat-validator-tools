@@ -1,0 +1,4 @@
+run 2026-12-31T00:46:14Z
+program=postfiatd overlay_path size=729050584 cache=0 evicted=0
+program=postfiatd layer_file layer=12_of_37 size=729050584 cache=2630 evicted=175361
+StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
