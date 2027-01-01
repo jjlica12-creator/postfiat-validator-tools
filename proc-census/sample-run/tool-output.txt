@@ -1,0 +1,44 @@
+proccensus version=1 hz=100 poll_ms=100
+window counters=16 elapsed_s=900.000 polls=9001 max_gap_ms=105 late=0 gone=0 read_errors=0
+container before=StartedAt=2026-12-03T18:14:35.702681874Z,RestartCount=0
+container after=StartedAt=2026-12-03T18:14:35.702681874Z,RestartCount=0
+procs seen=2 pre=1 started=1 ended=1 alive_end=1 unresolved=0 glimpsed=0
+proc id=1 comm=cron first=cron pcomm=postfiatd prel=node argc=1 pre=1 end=alive polls=9001 cpu_ticks=0 faults=0 majflt=0 life_lo_ms=- life_hi_ms=-
+proc id=2 comm=runc:[2:INIT] first=runc:[2:INIT] pcomm=runc prel=out argc=2 pre=0 end=ended polls=1 cpu_ticks=0 faults=484 majflt=0 life_lo_ms=20.0 life_hi_ms=120.1
+name comm=cron n=1 pre=1 started=0 ended=0 per_min=0.000 polls_min=9001 polls_max=9001 life_lo_min_ms=- life_hi_med_ms=- life_hi_max_ms=- cpu_ticks=0 faults=0
+name comm=runc:[2:INIT] n=1 pre=0 started=1 ended=1 per_min=0.067 polls_min=1 polls_max=1 life_lo_min_ms=20.0 life_hi_med_ms=120.1 life_hi_max_ms=120.1 cpu_ticks=0 faults=484
+parent prel=node pcomm=postfiatd n=1
+parent prel=out pcomm=runc n=1
+minute i=1 starts=0 cg_cpu_ms=3313.094 node_cpu_ms=3250.000 started_cpu_ms=0.000 rem_cpu_ms=63.094 cg_faults=2341 node_faults=44 started_faults=0 rem_faults=2297
+minute i=2 starts=0 cg_cpu_ms=3162.166 node_cpu_ms=3120.000 started_cpu_ms=0.000 rem_cpu_ms=42.166 cg_faults=1130 node_faults=38 started_faults=0 rem_faults=1092
+minute i=3 starts=0 cg_cpu_ms=3496.726 node_cpu_ms=3500.000 started_cpu_ms=0.000 rem_cpu_ms=-3.274 cg_faults=1488 node_faults=1488 started_faults=0 rem_faults=0
+minute i=4 starts=1 cg_cpu_ms=3283.535 node_cpu_ms=3210.000 started_cpu_ms=0.000 rem_cpu_ms=73.535 cg_faults=2373 node_faults=28 started_faults=484 rem_faults=1861
+minute i=5 starts=0 cg_cpu_ms=3107.731 node_cpu_ms=3110.000 started_cpu_ms=0.000 rem_cpu_ms=-2.269 cg_faults=15 node_faults=15 started_faults=0 rem_faults=0
+minute i=6 starts=0 cg_cpu_ms=3331.225 node_cpu_ms=3300.000 started_cpu_ms=0.000 rem_cpu_ms=31.225 cg_faults=1136 node_faults=30 started_faults=0 rem_faults=1106
+minute i=7 starts=0 cg_cpu_ms=3109.821 node_cpu_ms=3110.000 started_cpu_ms=0.000 rem_cpu_ms=-0.179 cg_faults=41 node_faults=41 started_faults=0 rem_faults=0
+minute i=8 starts=0 cg_cpu_ms=3176.423 node_cpu_ms=3130.000 started_cpu_ms=0.000 rem_cpu_ms=46.423 cg_faults=1213 node_faults=30 started_faults=0 rem_faults=1183
+minute i=9 starts=0 cg_cpu_ms=3174.513 node_cpu_ms=3140.000 started_cpu_ms=0.000 rem_cpu_ms=34.513 cg_faults=1166 node_faults=53 started_faults=0 rem_faults=1113
+minute i=10 starts=0 cg_cpu_ms=3069.965 node_cpu_ms=3080.000 started_cpu_ms=0.000 rem_cpu_ms=-10.035 cg_faults=21 node_faults=21 started_faults=0 rem_faults=0
+minute i=11 starts=0 cg_cpu_ms=3135.075 node_cpu_ms=3090.000 started_cpu_ms=0.000 rem_cpu_ms=45.075 cg_faults=1127 node_faults=20 started_faults=0 rem_faults=1107
+minute i=12 starts=0 cg_cpu_ms=3223.476 node_cpu_ms=3230.000 started_cpu_ms=0.000 rem_cpu_ms=-6.524 cg_faults=31 node_faults=31 started_faults=0 rem_faults=0
+minute i=13 starts=0 cg_cpu_ms=3545.615 node_cpu_ms=3510.000 started_cpu_ms=0.000 rem_cpu_ms=35.615 cg_faults=1236 node_faults=42 started_faults=0 rem_faults=1194
+minute i=14 starts=0 cg_cpu_ms=3271.051 node_cpu_ms=3230.000 started_cpu_ms=0.000 rem_cpu_ms=41.051 cg_faults=1048 node_faults=15 started_faults=0 rem_faults=1033
+minute i=15 starts=0 cg_cpu_ms=3206.635 node_cpu_ms=3180.000 started_cpu_ms=0.000 rem_cpu_ms=26.635 cg_faults=1175 node_faults=15 started_faults=0 rem_faults=1160
+recon what=cpu_ms cgroup=48607.051 node=48190.000 others=0.000 remainder=417.051 remainder_pct=0.86
+recon what=faults cgroup=15541 node=1911 others=484 remainder=13146 remainder_pct=84.59
+recon what=majfaults cgroup=87 node=87 others=0 remainder=0
+reaped who=shim cpu_ms=630.000 faults=30943
+reaped who=node cpu_ms=0.000 faults=0
+reaped who=seen cpu_ms=0.000 faults=0
+cover out_ended=1 seen_cpu_ms=0.000 seen_faults=484 shim_cpu_ms=630.000 shim_faults=30943 faults_pct=1.56
+bound poll_ms=100 max_gap_ms=105 single_poll=1 smallest_started_faults=484 quiet_minutes=14 quiet_max_rem_faults=2297 quiet_max_rem_cpu_ms=63.094 busy_minutes=1 busy_rem_faults_per_start_min=1861.0 busy_rem_faults_per_start_max=1861.0
+host forks=2314 pids_min=24 pids_max=24 peak_first=40 peak_last=40 node_threads_min=23 node_threads_max=23
+check name=container_unchanged grade=OK detail: StartedAt and RestartCount equal before and after
+check name=polling grade=OK detail: no gap over twice the interval and no failed read of cgroup.procs
+check name=resolved grade=OK detail: every process seen has exactly one end line
+check name=cpu_recon grade=OK detail: remainder 0.86 % of the cgroup's CPU time
+check name=fault_recon grade=WARN detail: remainder 84.59 % of the cgroup's page faults
+check name=missed_bound grade=WARN detail: an interval without a start has a fault remainder of 2297, the smallest process seen took 484
+check name=shim_cover grade=OK detail: faults of the ended outside-started processes seen do not exceed what the shim collected
+check name=pids_peak grade=OK detail: pids.peak did not move
+verdict WARN

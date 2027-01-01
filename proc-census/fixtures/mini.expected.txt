@@ -1,0 +1,27 @@
+proccensus version=1 hz=100 poll_ms=100
+window counters=2 elapsed_s=60.000 polls=- max_gap_ms=- late=- gone=- read_errors=-
+container before=StartedAt=2026-01-01T00:00:00Z,RestartCount=0
+container after=-
+procs seen=1 pre=0 started=1 ended=1 alive_end=0 unresolved=0 glimpsed=0
+proc id=1 comm=curl first=curl pcomm=containerd-shim prel=out argc=9 pre=0 end=ended polls=1 cpu_ticks=3 faults=1202 majflt=2 life_lo_ms=30.0 life_hi_ms=130.0
+name comm=curl n=1 pre=0 started=1 ended=1 per_min=1.000 polls_min=1 polls_max=1 life_lo_min_ms=30.0 life_hi_med_ms=130.0 life_hi_max_ms=130.0 cpu_ticks=3 faults=1202
+parent prel=out pcomm=containerd-shim n=1
+minute i=1 starts=1 cg_cpu_ms=3300.000 node_cpu_ms=- started_cpu_ms=30.000 rem_cpu_ms=- cg_faults=2700 node_faults=- started_faults=1202 rem_faults=-
+recon what=cpu_ms cgroup=3300.000 node=- others=30.000 remainder=- remainder_pct=-
+recon what=faults cgroup=2700 node=- others=1202 remainder=- remainder_pct=-
+recon what=majfaults cgroup=3 node=- others=2 remainder=-
+reaped who=shim cpu_ms=- faults=-
+reaped who=node cpu_ms=- faults=-
+reaped who=seen cpu_ms=0.000 faults=0
+cover out_ended=1 seen_cpu_ms=30.000 seen_faults=1202 shim_cpu_ms=- shim_faults=- faults_pct=-
+bound poll_ms=100 max_gap_ms=- single_poll=1 smallest_started_faults=1202 quiet_minutes=0 quiet_max_rem_faults=- quiet_max_rem_cpu_ms=- busy_minutes=0 busy_rem_faults_per_start_min=- busy_rem_faults_per_start_max=-
+host forks=100 pids_min=24 pids_max=24 peak_first=- peak_last=- node_threads_min=23 node_threads_max=23
+check name=container_unchanged grade=UNKNOWN detail: a container line or the end line is missing
+check name=polling grade=UNKNOWN detail: no polls line
+check name=resolved grade=OK detail: every process seen has exactly one end line
+check name=cpu_recon grade=UNKNOWN detail: a cgroup, node or process CPU figure is missing
+check name=fault_recon grade=UNKNOWN detail: a cgroup, node or process fault figure is missing
+check name=missed_bound grade=UNKNOWN detail: needs every interval's figures, one interval without a start and one started process
+check name=shim_cover grade=UNKNOWN detail: the shim's counters or a seen process's counters are missing
+check name=pids_peak grade=UNKNOWN detail: pids.peak is missing
+verdict UNKNOWN

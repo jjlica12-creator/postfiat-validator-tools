@@ -1,0 +1,29 @@
+@begin collector=1 kernel=test hz=100 poll_ms=100 duration_s=180 every_s=60
+@container before StartedAt=2026-01-01T00:00:00Z RestartCount=0
+c t_ns=1000000000000 pids=24 peak=40 usage_usec=5000000 user_usec=4000000 system_usec=1000000 pgfault=100000 pgmajfault=50 forks=9000
+n t_ns=1000000000100 minflt=2000 cminflt=10 majflt=20 cmajflt=1 utime=1000 stime=500 cutime=3 cstime=1 threads=23 comm=postfiatd
+h t_ns=1000000000200 minflt=500 cminflt=70000 majflt=5 cmajflt=7 utime=50 stime=60 cutime=900 cstime=400 threads=12 comm=containerd-shim
++ t_ns=1000000000300 id=1 pid=30 comm=cron pcomm=postfiatd prel=node argc=1 start=996 up=500000 pre=1 minflt=160 cminflt=700 majflt=1 cmajflt=2 utime=13 stime=40 cutime=120 cstime=28
++ t_ns=1010000000000 id=2 pid=900 comm=curl pcomm=containerd-shim prel=out argc=9 start=500997 up=501000 pre=0 minflt=1200 cminflt=0 majflt=2 cmajflt=0 utime=2 stime=1 cutime=0 cstime=0
+- t_ns=1010100000000 id=2 polls=1 minflt=1200 cminflt=0 majflt=2 cmajflt=0 utime=2 stime=1 cutime=0 cstime=0 read_ns=1010000000000
++ t_ns=1030000000000 id=3 pid=910 comm=runc:[2:INIT] pcomm=containerd-shim prel=out argc=2 start=502999 up=503000 pre=0 minflt=400 cminflt=0 majflt=0 cmajflt=0 utime=1 stime=1 cutime=0 cstime=0
+x t_ns=1030100000000 id=3 comm=curl argc=9
+- t_ns=1030300000000 id=3 polls=3 minflt=1300 cminflt=0 majflt=0 cmajflt=0 utime=3 stime=2 cutime=0 cstime=0 read_ns=1030200000000
+c t_ns=1060000000000 pids=25 peak=40 usage_usec=8300000 user_usec=6600000 system_usec=1700000 pgfault=102700 pgmajfault=53 forks=9100
+n t_ns=1060000000100 minflt=2150 cminflt=10 majflt=21 cmajflt=1 utime=1250 stime=570 cutime=3 cstime=1 threads=23 comm=postfiatd
+h t_ns=1060000000200 minflt=510 cminflt=72700 majflt=5 cmajflt=9 utime=51 stime=61 cutime=906 cstime=404 threads=12 comm=containerd-shim
++ t_ns=1070000000000 id=4 pid=920 comm=sh pcomm=cron prel=in argc=3 start=506995 up=507000 pre=0 minflt=100 cminflt=0 majflt=0 cmajflt=0 utime=0 stime=0 cutime=0 cstime=0
+- t_ns=1070500000000 id=4 polls=5 minflt=300 cminflt=0 majflt=0 cmajflt=0 utime=1 stime=1 cutime=0 cstime=0 read_ns=1070400000000
+g t_ns=1080000000000 pid=77
++ t_ns=1100000000000 id=5 pid=930 comm=sleep pcomm=containerd-shim prel=out argc=2 start=509998 up=510000 pre=0 minflt=140 cminflt=0 majflt=0 cmajflt=0 utime=0 stime=1 cutime=0 cstime=0
+c t_ns=1120000000000 pids=24 peak=40 usage_usec=11550000 user_usec=9200000 system_usec=2350000 pgfault=103200 pgmajfault=53 forks=9150
+n t_ns=1120000000100 minflt=2180 cminflt=10 majflt=21 cmajflt=1 utime=1500 stime=640 cutime=3 cstime=1 threads=24 comm=postfiatd
+h t_ns=1120000000200 minflt=520 cminflt=72700 majflt=5 cmajflt=9 utime=52 stime=62 cutime=906 cstime=404 threads=12 comm=containerd-shim
+c t_ns=1180000000000 pids=24 peak=40 usage_usec=14760000 user_usec=11760000 system_usec=3000000 pgfault=103240 pgmajfault=53 forks=9200
+n t_ns=1180000000100 minflt=2215 cminflt=10 majflt=21 cmajflt=1 utime=1755 stime=705 cutime=3 cstime=1 threads=23 comm=postfiatd
+h t_ns=1180000000200 minflt=530 cminflt=72700 majflt=5 cmajflt=9 utime=53 stime=63 cutime=906 cstime=404 threads=12 comm=containerd-shim
+= t_ns=1180000000900 id=1 polls=1801 minflt=170 cminflt=1000 majflt=1 cmajflt=2 utime=14 stime=42 cutime=121 cstime=29 read_ns=1180000000800
+= t_ns=1180000000900 id=5 polls=801 minflt=150 cminflt=0 majflt=0 cmajflt=0 utime=0 stime=1 cutime=0 cstime=0 read_ns=1180000000800
+@polls n=1801 max_gap_ms=101 late=0 gone=1 read_errors=0
+@container after StartedAt=2026-01-01T00:00:00Z RestartCount=0
+@end

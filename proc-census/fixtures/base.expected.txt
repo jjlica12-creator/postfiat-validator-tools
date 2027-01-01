@@ -1,0 +1,38 @@
+proccensus version=1 hz=100 poll_ms=100
+window counters=4 elapsed_s=180.000 polls=1801 max_gap_ms=101 late=0 gone=1 read_errors=0
+container before=StartedAt=2026-01-01T00:00:00Z,RestartCount=0
+container after=StartedAt=2026-01-01T00:00:00Z,RestartCount=0
+procs seen=5 pre=1 started=4 ended=3 alive_end=2 unresolved=0 glimpsed=1
+proc id=1 comm=cron first=cron pcomm=postfiatd prel=node argc=1 pre=1 end=alive polls=1801 cpu_ticks=3 faults=10 majflt=0 life_lo_ms=- life_hi_ms=-
+proc id=2 comm=curl first=curl pcomm=containerd-shim prel=out argc=9 pre=0 end=ended polls=1 cpu_ticks=3 faults=1202 majflt=2 life_lo_ms=30.0 life_hi_ms=130.0
+proc id=3 comm=curl first=runc:[2:INIT] pcomm=containerd-shim prel=out argc=2 pre=0 end=ended polls=3 cpu_ticks=5 faults=1300 majflt=0 life_lo_ms=210.0 life_hi_ms=310.0
+proc id=4 comm=sh first=sh pcomm=cron prel=in argc=3 pre=0 end=ended polls=5 cpu_ticks=2 faults=300 majflt=0 life_lo_ms=450.0 life_hi_ms=550.0
+proc id=5 comm=sleep first=sleep pcomm=containerd-shim prel=out argc=2 pre=0 end=alive polls=801 cpu_ticks=1 faults=150 majflt=0 life_lo_ms=- life_hi_ms=-
+name comm=cron n=1 pre=1 started=0 ended=0 per_min=0.000 polls_min=1801 polls_max=1801 life_lo_min_ms=- life_hi_med_ms=- life_hi_max_ms=- cpu_ticks=3 faults=10
+name comm=curl n=2 pre=0 started=2 ended=2 per_min=0.667 polls_min=1 polls_max=3 life_lo_min_ms=30.0 life_hi_med_ms=130.0 life_hi_max_ms=310.0 cpu_ticks=8 faults=2502
+name comm=sh n=1 pre=0 started=1 ended=1 per_min=0.333 polls_min=5 polls_max=5 life_lo_min_ms=450.0 life_hi_med_ms=550.0 life_hi_max_ms=550.0 cpu_ticks=2 faults=300
+name comm=sleep n=1 pre=0 started=1 ended=0 per_min=0.333 polls_min=801 polls_max=801 life_lo_min_ms=- life_hi_med_ms=- life_hi_max_ms=- cpu_ticks=1 faults=150
+parent prel=in pcomm=cron n=1
+parent prel=node pcomm=postfiatd n=1
+parent prel=out pcomm=containerd-shim n=3
+minute i=1 starts=2 cg_cpu_ms=3300.000 node_cpu_ms=3200.000 started_cpu_ms=80.000 rem_cpu_ms=20.000 cg_faults=2700 node_faults=151 started_faults=2502 rem_faults=47
+minute i=2 starts=2 cg_cpu_ms=3250.000 node_cpu_ms=3200.000 started_cpu_ms=30.000 rem_cpu_ms=20.000 cg_faults=500 node_faults=30 started_faults=450 rem_faults=20
+minute i=3 starts=0 cg_cpu_ms=3210.000 node_cpu_ms=3200.000 started_cpu_ms=0.000 rem_cpu_ms=10.000 cg_faults=40 node_faults=35 started_faults=0 rem_faults=5
+recon what=cpu_ms cgroup=9760.000 node=9600.000 others=140.000 remainder=20.000 remainder_pct=0.20
+recon what=faults cgroup=3240 node=216 others=2962 remainder=62 remainder_pct=1.91
+recon what=majfaults cgroup=3 node=1 others=2 remainder=0
+reaped who=shim cpu_ms=100.000 faults=2702
+reaped who=node cpu_ms=0.000 faults=0
+reaped who=seen cpu_ms=20.000 faults=300
+cover out_ended=2 seen_cpu_ms=80.000 seen_faults=2502 shim_cpu_ms=100.000 shim_faults=2702 faults_pct=92.60
+bound poll_ms=100 max_gap_ms=101 single_poll=1 smallest_started_faults=150 quiet_minutes=1 quiet_max_rem_faults=5 quiet_max_rem_cpu_ms=10.000 busy_minutes=2 busy_rem_faults_per_start_min=10.0 busy_rem_faults_per_start_max=23.5
+host forks=200 pids_min=24 pids_max=25 peak_first=40 peak_last=40 node_threads_min=23 node_threads_max=24
+check name=container_unchanged grade=OK detail: StartedAt and RestartCount equal before and after
+check name=polling grade=OK detail: no gap over twice the interval and no failed read of cgroup.procs
+check name=resolved grade=OK detail: every process seen has exactly one end line
+check name=cpu_recon grade=OK detail: remainder 0.20 % of the cgroup's CPU time
+check name=fault_recon grade=OK detail: remainder 1.91 % of the cgroup's page faults
+check name=missed_bound grade=OK detail: no interval without a start has a fault remainder as large as the smallest process seen
+check name=shim_cover grade=OK detail: faults of the ended outside-started processes seen do not exceed what the shim collected
+check name=pids_peak grade=OK detail: pids.peak did not move
+verdict OK

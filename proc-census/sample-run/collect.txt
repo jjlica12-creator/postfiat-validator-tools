@@ -1,0 +1,57 @@
+@begin collector=1 kernel=7.0.0-1018-aws hz=100 poll_ms=100 duration_s=900 every_s=60
+@container before StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+c t_ns=1798820969238503931 pids=24 peak=40 usage_usec=130758512463 user_usec=103533615500 system_usec=27224896963 pgfault=36603184 pgmajfault=58729 forks=6106023
+n t_ns=1798820969238598443 minflt=2016792 cminflt=716 majflt=56517 cmajflt=16 utime=10265522 stime=2690885 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798820969238697058 minflt=2105952 cminflt=76335905 majflt=162 cmajflt=1565 utime=127956 stime=153534 cutime=97036 cstime=55774 threads=12 comm=containerd-shim
++ t_ns=1798820969238760073 id=1 pid=1320 comm=cron pcomm=postfiatd prel=node argc=1 start=996 up=249930198 pre=1 minflt=16088 cminflt=755543 majflt=1 cmajflt=894 utime=135 stime=404 cutime=12559 cstime=2838
+c t_ns=1798821029239130303 pids=24 peak=40 usage_usec=130761825557 user_usec=103536230588 system_usec=27225594968 pgfault=36605525 pgmajfault=58729 forks=6106252
+n t_ns=1798821029239291543 minflt=2016836 cminflt=716 majflt=56517 cmajflt=16 utime=10265779 stime=2690953 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821029239406966 minflt=2106037 cminflt=76341050 majflt=162 cmajflt=1565 utime=127959 stime=153537 cutime=97042 cstime=55778 threads=12 comm=containerd-shim
+c t_ns=1798821089238657208 pids=24 peak=40 usage_usec=130764987723 user_usec=103538727042 system_usec=27226260681 pgfault=36606655 pgmajfault=58730 forks=6106400
+n t_ns=1798821089238772753 minflt=2016873 cminflt=716 majflt=56518 cmajflt=16 utime=10266026 stime=2691018 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821089238840257 minflt=2106107 cminflt=76343576 majflt=162 cmajflt=1565 utime=127962 stime=153540 cutime=97045 cstime=55780 threads=12 comm=containerd-shim
+c t_ns=1798821149238639782 pids=24 peak=40 usage_usec=130768484449 user_usec=103541450999 system_usec=27227033450 pgfault=36608143 pgmajfault=58805 forks=6106510
+n t_ns=1798821149238794804 minflt=2018286 cminflt=716 majflt=56593 cmajflt=16 utime=10266298 stime=2691096 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821149238884742 minflt=2106123 cminflt=76343576 majflt=162 cmajflt=1565 utime=127965 stime=153544 cutime=97045 cstime=55780 threads=12 comm=containerd-shim
++ t_ns=1798821187138442425 id=2 pid=1913286 comm=runc:[2:INIT] pcomm=runc prel=out argc=2 start=249951986 up=249951988 pre=0 minflt=484 cminflt=0 majflt=0 cmajflt=0 utime=0 stime=0 cutime=0 cstime=0
+- t_ns=1798821187238515057 id=2 polls=1 minflt=484 cminflt=0 majflt=0 cmajflt=0 utime=0 stime=0 cutime=0 cstime=0 read_ns=1798821187138442425
+c t_ns=1798821209238768150 pids=24 peak=40 usage_usec=130771767984 user_usec=103544011598 system_usec=27227756386 pgfault=36610516 pgmajfault=58812 forks=6106716
+n t_ns=1798821209238883586 minflt=2018307 cminflt=716 majflt=56600 cmajflt=16 utime=10266549 stime=2691166 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821209238973176 minflt=2106262 cminflt=76348695 majflt=162 cmajflt=1565 utime=127968 stime=153548 cutime=97052 cstime=55784 threads=12 comm=containerd-shim
+c t_ns=1798821269238661657 pids=24 peak=40 usage_usec=130774875715 user_usec=103546512564 system_usec=27228363150 pgfault=36610531 pgmajfault=58812 forks=6106826
+n t_ns=1798821269238779620 minflt=2018322 cminflt=716 majflt=56600 cmajflt=16 utime=10266799 stime=2691227 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821269238848640 minflt=2106278 cminflt=76348695 majflt=162 cmajflt=1565 utime=127972 stime=153551 cutime=97052 cstime=55784 threads=12 comm=containerd-shim
+c t_ns=1798821329238663074 pids=24 peak=40 usage_usec=130778206940 user_usec=103549150370 system_usec=27229056570 pgfault=36611667 pgmajfault=58813 forks=6106986
+n t_ns=1798821329238783794 minflt=2018351 cminflt=716 majflt=56601 cmajflt=16 utime=10267061 stime=2691295 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821329238873124 minflt=2106332 cminflt=76351238 majflt=162 cmajflt=1565 utime=127976 stime=153554 cutime=97055 cstime=55786 threads=12 comm=containerd-shim
+c t_ns=1798821389238635700 pids=24 peak=40 usage_usec=130781316761 user_usec=103551640664 system_usec=27229676097 pgfault=36611708 pgmajfault=58815 forks=6107094
+n t_ns=1798821389238764977 minflt=2018390 cminflt=716 majflt=56603 cmajflt=16 utime=10267310 stime=2691357 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821389238838086 minflt=2106348 cminflt=76351238 majflt=162 cmajflt=1565 utime=127979 stime=153557 cutime=97055 cstime=55786 threads=12 comm=containerd-shim
+c t_ns=1798821449239170063 pids=24 peak=40 usage_usec=130784493184 user_usec=103554194021 system_usec=27230299162 pgfault=36612921 pgmajfault=58816 forks=6107245
+n t_ns=1798821449239626653 minflt=2018419 cminflt=716 majflt=56604 cmajflt=16 utime=10267562 stime=2691418 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821449239951095 minflt=2106399 cminflt=76353849 majflt=162 cmajflt=1565 utime=127982 stime=153561 cutime=97058 cstime=55788 threads=12 comm=containerd-shim
+c t_ns=1798821509238724392 pids=24 peak=40 usage_usec=130787667697 user_usec=103556689238 system_usec=27230978459 pgfault=36614087 pgmajfault=58816 forks=6107417
+n t_ns=1798821509238853071 minflt=2018472 cminflt=716 majflt=56604 cmajflt=16 utime=10267809 stime=2691485 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821509238939381 minflt=2106447 cminflt=76356472 majflt=162 cmajflt=1565 utime=127985 stime=153565 cutime=97062 cstime=55789 threads=12 comm=containerd-shim
+c t_ns=1798821569238678812 pids=24 peak=40 usage_usec=130790737662 user_usec=103559125164 system_usec=27231612497 pgfault=36614108 pgmajfault=58816 forks=6107532
+n t_ns=1798821569238804840 minflt=2018493 cminflt=716 majflt=56604 cmajflt=16 utime=10268053 stime=2691549 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821569238876425 minflt=2106463 cminflt=76356472 majflt=162 cmajflt=1565 utime=127988 stime=153569 cutime=97062 cstime=55789 threads=12 comm=containerd-shim
+c t_ns=1798821629238639169 pids=24 peak=40 usage_usec=130793872737 user_usec=103561644082 system_usec=27232228654 pgfault=36615235 pgmajfault=58816 forks=6107747
+n t_ns=1798821629238758374 minflt=2018513 cminflt=716 majflt=56604 cmajflt=16 utime=10268302 stime=2691609 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821629238852914 minflt=2106518 cminflt=76358982 majflt=162 cmajflt=1565 utime=127991 stime=153573 cutime=97065 cstime=55791 threads=12 comm=containerd-shim
+c t_ns=1798821689238788317 pids=24 peak=40 usage_usec=130797096213 user_usec=103564239706 system_usec=27232856506 pgfault=36615266 pgmajfault=58816 forks=6107856
+n t_ns=1798821689238915279 minflt=2018544 cminflt=716 majflt=56604 cmajflt=16 utime=10268562 stime=2691672 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821689238987643 minflt=2106534 cminflt=76358982 majflt=162 cmajflt=1565 utime=127993 stime=153576 cutime=97065 cstime=55791 threads=12 comm=containerd-shim
+c t_ns=1798821749238685794 pids=24 peak=40 usage_usec=130800641828 user_usec=103567035781 system_usec=27233606046 pgfault=36616502 pgmajfault=58816 forks=6108013
+n t_ns=1798821749238809678 minflt=2018586 cminflt=716 majflt=56604 cmajflt=16 utime=10268839 stime=2691746 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821749238880663 minflt=2106602 cminflt=76361710 majflt=162 cmajflt=1565 utime=127997 stime=153579 cutime=97069 cstime=55793 threads=12 comm=containerd-shim
+c t_ns=1798821809238670127 pids=24 peak=40 usage_usec=130803912879 user_usec=103569684172 system_usec=27234228707 pgfault=36617550 pgmajfault=58816 forks=6108186
+n t_ns=1798821809238789278 minflt=2018601 cminflt=716 majflt=56604 cmajflt=16 utime=10269101 stime=2691807 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821809238857912 minflt=2106667 cminflt=76364334 majflt=162 cmajflt=1565 utime=128000 stime=153582 cutime=97072 cstime=55795 threads=12 comm=containerd-shim
+c t_ns=1798821869238685510 pids=24 peak=40 usage_usec=130807119514 user_usec=103572236205 system_usec=27234883308 pgfault=36618725 pgmajfault=58816 forks=6108337
+n t_ns=1798821869238830451 minflt=2018616 cminflt=716 majflt=56604 cmajflt=16 utime=10269354 stime=2691872 cutime=143 cstime=7 threads=23 comm=postfiatd
+h t_ns=1798821869238908003 minflt=2106755 cminflt=76366848 majflt=162 cmajflt=1565 utime=128004 stime=153586 cutime=97076 cstime=55797 threads=12 comm=containerd-shim
+= t_ns=1798821869239031004 id=1 polls=9001 minflt=16088 cminflt=755543 majflt=1 cmajflt=894 utime=135 stime=404 cutime=12559 cstime=2838 read_ns=1798821869238973132
+@polls n=9001 max_gap_ms=105 late=0 gone=0 read_errors=0
+@container after StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@end

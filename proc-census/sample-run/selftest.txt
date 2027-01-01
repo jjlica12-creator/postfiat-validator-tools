@@ -1,0 +1,287 @@
+ok   hand window counters = 4 (got 4)
+ok   hand window elapsed_s = 180.000 (got 180.000)
+ok   hand window polls = 1801 (got 1801)
+ok   hand window max_gap_ms = 101 (got 101)
+ok   hand window late = 0 (got 0)
+ok   hand window gone = 1 (got 1)
+ok   hand procs seen = 5 (got 5)
+ok   hand procs pre = 1 (got 1)
+ok   hand procs started = 4 (got 4)
+ok   hand procs ended = 3 (got 3)
+ok   hand procs alive_end = 2 (got 2)
+ok   hand procs unresolved = 0 (got 0)
+ok   hand procs glimpsed = 1 (got 1)
+ok   hand proc[id=1] cpu_ticks = 3 (got 3)
+ok   hand proc[id=1] faults = 10 (got 10)
+ok   hand proc[id=1] end = alive (got alive)
+ok   hand proc[id=1] life_hi_ms = - (got -)
+ok   hand proc[id=1] majflt = 0 (got 0)
+ok   hand proc[id=2] cpu_ticks = 3 (got 3)
+ok   hand proc[id=2] faults = 1202 (got 1202)
+ok   hand proc[id=2] majflt = 2 (got 2)
+ok   hand proc[id=2] life_lo_ms = 30.0 (got 30.0)
+ok   hand proc[id=2] life_hi_ms = 130.0 (got 130.0)
+ok   hand proc[id=2] polls = 1 (got 1)
+ok   hand proc[id=3] comm = curl (got curl)
+ok   hand proc[id=3] first = runc:[2:INIT] (got runc:[2:INIT])
+ok   hand proc[id=3] argc = 2 (got 2)
+ok   hand proc[id=3] cpu_ticks = 5 (got 5)
+ok   hand proc[id=3] faults = 1300 (got 1300)
+ok   hand proc[id=3] life_lo_ms = 210.0 (got 210.0)
+ok   hand proc[id=3] life_hi_ms = 310.0 (got 310.0)
+ok   hand proc[id=4] prel = in (got in)
+ok   hand proc[id=4] pcomm = cron (got cron)
+ok   hand proc[id=4] life_lo_ms = 450.0 (got 450.0)
+ok   hand proc[id=4] life_hi_ms = 550.0 (got 550.0)
+ok   hand proc[id=4] faults = 300 (got 300)
+ok   hand proc[id=4] end = ended (got ended)
+ok   hand proc[id=5] end = alive (got alive)
+ok   hand proc[id=5] cpu_ticks = 1 (got 1)
+ok   hand proc[id=5] faults = 150 (got 150)
+ok   hand proc[id=5] life_lo_ms = - (got -)
+ok   hand proc[id=5] pre = 0 (got 0)
+ok   hand name[comm=cron] n = 1 (got 1)
+ok   hand name[comm=cron] pre = 1 (got 1)
+ok   hand name[comm=cron] started = 0 (got 0)
+ok   hand name[comm=cron] per_min = 0.000 (got 0.000)
+ok   hand name[comm=cron] cpu_ticks = 3 (got 3)
+ok   hand name[comm=cron] faults = 10 (got 10)
+ok   hand name[comm=curl] n = 2 (got 2)
+ok   hand name[comm=curl] started = 2 (got 2)
+ok   hand name[comm=curl] ended = 2 (got 2)
+ok   hand name[comm=curl] per_min = 0.667 (got 0.667)
+ok   hand name[comm=curl] polls_min = 1 (got 1)
+ok   hand name[comm=curl] polls_max = 3 (got 3)
+ok   hand name[comm=curl] life_lo_min_ms = 30.0 (got 30.0)
+ok   hand name[comm=curl] life_hi_med_ms = 130.0 (got 130.0)
+ok   hand name[comm=curl] life_hi_max_ms = 310.0 (got 310.0)
+ok   hand name[comm=curl] cpu_ticks = 8 (got 8)
+ok   hand name[comm=curl] faults = 2502 (got 2502)
+ok   hand name[comm=sh] per_min = 0.333 (got 0.333)
+ok   hand name[comm=sh] life_hi_med_ms = 550.0 (got 550.0)
+ok   hand name[comm=sh] polls_min = 5 (got 5)
+ok   hand name[comm=sleep] ended = 0 (got 0)
+ok   hand name[comm=sleep] polls_max = 801 (got 801)
+ok   hand name[comm=sleep] faults = 150 (got 150)
+ok   hand name[comm=sleep] life_hi_max_ms = - (got -)
+ok   hand parent[prel=in] n = 1 (got 1)
+ok   hand parent[prel=node] n = 1 (got 1)
+ok   hand parent[prel=out] n = 3 (got 3)
+ok   hand parent[prel=out] pcomm = containerd-shim (got containerd-shim)
+ok   hand minute[i=1] starts = 2 (got 2)
+ok   hand minute[i=1] cg_cpu_ms = 3300.000 (got 3300.000)
+ok   hand minute[i=1] node_cpu_ms = 3200.000 (got 3200.000)
+ok   hand minute[i=1] started_cpu_ms = 80.000 (got 80.000)
+ok   hand minute[i=1] rem_cpu_ms = 20.000 (got 20.000)
+ok   hand minute[i=1] cg_faults = 2700 (got 2700)
+ok   hand minute[i=1] node_faults = 151 (got 151)
+ok   hand minute[i=1] started_faults = 2502 (got 2502)
+ok   hand minute[i=1] rem_faults = 47 (got 47)
+ok   hand minute[i=2] starts = 2 (got 2)
+ok   hand minute[i=2] started_cpu_ms = 30.000 (got 30.000)
+ok   hand minute[i=2] rem_cpu_ms = 20.000 (got 20.000)
+ok   hand minute[i=2] started_faults = 450 (got 450)
+ok   hand minute[i=2] rem_faults = 20 (got 20)
+ok   hand minute[i=3] starts = 0 (got 0)
+ok   hand minute[i=3] rem_cpu_ms = 10.000 (got 10.000)
+ok   hand minute[i=3] rem_faults = 5 (got 5)
+ok   hand recon[what=cpu_ms] cgroup = 9760.000 (got 9760.000)
+ok   hand recon[what=cpu_ms] node = 9600.000 (got 9600.000)
+ok   hand recon[what=cpu_ms] others = 140.000 (got 140.000)
+ok   hand recon[what=cpu_ms] remainder = 20.000 (got 20.000)
+ok   hand recon[what=cpu_ms] remainder_pct = 0.20 (got 0.20)
+ok   hand recon[what=faults] cgroup = 3240 (got 3240)
+ok   hand recon[what=faults] node = 216 (got 216)
+ok   hand recon[what=faults] others = 2962 (got 2962)
+ok   hand recon[what=faults] remainder = 62 (got 62)
+ok   hand recon[what=faults] remainder_pct = 1.91 (got 1.91)
+ok   hand recon[what=majfaults] cgroup = 3 (got 3)
+ok   hand recon[what=majfaults] node = 1 (got 1)
+ok   hand recon[what=majfaults] others = 2 (got 2)
+ok   hand recon[what=majfaults] remainder = 0 (got 0)
+ok   hand reaped[who=shim] cpu_ms = 100.000 (got 100.000)
+ok   hand reaped[who=shim] faults = 2702 (got 2702)
+ok   hand reaped[who=node] cpu_ms = 0.000 (got 0.000)
+ok   hand reaped[who=node] faults = 0 (got 0)
+ok   hand reaped[who=seen] cpu_ms = 20.000 (got 20.000)
+ok   hand reaped[who=seen] faults = 300 (got 300)
+ok   hand cover out_ended = 2 (got 2)
+ok   hand cover seen_cpu_ms = 80.000 (got 80.000)
+ok   hand cover seen_faults = 2502 (got 2502)
+ok   hand cover shim_faults = 2702 (got 2702)
+ok   hand cover faults_pct = 92.60 (got 92.60)
+ok   hand bound single_poll = 1 (got 1)
+ok   hand bound smallest_started_faults = 150 (got 150)
+ok   hand bound quiet_minutes = 1 (got 1)
+ok   hand bound quiet_max_rem_faults = 5 (got 5)
+ok   hand bound quiet_max_rem_cpu_ms = 10.000 (got 10.000)
+ok   hand bound busy_minutes = 2 (got 2)
+ok   hand bound busy_rem_faults_per_start_min = 10.0 (got 10.0)
+ok   hand bound busy_rem_faults_per_start_max = 23.5 (got 23.5)
+ok   hand host forks = 200 (got 200)
+ok   hand host pids_min = 24 (got 24)
+ok   hand host pids_max = 25 (got 25)
+ok   hand host peak_first = 40 (got 40)
+ok   hand host peak_last = 40 (got 40)
+ok   hand host node_threads_min = 23 (got 23)
+ok   hand host node_threads_max = 24 (got 24)
+ok   base verdict OK
+ok   base: eight checks, all OK
+ok   base.txt output equals base.expected.txt (38 lines)
+ok   mini.txt output equals mini.expected.txt (27 lines)
+ok   mini: seven checks UNKNOWN
+ok   mini: resolved OK, verdict UNKNOWN
+ok   case 'no @polls line': polling=UNKNOWN
+ok   case 'no @polls line': verdict UNKNOWN
+ok   case 'no '@container after' line': container_unchanged=UNKNOWN
+ok   case 'no '@container after' line': verdict UNKNOWN
+ok   case 'no @end line': container_unchanged=UNKNOWN
+ok   case 'no @end line': verdict UNKNOWN
+ok   case 'container before says missing': container_unchanged=UNKNOWN
+ok   case 'container before says missing': verdict UNKNOWN
+ok   case 'no h (shim) lines': shim_cover=UNKNOWN
+ok   case 'no h (shim) lines': verdict UNKNOWN
+ok   case 'last h line missing': shim_cover=UNKNOWN
+ok   case 'last h line missing': verdict UNKNOWN
+ok   case 'no n (node) lines': cpu_recon=UNKNOWN, fault_recon=UNKNOWN, missed_bound=UNKNOWN
+ok   case 'no n (node) lines': verdict UNKNOWN
+ok   case 'second n line missing': missed_bound=UNKNOWN
+ok   case 'second n line missing': verdict UNKNOWN
+ok   case 'first n line missing': cpu_recon=UNKNOWN, fault_recon=UNKNOWN, missed_bound=UNKNOWN
+ok   case 'first n line missing': verdict UNKNOWN
+ok   case 'first pgfault is -': fault_recon=UNKNOWN, missed_bound=UNKNOWN
+ok   case 'first pgfault is -': verdict UNKNOWN
+ok   case 'first usage_usec is -': cpu_recon=UNKNOWN, missed_bound=UNKNOWN
+ok   case 'first usage_usec is -': verdict UNKNOWN
+ok   case 'last pids.peak is -': pids_peak=UNKNOWN
+ok   case 'last pids.peak is -': verdict UNKNOWN
+ok   case 'first pids.peak is -': pids_peak=UNKNOWN
+ok   case 'first pids.peak is -': verdict UNKNOWN
+ok   case 'no hz in @begin': cpu_recon=UNKNOWN, missed_bound=UNKNOWN
+ok   case 'no hz in @begin': verdict UNKNOWN
+ok   case 'one counter sample only': cpu_recon=UNKNOWN, fault_recon=UNKNOWN, missed_bound=UNKNOWN, pids_peak=UNKNOWN, shim_cover=UNKNOWN
+ok   case 'one counter sample only': verdict UNKNOWN
+ok   case 'end line of process 5 missing': cpu_recon=UNKNOWN, fault_recon=UNKNOWN, missed_bound=UNKNOWN, resolved=FAIL
+ok   case 'end line of process 5 missing': verdict FAIL
+ok   case 'end line of process 2 lacks utime': cpu_recon=UNKNOWN, missed_bound=UNKNOWN
+ok   case 'end line of process 2 lacks utime': verdict UNKNOWN
+ok   case 'end line of process 2 lacks minflt': fault_recon=UNKNOWN, missed_bound=UNKNOWN, shim_cover=UNKNOWN
+ok   case 'end line of process 2 lacks minflt': verdict UNKNOWN
+ok   case 'no interval without a start': missed_bound=UNKNOWN
+ok   case 'no interval without a start': verdict UNKNOWN
+ok   case 'no process started': fault_recon=WARN, missed_bound=UNKNOWN
+ok   case 'no process started': verdict UNKNOWN
+ok   case 'RestartCount changed': container_unchanged=FAIL
+ok   case 'RestartCount changed': verdict FAIL
+ok   case 'StartedAt changed': container_unchanged=FAIL
+ok   case 'StartedAt changed': verdict FAIL
+ok   case 'one late poll': polling=WARN
+ok   case 'one late poll': verdict WARN
+ok   case 'two failed reads': polling=WARN
+ok   case 'two failed reads': verdict WARN
+ok   case 'second end line for process 2': resolved=FAIL
+ok   case 'second end line for process 2': verdict FAIL
+ok   case 'end line for a process never seen': resolved=FAIL
+ok   case 'end line for a process never seen': verdict FAIL
+ok   case 'process id used twice': resolved=FAIL
+ok   case 'process id used twice': verdict FAIL
+ok   case 'pids.peak rose': pids_peak=WARN
+ok   case 'pids.peak rose': verdict WARN
+ok   case 'cpu remainder +4.98 %': all OK
+ok   case 'cpu remainder +4.98 %': verdict OK
+ok   case 'cpu remainder +5.07 %': cpu_recon=WARN
+ok   case 'cpu remainder +5.07 %': verdict WARN
+ok   case 'cpu remainder -4.96 %': all OK
+ok   case 'cpu remainder -4.96 %': verdict OK
+ok   case 'cpu remainder -5.07 %': cpu_recon=WARN
+ok   case 'cpu remainder -5.07 %': verdict WARN
+ok   case 'fault remainder +4.99 %': all OK
+ok   case 'fault remainder +4.99 %': verdict OK
+ok   case 'fault remainder +5.02 %': fault_recon=WARN
+ok   case 'fault remainder +5.02 %': verdict WARN
+ok   case 'fault remainder -4.99 %': all OK
+ok   case 'fault remainder -4.99 %': verdict OK
+ok   case 'fault remainder -5.02 %': fault_recon=WARN
+ok   case 'fault remainder -5.02 %': verdict WARN
+ok   case 'quiet interval remainder 149 < smallest 150': fault_recon=WARN
+ok   case 'quiet interval remainder 149 < smallest 150': verdict WARN
+ok   case 'quiet interval remainder 150 = smallest 150': fault_recon=WARN, missed_bound=WARN
+ok   case 'quiet interval remainder 150 = smallest 150': verdict WARN
+ok   case 'shim collected 2502 = seen 2502': all OK
+ok   case 'shim collected 2502 = seen 2502': verdict OK
+ok   case 'shim collected 2501 < seen 2502': shim_cover=WARN
+ok   case 'shim collected 2501 < seen 2502': verdict WARN
+ok   a process that was there before the window has no lifetime even when it ends
+ok   a process without an end line is unresolved, not alive
+ok   a fourth interval: remainders 30 faults and 30 ms
+ok   of two intervals without a start the larger remainder is reported (30, not 5)
+ok   and the window is the first to the last counter line
+ok   a start at the instant of a counter line belongs to the interval that begins there
+ok   a start 1 ns before a counter line belongs to the interval before
+ok   a start after the last counter line belongs to the last interval
+ok   median of three lifetimes 130, 210, 310 is 210
+ok   lower bound of the added process 10 + 100 ms
+ok   children counters of a started process are added
+ok   the added outside-started process is in the cover line
+ok   its major fault is in the major fault line
+ok   and its faults in interval 2
+ok   collector: begin line
+ok   collector: container lines and end line
+ok   collector: 5 'c' lines (got 5)
+ok   collector: 5 'n' lines (got 5)
+ok   collector: 5 'h' lines (got 5)
+ok   collector: 5 '+' lines (got 5)
+ok   collector: 3 '-' lines (got 3)
+ok   collector: 2 '=' lines (got 2)
+ok   collector: 1 'x' lines (got 1)
+ok   collector: 1 'g' lines (got 1)
+ok   collector: the argument text 'SECRET' is not in the output
+ok   collector: the argument text 'Authorization' is not in the output
+ok   collector: the argument text 'PASSWORD' is not in the output
+ok   collector: the argument text 'hunter2' is not in the output
+ok   collector: the argument text 'infinity' is not in the output
+ok   collector: the argument text 'echo' is not in the output
+ok   collector: the argument text '-H' is not in the output
+ok   collector: the cgroup path is not in the output
+ok   collector: a process there at the first poll has pre=1, its parent relation and its counters
+ok   collector: first line of a command started from outside (3 arguments counted, none printed)
+ok   collector: a changed command name gives an x line
+ok   collector: end line has the poll that missed it, the last counters read and when they were read
+ok   collector: odd characters in a name become ?, parent in the cgroup gives prel=in
+ok   collector: a process seen in one poll only has polls=1
+ok   collector: a reused pid with another start time is a new process
+ok   collector: a pid listed whose stat cannot be read gives a g line
+ok   collector: unreadable parent name is ?
+ok   collector: processes alive at the end get = lines with their poll counts
+ok   collector: polls line (17 polls in 4 s at 0.25 s)
+ok   collector: first counter line
+ok   collector: last counter line
+ok   collector: node line
+ok   collector: shim line (the node's parent)
+ok   collector output read by the tool: four checks OK
+ok   collector output read by the tool: 5 seen, 4 started, 3 ended, 1 glimpsed
+ok   collector output read by the tool: cgroup 2000 ms, node 192 ticks
+ok   collector output read by the tool: lifetime bounds 750 and 1000 ms
+ok   collector: unreadable pids.peak prints - and the check is UNKNOWN
+ok   collector: unreadable node stat prints missing and the CPU check is UNKNOWN
+ok   collector: two failed reads of cgroup.procs are counted and the check is WARN
+ok   collector: after a failed read the end is reported at the next good poll
+ok   collector: slow polls are counted as late (7 polls, six gaps of 750 ms, each over twice 250 ms)
+ok   collector: a gap of exactly twice the interval is not late
+ok   collector: the largest gap is kept, not the last (two slow polls, then normal ones)
+ok   collector: counter lines at 0 s, 3 s and at the end (4 s) when the run is not a multiple of the counter interval
+ok   collector: two pids with the same start tick are two processes
+ok   collector: one x line per change of name, not one per poll after it
+ok   collector: no cgroup path gives an error line and stops
+ok   collector: that output is graded UNKNOWN
+ok   collector: no node pid gives the error line
+ok   collector: clean()
+ok   collector: stat_fields() takes the name up to the last ) and refuses a short line
+ok   exit 0 on base.txt and the same output as in part 1
+ok   exit 2 on mini.txt (UNKNOWN)
+ok   exit 3 on a file that is not there
+ok   exit 3 without an argument
+ok   compare.sh on base.txt: 62 figures, no mismatch (got 'figures=62 mismatches=0')
+ok   recount.awk on base.txt equals fixtures/awk.expected.txt
+ok   every path:line cited in NOTE.md (56) is a row of refs.tsv (63 rows); not found: none
+selftest: 286 passed, 0 failed

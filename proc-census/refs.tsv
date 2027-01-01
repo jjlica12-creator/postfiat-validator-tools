@@ -1,0 +1,64 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v7.0	torvalds/linux	fs/exec.c	1091	int begin_new_exec(struct linux_binprm * bprm)
+v7.0	torvalds/linux	fs/exec.c	1238	__set_task_comm(me, kbasename(bprm->filename), true);
+v7.0	torvalds/linux	fs/proc/array.c	466	static int do_task_stat(struct seq_file *m, struct pid_namespace *ns,
+v7.0	torvalds/linux	fs/proc/array.c	543	cmin_flt = sig->cmin_flt;
+v7.0	torvalds/linux	fs/proc/array.c	545	cutime = sig->cutime;
+v7.0	torvalds/linux	fs/proc/array.c	557	min_flt += t->min_flt;
+v7.0	torvalds/linux	fs/proc/array.c	566	thread_group_cputime_adjusted(task, &utime, &stime);
+v7.0	torvalds/linux	fs/proc/array.c	585	proc_task_name(m, task, false);
+v7.0	torvalds/linux	fs/proc/array.c	588	seq_put_decimal_ll(m, " ", ppid);
+v7.0	torvalds/linux	fs/proc/array.c	594	seq_put_decimal_ull(m, " ", min_flt);
+v7.0	torvalds/linux	fs/proc/array.c	595	seq_put_decimal_ull(m, " ", cmin_flt);
+v7.0	torvalds/linux	fs/proc/array.c	596	seq_put_decimal_ull(m, " ", maj_flt);
+v7.0	torvalds/linux	fs/proc/array.c	597	seq_put_decimal_ull(m, " ", cmaj_flt);
+v7.0	torvalds/linux	fs/proc/array.c	598	seq_put_decimal_ull(m, " ", nsec_to_clock_t(utime));
+v7.0	torvalds/linux	fs/proc/array.c	599	seq_put_decimal_ull(m, " ", nsec_to_clock_t(stime));
+v7.0	torvalds/linux	fs/proc/array.c	600	seq_put_decimal_ll(m, " ", nsec_to_clock_t(cutime));
+v7.0	torvalds/linux	fs/proc/array.c	601	seq_put_decimal_ll(m, " ", nsec_to_clock_t(cstime));
+v7.0	torvalds/linux	fs/proc/array.c	604	seq_put_decimal_ll(m, " ", num_threads);
+v7.0	torvalds/linux	fs/proc/array.c	606	seq_put_decimal_ull(m, " ", start_time);
+v7.0	torvalds/linux	fs/proc/base.c	291	static ssize_t get_mm_cmdline(struct mm_struct *mm, char __user *buf,
+v7.0	torvalds/linux	fs/proc/base.c	1750	static int comm_show(struct seq_file *m, void *v)
+v7.0	torvalds/linux	fs/proc/base.c	3333	REG("comm",      S_IRUGO|S_IWUSR, proc_pid_set_comm_operations),
+v7.0	torvalds/linux	fs/proc/base.c	3337	REG("cmdline",    S_IRUGO, proc_pid_cmdline_ops),
+v7.0	torvalds/linux	fs/proc/base.c	3338	ONE("stat",       S_IRUGO, proc_tgid_stat),
+v7.0	torvalds/linux	fs/proc/stat.c	176	"processes %lu\n"
+v7.0	torvalds/linux	fs/proc/uptime.c	12	static int uptime_proc_show(struct seq_file *m, void *v)
+v7.0	torvalds/linux	fs/proc/uptime.c	28	ktime_get_boottime_ts64(&uptime);
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	333	* - "cgroup.procs" is not sorted.  pids will be unique unless they got
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	3950	static int cpu_stat_show(struct seq_file *seq, void *v)
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	5120	if (it->flags & CSS_TASK_ITER_PROCS) {
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	5249	static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	5275	static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	5292	static int cgroup_procs_show(struct seq_file *s, void *v)
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	5437	.name = "cgroup.procs",
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	5447	.name = "cgroup.threads",
+v7.0	torvalds/linux	kernel/cgroup/cgroup.c	5502	.name = "cpu.stat",
+v7.0	torvalds/linux	kernel/cgroup/pids.c	102	if (nr_pids > READ_ONCE(p->watermark))
+v7.0	torvalds/linux	kernel/cgroup/pids.c	145	static void pids_charge(struct pids_cgroup *pids, int num)
+v7.0	torvalds/linux	kernel/cgroup/pids.c	273	static int pids_can_fork(struct task_struct *task, struct css_set *cset)
+v7.0	torvalds/linux	kernel/cgroup/pids.c	279	err = pids_try_charge(pids, 1, &pids_over_limit);
+v7.0	torvalds/linux	kernel/cgroup/pids.c	345	static s64 pids_current_read(struct cgroup_subsys_state *css,
+v7.0	torvalds/linux	kernel/cgroup/pids.c	353	static s64 pids_peak_read(struct cgroup_subsys_state *css,
+v7.0	torvalds/linux	kernel/cgroup/pids.c	358	return READ_ONCE(pids->watermark);
+v7.0	torvalds/linux	kernel/cgroup/rstat.c	713	void cgroup_base_stat_cputime_show(struct seq_file *seq)
+v7.0	torvalds/linux	kernel/cgroup/rstat.c	729	do_div(bstat.cputime.sum_exec_runtime, NSEC_PER_USEC);
+v7.0	torvalds/linux	kernel/cgroup/rstat.c	734	"usage_usec %llu\n"
+v7.0	torvalds/linux	kernel/exit.c	1173	static int wait_task_zombie(struct wait_opts *wo, struct task_struct *p)
+v7.0	torvalds/linux	kernel/exit.c	1236	psig->cutime += tgutime + sig->cutime;
+v7.0	torvalds/linux	kernel/exit.c	1237	psig->cstime += tgstime + sig->cstime;
+v7.0	torvalds/linux	kernel/exit.c	1239	psig->cmin_flt +=
+v7.0	torvalds/linux	kernel/exit.c	1240	p->min_flt + sig->min_flt + sig->cmin_flt;
+v7.0	torvalds/linux	kernel/exit.c	1241	psig->cmaj_flt +=
+v7.0	torvalds/linux	kernel/fork.c	2322	retval = cgroup_can_fork(p, args);
+v7.0	torvalds/linux	kernel/fork.c	2456	total_forks++;
+v7.0	torvalds/linux	mm/memcontrol.c	439	static const unsigned int memcg_vm_event_stat[] = {
+v7.0	torvalds/linux	mm/memcontrol.c	454	PGFAULT,
+v7.0	torvalds/linux	mm/memcontrol.c	455	PGMAJFAULT,
+v7.0	torvalds/linux	mm/memcontrol.c	1534	vm_event_name(memcg_vm_event_stat[i]),
+v7.0	torvalds/linux	mm/memory.c	6473	static inline void mm_account_fault(struct mm_struct *mm, struct pt_regs *regs,
+v7.0	torvalds/linux	mm/memory.c	6488	count_vm_event(PGFAULT);
+v7.0	torvalds/linux	mm/memory.c	6489	count_memcg_event_mm(mm, PGFAULT);
+v7.0	torvalds/linux	mm/memory.c	6508	current->maj_flt++;
+v7.0	torvalds/linux	mm/memory.c	6510	current->min_flt++;

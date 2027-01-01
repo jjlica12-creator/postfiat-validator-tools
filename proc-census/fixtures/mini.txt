@@ -1,0 +1,8 @@
+@begin collector=1 kernel=test hz=100 poll_ms=100 duration_s=60 every_s=60
+@container before StartedAt=2026-01-01T00:00:00Z RestartCount=0
+c t_ns=2000000000000 pids=24 peak=- usage_usec=5000000 user_usec=4000000 system_usec=1000000 pgfault=100000 pgmajfault=50 forks=9000
+n t_ns=2000000000100 minflt=2000 cminflt=10 majflt=20 cmajflt=1 utime=1000 stime=500 cutime=3 cstime=1 threads=23 comm=postfiatd
++ t_ns=2010000000000 id=1 pid=900 comm=curl pcomm=containerd-shim prel=out argc=9 start=500997 up=501000 pre=0 minflt=1200 cminflt=0 majflt=2 cmajflt=0 utime=2 stime=1 cutime=0 cstime=0
+- t_ns=2010100000000 id=1 polls=1 minflt=1200 cminflt=0 majflt=2 cmajflt=0 utime=2 stime=1 cutime=0 cstime=0 read_ns=2010000000000
+c t_ns=2060000000000 pids=24 peak=- usage_usec=8300000 user_usec=6600000 system_usec=1700000 pgfault=102700 pgmajfault=53 forks=9100
+n t_ns=2060000000100 missing
