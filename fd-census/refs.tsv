@@ -1,0 +1,69 @@
+# tag <TAB> repository <TAB> path at the tag <TAB> line <TAB> text that must be on that line
+v7.0	torvalds/linux	fs/proc/fd.c	23	static int seq_show(struct seq_file *m, void *v)
+v7.0	torvalds/linux	fs/proc/fd.c	44	f_flags |= O_CLOEXEC;
+v7.0	torvalds/linux	fs/proc/fd.c	57	seq_printf(m, "pos:\t%lli\nflags:\t0%o\nmnt_id:\t%i\nino:\t%lu\n",
+v7.0	torvalds/linux	fs/proc/fd.c	94	allowed = ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS);
+v7.0	torvalds/linux	fs/proc/fd.c	174	static int proc_fd_link(struct dentry *dentry, struct path *path)
+v7.0	torvalds/linux	fs/proc/fd.c	274	len = snprintf(name, sizeof(name), "%u", fd);
+v7.0	torvalds/linux	fs/proc/fd.c	331	int proc_fd_permission(struct mnt_idmap *idmap,
+v7.0	torvalds/linux	fs/proc/fd.c	343	if (p && same_thread_group(p, current))
+v7.0	torvalds/linux	fs/proc/base.c	708	static bool proc_fd_access_allowed(struct inode *inode)
+v7.0	torvalds/linux	fs/proc/base.c	1846	static int proc_pid_readlink(struct dentry * dentry, char __user * buffer, int buflen)
+v7.0	torvalds/linux	fs/proc/base.c	619	[RLIMIT_NOFILE] = {"Max open files", "files"},
+v7.0	torvalds/linux	fs/proc/base.c	631	static int proc_pid_limits(struct seq_file *m, struct pid_namespace *ns,
+v7.0	torvalds/linux	fs/proc/base.c	655	lnames[i].name, "unlimited");
+v7.0	torvalds/linux	fs/proc/array.c	196	seq_put_decimal_ull(m, "\nFDSize:\t", max_fds);
+v7.0	torvalds/linux	fs/eventpoll.c	1086	seq_printf(m, "tfd: %8d events: %8x data: %16llx "
+v7.0	torvalds/linux	fs/eventpoll.c	1087	" pos:%lli ino:%lx sdev:%x\n",
+v7.0	torvalds/linux	fs/eventpoll.c	2192	anon_inode_getfile("[eventpoll]", &eventpoll_fops, ep,
+v7.0	torvalds/linux	fs/eventfd.c	404	anon_inode_getfile_fmode("[eventfd]", &eventfd_fops, ctx,
+v7.0	torvalds/linux	fs/timerfd.c	435	anon_inode_getfile_fmode("[timerfd]", &timerfd_fops, ctx,
+v7.0	torvalds/linux	fs/anon_inodes.c	76	return dynamic_dname(buffer, buflen, "anon_inode:%s",
+v7.0	torvalds/linux	net/socket.c	376	return dynamic_dname(buffer, buflen, "socket:[%lu]",
+v7.0	torvalds/linux	fs/pipe.c	876	return dynamic_dname(buffer, buflen, "pipe:[%lu]",
+v7.0	torvalds/linux	fs/d_path.c	256	* the string " (deleted)" is appended. Note that this is ambiguous.
+v7.0	torvalds/linux	fs/file.c	96	unsigned int sysctl_nr_open __read_mostly = 1024*1024;
+v7.0	torvalds/linux	fs/file.c	310	if (unlikely(nr >= sysctl_nr_open))
+v7.0	torvalds/linux	fs/file.c	589	* will limit the total number of files that can be opened.
+v7.0	torvalds/linux	fs/file.c	592	if (unlikely(fd >= end))
+v7.0	torvalds/linux	fs/file.c	622	return __get_unused_fd_flags(flags, rlimit(RLIMIT_NOFILE));
+v7.0	torvalds/linux	fs/file.c	1437	if (newfd >= rlimit(RLIMIT_NOFILE))
+v7.0	torvalds/linux	kernel/sys.c	1513	if (resource == RLIMIT_NOFILE &&
+v7.0	torvalds/linux	kernel/sys.c	1514	new_rlim->rlim_max > sysctl_nr_open)
+v7.0	torvalds/linux	kernel/sys.c	1511	if (new_rlim->rlim_cur > new_rlim->rlim_max)
+v7.0	torvalds/linux	kernel/sys.c	1526	if (new_rlim->rlim_max > rlim->rlim_max &&
+v7.0	torvalds/linux	fs/file_table.c	44	static struct percpu_counter nr_files __cacheline_aligned_in_smp;
+v7.0	torvalds/linux	fs/file_table.c	108	files_stat.nr_files = percpu_counter_sum_positive(&nr_files);
+v7.0	torvalds/linux	fs/file_table.c	227	if (unlikely(get_nr_files() >= files_stat.max_files) &&
+v7.0	torvalds/linux	fs/file_table.c	254	pr_info("VFS: file-max limit %lu reached\n", get_max_files());
+v7.0	torvalds/linux	include/asm-generic/resource.h	20	[RLIMIT_NOFILE]		= {   INR_OPEN_CUR,   INR_OPEN_MAX },	\
+v7.0	torvalds/linux	include/uapi/linux/fs.h	37	#define INR_OPEN_CUR 1024	/* Initial setting for nfile rlimits */
+v7.0	torvalds/linux	include/uapi/linux/fs.h	38	#define INR_OPEN_MAX 4096	/* Hard limit for nfile rlimits */
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	73	adjustDescriptorLimit(int needed, beast::Journal j)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	81	if (getrlimit(RLIMIT_NOFILE, &rl) == 0)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	84	if (rl.rlim_cur == RLIM_INFINITY)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	89	if (available < needed)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	94	rl.rlim_cur = needed;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	96	if (setrlimit(RLIMIT_NOFILE, &rl) == 0)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	101	if (needed > available)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	103	j.fatal() << "Insufficient number of file descriptors: " << needed
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	811	if (!adjustDescriptorLimit(1024, logs->journal("Application")))
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	826	app->fdRequired(), app->logs().journal("Application")))
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	75	#ifdef RLIMIT_NOFILE
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Main.cpp	36	#include <boost/process.hpp>
+v1.0.9	postfiatorg/postfiatd	src/libxrpl/server/Port.cpp	265	auto const lim = get(section, "limit", "unlimited");
+v1.0.9	postfiatorg/postfiatd	src/xrpld/rpc/detail/ServerHandler.cpp	1140	p.limit = parsed.limit;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/rpc/detail/ServerHandler.cpp	182	if (port.limit && c >= port.limit)
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	1741	ApplicationImp::fdRequired() const
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	1744	int needed = 128;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	1748	needed += 2 * overlay_->limit();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	1752	needed += std::max(5, m_shaMapStore->fdRequired());
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	1757	needed += std::max(256, p.limit);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/main/Application.cpp	1760	return std::max(1024, needed);
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	205	fdRequired_ += dbr->fdRequired();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/app/misc/SHAMapStoreImp.cpp	245	SHAMapStoreImp::fdRequired() const
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	40	fdRequired_ += writableBackend_->fdRequired();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/detail/DatabaseRotatingImp.cpp	42	fdRequired_ += archiveBackend_->fdRequired();
+v1.0.9	postfiatorg/postfiatd	src/xrpld/nodestore/backend/NuDBFactory.cpp	362	return 3;
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/OverlayImpl.cpp	770	OverlayImpl::limit()
+v1.0.9	postfiatorg/postfiatd	src/xrpld/overlay/detail/OverlayImpl.cpp	772	return m_peerFinder->config().maxPeers;

@@ -1,0 +1,29 @@
+fdcensus version=1.0
+window samples=2 expected=3 elapsed_s=60.000 ledgers=- unparsed_lines=1
+container same=-
+limit soft=- hard=- changes=- fdsize_max=64 nr_open=-
+kind name=socket first=1 last=1 min=1 max=1 mean=1.00
+kind name=delfile first=1 last=1 min=1 max=1 mean=1.00
+kind name=eventpoll first=1 last=1 min=1 max=1 mean=1.00
+total first=3 last=3 min=3 max=3 mean=3.00 peak_sample=1
+headroom peak=3 soft=- used_pct=- free=-
+file kind=delfile name=old_log.1 first=1 last=1 min=1 max=1
+interval i=2 opened=1 closed=1 reused_numbers=1 total=3
+churn opened=1 closed=1 net=0 reused_numbers=1 intervals=1 opened_per_ledger=-
+churnkind kind=socket opened=1 closed=1
+sockets fds_min=1 fds_max=1 peers_min=- peers_max=- other_min=- other_max=-
+socklist fd_not_listed_max=- listed_not_fd_min=- listed_not_fd_max=- lines_without_inode=1
+epoll sets_min=1 sets_max=1 registered_min=- registered_max=- not_open_max=-
+host alloc_first=- alloc_last=- alloc_min=- alloc_max=- file_max=- node_share_last_pct=-
+check name=run_complete grade=WARN samples=2 expected=3 begin=yes end=yes numbered=yes unparsed_lines=1
+check name=container_unchanged grade=UNKNOWN before or after line missing
+check name=listing_stable grade=WARN samples_changed_while_read=1 gone_lines=1
+check name=limit_read grade=UNKNOWN samples_without_limit=1
+check name=headroom grade=UNKNOWN peak=3 soft=-
+check name=growth grade=OK last_minus_first=0 limit=8
+check name=sockets_vs_peers grade=UNKNOWN samples_without_peers=1 samples_without_listing=0
+check name=socket_listing grade=UNKNOWN samples_without_socket_list=1 samples_without_listing=0
+check name=epoll grade=UNKNOWN epoll_descriptors_min=1 without_fdinfo=1
+check name=deleted_files grade=WARN deleted_but_open_max=1
+check name=host_table grade=UNKNOWN samples_without_file_nr=1
+verdict WARN ok=1 warn=3 unknown=7

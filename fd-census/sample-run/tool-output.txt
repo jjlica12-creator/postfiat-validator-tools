@@ -1,0 +1,62 @@
+fdcensus version=1.0
+window samples=16 expected=16 elapsed_s=902.499 ledgers=298 unparsed_lines=0
+container same=yes
+limit soft=1024 hard=524288 changes=0 fdsize_max=256 nr_open=1048576
+kind name=socket first=26 last=26 min=26 max=26 mean=26.00
+kind name=file first=16 last=16 min=16 max=16 mean=16.00
+kind name=pipe first=4 last=4 min=4 max=4 mean=4.00
+kind name=eventpoll first=2 last=2 min=2 max=2 mean=2.00
+kind name=eventfd first=2 last=2 min=2 max=2 mean=2.00
+kind name=timerfd first=1 last=1 min=1 max=1 mean=1.00
+kind name=chr first=1 last=1 min=1 max=1 mean=1.00
+total first=52 last=52 min=52 max=52 mean=52.00 peak_sample=1
+headroom peak=52 soft=1024 used_pct=5.08 free=972 hard_used_pct=0.01
+file kind=file name=debug.log first=1 last=1 min=1 max=1
+file kind=file name=ledger.db first=1 last=1 min=1 max=1
+file kind=file name=ledger.db-shm first=1 last=1 min=1 max=1
+file kind=file name=ledger.db-wal first=1 last=1 min=1 max=1
+file kind=file name=nudb.dat first=2 last=2 min=2 max=2
+file kind=file name=nudb.key first=2 last=2 min=2 max=2
+file kind=file name=nudb.log first=2 last=2 min=2 max=2
+file kind=file name=peerfinder.sqlite first=1 last=1 min=1 max=1
+file kind=file name=state.db first=1 last=1 min=1 max=1
+file kind=file name=transaction.db first=1 last=1 min=1 max=1
+file kind=file name=transaction.db-shm first=1 last=1 min=1 max=1
+file kind=file name=transaction.db-wal first=1 last=1 min=1 max=1
+file kind=file name=wallet.db first=1 last=1 min=1 max=1
+interval i=2 opened=0 closed=0 reused_numbers=0 total=52
+interval i=3 opened=0 closed=0 reused_numbers=0 total=52
+interval i=4 opened=0 closed=0 reused_numbers=0 total=52
+interval i=5 opened=0 closed=0 reused_numbers=0 total=52
+interval i=6 opened=0 closed=0 reused_numbers=0 total=52
+interval i=7 opened=0 closed=0 reused_numbers=0 total=52
+interval i=8 opened=0 closed=0 reused_numbers=0 total=52
+interval i=9 opened=0 closed=0 reused_numbers=0 total=52
+interval i=10 opened=0 closed=0 reused_numbers=0 total=52
+interval i=11 opened=0 closed=0 reused_numbers=0 total=52
+interval i=12 opened=0 closed=0 reused_numbers=0 total=52
+interval i=13 opened=0 closed=0 reused_numbers=0 total=52
+interval i=14 opened=0 closed=0 reused_numbers=0 total=52
+interval i=15 opened=0 closed=0 reused_numbers=0 total=52
+interval i=16 opened=0 closed=0 reused_numbers=0 total=52
+churn opened=0 closed=0 net=0 reused_numbers=0 intervals=15 opened_per_ledger=0.000
+sockets fds_min=26 fds_max=26 peers_min=21 peers_max=21 other_min=5 other_max=5
+sockclass class=tcp/ESTAB listed_min=21 listed_max=21 held_min=21 held_max=21
+sockclass class=tcp/LISTEN listed_min=6 listed_max=6 held_min=5 held_max=5
+sockclass class=tcp/TIME-WAIT listed_min=0 listed_max=1 held_min=0 held_max=0
+sockclass class=udp/UNCONN listed_min=1 listed_max=1 held_min=0 held_max=0
+socklist fd_not_listed_max=0 listed_not_fd_min=2 listed_not_fd_max=3 lines_without_inode=0
+epoll sets_min=2 sets_max=2 registered_min=30 registered_max=30 not_open_max=0 sockets_unregistered_min=0 sockets_unregistered_max=0
+host alloc_first=1534 alloc_last=1534 alloc_min=1533 alloc_max=1584 file_max=9223372036854775807 node_share_last_pct=3.39
+check name=run_complete grade=OK samples=16 expected=16 begin=yes end=yes numbered=yes unparsed_lines=0
+check name=container_unchanged grade=OK before and after lines equal
+check name=listing_stable grade=OK samples_changed_while_read=0 gone_lines=0
+check name=limit_read grade=OK soft=1024 hard=524288 changes=0
+check name=headroom grade=OK used_pct=5.08 limit_pct=50
+check name=growth grade=OK last_minus_first=0 limit=8
+check name=sockets_vs_peers grade=OK other_min=5 other_max=5 span_limit=4
+check name=socket_listing grade=OK fd_not_listed_max=0 limit=2
+check name=epoll grade=OK registered_but_not_open_max=0 limit=2
+check name=deleted_files grade=OK deleted_but_open_max=0
+check name=host_table grade=OK alloc_max=1584 file_max=9223372036854775807 limit_pct=50
+verdict OK ok=11 warn=0 unknown=0

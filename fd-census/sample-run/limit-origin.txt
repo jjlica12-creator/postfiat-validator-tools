@@ -1,0 +1,21 @@
+# Where the container's open-files limit comes from. Read-only commands run on the
+# validator host at 2027-01-01T15:46:55Z, three minutes after the sample run.
+# PID is the node's process id, PPID its parent's.
+$ sudo docker inspect -f 'Ulimits={{json .HostConfig.Ulimits}}' postfiatd
+Ulimits=null
+$ sudo grep 'Max open files' /proc/$(pidof dockerd)/limits
+Max open files            1048576              1048576              files     
+$ sudo grep 'Max open files' /proc/$(pidof containerd)/limits
+Max open files            524287               524288               files     
+$ ps -o comm= -p PPID
+containerd-shim
+$ sudo grep 'Max open files' /proc/PPID/limits
+Max open files            524287               524288               files     
+$ sudo docker version -f 'docker {{.Server.Version}}'
+docker 29.1.3
+$ systemctl show docker -p LimitNOFILE -p LimitNOFILESoft
+LimitNOFILE=infinity
+LimitNOFILESoft=infinity
+$ systemctl show containerd -p LimitNOFILE -p LimitNOFILESoft
+LimitNOFILE=524288
+LimitNOFILESoft=1024

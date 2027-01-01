@@ -1,0 +1,29 @@
+@begin collector=1 kernel=test n=3 interval=60
+@container before StartedAt=test RestartCount=0
+@sample 1 t_ns=5000000000
+lim missing
+st fdsize=- threads=-
+nr missing
+f 0 delfile 9:7 0102001 old log.1
+f 2 eventpoll 67 02 -
+ep 2 missing
+f 3 socket 11 02 -
+gone 4
+n first=4 second=5
+s missing
+led - peers=-
+@sample 2 t_ns=65000000000
+lim soft=4 hard=8
+st fdsize=64 threads=2
+nr alloc=50 unused=0 max=90 nr_open=-
+f 0 delfile 9:7 0102001 old log.1
+f 2 eventpoll 67 02 -
+e 2 3 19
+ep 2 ok
+f 3 socket 12 02 -
+n first=3 second=3
+s - tcp ESTAB
+s 12 tcp ESTAB
+led 7 peers=1
+junk line here
+@end

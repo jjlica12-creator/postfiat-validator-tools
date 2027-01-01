@@ -1,0 +1,1903 @@
+@begin collector=1 kernel=7.0.0-1018-aws n=16 interval=60
+@container before StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@sample 1 t_ns=1798817342420165709
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1534 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415565 peers=21
+@sample 2 t_ns=1798817402584569245
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1535 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 9514 tcp LISTEN
+led 9415584 peers=21
+@sample 3 t_ns=1798817462762200517
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1535 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415604 peers=21
+@sample 4 t_ns=1798817522931640963
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1535 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415624 peers=21
+@sample 5 t_ns=1798817583102634503
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1534 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415644 peers=21
+@sample 6 t_ns=1798817643266236913
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1533 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 9514 tcp LISTEN
+led 9415663 peers=21
+@sample 7 t_ns=1798817703445981171
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1536 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415684 peers=21
+@sample 8 t_ns=1798817763621287921
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1535 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415704 peers=21
+@sample 9 t_ns=1798817823790869664
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1534 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415723 peers=21
+@sample 10 t_ns=1798817883956106271
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1534 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415743 peers=21
+@sample 11 t_ns=1798817944123594964
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1534 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415763 peers=21
+@sample 12 t_ns=1798818004275172744
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1533 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415783 peers=21
+@sample 13 t_ns=1798818064441767837
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1580 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415803 peers=21
+@sample 14 t_ns=1798818124608499982
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1584 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415823 peers=21
+@sample 15 t_ns=1798818184760897894
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1534 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415843 peers=21
+@sample 16 t_ns=1798818244919411070
+lim soft=1024 hard=524288
+st fdsize=256 threads=23
+nr alloc=1534 unused=0 max=9223372036854775807 nr_open=1048576
+f 0 chr 573:5 0100002 null
+f 1 pipe 7839 01 -
+f 10 eventfd 67 02004002 -
+f 11 eventpoll 67 02000002 -
+e 11 33 8000001f
+e 11 8 8000001f
+e 11 35 8000001f
+e 11 4 8000001f
+e 11 43 8000001f
+e 11 38 8000001f
+e 11 59 8000001f
+e 11 9 8000001f
+e 11 57 8000001f
+e 11 13 8000001b
+e 11 44 8000001f
+e 11 36 8000001f
+e 11 41 8000001f
+e 11 10 80000019
+e 11 39 8000001f
+e 11 5 8000001f
+e 11 6 8000001f
+e 11 26 8000001b
+e 11 25 8000001b
+e 11 37 8000001f
+e 11 24 8000001b
+e 11 34 8000001f
+e 11 7 8000001f
+e 11 53 8000001f
+e 11 23 8000001b
+e 11 40 8000001f
+e 11 12 19
+e 11 58 8000001f
+ep 11 ok
+f 12 timerfd 67 02000002 -
+f 13 pipe 10338 02004000 -
+f 14 pipe 10338 02004001 -
+f 15 file 584:334309 0102001 debug.log
+f 16 file 585:334310 02500002 ledger.db
+f 17 file 585:337204 02500002 ledger.db-wal
+f 18 file 585:337207 02500002 ledger.db-shm
+f 19 file 585:334313 02500002 transaction.db
+f 2 pipe 7840 01 -
+f 20 file 585:337208 02500002 transaction.db-wal
+f 21 file 585:337266 02500002 transaction.db-shm
+f 22 file 585:334316 02500002 wallet.db
+f 23 socket 9499 04002 -
+f 24 socket 9500 04002 -
+f 25 socket 9501 04002 -
+f 26 socket 9502 04002 -
+f 27 file 585:334317 02500002 peerfinder.sqlite
+f 28 eventpoll 67 02000002 -
+e 28 30 80000019
+e 28 29 8000001d
+ep 28 ok
+f 29 socket 9514 02004002 -
+f 3 file 585:334283 02500002 state.db
+f 30 eventfd 67 02004002 -
+f 31 file 585:2621458 0102002 nudb.dat
+f 32 file 585:2621442 0102002 nudb.dat
+f 33 socket 4921841 04002 -
+f 34 socket 308480 04002 -
+f 35 socket 1581391 04002 -
+f 36 socket 6350702 04002 -
+f 37 socket 4464465 04002 -
+f 38 socket 6987060 04002 -
+f 39 socket 10417 04002 -
+f 4 socket 4456761 04002 -
+f 40 socket 10418 04002 -
+f 41 socket 10419 04002 -
+f 42 file 585:2621453 0100002 nudb.key
+f 43 socket 1502468 04002 -
+f 44 socket 6351546 04002 -
+f 45 file 585:2621459 0100002 nudb.key
+f 47 file 585:2621454 0102002 nudb.log
+f 48 file 585:2621460 0102002 nudb.log
+f 5 socket 4646866 04002 -
+f 53 socket 1520120 04002 -
+f 57 socket 5121726 04002 -
+f 58 socket 5903951 04002 -
+f 59 socket 5294214 04002 -
+f 6 socket 4280891 04002 -
+f 7 socket 6351649 04002 -
+f 8 socket 6338609 04002 -
+f 9 socket 5261291 04002 -
+n first=52 second=52
+s 8736 udp UNCONN
+s 9502 tcp LISTEN
+s 9501 tcp LISTEN
+s 8742 tcp LISTEN
+s 9499 tcp LISTEN
+s 9500 tcp LISTEN
+s 5121726 tcp ESTAB
+s 4280891 tcp ESTAB
+s 10417 tcp ESTAB
+s 308480 tcp ESTAB
+s 1520120 tcp ESTAB
+s 6351546 tcp ESTAB
+s 5903951 tcp ESTAB
+s 6350702 tcp ESTAB
+s 6351649 tcp ESTAB
+s 10419 tcp ESTAB
+s 6987060 tcp ESTAB
+s 4464465 tcp ESTAB
+s 5294214 tcp ESTAB
+s 4921841 tcp ESTAB
+s 10418 tcp ESTAB
+s 6338609 tcp ESTAB
+s 5261291 tcp ESTAB
+s 1581391 tcp ESTAB
+s 0 tcp TIME-WAIT
+s 4646866 tcp ESTAB
+s 4456761 tcp ESTAB
+s 1502468 tcp ESTAB
+s 9514 tcp LISTEN
+led 9415863 peers=21
+@container after StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@end

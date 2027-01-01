@@ -1,0 +1,769 @@
+ok   base: exit code = 0
+ok   base: number of output lines = 43
+ok   base line 1: word count = 2
+ok   base line 1 (fdcensus) word 1 = fdcensus
+ok   base line 1 (fdcensus) word 2 = version=1.0
+ok   base line 2: word count = 6
+ok   base line 2 (window) word 1 = window
+ok   base line 2 (window) word 2 = samples=4
+ok   base line 2 (window) word 3 = expected=4
+ok   base line 2 (window) word 4 = elapsed_s=180.000
+ok   base line 2 (window) word 5 = ledgers=60
+ok   base line 2 (window) word 6 = unparsed_lines=0
+ok   base line 3: word count = 2
+ok   base line 3 (container) word 1 = container
+ok   base line 3 (container) word 2 = same=yes
+ok   base line 4: word count = 6
+ok   base line 4 (limit) word 1 = limit
+ok   base line 4 (limit) word 2 = soft=40
+ok   base line 4 (limit) word 3 = hard=100
+ok   base line 4 (limit) word 4 = changes=0
+ok   base line 4 (limit) word 5 = fdsize_max=128
+ok   base line 4 (limit) word 6 = nr_open=1048576
+ok   base line 5: word count = 7
+ok   base line 5 (kind) word 1 = kind
+ok   base line 5 (kind) word 2 = name=socket
+ok   base line 5 (kind) word 3 = first=3
+ok   base line 5 (kind) word 4 = last=5
+ok   base line 5 (kind) word 5 = min=3
+ok   base line 5 (kind) word 6 = max=5
+ok   base line 5 (kind) word 7 = mean=4.00
+ok   base line 6: word count = 7
+ok   base line 6 (kind) word 1 = kind
+ok   base line 6 (kind) word 2 = name=file
+ok   base line 6 (kind) word 3 = first=2
+ok   base line 6 (kind) word 4 = last=2
+ok   base line 6 (kind) word 5 = min=2
+ok   base line 6 (kind) word 6 = max=3
+ok   base line 6 (kind) word 7 = mean=2.25
+ok   base line 7: word count = 7
+ok   base line 7 (kind) word 1 = kind
+ok   base line 7 (kind) word 2 = name=pipe
+ok   base line 7 (kind) word 3 = first=1
+ok   base line 7 (kind) word 4 = last=1
+ok   base line 7 (kind) word 5 = min=1
+ok   base line 7 (kind) word 6 = max=2
+ok   base line 7 (kind) word 7 = mean=1.25
+ok   base line 8: word count = 7
+ok   base line 8 (kind) word 1 = kind
+ok   base line 8 (kind) word 2 = name=eventpoll
+ok   base line 8 (kind) word 3 = first=1
+ok   base line 8 (kind) word 4 = last=1
+ok   base line 8 (kind) word 5 = min=1
+ok   base line 8 (kind) word 6 = max=1
+ok   base line 8 (kind) word 7 = mean=1.00
+ok   base line 9: word count = 7
+ok   base line 9 (kind) word 1 = kind
+ok   base line 9 (kind) word 2 = name=eventfd
+ok   base line 9 (kind) word 3 = first=0
+ok   base line 9 (kind) word 4 = last=1
+ok   base line 9 (kind) word 5 = min=0
+ok   base line 9 (kind) word 6 = max=1
+ok   base line 9 (kind) word 7 = mean=0.25
+ok   base line 10: word count = 7
+ok   base line 10 (kind) word 1 = kind
+ok   base line 10 (kind) word 2 = name=timerfd
+ok   base line 10 (kind) word 3 = first=1
+ok   base line 10 (kind) word 4 = last=1
+ok   base line 10 (kind) word 5 = min=1
+ok   base line 10 (kind) word 6 = max=1
+ok   base line 10 (kind) word 7 = mean=1.00
+ok   base line 11: word count = 7
+ok   base line 11 (kind) word 1 = kind
+ok   base line 11 (kind) word 2 = name=chr
+ok   base line 11 (kind) word 3 = first=1
+ok   base line 11 (kind) word 4 = last=1
+ok   base line 11 (kind) word 5 = min=1
+ok   base line 11 (kind) word 6 = max=1
+ok   base line 11 (kind) word 7 = mean=1.00
+ok   base line 12: word count = 7
+ok   base line 12 (total) word 1 = total
+ok   base line 12 (total) word 2 = first=9
+ok   base line 12 (total) word 3 = last=12
+ok   base line 12 (total) word 4 = min=9
+ok   base line 12 (total) word 5 = max=12
+ok   base line 12 (total) word 6 = mean=10.75
+ok   base line 12 (total) word 7 = peak_sample=4
+ok   base line 13: word count = 6
+ok   base line 13 (headroom) word 1 = headroom
+ok   base line 13 (headroom) word 2 = peak=12
+ok   base line 13 (headroom) word 3 = soft=40
+ok   base line 13 (headroom) word 4 = used_pct=30.00
+ok   base line 13 (headroom) word 5 = free=28
+ok   base line 13 (headroom) word 6 = hard_used_pct=12.00
+ok   base line 14: word count = 7
+ok   base line 14 (file) word 1 = file
+ok   base line 14 (file) word 2 = kind=file
+ok   base line 14 (file) word 3 = name=nudb.dat
+ok   base line 14 (file) word 4 = first=1
+ok   base line 14 (file) word 5 = last=1
+ok   base line 14 (file) word 6 = min=1
+ok   base line 14 (file) word 7 = max=2
+ok   base line 15: word count = 7
+ok   base line 15 (file) word 1 = file
+ok   base line 15 (file) word 2 = kind=file
+ok   base line 15 (file) word 3 = name=state.db
+ok   base line 15 (file) word 4 = first=1
+ok   base line 15 (file) word 5 = last=1
+ok   base line 15 (file) word 6 = min=1
+ok   base line 15 (file) word 7 = max=1
+ok   base line 16: word count = 6
+ok   base line 16 (interval) word 1 = interval
+ok   base line 16 (interval) word 2 = i=2
+ok   base line 16 (interval) word 3 = opened=2
+ok   base line 16 (interval) word 4 = closed=0
+ok   base line 16 (interval) word 5 = reused_numbers=0
+ok   base line 16 (interval) word 6 = total=11
+ok   base line 17: word count = 6
+ok   base line 17 (interval) word 1 = interval
+ok   base line 17 (interval) word 2 = i=3
+ok   base line 17 (interval) word 3 = opened=2
+ok   base line 17 (interval) word 4 = closed=2
+ok   base line 17 (interval) word 5 = reused_numbers=1
+ok   base line 17 (interval) word 6 = total=11
+ok   base line 18: word count = 6
+ok   base line 18 (interval) word 1 = interval
+ok   base line 18 (interval) word 2 = i=4
+ok   base line 18 (interval) word 3 = opened=2
+ok   base line 18 (interval) word 4 = closed=1
+ok   base line 18 (interval) word 5 = reused_numbers=0
+ok   base line 18 (interval) word 6 = total=12
+ok   base line 19: word count = 7
+ok   base line 19 (churn) word 1 = churn
+ok   base line 19 (churn) word 2 = opened=6
+ok   base line 19 (churn) word 3 = closed=3
+ok   base line 19 (churn) word 4 = net=3
+ok   base line 19 (churn) word 5 = reused_numbers=1
+ok   base line 19 (churn) word 6 = intervals=3
+ok   base line 19 (churn) word 7 = opened_per_ledger=0.100
+ok   base line 20: word count = 4
+ok   base line 20 (churnkind) word 1 = churnkind
+ok   base line 20 (churnkind) word 2 = kind=socket
+ok   base line 20 (churnkind) word 3 = opened=3
+ok   base line 20 (churnkind) word 4 = closed=1
+ok   base line 21: word count = 4
+ok   base line 21 (churnkind) word 1 = churnkind
+ok   base line 21 (churnkind) word 2 = kind=file
+ok   base line 21 (churnkind) word 3 = opened=1
+ok   base line 21 (churnkind) word 4 = closed=1
+ok   base line 22: word count = 4
+ok   base line 22 (churnkind) word 1 = churnkind
+ok   base line 22 (churnkind) word 2 = kind=pipe
+ok   base line 22 (churnkind) word 3 = opened=1
+ok   base line 22 (churnkind) word 4 = closed=1
+ok   base line 23: word count = 4
+ok   base line 23 (churnkind) word 1 = churnkind
+ok   base line 23 (churnkind) word 2 = kind=eventfd
+ok   base line 23 (churnkind) word 3 = opened=1
+ok   base line 23 (churnkind) word 4 = closed=0
+ok   base line 24: word count = 7
+ok   base line 24 (sockets) word 1 = sockets
+ok   base line 24 (sockets) word 2 = fds_min=3
+ok   base line 24 (sockets) word 3 = fds_max=5
+ok   base line 24 (sockets) word 4 = peers_min=2
+ok   base line 24 (sockets) word 5 = peers_max=3
+ok   base line 24 (sockets) word 6 = other_min=1
+ok   base line 24 (sockets) word 7 = other_max=2
+ok   base line 25: word count = 6
+ok   base line 25 (sockclass) word 1 = sockclass
+ok   base line 25 (sockclass) word 2 = class=tcp/ESTAB
+ok   base line 25 (sockclass) word 3 = listed_min=2
+ok   base line 25 (sockclass) word 4 = listed_max=4
+ok   base line 25 (sockclass) word 5 = held_min=2
+ok   base line 25 (sockclass) word 6 = held_max=4
+ok   base line 26: word count = 6
+ok   base line 26 (sockclass) word 1 = sockclass
+ok   base line 26 (sockclass) word 2 = class=tcp/LISTEN
+ok   base line 26 (sockclass) word 3 = listed_min=1
+ok   base line 26 (sockclass) word 4 = listed_max=1
+ok   base line 26 (sockclass) word 5 = held_min=1
+ok   base line 26 (sockclass) word 6 = held_max=1
+ok   base line 27: word count = 6
+ok   base line 27 (sockclass) word 1 = sockclass
+ok   base line 27 (sockclass) word 2 = class=tcp/TIME-WAIT
+ok   base line 27 (sockclass) word 3 = listed_min=0
+ok   base line 27 (sockclass) word 4 = listed_max=2
+ok   base line 27 (sockclass) word 5 = held_min=0
+ok   base line 27 (sockclass) word 6 = held_max=0
+ok   base line 28: word count = 6
+ok   base line 28 (sockclass) word 1 = sockclass
+ok   base line 28 (sockclass) word 2 = class=udp/UNCONN
+ok   base line 28 (sockclass) word 3 = listed_min=1
+ok   base line 28 (sockclass) word 4 = listed_max=1
+ok   base line 28 (sockclass) word 5 = held_min=0
+ok   base line 28 (sockclass) word 6 = held_max=0
+ok   base line 29: word count = 5
+ok   base line 29 (socklist) word 1 = socklist
+ok   base line 29 (socklist) word 2 = fd_not_listed_max=1
+ok   base line 29 (socklist) word 3 = listed_not_fd_min=1
+ok   base line 29 (socklist) word 4 = listed_not_fd_max=3
+ok   base line 29 (socklist) word 5 = lines_without_inode=0
+ok   base line 30: word count = 8
+ok   base line 30 (epoll) word 1 = epoll
+ok   base line 30 (epoll) word 2 = sets_min=1
+ok   base line 30 (epoll) word 3 = sets_max=1
+ok   base line 30 (epoll) word 4 = registered_min=3
+ok   base line 30 (epoll) word 5 = registered_max=6
+ok   base line 30 (epoll) word 6 = not_open_max=1
+ok   base line 30 (epoll) word 7 = sockets_unregistered_min=1
+ok   base line 30 (epoll) word 8 = sockets_unregistered_max=2
+ok   base line 31: word count = 7
+ok   base line 31 (host) word 1 = host
+ok   base line 31 (host) word 2 = alloc_first=200
+ok   base line 31 (host) word 3 = alloc_last=220
+ok   base line 31 (host) word 4 = alloc_min=200
+ok   base line 31 (host) word 5 = alloc_max=220
+ok   base line 31 (host) word 6 = file_max=1000
+ok   base line 31 (host) word 7 = node_share_last_pct=5.45
+ok   base line 32: word count = 9
+ok   base line 32 (check) word 1 = check
+ok   base line 32 (check) word 2 = name=run_complete
+ok   base line 32 (check) word 3 = grade=OK
+ok   base line 32 (check) word 4 = samples=4
+ok   base line 32 (check) word 5 = expected=4
+ok   base line 32 (check) word 6 = begin=yes
+ok   base line 32 (check) word 7 = end=yes
+ok   base line 32 (check) word 8 = numbered=yes
+ok   base line 32 (check) word 9 = unparsed_lines=0
+ok   base line 33: word count = 8
+ok   base line 33 (check) word 1 = check
+ok   base line 33 (check) word 2 = name=container_unchanged
+ok   base line 33 (check) word 3 = grade=OK
+ok   base line 33 (check) word 4 = before
+ok   base line 33 (check) word 5 = and
+ok   base line 33 (check) word 6 = after
+ok   base line 33 (check) word 7 = lines
+ok   base line 33 (check) word 8 = equal
+ok   base line 34: word count = 5
+ok   base line 34 (check) word 1 = check
+ok   base line 34 (check) word 2 = name=listing_stable
+ok   base line 34 (check) word 3 = grade=OK
+ok   base line 34 (check) word 4 = samples_changed_while_read=0
+ok   base line 34 (check) word 5 = gone_lines=0
+ok   base line 35: word count = 6
+ok   base line 35 (check) word 1 = check
+ok   base line 35 (check) word 2 = name=limit_read
+ok   base line 35 (check) word 3 = grade=OK
+ok   base line 35 (check) word 4 = soft=40
+ok   base line 35 (check) word 5 = hard=100
+ok   base line 35 (check) word 6 = changes=0
+ok   base line 36: word count = 5
+ok   base line 36 (check) word 1 = check
+ok   base line 36 (check) word 2 = name=headroom
+ok   base line 36 (check) word 3 = grade=OK
+ok   base line 36 (check) word 4 = used_pct=30.00
+ok   base line 36 (check) word 5 = limit_pct=50
+ok   base line 37: word count = 5
+ok   base line 37 (check) word 1 = check
+ok   base line 37 (check) word 2 = name=growth
+ok   base line 37 (check) word 3 = grade=OK
+ok   base line 37 (check) word 4 = last_minus_first=3
+ok   base line 37 (check) word 5 = limit=8
+ok   base line 38: word count = 6
+ok   base line 38 (check) word 1 = check
+ok   base line 38 (check) word 2 = name=sockets_vs_peers
+ok   base line 38 (check) word 3 = grade=OK
+ok   base line 38 (check) word 4 = other_min=1
+ok   base line 38 (check) word 5 = other_max=2
+ok   base line 38 (check) word 6 = span_limit=4
+ok   base line 39: word count = 5
+ok   base line 39 (check) word 1 = check
+ok   base line 39 (check) word 2 = name=socket_listing
+ok   base line 39 (check) word 3 = grade=OK
+ok   base line 39 (check) word 4 = fd_not_listed_max=1
+ok   base line 39 (check) word 5 = limit=2
+ok   base line 40: word count = 5
+ok   base line 40 (check) word 1 = check
+ok   base line 40 (check) word 2 = name=epoll
+ok   base line 40 (check) word 3 = grade=OK
+ok   base line 40 (check) word 4 = registered_but_not_open_max=1
+ok   base line 40 (check) word 5 = limit=2
+ok   base line 41: word count = 4
+ok   base line 41 (check) word 1 = check
+ok   base line 41 (check) word 2 = name=deleted_files
+ok   base line 41 (check) word 3 = grade=OK
+ok   base line 41 (check) word 4 = deleted_but_open_max=0
+ok   base line 42: word count = 6
+ok   base line 42 (check) word 1 = check
+ok   base line 42 (check) word 2 = name=host_table
+ok   base line 42 (check) word 3 = grade=OK
+ok   base line 42 (check) word 4 = alloc_max=220
+ok   base line 42 (check) word 5 = file_max=1000
+ok   base line 42 (check) word 6 = limit_pct=50
+ok   base line 43: word count = 5
+ok   base line 43 (verdict) word 1 = verdict
+ok   base line 43 (verdict) word 2 = OK
+ok   base line 43 (verdict) word 3 = ok=11
+ok   base line 43 (verdict) word 4 = warn=0
+ok   base line 43 (verdict) word 5 = unknown=0
+ok   mini: exit code = 1
+ok   mini: number of output lines = 29
+ok   mini line 1: word count = 2
+ok   mini line 1 (fdcensus) word 1 = fdcensus
+ok   mini line 1 (fdcensus) word 2 = version=1.0
+ok   mini line 2: word count = 6
+ok   mini line 2 (window) word 1 = window
+ok   mini line 2 (window) word 2 = samples=2
+ok   mini line 2 (window) word 3 = expected=3
+ok   mini line 2 (window) word 4 = elapsed_s=60.000
+ok   mini line 2 (window) word 5 = ledgers=-
+ok   mini line 2 (window) word 6 = unparsed_lines=1
+ok   mini line 3: word count = 2
+ok   mini line 3 (container) word 1 = container
+ok   mini line 3 (container) word 2 = same=-
+ok   mini line 4: word count = 6
+ok   mini line 4 (limit) word 1 = limit
+ok   mini line 4 (limit) word 2 = soft=-
+ok   mini line 4 (limit) word 3 = hard=-
+ok   mini line 4 (limit) word 4 = changes=-
+ok   mini line 4 (limit) word 5 = fdsize_max=64
+ok   mini line 4 (limit) word 6 = nr_open=-
+ok   mini line 5: word count = 7
+ok   mini line 5 (kind) word 1 = kind
+ok   mini line 5 (kind) word 2 = name=socket
+ok   mini line 5 (kind) word 3 = first=1
+ok   mini line 5 (kind) word 4 = last=1
+ok   mini line 5 (kind) word 5 = min=1
+ok   mini line 5 (kind) word 6 = max=1
+ok   mini line 5 (kind) word 7 = mean=1.00
+ok   mini line 6: word count = 7
+ok   mini line 6 (kind) word 1 = kind
+ok   mini line 6 (kind) word 2 = name=delfile
+ok   mini line 6 (kind) word 3 = first=1
+ok   mini line 6 (kind) word 4 = last=1
+ok   mini line 6 (kind) word 5 = min=1
+ok   mini line 6 (kind) word 6 = max=1
+ok   mini line 6 (kind) word 7 = mean=1.00
+ok   mini line 7: word count = 7
+ok   mini line 7 (kind) word 1 = kind
+ok   mini line 7 (kind) word 2 = name=eventpoll
+ok   mini line 7 (kind) word 3 = first=1
+ok   mini line 7 (kind) word 4 = last=1
+ok   mini line 7 (kind) word 5 = min=1
+ok   mini line 7 (kind) word 6 = max=1
+ok   mini line 7 (kind) word 7 = mean=1.00
+ok   mini line 8: word count = 7
+ok   mini line 8 (total) word 1 = total
+ok   mini line 8 (total) word 2 = first=3
+ok   mini line 8 (total) word 3 = last=3
+ok   mini line 8 (total) word 4 = min=3
+ok   mini line 8 (total) word 5 = max=3
+ok   mini line 8 (total) word 6 = mean=3.00
+ok   mini line 8 (total) word 7 = peak_sample=1
+ok   mini line 9: word count = 5
+ok   mini line 9 (headroom) word 1 = headroom
+ok   mini line 9 (headroom) word 2 = peak=3
+ok   mini line 9 (headroom) word 3 = soft=-
+ok   mini line 9 (headroom) word 4 = used_pct=-
+ok   mini line 9 (headroom) word 5 = free=-
+ok   mini line 10: word count = 7
+ok   mini line 10 (file) word 1 = file
+ok   mini line 10 (file) word 2 = kind=delfile
+ok   mini line 10 (file) word 3 = name=old_log.1
+ok   mini line 10 (file) word 4 = first=1
+ok   mini line 10 (file) word 5 = last=1
+ok   mini line 10 (file) word 6 = min=1
+ok   mini line 10 (file) word 7 = max=1
+ok   mini line 11: word count = 6
+ok   mini line 11 (interval) word 1 = interval
+ok   mini line 11 (interval) word 2 = i=2
+ok   mini line 11 (interval) word 3 = opened=1
+ok   mini line 11 (interval) word 4 = closed=1
+ok   mini line 11 (interval) word 5 = reused_numbers=1
+ok   mini line 11 (interval) word 6 = total=3
+ok   mini line 12: word count = 7
+ok   mini line 12 (churn) word 1 = churn
+ok   mini line 12 (churn) word 2 = opened=1
+ok   mini line 12 (churn) word 3 = closed=1
+ok   mini line 12 (churn) word 4 = net=0
+ok   mini line 12 (churn) word 5 = reused_numbers=1
+ok   mini line 12 (churn) word 6 = intervals=1
+ok   mini line 12 (churn) word 7 = opened_per_ledger=-
+ok   mini line 13: word count = 4
+ok   mini line 13 (churnkind) word 1 = churnkind
+ok   mini line 13 (churnkind) word 2 = kind=socket
+ok   mini line 13 (churnkind) word 3 = opened=1
+ok   mini line 13 (churnkind) word 4 = closed=1
+ok   mini line 14: word count = 7
+ok   mini line 14 (sockets) word 1 = sockets
+ok   mini line 14 (sockets) word 2 = fds_min=1
+ok   mini line 14 (sockets) word 3 = fds_max=1
+ok   mini line 14 (sockets) word 4 = peers_min=-
+ok   mini line 14 (sockets) word 5 = peers_max=-
+ok   mini line 14 (sockets) word 6 = other_min=-
+ok   mini line 14 (sockets) word 7 = other_max=-
+ok   mini line 15: word count = 5
+ok   mini line 15 (socklist) word 1 = socklist
+ok   mini line 15 (socklist) word 2 = fd_not_listed_max=-
+ok   mini line 15 (socklist) word 3 = listed_not_fd_min=-
+ok   mini line 15 (socklist) word 4 = listed_not_fd_max=-
+ok   mini line 15 (socklist) word 5 = lines_without_inode=1
+ok   mini line 16: word count = 6
+ok   mini line 16 (epoll) word 1 = epoll
+ok   mini line 16 (epoll) word 2 = sets_min=1
+ok   mini line 16 (epoll) word 3 = sets_max=1
+ok   mini line 16 (epoll) word 4 = registered_min=-
+ok   mini line 16 (epoll) word 5 = registered_max=-
+ok   mini line 16 (epoll) word 6 = not_open_max=-
+ok   mini line 17: word count = 7
+ok   mini line 17 (host) word 1 = host
+ok   mini line 17 (host) word 2 = alloc_first=-
+ok   mini line 17 (host) word 3 = alloc_last=-
+ok   mini line 17 (host) word 4 = alloc_min=-
+ok   mini line 17 (host) word 5 = alloc_max=-
+ok   mini line 17 (host) word 6 = file_max=-
+ok   mini line 17 (host) word 7 = node_share_last_pct=-
+ok   mini line 18: word count = 9
+ok   mini line 18 (check) word 1 = check
+ok   mini line 18 (check) word 2 = name=run_complete
+ok   mini line 18 (check) word 3 = grade=WARN
+ok   mini line 18 (check) word 4 = samples=2
+ok   mini line 18 (check) word 5 = expected=3
+ok   mini line 18 (check) word 6 = begin=yes
+ok   mini line 18 (check) word 7 = end=yes
+ok   mini line 18 (check) word 8 = numbered=yes
+ok   mini line 18 (check) word 9 = unparsed_lines=1
+ok   mini line 19: word count = 8
+ok   mini line 19 (check) word 1 = check
+ok   mini line 19 (check) word 2 = name=container_unchanged
+ok   mini line 19 (check) word 3 = grade=UNKNOWN
+ok   mini line 19 (check) word 4 = before
+ok   mini line 19 (check) word 5 = or
+ok   mini line 19 (check) word 6 = after
+ok   mini line 19 (check) word 7 = line
+ok   mini line 19 (check) word 8 = missing
+ok   mini line 20: word count = 5
+ok   mini line 20 (check) word 1 = check
+ok   mini line 20 (check) word 2 = name=listing_stable
+ok   mini line 20 (check) word 3 = grade=WARN
+ok   mini line 20 (check) word 4 = samples_changed_while_read=1
+ok   mini line 20 (check) word 5 = gone_lines=1
+ok   mini line 21: word count = 4
+ok   mini line 21 (check) word 1 = check
+ok   mini line 21 (check) word 2 = name=limit_read
+ok   mini line 21 (check) word 3 = grade=UNKNOWN
+ok   mini line 21 (check) word 4 = samples_without_limit=1
+ok   mini line 22: word count = 5
+ok   mini line 22 (check) word 1 = check
+ok   mini line 22 (check) word 2 = name=headroom
+ok   mini line 22 (check) word 3 = grade=UNKNOWN
+ok   mini line 22 (check) word 4 = peak=3
+ok   mini line 22 (check) word 5 = soft=-
+ok   mini line 23: word count = 5
+ok   mini line 23 (check) word 1 = check
+ok   mini line 23 (check) word 2 = name=growth
+ok   mini line 23 (check) word 3 = grade=OK
+ok   mini line 23 (check) word 4 = last_minus_first=0
+ok   mini line 23 (check) word 5 = limit=8
+ok   mini line 24: word count = 5
+ok   mini line 24 (check) word 1 = check
+ok   mini line 24 (check) word 2 = name=sockets_vs_peers
+ok   mini line 24 (check) word 3 = grade=UNKNOWN
+ok   mini line 24 (check) word 4 = samples_without_peers=1
+ok   mini line 24 (check) word 5 = samples_without_listing=0
+ok   mini line 25: word count = 5
+ok   mini line 25 (check) word 1 = check
+ok   mini line 25 (check) word 2 = name=socket_listing
+ok   mini line 25 (check) word 3 = grade=UNKNOWN
+ok   mini line 25 (check) word 4 = samples_without_socket_list=1
+ok   mini line 25 (check) word 5 = samples_without_listing=0
+ok   mini line 26: word count = 5
+ok   mini line 26 (check) word 1 = check
+ok   mini line 26 (check) word 2 = name=epoll
+ok   mini line 26 (check) word 3 = grade=UNKNOWN
+ok   mini line 26 (check) word 4 = epoll_descriptors_min=1
+ok   mini line 26 (check) word 5 = without_fdinfo=1
+ok   mini line 27: word count = 4
+ok   mini line 27 (check) word 1 = check
+ok   mini line 27 (check) word 2 = name=deleted_files
+ok   mini line 27 (check) word 3 = grade=WARN
+ok   mini line 27 (check) word 4 = deleted_but_open_max=1
+ok   mini line 28: word count = 4
+ok   mini line 28 (check) word 1 = check
+ok   mini line 28 (check) word 2 = name=host_table
+ok   mini line 28 (check) word 3 = grade=UNKNOWN
+ok   mini line 28 (check) word 4 = samples_without_file_nr=1
+ok   mini line 29: word count = 5
+ok   mini line 29 (verdict) word 1 = verdict
+ok   mini line 29 (verdict) word 2 = WARN
+ok   mini line 29 (verdict) word 3 = ok=1
+ok   mini line 29 (verdict) word 4 = warn=3
+ok   mini line 29 (verdict) word 5 = unknown=7
+ok   ratio(1, 3, 2) = 0.33
+ok   ratio(2, 3, 2) = 0.67
+ok   ratio(1, 8, 2) = 0.13
+ok   ratio(1, 8, 3) = 0.125
+ok   ratio(5, 2, 0) = 3
+ok   ratio(12, 40, 2) = 0.30
+ok   ratio(1200, 40, 2) = 30.00
+ok   ratio(0, 7, 3) = 0.000
+ok   ratio(7, 0, 2) = -
+ok   ratio(-1, 3, 2) = -0.33
+ok   ratio(-1, 1000, 2) = 0.00
+ok   ratio(999, 1000, 0) = 1
+ok   ratio(1451, 100, 1) = 14.5
+ok   ratio(180000499999, 1000000000, 3) = 180.000
+ok   ratio(180000500000, 1000000000, 3) = 180.001
+ok   headroom with soft=25 = OK
+ok   headroom used_pct with soft=25 = 48.00
+ok   headroom with soft=24 = WARN
+ok   headroom used_pct with soft=24 = 50.00
+ok   headroom with soft=23 = WARN
+ok   headroom used_pct with soft=23 = 52.17
+ok   headroom with soft=12 = WARN
+ok   headroom used_pct with soft=12 = 100.00
+ok   headroom with soft=unlimited = UNKNOWN
+ok   limit_read with soft=unlimited = OK
+ok   exit code with one UNKNOWN = 2
+ok   verdict line with one UNKNOWN = verdict UNKNOWN ok=10 warn=0 unknown=1
+ok   headroom with soft=0 = UNKNOWN
+ok   growth with rise 8 = OK
+ok   growth detail with rise 8 = 8
+ok   growth with rise 9 = WARN
+ok   growth detail with rise 9 = 9
+ok   growth with a falling total = OK
+ok   total peak_sample with the peak first = 1
+ok   headroom peak with the peak first = 29
+ok   sockets_vs_peers with peers (3, 3, 2, 0) = WARN
+ok   other_min with peers (3, 3, 2, 0) = 0
+ok   other_max with peers (3, 3, 2, 0) = 5
+ok   sockets_vs_peers with peers (2, 3, 2, 0) = OK
+ok   other_min with peers (2, 3, 2, 0) = 1
+ok   other_max with peers (2, 3, 2, 0) = 5
+ok   sockets_vs_peers with peers (3, 4, 4, 5) = OK
+ok   other_min with peers (3, 4, 4, 5) = 0
+ok   other_max with peers (3, 4, 4, 5) = 0
+ok   sockets_vs_peers with peers (3, 4, 5, 5) = WARN
+ok   other_min with peers (3, 4, 5, 5) = -1
+ok   other_max with peers (3, 4, 5, 5) = 0
+ok   sockets_vs_peers with peers (0, 4, 4, 5) = OK
+ok   other_min with peers (0, 4, 4, 5) = 0
+ok   other_max with peers (0, 4, 4, 5) = 3
+ok   sockets_vs_peers with one peer count missing = UNKNOWN
+ok   socket_listing with 1 descriptors not listed = OK
+ok   fd_not_listed_max with 1 not listed = 1
+ok   socket_listing with 2 descriptors not listed = OK
+ok   fd_not_listed_max with 2 not listed = 2
+ok   socket_listing with 3 descriptors not listed = WARN
+ok   fd_not_listed_max with 3 not listed = 3
+ok   socket_listing with a line that has no inode = UNKNOWN
+ok   lines_without_inode = 1
+ok   socket_listing with one socket list missing = UNKNOWN
+ok   socklist line with one socket list missing = -
+ok   epoll with 2 registrations not open = OK
+ok   not_open_max with 2 = 2
+ok   epoll with 3 registrations not open = WARN
+ok   not_open_max with 3 = 3
+ok   epoll with the most stale registrations in sample 1 = 2
+ok   epoll with fdinfo missing once = UNKNOWN
+ok   epoll with no epoll descriptor = UNKNOWN
+ok   host_table with alloc_max=499 of 1000 = OK
+ok   host alloc_max with 499 = 499
+ok   host_table with alloc_max=500 of 1000 = WARN
+ok   host alloc_max with 500 = 500
+ok   host_table with alloc_max=501 of 1000 = WARN
+ok   host alloc_max with 501 = 501
+ok   host alloc_min = 100
+ok   host_table with file-max not read = UNKNOWN
+ok   host_table with file-max 0 = UNKNOWN
+ok   host_table with one file-nr missing = UNKNOWN
+ok   limit line nr_open with the last file-nr missing = -
+ok   limit_read with the soft limit changed once = WARN
+ok   limit changes (there and back) = 2
+ok   exit code with one WARN = 1
+ok   limit_read with the hard limit changed in the last sample = WARN
+ok   limit changes (last sample only) = 1
+ok   hard_used_pct after the change = 11.88
+ok   limit_read with one limit missing = UNKNOWN
+ok   headroom with one limit missing = UNKNOWN
+ok   container_unchanged with another restart count = WARN
+ok   container same = no
+ok   container_unchanged with no before line = UNKNOWN
+ok   run_complete with no @end = WARN
+ok   run_complete with no @begin = WARN
+ok   run_complete with one unparsed line = WARN
+ok   run_complete with a sample missing = WARN
+ok   run_complete with fewer samples than announced = WARN
+ok   run_complete with samples out of order = WARN
+ok   listing_stable with a descriptor gone while read = WARN
+ok   gone_lines = 1
+ok   listing_stable with second count larger = WARN
+ok   listing_stable with first count not the lines printed = WARN
+ok   listing_stable with one sample not listed = UNKNOWN
+ok   headroom with one sample not listed = UNKNOWN
+ok   growth with one sample not listed = UNKNOWN
+ok   sockets_vs_peers with one sample not listed = UNKNOWN
+ok   socket_listing with one sample not listed = UNKNOWN
+ok   epoll with one sample not listed = UNKNOWN
+ok   deleted_files with one sample not listed = UNKNOWN
+ok   interval 2 with one sample not listed = -
+ok   interval 3 with one sample not listed = -
+ok   interval 4 with one sample not listed = 2
+ok   churn per ledger with one sample not listed = -
+ok   deleted_files with one deleted file open = WARN
+ok   kind line for delfile = 1
+ok   empty input: exit code = 3
+ok   empty input: message = ['error no samples']
+ok   a line before the first sample is counted = 1
+ok   one bare sample: exit code = 1
+ok   one bare sample: growth = UNKNOWN
+ok   same number, kind and id: nothing opened = ('0', '0', '0')
+ok   same number, other socket: one closed, one opened, number reused = ('1', '1', '1')
+ok   same number and id, other kind = ('1', '1', '1')
+ok   same socket on another number = ('1', '1', '0')
+ok   flags and name are not part of the identity = ('0', '0', '0')
+ok   a line with an empty name is read = 2
+ok   spaces in a file name become underscores = my_file.db
+ok   the empty name is not a bad line = 0
+ok   one listed sample: growth cannot be graded = UNKNOWN
+ok   counts that differ in the text: listing_stable = WARN
+ok   counts that differ in the text: samples = 1
+ok   a file name open once, then twice = ['file kind=file name=a.db first=1 last=2 min=1 max=2', 'file kind=file name=b.db first=1 last=0 min=0 max=1']
+ok   the soft limit of the last sample is the one used = 50.00
+ok   a soft limit that changed: limit_read = WARN
+ok   one descriptor registered in two epoll sets counts twice = ['epoll sets_min=2 sets_max=2 registered_min=2 registered_max=2 not_open_max=0 sockets_unregistered_min=1 sockets_unregistered_max=1']
+ok   an open file and a deleted file of the same name are counted apart = ['file kind=delfile name=a.db first=1 last=1 min=1 max=1', 'file kind=file name=a.db first=1 last=1 min=1 max=1']
+ok   collector, full tree: stderr is empty or the hash of the output
+ok   collector, full tree: first line
+ok   collector, full tree: number of lines = 55
+ok   collector, full tree: line 2 = @container before StartedAt=test RestartCount=0
+ok   collector, full tree: line 3 = @sample 1 t_ns=1000000000
+ok   collector, full tree: line 4 = lim soft=1024 hard=524288
+ok   collector, full tree: line 5 = st fdsize=256 threads=23
+ok   collector, full tree: line 6 = nr alloc=1451 unused=0 max=9223372036854775807 nr_open=1048576
+ok   collector, full tree: line 7 = f 0 chr 5:5 0100002 null
+ok   collector, full tree: line 8 = f 1 pipe 700 01 -
+ok   collector, full tree: line 9 = f 10 other - - -
+ok   collector, full tree: line 10 = f 12 eventpoll - - -
+ok   collector, full tree: line 11 = ep 12 missing
+ok   collector, full tree: line 12 = f 3 file 9:100 02500002 state.db
+ok   collector, full tree: line 13 = f 4 socket 501 04002 -
+ok   collector, full tree: line 14 = f 5 eventpoll 67 02000002 -
+ok   collector, full tree: line 15 = e 5 4 8000001f
+ok   collector, full tree: line 16 = e 5 6 19
+ok   collector, full tree: line 17 = ep 5 ok
+ok   collector, full tree: line 18 = f 6 eventfd 67 02004002 -
+ok   collector, full tree: line 19 = f 7 delfile 9:7 0102001 old log.1
+ok   collector, full tree: line 20 = f 8 dir 3:2 0200000 
+ok   collector, full tree: line 21 = f 9 bpf-map 68 02 -
+ok   collector, full tree: line 22 = n first=11 second=11
+ok   collector, full tree: line 23 = s 501 tcp LISTEN
+ok   collector, full tree: line 24 = s 900 udp UNCONN
+ok   collector, full tree: line 25 = s 0 tcp TIME-WAIT
+ok   collector, full tree: line 26 = s - u_str ESTAB
+ok   collector, full tree: line 27 = led 777 peers=21
+ok   collector, full tree: line 28 = @sample 2 t_ns=1000000000
+ok   collector, full tree: line 29 = lim soft=1024 hard=524288
+ok   collector, full tree: line 30 = st fdsize=256 threads=23
+ok   collector, full tree: line 31 = nr alloc=1451 unused=0 max=9223372036854775807 nr_open=1048576
+ok   collector, full tree: line 32 = f 0 chr 5:5 0100002 null
+ok   collector, full tree: line 33 = f 1 pipe 700 01 -
+ok   collector, full tree: line 34 = f 10 other - - -
+ok   collector, full tree: line 35 = f 12 eventpoll - - -
+ok   collector, full tree: line 36 = ep 12 missing
+ok   collector, full tree: line 37 = f 3 file 9:100 02500002 state.db
+ok   collector, full tree: line 38 = f 4 socket 501 04002 -
+ok   collector, full tree: line 39 = f 5 eventpoll 67 02000002 -
+ok   collector, full tree: line 40 = e 5 4 8000001f
+ok   collector, full tree: line 41 = e 5 6 19
+ok   collector, full tree: line 42 = ep 5 ok
+ok   collector, full tree: line 43 = f 6 eventfd 67 02004002 -
+ok   collector, full tree: line 44 = f 7 delfile 9:7 0102001 old log.1
+ok   collector, full tree: line 45 = f 8 dir 3:2 0200000 
+ok   collector, full tree: line 46 = f 9 bpf-map 68 02 -
+ok   collector, full tree: line 47 = n first=11 second=11
+ok   collector, full tree: line 48 = s 501 tcp LISTEN
+ok   collector, full tree: line 49 = s 900 udp UNCONN
+ok   collector, full tree: line 50 = s 0 tcp TIME-WAIT
+ok   collector, full tree: line 51 = s - u_str ESTAB
+ok   collector, full tree: line 52 = led 777 peers=21
+ok   collector, full tree: line 53 = @container after StartedAt=test RestartCount=0
+ok   collector, full tree: line 54 = @end
+ok   collector, full tree: line 55 = 
+ok   collector, full tree: '10.1.2.3' is not in the output
+ok   collector, full tree: '192.0.2.77' is not in the output
+ok   collector, full tree: '127.0.0.11' is not in the output
+ok   collector, full tree: '2559' is not in the output
+ok   collector, full tree: '51235' is not in the output
+ok   collector, full tree: '/data/db' is not in the output
+ok   collector, full tree: '/var/log' is not in the output
+ok   collector, full tree: 'deadbeef' is not in the output
+ok   collector, full tree: 'users:' is not in the output
+ok   collector, full tree: 'cgroup:' is not in the output
+ok   tool on the collector's output: total = 11
+ok   tool on the collector's output: unparsed lines = 0
+ok   tool on the collector's output: kinds = ['name=socket', 'name=file', 'name=delfile', 'name=pipe', 'name=eventpoll', 'name=eventfd', 'name=chr', 'name=dir', 'name=bpf-map', 'name=other']
+ok   tool on the collector's output: epoll = UNKNOWN
+ok   tool on the collector's output: socket_listing = UNKNOWN
+ok   tool on the collector's output: deleted_files = WARN
+ok   tool on the collector's output: headroom = 1.07
+ok   tool on the collector's output: file names = ['name=old_log.1', 'name=state.db']
+ok   collector, bare tree: lines = ['@container before StartedAt=test RestartCount=0', '@sample 1 t_ns=1000000000', 'lim missing', 'st fdsize=- threads=-', 'nr missing', 'n missing', 's missing', 'led - peers=-', '@container after StartedAt=test RestartCount=0', '@end', '']
+ok   tool on the bare tree: verdict = verdict UNKNOWN ok=2 warn=0 unknown=9
+ok   tool on the bare tree: exit code = 2
+ok   collector, partial tree: lines = ['@sample 1 t_ns=1000000000', 'lim missing', 'st fdsize=- threads=-', 'nr alloc=7 unused=0 max=99 nr_open=-', 'f 3 socket 5 - -', 'n first=1 second=1', 's missing', 'led 12 peers=-', '@container after StartedAt=test RestartCount=0', '@end', '']
+ok   awk recount: exit code = 0
+ok   awk recount: number of figures = 82
+ok   awk recount, by hand: churn.closed = 3
+ok   awk recount, by hand: churn.net = 3
+ok   awk recount, by hand: churn.opened = 6
+ok   awk recount, by hand: churn.reused_numbers = 1
+ok   awk recount, by hand: churnkind[kind=eventfd].closed = 0
+ok   awk recount, by hand: churnkind[kind=eventfd].opened = 1
+ok   awk recount, by hand: churnkind[kind=file].opened = 1
+ok   awk recount, by hand: churnkind[kind=pipe].closed = 1
+ok   awk recount, by hand: churnkind[kind=socket].closed = 1
+ok   awk recount, by hand: churnkind[kind=socket].opened = 3
+ok   awk recount, by hand: epoll.not_open_max = 1
+ok   awk recount, by hand: epoll.registered_max = 6
+ok   awk recount, by hand: epoll.registered_min = 3
+ok   awk recount, by hand: epoll.sockets_unregistered_max = 2
+ok   awk recount, by hand: headroom.free = 28
+ok   awk recount, by hand: headroom.peak = 12
+ok   awk recount, by hand: headroom.used_pct = 30.00
+ok   awk recount, by hand: host.alloc_first = 200
+ok   awk recount, by hand: host.alloc_last = 220
+ok   awk recount, by hand: interval[i=2].closed = 0
+ok   awk recount, by hand: interval[i=2].opened = 2
+ok   awk recount, by hand: interval[i=3].closed = 2
+ok   awk recount, by hand: interval[i=3].opened = 2
+ok   awk recount, by hand: interval[i=3].reused_numbers = 1
+ok   awk recount, by hand: interval[i=4].closed = 1
+ok   awk recount, by hand: interval[i=4].opened = 2
+ok   awk recount, by hand: interval[i=4].reused_numbers = 0
+ok   awk recount, by hand: kind[name=eventfd].mean = 0.25
+ok   awk recount, by hand: kind[name=eventfd].min = 0
+ok   awk recount, by hand: kind[name=file].max = 3
+ok   awk recount, by hand: kind[name=file].mean = 2.25
+ok   awk recount, by hand: kind[name=pipe].max = 2
+ok   awk recount, by hand: kind[name=socket].first = 3
+ok   awk recount, by hand: kind[name=socket].last = 5
+ok   awk recount, by hand: kind[name=socket].mean = 4.00
+ok   awk recount, by hand: limit.hard = 100
+ok   awk recount, by hand: limit.soft = 40
+ok   awk recount, by hand: sockets.other_max = 2
+ok   awk recount, by hand: sockets.other_min = 1
+ok   awk recount, by hand: sockets.peers_max = 3
+ok   awk recount, by hand: sockets.peers_min = 2
+ok   awk recount, by hand: socklist.fd_not_listed_max = 1
+ok   awk recount, by hand: socklist.listed_not_fd_max = 3
+ok   awk recount, by hand: socklist.listed_not_fd_min = 1
+ok   awk recount, by hand: total.first = 9
+ok   awk recount, by hand: total.last = 12
+ok   awk recount, by hand: total.max = 12
+ok   awk recount, by hand: total.min = 9
+ok   awk recount, by hand: total.peak_sample = 4
+ok   awk recount, by hand: window.elapsed_s = 180.000
+ok   awk recount, by hand: window.ledgers = 60
+ok   awk recount, by hand: window.samples = 4
+ok   compare.sh on base: exit code = 0
+ok   compare.sh on base: last line = figures=82 mismatches=0
+ok   compare.sh on base: MATCH lines = 82
+ok   compare.sh on a changed copy: exit code = 0
+ok   compare.sh on a changed copy: total.max = ['MATCH    total.max tool=13 awk=13']
+ok   compare.sh on a run with too few figures: last line = figures=38 mismatches=0
+ok   compare.sh on a run with too few figures: exit code = 1
+ok   compare.sh on mini (not a complete run): exit code = 1
+ok   compare.sh on mini: the limit the tool could not use is a mismatch = ['MISMATCH limit.soft tool=- awk=4']
+ok   compare.sh on mini: it still counts its figures
+checks=768 passed=768 failed=0

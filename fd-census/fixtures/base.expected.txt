@@ -1,0 +1,43 @@
+fdcensus version=1.0
+window samples=4 expected=4 elapsed_s=180.000 ledgers=60 unparsed_lines=0
+container same=yes
+limit soft=40 hard=100 changes=0 fdsize_max=128 nr_open=1048576
+kind name=socket first=3 last=5 min=3 max=5 mean=4.00
+kind name=file first=2 last=2 min=2 max=3 mean=2.25
+kind name=pipe first=1 last=1 min=1 max=2 mean=1.25
+kind name=eventpoll first=1 last=1 min=1 max=1 mean=1.00
+kind name=eventfd first=0 last=1 min=0 max=1 mean=0.25
+kind name=timerfd first=1 last=1 min=1 max=1 mean=1.00
+kind name=chr first=1 last=1 min=1 max=1 mean=1.00
+total first=9 last=12 min=9 max=12 mean=10.75 peak_sample=4
+headroom peak=12 soft=40 used_pct=30.00 free=28 hard_used_pct=12.00
+file kind=file name=nudb.dat first=1 last=1 min=1 max=2
+file kind=file name=state.db first=1 last=1 min=1 max=1
+interval i=2 opened=2 closed=0 reused_numbers=0 total=11
+interval i=3 opened=2 closed=2 reused_numbers=1 total=11
+interval i=4 opened=2 closed=1 reused_numbers=0 total=12
+churn opened=6 closed=3 net=3 reused_numbers=1 intervals=3 opened_per_ledger=0.100
+churnkind kind=socket opened=3 closed=1
+churnkind kind=file opened=1 closed=1
+churnkind kind=pipe opened=1 closed=1
+churnkind kind=eventfd opened=1 closed=0
+sockets fds_min=3 fds_max=5 peers_min=2 peers_max=3 other_min=1 other_max=2
+sockclass class=tcp/ESTAB listed_min=2 listed_max=4 held_min=2 held_max=4
+sockclass class=tcp/LISTEN listed_min=1 listed_max=1 held_min=1 held_max=1
+sockclass class=tcp/TIME-WAIT listed_min=0 listed_max=2 held_min=0 held_max=0
+sockclass class=udp/UNCONN listed_min=1 listed_max=1 held_min=0 held_max=0
+socklist fd_not_listed_max=1 listed_not_fd_min=1 listed_not_fd_max=3 lines_without_inode=0
+epoll sets_min=1 sets_max=1 registered_min=3 registered_max=6 not_open_max=1 sockets_unregistered_min=1 sockets_unregistered_max=2
+host alloc_first=200 alloc_last=220 alloc_min=200 alloc_max=220 file_max=1000 node_share_last_pct=5.45
+check name=run_complete grade=OK samples=4 expected=4 begin=yes end=yes numbered=yes unparsed_lines=0
+check name=container_unchanged grade=OK before and after lines equal
+check name=listing_stable grade=OK samples_changed_while_read=0 gone_lines=0
+check name=limit_read grade=OK soft=40 hard=100 changes=0
+check name=headroom grade=OK used_pct=30.00 limit_pct=50
+check name=growth grade=OK last_minus_first=3 limit=8
+check name=sockets_vs_peers grade=OK other_min=1 other_max=2 span_limit=4
+check name=socket_listing grade=OK fd_not_listed_max=1 limit=2
+check name=epoll grade=OK registered_but_not_open_max=1 limit=2
+check name=deleted_files grade=OK deleted_but_open_max=0
+check name=host_table grade=OK alloc_max=220 file_max=1000 limit_pct=50
+verdict OK ok=11 warn=0 unknown=0

@@ -1,0 +1,114 @@
+@begin collector=1 kernel=test n=4 interval=60
+@container before StartedAt=test RestartCount=0
+@sample 1 t_ns=1000000000000
+lim soft=40 hard=100
+st fdsize=64 threads=5
+nr alloc=200 unused=0 max=1000 nr_open=1048576
+f 0 chr 5:5 0100002 null
+f 1 pipe 700 01 -
+f 3 file 9:100 02500002 state.db
+f 4 socket 501 04002 -
+f 5 socket 502 04002 -
+f 6 eventpoll 67 02000002 -
+e 6 4 8000001f
+e 6 5 8000001f
+e 6 7 19
+ep 6 ok
+f 7 timerfd 67 02000002 -
+f 8 file 9:101 0102002 nudb.dat
+f 9 socket 503 04002 -
+n first=9 second=9
+s 501 tcp LISTEN
+s 502 tcp ESTAB
+s 503 tcp ESTAB
+s 900 udp UNCONN
+led 100 peers=2
+@sample 2 t_ns=1060500000000
+lim soft=40 hard=100
+st fdsize=64 threads=5
+nr alloc=210 unused=0 max=1000 nr_open=1048576
+f 0 chr 5:5 0100002 null
+f 1 pipe 700 01 -
+f 3 file 9:100 02500002 state.db
+f 4 socket 501 04002 -
+f 5 socket 502 04002 -
+f 6 eventpoll 67 02000002 -
+e 6 4 8000001f
+e 6 5 8000001f
+e 6 7 19
+e 6 10 8000001f
+ep 6 ok
+f 7 timerfd 67 02000002 -
+f 8 file 9:101 0102002 nudb.dat
+f 9 socket 503 04002 -
+f 10 socket 504 04002 -
+f 11 file 9:102 0102002 nudb.dat
+n first=11 second=11
+s 501 tcp LISTEN
+s 502 tcp ESTAB
+s 503 tcp ESTAB
+s 504 tcp ESTAB
+s 900 udp UNCONN
+s 0 tcp TIME-WAIT
+led 120 peers=3
+@sample 3 t_ns=1121250000000
+lim soft=40 hard=100
+st fdsize=64 threads=5
+nr alloc=205 unused=0 max=1000 nr_open=1048576
+f 0 chr 5:5 0100002 null
+f 1 pipe 700 01 -
+f 3 file 9:100 02500002 state.db
+f 4 socket 501 04002 -
+f 5 socket 505 04002 -
+f 6 eventpoll 67 02000002 -
+e 6 4 8000001f
+e 6 5 8000001f
+e 6 7 19
+e 6 13 19
+ep 6 ok
+f 7 timerfd 67 02000002 -
+f 9 socket 503 04002 -
+f 10 socket 504 04002 -
+f 11 file 9:102 0102002 nudb.dat
+f 12 pipe 701 01 -
+n first=11 second=11
+s 501 tcp LISTEN
+s 503 tcp ESTAB
+s 504 tcp ESTAB
+s 900 udp UNCONN
+led 141 peers=2
+@sample 4 t_ns=1180000000000
+lim soft=40 hard=100
+st fdsize=128 threads=5
+nr alloc=220 unused=0 max=1000 nr_open=1048576
+f 0 chr 5:5 0100002 null
+f 1 pipe 700 01 -
+f 3 file 9:100 02500002 state.db
+f 4 socket 501 04002 -
+f 5 socket 505 04002 -
+f 6 eventpoll 67 02000002 -
+e 6 4 8000001f
+e 6 5 8000001f
+e 6 7 19
+e 6 10 8000001f
+e 6 13 8000001f
+e 6 8 19
+ep 6 ok
+f 7 timerfd 67 02000002 -
+f 8 eventfd 67 02004002 -
+f 9 socket 503 04002 -
+f 10 socket 504 04002 -
+f 11 file 9:102 0102002 nudb.dat
+f 13 socket 506 04002 -
+n first=12 second=12
+s 501 tcp LISTEN
+s 503 tcp ESTAB
+s 504 tcp ESTAB
+s 505 tcp ESTAB
+s 506 tcp ESTAB
+s 900 udp UNCONN
+s 0 tcp TIME-WAIT
+s 0 tcp TIME-WAIT
+led 160 peers=3
+@container after StartedAt=test RestartCount=0
+@end
