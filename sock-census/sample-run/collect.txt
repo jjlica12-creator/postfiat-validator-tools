@@ -1,0 +1,1056 @@
+@begin collector=1 kernel=7.0.0-1018-aws samples=16 interval_s=60
+@container before StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@ns node_comm=postfiatd net_known=1 pid_known=1 cgroup_known=1 shares_host_net=0
+@sample i=1 t_ns=1798853645720626447
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=127 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81421 passive=75868 fails=32090 resets=688 curr=21
+@done i=1 t_ns=1798853645755735969
+@sample i=2 t_ns=1798853705720723980
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=1 tcp_alloc=41 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81425 passive=75869 fails=32091 resets=688 curr=21
+@done i=2 t_ns=1798853705757647830
+@sample i=3 t_ns=1798853765720724957
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=1 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81427 passive=75871 fails=32092 resets=688 curr=21
+@done i=3 t_ns=1798853765757833568
+@sample i=4 t_ns=1798853825720726759
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=1 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81429 passive=75872 fails=32093 resets=688 curr=21
+@done i=4 t_ns=1798853825758762540
+@sample i=5 t_ns=1798853885720727458
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81429 passive=75872 fails=32093 resets=688 curr=21
+@done i=5 t_ns=1798853885759692382
+@sample i=6 t_ns=1798853945720724335
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=1 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81431 passive=75873 fails=32094 resets=688 curr=21
+@done i=6 t_ns=1798853945757007452
+@sample i=7 t_ns=1798854005720750568
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=124 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=39 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81433 passive=75873 fails=32094 resets=688 curr=21
+@done i=7 t_ns=1798854005759124085
+@sample i=8 t_ns=1798854065720719579
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=2 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81437 passive=75876 fails=32096 resets=688 curr=21
+@done i=8 t_ns=1798854065757062475
+@sample i=9 t_ns=1798854125720715789
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=39 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81437 passive=75876 fails=32096 resets=688 curr=21
+@done i=9 t_ns=1798854125757308279
+@sample i=10 t_ns=1798854185720717587
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81437 passive=75876 fails=32096 resets=688 curr=21
+@done i=10 t_ns=1798854185757589030
+@sample i=11 t_ns=1798854245720745699
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=1 tcp_alloc=39 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81439 passive=75877 fails=32097 resets=688 curr=21
+@done i=11 t_ns=1798854245755503470
+@sample i=12 t_ns=1798854305720769713
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81441 passive=75877 fails=32097 resets=688 curr=21
+@done i=12 t_ns=1798854305761355395
+@sample i=13 t_ns=1798854365720748820
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=125 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=2 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81445 passive=75880 fails=32099 resets=688 curr=21
+@done i=13 t_ns=1798854365756379201
+@sample i=14 t_ns=1798854425720740679
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=125 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81445 passive=75881 fails=32099 resets=688 curr=21
+@done i=14 t_ns=1798854425756412747
+@sample i=15 t_ns=1798854485720760915
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=eph r=loop rport=5005 ino=0 sub=0 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=1 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81447 passive=75882 fails=32100 resets=688 curr=21
+@done i=15 t_ns=1798854485755760464
+@sample i=16 t_ns=1798854545720743893
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=39117 r=wild rport=* ino=8736 sub=0 holders=1
+h ino=8736 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=6005 r=wild rport=* ino=9502 sub=0 holders=1
+h ino=9502 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=loop lport=6006 r=wild rport=* ino=9501 sub=0 holders=1
+h ino=9501 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=1 holders=0
+k fam=4 proto=tcp state=LISTEN l=wild lport=5005 r=wild rport=* ino=9499 sub=0 holders=1
+h ino=9499 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=9500 sub=0 holders=1
+h ino=9500 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=2559 ino=5121726 sub=0 holders=1
+h ino=5121726 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer2 rport=eph ino=4280891 sub=0 holders=1
+h ino=4280891 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=10417 sub=0 holders=1
+h ino=10417 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer4 rport=eph ino=308480 sub=0 holders=1
+h ino=308480 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer5 rport=2559 ino=1520120 sub=0 holders=1
+h ino=1520120 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer6 rport=2559 ino=6351546 sub=0 holders=1
+h ino=6351546 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer7 rport=2559 ino=5903951 sub=0 holders=1
+h ino=5903951 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer8 rport=2559 ino=6350702 sub=0 holders=1
+h ino=6350702 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer9 rport=eph ino=6351649 sub=0 holders=1
+h ino=6351649 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer10 rport=2559 ino=10419 sub=0 holders=1
+h ino=10419 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer11 rport=2559 ino=6987060 sub=0 holders=1
+h ino=6987060 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer12 rport=eph ino=4464465 sub=0 holders=1
+h ino=4464465 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer13 rport=2559 ino=5294214 sub=0 holders=1
+h ino=5294214 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer14 rport=eph ino=4921841 sub=0 holders=1
+h ino=4921841 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer15 rport=2559 ino=10418 sub=0 holders=1
+h ino=10418 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer16 rport=eph ino=6338609 sub=0 holders=1
+h ino=6338609 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer17 rport=eph ino=5261291 sub=0 holders=1
+h ino=5261291 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer18 rport=eph ino=7478627 sub=0 holders=1
+h ino=7478627 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer19 rport=eph ino=1581391 sub=0 holders=1
+h ino=1581391 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer20 rport=eph ino=4646866 sub=0 holders=1
+h ino=4646866 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer21 rport=eph ino=4456761 sub=0 holders=1
+h ino=4456761 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=42669 r=wild rport=* ino=8742 sub=0 holders=1
+h ino=8742 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=9514 sub=0 holders=1
+h ino=9514 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=8724 sub=0 holders=1
+h ino=8724 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=126 gone=0 denied=0 nodefds=26 nsprocs=2 nl_kernel=8
+s4 sockets_used=30 tcp_inuse=26 tcp_orphan=0 tcp_tw=0 tcp_alloc=40 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=81447 passive=75882 fails=32100 resets=688 curr=21
+@done i=16 t_ns=1798854545755671507
+@labels peers=21 others=1
+@container after StartedAt=2026-12-03T18:14:35.702681874Z RestartCount=0
+@end

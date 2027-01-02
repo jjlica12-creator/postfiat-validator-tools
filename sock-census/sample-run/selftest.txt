@@ -1,0 +1,1471 @@
+ok   base: number of output lines
+ok   base line 1 (sockcensus version=1.0.0): number of values
+ok   base line 1 (sockcensus version=1.0.0): sockcensus
+ok   base line 1 (sockcensus version=1.0.0): version
+ok   base line 2 (run declared=3): number of values
+ok   base line 2 (run declared=3): run
+ok   base line 2 (run declared=3): declared
+ok   base line 2 (run declared=3): started
+ok   base line 2 (run declared=3): complete
+ok   base line 2 (run declared=3): interval_s
+ok   base line 2 (run declared=3): window_s
+ok   base line 2 (run declared=3): xlines
+ok   base line 2 (run declared=3): ended
+ok   base line 2 (run declared=3): peers
+ok   base line 2 (run declared=3): others
+ok   base line 3 (container same=1): number of values
+ok   base line 3 (container same=1): container
+ok   base line 3 (container same=1): same
+ok   base line 3 (container same=1): before_started
+ok   base line 3 (container same=1): before_restarts
+ok   base line 3 (container same=1): after_started
+ok   base line 3 (container same=1): after_restarts
+ok   base line 4 (ns node_comm=postfiatd): number of values
+ok   base line 4 (ns node_comm=postfiatd): ns
+ok   base line 4 (ns node_comm=postfiatd): node_comm
+ok   base line 4 (ns node_comm=postfiatd): shares_host_net
+ok   base line 5 (sample i=1): number of values
+ok   base line 5 (sample i=1): sample
+ok   base line 5 (sample i=1): i
+ok   base line 5 (sample i=1): listed
+ok   base line 5 (sample i=1): tcp4
+ok   base line 5 (sample i=1): tcp6
+ok   base line 5 (sample i=1): udp4
+ok   base line 5 (sample i=1): udp6
+ok   base line 5 (sample i=1): raw4
+ok   base line 5 (sample i=1): raw6
+ok   base line 5 (sample i=1): mptcp
+ok   base line 5 (sample i=1): sub
+ok   base line 5 (sample i=1): other
+ok   base line 5 (sample i=1): tw
+ok   base line 5 (sample i=1): estab
+ok   base line 5 (sample i=1): noino
+ok   base line 5 (sample i=1): noholder
+ok   base line 5 (sample i=1): outside
+ok   base line 5 (sample i=1): shared
+ok   base line 5 (sample i=1): wild
+ok   base line 5 (sample i=1): nodeheld
+ok   base line 5 (sample i=1): nodefds
+ok   base line 5 (sample i=1): used
+ok   base line 5 (sample i=1): unlisted
+ok   base line 5 (sample i=1): k_tcp4
+ok   base line 5 (sample i=1): k_tcp6
+ok   base line 5 (sample i=1): k_udp4
+ok   base line 5 (sample i=1): k_udp6
+ok   base line 5 (sample i=1): k_raw4
+ok   base line 5 (sample i=1): k_raw6
+ok   base line 5 (sample i=1): k_tw
+ok   base line 5 (sample i=1): k_estab
+ok   base line 5 (sample i=1): differ
+ok   base line 5 (sample i=1): scanned
+ok   base line 5 (sample i=1): gone
+ok   base line 5 (sample i=1): denied
+ok   base line 5 (sample i=1): nsprocs
+ok   base line 5 (sample i=1): nl_kernel
+ok   base line 5 (sample i=1): new
+ok   base line 5 (sample i=1): closed
+ok   base line 6 (sample i=2): number of values
+ok   base line 6 (sample i=2): sample
+ok   base line 6 (sample i=2): i
+ok   base line 6 (sample i=2): listed
+ok   base line 6 (sample i=2): tcp4
+ok   base line 6 (sample i=2): tcp6
+ok   base line 6 (sample i=2): udp4
+ok   base line 6 (sample i=2): udp6
+ok   base line 6 (sample i=2): raw4
+ok   base line 6 (sample i=2): raw6
+ok   base line 6 (sample i=2): mptcp
+ok   base line 6 (sample i=2): sub
+ok   base line 6 (sample i=2): other
+ok   base line 6 (sample i=2): tw
+ok   base line 6 (sample i=2): estab
+ok   base line 6 (sample i=2): noino
+ok   base line 6 (sample i=2): noholder
+ok   base line 6 (sample i=2): outside
+ok   base line 6 (sample i=2): shared
+ok   base line 6 (sample i=2): wild
+ok   base line 6 (sample i=2): nodeheld
+ok   base line 6 (sample i=2): nodefds
+ok   base line 6 (sample i=2): used
+ok   base line 6 (sample i=2): unlisted
+ok   base line 6 (sample i=2): k_tcp4
+ok   base line 6 (sample i=2): k_tcp6
+ok   base line 6 (sample i=2): k_udp4
+ok   base line 6 (sample i=2): k_udp6
+ok   base line 6 (sample i=2): k_raw4
+ok   base line 6 (sample i=2): k_raw6
+ok   base line 6 (sample i=2): k_tw
+ok   base line 6 (sample i=2): k_estab
+ok   base line 6 (sample i=2): differ
+ok   base line 6 (sample i=2): scanned
+ok   base line 6 (sample i=2): gone
+ok   base line 6 (sample i=2): denied
+ok   base line 6 (sample i=2): nsprocs
+ok   base line 6 (sample i=2): nl_kernel
+ok   base line 6 (sample i=2): new
+ok   base line 6 (sample i=2): closed
+ok   base line 7 (sample i=3): number of values
+ok   base line 7 (sample i=3): sample
+ok   base line 7 (sample i=3): i
+ok   base line 7 (sample i=3): listed
+ok   base line 7 (sample i=3): tcp4
+ok   base line 7 (sample i=3): tcp6
+ok   base line 7 (sample i=3): udp4
+ok   base line 7 (sample i=3): udp6
+ok   base line 7 (sample i=3): raw4
+ok   base line 7 (sample i=3): raw6
+ok   base line 7 (sample i=3): mptcp
+ok   base line 7 (sample i=3): sub
+ok   base line 7 (sample i=3): other
+ok   base line 7 (sample i=3): tw
+ok   base line 7 (sample i=3): estab
+ok   base line 7 (sample i=3): noino
+ok   base line 7 (sample i=3): noholder
+ok   base line 7 (sample i=3): outside
+ok   base line 7 (sample i=3): shared
+ok   base line 7 (sample i=3): wild
+ok   base line 7 (sample i=3): nodeheld
+ok   base line 7 (sample i=3): nodefds
+ok   base line 7 (sample i=3): used
+ok   base line 7 (sample i=3): unlisted
+ok   base line 7 (sample i=3): k_tcp4
+ok   base line 7 (sample i=3): k_tcp6
+ok   base line 7 (sample i=3): k_udp4
+ok   base line 7 (sample i=3): k_udp6
+ok   base line 7 (sample i=3): k_raw4
+ok   base line 7 (sample i=3): k_raw6
+ok   base line 7 (sample i=3): k_tw
+ok   base line 7 (sample i=3): k_estab
+ok   base line 7 (sample i=3): differ
+ok   base line 7 (sample i=3): scanned
+ok   base line 7 (sample i=3): gone
+ok   base line 7 (sample i=3): denied
+ok   base line 7 (sample i=3): nsprocs
+ok   base line 7 (sample i=3): nl_kernel
+ok   base line 7 (sample i=3): new
+ok   base line 7 (sample i=3): closed
+ok   base line 8 (socket n=1): number of values
+ok   base line 8 (socket n=1): socket
+ok   base line 8 (socket n=1): n
+ok   base line 8 (socket n=1): ino
+ok   base line 8 (socket n=1): fam
+ok   base line 8 (socket n=1): proto
+ok   base line 8 (socket n=1): sub
+ok   base line 8 (socket n=1): state
+ok   base line 8 (socket n=1): l
+ok   base line 8 (socket n=1): lport
+ok   base line 8 (socket n=1): r
+ok   base line 8 (socket n=1): rport
+ok   base line 8 (socket n=1): seen
+ok   base line 8 (socket n=1): first
+ok   base line 8 (socket n=1): last
+ok   base line 8 (socket n=1): holders
+ok   base line 8 (socket n=1): inside
+ok   base line 9 (socket n=2): number of values
+ok   base line 9 (socket n=2): socket
+ok   base line 9 (socket n=2): n
+ok   base line 9 (socket n=2): ino
+ok   base line 9 (socket n=2): fam
+ok   base line 9 (socket n=2): proto
+ok   base line 9 (socket n=2): sub
+ok   base line 9 (socket n=2): state
+ok   base line 9 (socket n=2): l
+ok   base line 9 (socket n=2): lport
+ok   base line 9 (socket n=2): r
+ok   base line 9 (socket n=2): rport
+ok   base line 9 (socket n=2): seen
+ok   base line 9 (socket n=2): first
+ok   base line 9 (socket n=2): last
+ok   base line 9 (socket n=2): holders
+ok   base line 9 (socket n=2): inside
+ok   base line 10 (socket n=3): number of values
+ok   base line 10 (socket n=3): socket
+ok   base line 10 (socket n=3): n
+ok   base line 10 (socket n=3): ino
+ok   base line 10 (socket n=3): fam
+ok   base line 10 (socket n=3): proto
+ok   base line 10 (socket n=3): sub
+ok   base line 10 (socket n=3): state
+ok   base line 10 (socket n=3): l
+ok   base line 10 (socket n=3): lport
+ok   base line 10 (socket n=3): r
+ok   base line 10 (socket n=3): rport
+ok   base line 10 (socket n=3): seen
+ok   base line 10 (socket n=3): first
+ok   base line 10 (socket n=3): last
+ok   base line 10 (socket n=3): holders
+ok   base line 10 (socket n=3): inside
+ok   base line 11 (socket n=4): number of values
+ok   base line 11 (socket n=4): socket
+ok   base line 11 (socket n=4): n
+ok   base line 11 (socket n=4): ino
+ok   base line 11 (socket n=4): fam
+ok   base line 11 (socket n=4): proto
+ok   base line 11 (socket n=4): sub
+ok   base line 11 (socket n=4): state
+ok   base line 11 (socket n=4): l
+ok   base line 11 (socket n=4): lport
+ok   base line 11 (socket n=4): r
+ok   base line 11 (socket n=4): rport
+ok   base line 11 (socket n=4): seen
+ok   base line 11 (socket n=4): first
+ok   base line 11 (socket n=4): last
+ok   base line 11 (socket n=4): holders
+ok   base line 11 (socket n=4): inside
+ok   base line 12 (socket n=5): number of values
+ok   base line 12 (socket n=5): socket
+ok   base line 12 (socket n=5): n
+ok   base line 12 (socket n=5): ino
+ok   base line 12 (socket n=5): fam
+ok   base line 12 (socket n=5): proto
+ok   base line 12 (socket n=5): sub
+ok   base line 12 (socket n=5): state
+ok   base line 12 (socket n=5): l
+ok   base line 12 (socket n=5): lport
+ok   base line 12 (socket n=5): r
+ok   base line 12 (socket n=5): rport
+ok   base line 12 (socket n=5): seen
+ok   base line 12 (socket n=5): first
+ok   base line 12 (socket n=5): last
+ok   base line 12 (socket n=5): holders
+ok   base line 12 (socket n=5): inside
+ok   base line 13 (socket n=6): number of values
+ok   base line 13 (socket n=6): socket
+ok   base line 13 (socket n=6): n
+ok   base line 13 (socket n=6): ino
+ok   base line 13 (socket n=6): fam
+ok   base line 13 (socket n=6): proto
+ok   base line 13 (socket n=6): sub
+ok   base line 13 (socket n=6): state
+ok   base line 13 (socket n=6): l
+ok   base line 13 (socket n=6): lport
+ok   base line 13 (socket n=6): r
+ok   base line 13 (socket n=6): rport
+ok   base line 13 (socket n=6): seen
+ok   base line 13 (socket n=6): first
+ok   base line 13 (socket n=6): last
+ok   base line 13 (socket n=6): holders
+ok   base line 13 (socket n=6): inside
+ok   base line 14 (socket n=7): number of values
+ok   base line 14 (socket n=7): socket
+ok   base line 14 (socket n=7): n
+ok   base line 14 (socket n=7): ino
+ok   base line 14 (socket n=7): fam
+ok   base line 14 (socket n=7): proto
+ok   base line 14 (socket n=7): sub
+ok   base line 14 (socket n=7): state
+ok   base line 14 (socket n=7): l
+ok   base line 14 (socket n=7): lport
+ok   base line 14 (socket n=7): r
+ok   base line 14 (socket n=7): rport
+ok   base line 14 (socket n=7): seen
+ok   base line 14 (socket n=7): first
+ok   base line 14 (socket n=7): last
+ok   base line 14 (socket n=7): holders
+ok   base line 14 (socket n=7): inside
+ok   base line 15 (socket n=8): number of values
+ok   base line 15 (socket n=8): socket
+ok   base line 15 (socket n=8): n
+ok   base line 15 (socket n=8): ino
+ok   base line 15 (socket n=8): fam
+ok   base line 15 (socket n=8): proto
+ok   base line 15 (socket n=8): sub
+ok   base line 15 (socket n=8): state
+ok   base line 15 (socket n=8): l
+ok   base line 15 (socket n=8): lport
+ok   base line 15 (socket n=8): r
+ok   base line 15 (socket n=8): rport
+ok   base line 15 (socket n=8): seen
+ok   base line 15 (socket n=8): first
+ok   base line 15 (socket n=8): last
+ok   base line 15 (socket n=8): holders
+ok   base line 15 (socket n=8): inside
+ok   base line 16 (socket n=9): number of values
+ok   base line 16 (socket n=9): socket
+ok   base line 16 (socket n=9): n
+ok   base line 16 (socket n=9): ino
+ok   base line 16 (socket n=9): fam
+ok   base line 16 (socket n=9): proto
+ok   base line 16 (socket n=9): sub
+ok   base line 16 (socket n=9): state
+ok   base line 16 (socket n=9): l
+ok   base line 16 (socket n=9): lport
+ok   base line 16 (socket n=9): r
+ok   base line 16 (socket n=9): rport
+ok   base line 16 (socket n=9): seen
+ok   base line 16 (socket n=9): first
+ok   base line 16 (socket n=9): last
+ok   base line 16 (socket n=9): holders
+ok   base line 16 (socket n=9): inside
+ok   base line 17 (socket n=10): number of values
+ok   base line 17 (socket n=10): socket
+ok   base line 17 (socket n=10): n
+ok   base line 17 (socket n=10): ino
+ok   base line 17 (socket n=10): fam
+ok   base line 17 (socket n=10): proto
+ok   base line 17 (socket n=10): sub
+ok   base line 17 (socket n=10): state
+ok   base line 17 (socket n=10): l
+ok   base line 17 (socket n=10): lport
+ok   base line 17 (socket n=10): r
+ok   base line 17 (socket n=10): rport
+ok   base line 17 (socket n=10): seen
+ok   base line 17 (socket n=10): first
+ok   base line 17 (socket n=10): last
+ok   base line 17 (socket n=10): holders
+ok   base line 17 (socket n=10): inside
+ok   base line 18 (socket n=11): number of values
+ok   base line 18 (socket n=11): socket
+ok   base line 18 (socket n=11): n
+ok   base line 18 (socket n=11): ino
+ok   base line 18 (socket n=11): fam
+ok   base line 18 (socket n=11): proto
+ok   base line 18 (socket n=11): sub
+ok   base line 18 (socket n=11): state
+ok   base line 18 (socket n=11): l
+ok   base line 18 (socket n=11): lport
+ok   base line 18 (socket n=11): r
+ok   base line 18 (socket n=11): rport
+ok   base line 18 (socket n=11): seen
+ok   base line 18 (socket n=11): first
+ok   base line 18 (socket n=11): last
+ok   base line 18 (socket n=11): holders
+ok   base line 18 (socket n=11): inside
+ok   base line 19 (holder who=node): number of values
+ok   base line 19 (holder who=node): holder
+ok   base line 19 (holder who=node): who
+ok   base line 19 (holder who=node): comm
+ok   base line 19 (holder who=node): sockets
+ok   base line 19 (holder who=node): inside
+ok   base line 19 (holder who=node): netns
+ok   base line 19 (holder who=node): pidns
+ok   base line 19 (holder who=node): cgroup
+ok   base line 19 (holder who=node): listeners
+ok   base line 19 (holder who=node): connected
+ok   base line 19 (holder who=node): other
+ok   base line 20 (holder who=o1): number of values
+ok   base line 20 (holder who=o1): holder
+ok   base line 20 (holder who=o1): who
+ok   base line 20 (holder who=o1): comm
+ok   base line 20 (holder who=o1): sockets
+ok   base line 20 (holder who=o1): inside
+ok   base line 20 (holder who=o1): netns
+ok   base line 20 (holder who=o1): pidns
+ok   base line 20 (holder who=o1): cgroup
+ok   base line 20 (holder who=o1): listeners
+ok   base line 20 (holder who=o1): connected
+ok   base line 20 (holder who=o1): other
+ok   base line 21 (listener proto=udp): number of values
+ok   base line 21 (listener proto=udp): listener
+ok   base line 21 (listener proto=udp): proto
+ok   base line 21 (listener proto=udp): fam
+ok   base line 21 (listener proto=udp): l
+ok   base line 21 (listener proto=udp): lport
+ok   base line 21 (listener proto=udp): who
+ok   base line 21 (listener proto=udp): comm
+ok   base line 21 (listener proto=udp): inside
+ok   base line 21 (listener proto=udp): seen
+ok   base line 22 (listener proto=tcp): number of values
+ok   base line 22 (listener proto=tcp): listener
+ok   base line 22 (listener proto=tcp): proto
+ok   base line 22 (listener proto=tcp): fam
+ok   base line 22 (listener proto=tcp): l
+ok   base line 22 (listener proto=tcp): lport
+ok   base line 22 (listener proto=tcp): who
+ok   base line 22 (listener proto=tcp): comm
+ok   base line 22 (listener proto=tcp): inside
+ok   base line 22 (listener proto=tcp): seen
+ok   base line 23 (listener proto=tcp): number of values
+ok   base line 23 (listener proto=tcp): listener
+ok   base line 23 (listener proto=tcp): proto
+ok   base line 23 (listener proto=tcp): fam
+ok   base line 23 (listener proto=tcp): l
+ok   base line 23 (listener proto=tcp): lport
+ok   base line 23 (listener proto=tcp): who
+ok   base line 23 (listener proto=tcp): comm
+ok   base line 23 (listener proto=tcp): inside
+ok   base line 23 (listener proto=tcp): seen
+ok   base line 24 (listener proto=tcp): number of values
+ok   base line 24 (listener proto=tcp): listener
+ok   base line 24 (listener proto=tcp): proto
+ok   base line 24 (listener proto=tcp): fam
+ok   base line 24 (listener proto=tcp): l
+ok   base line 24 (listener proto=tcp): lport
+ok   base line 24 (listener proto=tcp): who
+ok   base line 24 (listener proto=tcp): comm
+ok   base line 24 (listener proto=tcp): inside
+ok   base line 24 (listener proto=tcp): seen
+ok   base line 25 (listener proto=mptcp): number of values
+ok   base line 25 (listener proto=mptcp): listener
+ok   base line 25 (listener proto=mptcp): proto
+ok   base line 25 (listener proto=mptcp): fam
+ok   base line 25 (listener proto=mptcp): l
+ok   base line 25 (listener proto=mptcp): lport
+ok   base line 25 (listener proto=mptcp): who
+ok   base line 25 (listener proto=mptcp): comm
+ok   base line 25 (listener proto=mptcp): inside
+ok   base line 25 (listener proto=mptcp): seen
+ok   base line 26 (listener proto=tcp): number of values
+ok   base line 26 (listener proto=tcp): listener
+ok   base line 26 (listener proto=tcp): proto
+ok   base line 26 (listener proto=tcp): fam
+ok   base line 26 (listener proto=tcp): l
+ok   base line 26 (listener proto=tcp): lport
+ok   base line 26 (listener proto=tcp): who
+ok   base line 26 (listener proto=tcp): comm
+ok   base line 26 (listener proto=tcp): inside
+ok   base line 26 (listener proto=tcp): seen
+ok   base line 27 (churn opened=3): number of values
+ok   base line 27 (churn opened=3): churn
+ok   base line 27 (churn opened=3): opened
+ok   base line 27 (churn opened=3): active
+ok   base line 27 (churn opened=3): passive
+ok   base line 27 (churn opened=3): failed
+ok   base line 27 (churn opened=3): resets
+ok   base line 27 (churn opened=3): seen_new
+ok   base line 27 (churn opened=3): seen_closed
+ok   base line 27 (churn opened=3): unseen
+ok   base line 27 (churn opened=3): tw_max
+ok   base line 28 (check inputs): number of values
+ok   base line 28 (check inputs): check
+ok   base line 28 (check inputs): inputs
+ok   base line 28 (check inputs): grade
+ok   base line 28 (check inputs): declared
+ok   base line 28 (check inputs): complete
+ok   base line 28 (check inputs): xlines
+ok   base line 28 (check inputs): ended
+ok   base line 29 (check restart): number of values
+ok   base line 29 (check restart): check
+ok   base line 29 (check restart): restart
+ok   base line 29 (check restart): grade
+ok   base line 29 (check restart): same
+ok   base line 30 (check holders): number of values
+ok   base line 30 (check holders): check
+ok   base line 30 (check holders): holders
+ok   base line 30 (check holders): grade
+ok   base line 30 (check holders): unheld
+ok   base line 30 (check holders): kernel_only
+ok   base line 30 (check holders): listed
+ok   base line 31 (check outside): number of values
+ok   base line 31 (check outside): check
+ok   base line 31 (check outside): outside
+ok   base line 31 (check outside): grade
+ok   base line 31 (check outside): outside
+ok   base line 31 (check outside): expected
+ok   base line 31 (check outside): unexpected
+ok   base line 32 (check shared): number of values
+ok   base line 32 (check shared): check
+ok   base line 32 (check shared): shared
+ok   base line 32 (check shared): grade
+ok   base line 32 (check shared): shared
+ok   base line 33 (check wildcard): number of values
+ok   base line 33 (check wildcard): check
+ok   base line 33 (check wildcard): wildcard
+ok   base line 33 (check wildcard): grade
+ok   base line 33 (check wildcard): wild
+ok   base line 33 (check wildcard): expected
+ok   base line 33 (check wildcard): unexpected
+ok   base line 33 (check wildcard): ports
+ok   base line 34 (check sockstat): number of values
+ok   base line 34 (check sockstat): check
+ok   base line 34 (check sockstat): sockstat
+ok   base line 34 (check sockstat): grade
+ok   base line 34 (check sockstat): compared
+ok   base line 34 (check sockstat): differ
+ok   base line 34 (check sockstat): first
+ok   base line 35 (check nodefds): number of values
+ok   base line 35 (check nodefds): check
+ok   base line 35 (check nodefds): nodefds
+ok   base line 35 (check nodefds): grade
+ok   base line 35 (check nodefds): differ_samples
+ok   base line 35 (check nodefds): min_gap
+ok   base line 35 (check nodefds): max_gap
+ok   base line 36 (check unlisted): number of values
+ok   base line 36 (check unlisted): check
+ok   base line 36 (check unlisted): unlisted
+ok   base line 36 (check unlisted): grade
+ok   base line 36 (check unlisted): nonzero_samples
+ok   base line 36 (check unlisted): min
+ok   base line 36 (check unlisted): max
+ok   base line 37 (check coverage): number of values
+ok   base line 37 (check coverage): check
+ok   base line 37 (check coverage): coverage
+ok   base line 37 (check coverage): grade
+ok   base line 37 (check coverage): opened
+ok   base line 37 (check coverage): failed
+ok   base line 37 (check coverage): seen_new
+ok   base line 37 (check coverage): unseen
+ok   base line 38 (verdict grade=OK): number of values
+ok   base line 38 (verdict grade=OK): verdict
+ok   base line 38 (verdict grade=OK): grade
+ok   base line 38 (verdict grade=OK): ok
+ok   base line 38 (verdict grade=OK): warn
+ok   base line 38 (verdict grade=OK): unknown
+ok   busy: number of output lines
+ok   busy line 1 (sockcensus version=1.0.0): number of values
+ok   busy line 1 (sockcensus version=1.0.0): sockcensus
+ok   busy line 1 (sockcensus version=1.0.0): version
+ok   busy line 2 (run declared=2): number of values
+ok   busy line 2 (run declared=2): run
+ok   busy line 2 (run declared=2): declared
+ok   busy line 2 (run declared=2): started
+ok   busy line 2 (run declared=2): complete
+ok   busy line 2 (run declared=2): interval_s
+ok   busy line 2 (run declared=2): window_s
+ok   busy line 2 (run declared=2): xlines
+ok   busy line 2 (run declared=2): ended
+ok   busy line 2 (run declared=2): peers
+ok   busy line 2 (run declared=2): others
+ok   busy line 3 (container same=0): number of values
+ok   busy line 3 (container same=0): container
+ok   busy line 3 (container same=0): same
+ok   busy line 3 (container same=0): before_started
+ok   busy line 3 (container same=0): before_restarts
+ok   busy line 3 (container same=0): after_started
+ok   busy line 3 (container same=0): after_restarts
+ok   busy line 4 (ns node_comm=postfiatd): number of values
+ok   busy line 4 (ns node_comm=postfiatd): ns
+ok   busy line 4 (ns node_comm=postfiatd): node_comm
+ok   busy line 4 (ns node_comm=postfiatd): shares_host_net
+ok   busy line 5 (sample i=1): number of values
+ok   busy line 5 (sample i=1): sample
+ok   busy line 5 (sample i=1): i
+ok   busy line 5 (sample i=1): listed
+ok   busy line 5 (sample i=1): tcp4
+ok   busy line 5 (sample i=1): tcp6
+ok   busy line 5 (sample i=1): udp4
+ok   busy line 5 (sample i=1): udp6
+ok   busy line 5 (sample i=1): raw4
+ok   busy line 5 (sample i=1): raw6
+ok   busy line 5 (sample i=1): mptcp
+ok   busy line 5 (sample i=1): sub
+ok   busy line 5 (sample i=1): other
+ok   busy line 5 (sample i=1): tw
+ok   busy line 5 (sample i=1): estab
+ok   busy line 5 (sample i=1): noino
+ok   busy line 5 (sample i=1): noholder
+ok   busy line 5 (sample i=1): outside
+ok   busy line 5 (sample i=1): shared
+ok   busy line 5 (sample i=1): wild
+ok   busy line 5 (sample i=1): nodeheld
+ok   busy line 5 (sample i=1): nodefds
+ok   busy line 5 (sample i=1): used
+ok   busy line 5 (sample i=1): unlisted
+ok   busy line 5 (sample i=1): k_tcp4
+ok   busy line 5 (sample i=1): k_tcp6
+ok   busy line 5 (sample i=1): k_udp4
+ok   busy line 5 (sample i=1): k_udp6
+ok   busy line 5 (sample i=1): k_raw4
+ok   busy line 5 (sample i=1): k_raw6
+ok   busy line 5 (sample i=1): k_tw
+ok   busy line 5 (sample i=1): k_estab
+ok   busy line 5 (sample i=1): differ
+ok   busy line 5 (sample i=1): scanned
+ok   busy line 5 (sample i=1): gone
+ok   busy line 5 (sample i=1): denied
+ok   busy line 5 (sample i=1): nsprocs
+ok   busy line 5 (sample i=1): nl_kernel
+ok   busy line 5 (sample i=1): new
+ok   busy line 5 (sample i=1): closed
+ok   busy line 6 (sample i=2): number of values
+ok   busy line 6 (sample i=2): sample
+ok   busy line 6 (sample i=2): i
+ok   busy line 6 (sample i=2): listed
+ok   busy line 6 (sample i=2): tcp4
+ok   busy line 6 (sample i=2): tcp6
+ok   busy line 6 (sample i=2): udp4
+ok   busy line 6 (sample i=2): udp6
+ok   busy line 6 (sample i=2): raw4
+ok   busy line 6 (sample i=2): raw6
+ok   busy line 6 (sample i=2): mptcp
+ok   busy line 6 (sample i=2): sub
+ok   busy line 6 (sample i=2): other
+ok   busy line 6 (sample i=2): tw
+ok   busy line 6 (sample i=2): estab
+ok   busy line 6 (sample i=2): noino
+ok   busy line 6 (sample i=2): noholder
+ok   busy line 6 (sample i=2): outside
+ok   busy line 6 (sample i=2): shared
+ok   busy line 6 (sample i=2): wild
+ok   busy line 6 (sample i=2): nodeheld
+ok   busy line 6 (sample i=2): nodefds
+ok   busy line 6 (sample i=2): used
+ok   busy line 6 (sample i=2): unlisted
+ok   busy line 6 (sample i=2): k_tcp4
+ok   busy line 6 (sample i=2): k_tcp6
+ok   busy line 6 (sample i=2): k_udp4
+ok   busy line 6 (sample i=2): k_udp6
+ok   busy line 6 (sample i=2): k_raw4
+ok   busy line 6 (sample i=2): k_raw6
+ok   busy line 6 (sample i=2): k_tw
+ok   busy line 6 (sample i=2): k_estab
+ok   busy line 6 (sample i=2): differ
+ok   busy line 6 (sample i=2): scanned
+ok   busy line 6 (sample i=2): gone
+ok   busy line 6 (sample i=2): denied
+ok   busy line 6 (sample i=2): nsprocs
+ok   busy line 6 (sample i=2): nl_kernel
+ok   busy line 6 (sample i=2): new
+ok   busy line 6 (sample i=2): closed
+ok   busy line 7 (socket n=1): number of values
+ok   busy line 7 (socket n=1): socket
+ok   busy line 7 (socket n=1): n
+ok   busy line 7 (socket n=1): ino
+ok   busy line 7 (socket n=1): fam
+ok   busy line 7 (socket n=1): proto
+ok   busy line 7 (socket n=1): sub
+ok   busy line 7 (socket n=1): state
+ok   busy line 7 (socket n=1): l
+ok   busy line 7 (socket n=1): lport
+ok   busy line 7 (socket n=1): r
+ok   busy line 7 (socket n=1): rport
+ok   busy line 7 (socket n=1): seen
+ok   busy line 7 (socket n=1): first
+ok   busy line 7 (socket n=1): last
+ok   busy line 7 (socket n=1): holders
+ok   busy line 7 (socket n=1): inside
+ok   busy line 8 (socket n=2): number of values
+ok   busy line 8 (socket n=2): socket
+ok   busy line 8 (socket n=2): n
+ok   busy line 8 (socket n=2): ino
+ok   busy line 8 (socket n=2): fam
+ok   busy line 8 (socket n=2): proto
+ok   busy line 8 (socket n=2): sub
+ok   busy line 8 (socket n=2): state
+ok   busy line 8 (socket n=2): l
+ok   busy line 8 (socket n=2): lport
+ok   busy line 8 (socket n=2): r
+ok   busy line 8 (socket n=2): rport
+ok   busy line 8 (socket n=2): seen
+ok   busy line 8 (socket n=2): first
+ok   busy line 8 (socket n=2): last
+ok   busy line 8 (socket n=2): holders
+ok   busy line 8 (socket n=2): inside
+ok   busy line 9 (socket n=3): number of values
+ok   busy line 9 (socket n=3): socket
+ok   busy line 9 (socket n=3): n
+ok   busy line 9 (socket n=3): ino
+ok   busy line 9 (socket n=3): fam
+ok   busy line 9 (socket n=3): proto
+ok   busy line 9 (socket n=3): sub
+ok   busy line 9 (socket n=3): state
+ok   busy line 9 (socket n=3): l
+ok   busy line 9 (socket n=3): lport
+ok   busy line 9 (socket n=3): r
+ok   busy line 9 (socket n=3): rport
+ok   busy line 9 (socket n=3): seen
+ok   busy line 9 (socket n=3): first
+ok   busy line 9 (socket n=3): last
+ok   busy line 9 (socket n=3): holders
+ok   busy line 9 (socket n=3): inside
+ok   busy line 10 (socket n=4): number of values
+ok   busy line 10 (socket n=4): socket
+ok   busy line 10 (socket n=4): n
+ok   busy line 10 (socket n=4): ino
+ok   busy line 10 (socket n=4): fam
+ok   busy line 10 (socket n=4): proto
+ok   busy line 10 (socket n=4): sub
+ok   busy line 10 (socket n=4): state
+ok   busy line 10 (socket n=4): l
+ok   busy line 10 (socket n=4): lport
+ok   busy line 10 (socket n=4): r
+ok   busy line 10 (socket n=4): rport
+ok   busy line 10 (socket n=4): seen
+ok   busy line 10 (socket n=4): first
+ok   busy line 10 (socket n=4): last
+ok   busy line 10 (socket n=4): holders
+ok   busy line 10 (socket n=4): inside
+ok   busy line 11 (socket n=5): number of values
+ok   busy line 11 (socket n=5): socket
+ok   busy line 11 (socket n=5): n
+ok   busy line 11 (socket n=5): ino
+ok   busy line 11 (socket n=5): fam
+ok   busy line 11 (socket n=5): proto
+ok   busy line 11 (socket n=5): sub
+ok   busy line 11 (socket n=5): state
+ok   busy line 11 (socket n=5): l
+ok   busy line 11 (socket n=5): lport
+ok   busy line 11 (socket n=5): r
+ok   busy line 11 (socket n=5): rport
+ok   busy line 11 (socket n=5): seen
+ok   busy line 11 (socket n=5): first
+ok   busy line 11 (socket n=5): last
+ok   busy line 11 (socket n=5): holders
+ok   busy line 11 (socket n=5): inside
+ok   busy line 12 (socket n=6): number of values
+ok   busy line 12 (socket n=6): socket
+ok   busy line 12 (socket n=6): n
+ok   busy line 12 (socket n=6): ino
+ok   busy line 12 (socket n=6): fam
+ok   busy line 12 (socket n=6): proto
+ok   busy line 12 (socket n=6): sub
+ok   busy line 12 (socket n=6): state
+ok   busy line 12 (socket n=6): l
+ok   busy line 12 (socket n=6): lport
+ok   busy line 12 (socket n=6): r
+ok   busy line 12 (socket n=6): rport
+ok   busy line 12 (socket n=6): seen
+ok   busy line 12 (socket n=6): first
+ok   busy line 12 (socket n=6): last
+ok   busy line 12 (socket n=6): holders
+ok   busy line 12 (socket n=6): inside
+ok   busy line 13 (socket n=7): number of values
+ok   busy line 13 (socket n=7): socket
+ok   busy line 13 (socket n=7): n
+ok   busy line 13 (socket n=7): ino
+ok   busy line 13 (socket n=7): fam
+ok   busy line 13 (socket n=7): proto
+ok   busy line 13 (socket n=7): sub
+ok   busy line 13 (socket n=7): state
+ok   busy line 13 (socket n=7): l
+ok   busy line 13 (socket n=7): lport
+ok   busy line 13 (socket n=7): r
+ok   busy line 13 (socket n=7): rport
+ok   busy line 13 (socket n=7): seen
+ok   busy line 13 (socket n=7): first
+ok   busy line 13 (socket n=7): last
+ok   busy line 13 (socket n=7): holders
+ok   busy line 13 (socket n=7): inside
+ok   busy line 14 (socket n=8): number of values
+ok   busy line 14 (socket n=8): socket
+ok   busy line 14 (socket n=8): n
+ok   busy line 14 (socket n=8): ino
+ok   busy line 14 (socket n=8): fam
+ok   busy line 14 (socket n=8): proto
+ok   busy line 14 (socket n=8): sub
+ok   busy line 14 (socket n=8): state
+ok   busy line 14 (socket n=8): l
+ok   busy line 14 (socket n=8): lport
+ok   busy line 14 (socket n=8): r
+ok   busy line 14 (socket n=8): rport
+ok   busy line 14 (socket n=8): seen
+ok   busy line 14 (socket n=8): first
+ok   busy line 14 (socket n=8): last
+ok   busy line 14 (socket n=8): holders
+ok   busy line 14 (socket n=8): inside
+ok   busy line 15 (socket n=9): number of values
+ok   busy line 15 (socket n=9): socket
+ok   busy line 15 (socket n=9): n
+ok   busy line 15 (socket n=9): ino
+ok   busy line 15 (socket n=9): fam
+ok   busy line 15 (socket n=9): proto
+ok   busy line 15 (socket n=9): sub
+ok   busy line 15 (socket n=9): state
+ok   busy line 15 (socket n=9): l
+ok   busy line 15 (socket n=9): lport
+ok   busy line 15 (socket n=9): r
+ok   busy line 15 (socket n=9): rport
+ok   busy line 15 (socket n=9): seen
+ok   busy line 15 (socket n=9): first
+ok   busy line 15 (socket n=9): last
+ok   busy line 15 (socket n=9): holders
+ok   busy line 15 (socket n=9): inside
+ok   busy line 16 (socket n=10): number of values
+ok   busy line 16 (socket n=10): socket
+ok   busy line 16 (socket n=10): n
+ok   busy line 16 (socket n=10): ino
+ok   busy line 16 (socket n=10): fam
+ok   busy line 16 (socket n=10): proto
+ok   busy line 16 (socket n=10): sub
+ok   busy line 16 (socket n=10): state
+ok   busy line 16 (socket n=10): l
+ok   busy line 16 (socket n=10): lport
+ok   busy line 16 (socket n=10): r
+ok   busy line 16 (socket n=10): rport
+ok   busy line 16 (socket n=10): seen
+ok   busy line 16 (socket n=10): first
+ok   busy line 16 (socket n=10): last
+ok   busy line 16 (socket n=10): holders
+ok   busy line 16 (socket n=10): inside
+ok   busy line 17 (socket n=11): number of values
+ok   busy line 17 (socket n=11): socket
+ok   busy line 17 (socket n=11): n
+ok   busy line 17 (socket n=11): ino
+ok   busy line 17 (socket n=11): fam
+ok   busy line 17 (socket n=11): proto
+ok   busy line 17 (socket n=11): sub
+ok   busy line 17 (socket n=11): state
+ok   busy line 17 (socket n=11): l
+ok   busy line 17 (socket n=11): lport
+ok   busy line 17 (socket n=11): r
+ok   busy line 17 (socket n=11): rport
+ok   busy line 17 (socket n=11): seen
+ok   busy line 17 (socket n=11): first
+ok   busy line 17 (socket n=11): last
+ok   busy line 17 (socket n=11): holders
+ok   busy line 17 (socket n=11): inside
+ok   busy line 18 (socket n=12): number of values
+ok   busy line 18 (socket n=12): socket
+ok   busy line 18 (socket n=12): n
+ok   busy line 18 (socket n=12): ino
+ok   busy line 18 (socket n=12): fam
+ok   busy line 18 (socket n=12): proto
+ok   busy line 18 (socket n=12): sub
+ok   busy line 18 (socket n=12): state
+ok   busy line 18 (socket n=12): l
+ok   busy line 18 (socket n=12): lport
+ok   busy line 18 (socket n=12): r
+ok   busy line 18 (socket n=12): rport
+ok   busy line 18 (socket n=12): seen
+ok   busy line 18 (socket n=12): first
+ok   busy line 18 (socket n=12): last
+ok   busy line 18 (socket n=12): holders
+ok   busy line 18 (socket n=12): inside
+ok   busy line 19 (socket n=13): number of values
+ok   busy line 19 (socket n=13): socket
+ok   busy line 19 (socket n=13): n
+ok   busy line 19 (socket n=13): ino
+ok   busy line 19 (socket n=13): fam
+ok   busy line 19 (socket n=13): proto
+ok   busy line 19 (socket n=13): sub
+ok   busy line 19 (socket n=13): state
+ok   busy line 19 (socket n=13): l
+ok   busy line 19 (socket n=13): lport
+ok   busy line 19 (socket n=13): r
+ok   busy line 19 (socket n=13): rport
+ok   busy line 19 (socket n=13): seen
+ok   busy line 19 (socket n=13): first
+ok   busy line 19 (socket n=13): last
+ok   busy line 19 (socket n=13): holders
+ok   busy line 19 (socket n=13): inside
+ok   busy line 20 (socket n=14): number of values
+ok   busy line 20 (socket n=14): socket
+ok   busy line 20 (socket n=14): n
+ok   busy line 20 (socket n=14): ino
+ok   busy line 20 (socket n=14): fam
+ok   busy line 20 (socket n=14): proto
+ok   busy line 20 (socket n=14): sub
+ok   busy line 20 (socket n=14): state
+ok   busy line 20 (socket n=14): l
+ok   busy line 20 (socket n=14): lport
+ok   busy line 20 (socket n=14): r
+ok   busy line 20 (socket n=14): rport
+ok   busy line 20 (socket n=14): seen
+ok   busy line 20 (socket n=14): first
+ok   busy line 20 (socket n=14): last
+ok   busy line 20 (socket n=14): holders
+ok   busy line 20 (socket n=14): inside
+ok   busy line 21 (socket n=15): number of values
+ok   busy line 21 (socket n=15): socket
+ok   busy line 21 (socket n=15): n
+ok   busy line 21 (socket n=15): ino
+ok   busy line 21 (socket n=15): fam
+ok   busy line 21 (socket n=15): proto
+ok   busy line 21 (socket n=15): sub
+ok   busy line 21 (socket n=15): state
+ok   busy line 21 (socket n=15): l
+ok   busy line 21 (socket n=15): lport
+ok   busy line 21 (socket n=15): r
+ok   busy line 21 (socket n=15): rport
+ok   busy line 21 (socket n=15): seen
+ok   busy line 21 (socket n=15): first
+ok   busy line 21 (socket n=15): last
+ok   busy line 21 (socket n=15): holders
+ok   busy line 21 (socket n=15): inside
+ok   busy line 22 (socket n=16): number of values
+ok   busy line 22 (socket n=16): socket
+ok   busy line 22 (socket n=16): n
+ok   busy line 22 (socket n=16): ino
+ok   busy line 22 (socket n=16): fam
+ok   busy line 22 (socket n=16): proto
+ok   busy line 22 (socket n=16): sub
+ok   busy line 22 (socket n=16): state
+ok   busy line 22 (socket n=16): l
+ok   busy line 22 (socket n=16): lport
+ok   busy line 22 (socket n=16): r
+ok   busy line 22 (socket n=16): rport
+ok   busy line 22 (socket n=16): seen
+ok   busy line 22 (socket n=16): first
+ok   busy line 22 (socket n=16): last
+ok   busy line 22 (socket n=16): holders
+ok   busy line 22 (socket n=16): inside
+ok   busy line 23 (socket n=17): number of values
+ok   busy line 23 (socket n=17): socket
+ok   busy line 23 (socket n=17): n
+ok   busy line 23 (socket n=17): ino
+ok   busy line 23 (socket n=17): fam
+ok   busy line 23 (socket n=17): proto
+ok   busy line 23 (socket n=17): sub
+ok   busy line 23 (socket n=17): state
+ok   busy line 23 (socket n=17): l
+ok   busy line 23 (socket n=17): lport
+ok   busy line 23 (socket n=17): r
+ok   busy line 23 (socket n=17): rport
+ok   busy line 23 (socket n=17): seen
+ok   busy line 23 (socket n=17): first
+ok   busy line 23 (socket n=17): last
+ok   busy line 23 (socket n=17): holders
+ok   busy line 23 (socket n=17): inside
+ok   busy line 24 (socket n=18): number of values
+ok   busy line 24 (socket n=18): socket
+ok   busy line 24 (socket n=18): n
+ok   busy line 24 (socket n=18): ino
+ok   busy line 24 (socket n=18): fam
+ok   busy line 24 (socket n=18): proto
+ok   busy line 24 (socket n=18): sub
+ok   busy line 24 (socket n=18): state
+ok   busy line 24 (socket n=18): l
+ok   busy line 24 (socket n=18): lport
+ok   busy line 24 (socket n=18): r
+ok   busy line 24 (socket n=18): rport
+ok   busy line 24 (socket n=18): seen
+ok   busy line 24 (socket n=18): first
+ok   busy line 24 (socket n=18): last
+ok   busy line 24 (socket n=18): holders
+ok   busy line 24 (socket n=18): inside
+ok   busy line 25 (socket n=19): number of values
+ok   busy line 25 (socket n=19): socket
+ok   busy line 25 (socket n=19): n
+ok   busy line 25 (socket n=19): ino
+ok   busy line 25 (socket n=19): fam
+ok   busy line 25 (socket n=19): proto
+ok   busy line 25 (socket n=19): sub
+ok   busy line 25 (socket n=19): state
+ok   busy line 25 (socket n=19): l
+ok   busy line 25 (socket n=19): lport
+ok   busy line 25 (socket n=19): r
+ok   busy line 25 (socket n=19): rport
+ok   busy line 25 (socket n=19): seen
+ok   busy line 25 (socket n=19): first
+ok   busy line 25 (socket n=19): last
+ok   busy line 25 (socket n=19): holders
+ok   busy line 25 (socket n=19): inside
+ok   busy line 26 (holder who=node): number of values
+ok   busy line 26 (holder who=node): holder
+ok   busy line 26 (holder who=node): who
+ok   busy line 26 (holder who=node): comm
+ok   busy line 26 (holder who=node): sockets
+ok   busy line 26 (holder who=node): inside
+ok   busy line 26 (holder who=node): netns
+ok   busy line 26 (holder who=node): pidns
+ok   busy line 26 (holder who=node): cgroup
+ok   busy line 26 (holder who=node): listeners
+ok   busy line 26 (holder who=node): connected
+ok   busy line 26 (holder who=node): other
+ok   busy line 27 (holder who=o1): number of values
+ok   busy line 27 (holder who=o1): holder
+ok   busy line 27 (holder who=o1): who
+ok   busy line 27 (holder who=o1): comm
+ok   busy line 27 (holder who=o1): sockets
+ok   busy line 27 (holder who=o1): inside
+ok   busy line 27 (holder who=o1): netns
+ok   busy line 27 (holder who=o1): pidns
+ok   busy line 27 (holder who=o1): cgroup
+ok   busy line 27 (holder who=o1): listeners
+ok   busy line 27 (holder who=o1): connected
+ok   busy line 27 (holder who=o1): other
+ok   busy line 28 (holder who=o2): number of values
+ok   busy line 28 (holder who=o2): holder
+ok   busy line 28 (holder who=o2): who
+ok   busy line 28 (holder who=o2): comm
+ok   busy line 28 (holder who=o2): sockets
+ok   busy line 28 (holder who=o2): inside
+ok   busy line 28 (holder who=o2): netns
+ok   busy line 28 (holder who=o2): pidns
+ok   busy line 28 (holder who=o2): cgroup
+ok   busy line 28 (holder who=o2): listeners
+ok   busy line 28 (holder who=o2): connected
+ok   busy line 28 (holder who=o2): other
+ok   busy line 29 (holder who=o3): number of values
+ok   busy line 29 (holder who=o3): holder
+ok   busy line 29 (holder who=o3): who
+ok   busy line 29 (holder who=o3): comm
+ok   busy line 29 (holder who=o3): sockets
+ok   busy line 29 (holder who=o3): inside
+ok   busy line 29 (holder who=o3): netns
+ok   busy line 29 (holder who=o3): pidns
+ok   busy line 29 (holder who=o3): cgroup
+ok   busy line 29 (holder who=o3): listeners
+ok   busy line 29 (holder who=o3): connected
+ok   busy line 29 (holder who=o3): other
+ok   busy line 30 (listener proto=udp): number of values
+ok   busy line 30 (listener proto=udp): listener
+ok   busy line 30 (listener proto=udp): proto
+ok   busy line 30 (listener proto=udp): fam
+ok   busy line 30 (listener proto=udp): l
+ok   busy line 30 (listener proto=udp): lport
+ok   busy line 30 (listener proto=udp): who
+ok   busy line 30 (listener proto=udp): comm
+ok   busy line 30 (listener proto=udp): inside
+ok   busy line 30 (listener proto=udp): seen
+ok   busy line 31 (listener proto=udp): number of values
+ok   busy line 31 (listener proto=udp): listener
+ok   busy line 31 (listener proto=udp): proto
+ok   busy line 31 (listener proto=udp): fam
+ok   busy line 31 (listener proto=udp): l
+ok   busy line 31 (listener proto=udp): lport
+ok   busy line 31 (listener proto=udp): who
+ok   busy line 31 (listener proto=udp): comm
+ok   busy line 31 (listener proto=udp): inside
+ok   busy line 31 (listener proto=udp): seen
+ok   busy line 32 (listener proto=udp): number of values
+ok   busy line 32 (listener proto=udp): listener
+ok   busy line 32 (listener proto=udp): proto
+ok   busy line 32 (listener proto=udp): fam
+ok   busy line 32 (listener proto=udp): l
+ok   busy line 32 (listener proto=udp): lport
+ok   busy line 32 (listener proto=udp): who
+ok   busy line 32 (listener proto=udp): comm
+ok   busy line 32 (listener proto=udp): inside
+ok   busy line 32 (listener proto=udp): seen
+ok   busy line 33 (listener proto=tcp): number of values
+ok   busy line 33 (listener proto=tcp): listener
+ok   busy line 33 (listener proto=tcp): proto
+ok   busy line 33 (listener proto=tcp): fam
+ok   busy line 33 (listener proto=tcp): l
+ok   busy line 33 (listener proto=tcp): lport
+ok   busy line 33 (listener proto=tcp): who
+ok   busy line 33 (listener proto=tcp): comm
+ok   busy line 33 (listener proto=tcp): inside
+ok   busy line 33 (listener proto=tcp): seen
+ok   busy line 34 (listener proto=tcp): number of values
+ok   busy line 34 (listener proto=tcp): listener
+ok   busy line 34 (listener proto=tcp): proto
+ok   busy line 34 (listener proto=tcp): fam
+ok   busy line 34 (listener proto=tcp): l
+ok   busy line 34 (listener proto=tcp): lport
+ok   busy line 34 (listener proto=tcp): who
+ok   busy line 34 (listener proto=tcp): comm
+ok   busy line 34 (listener proto=tcp): inside
+ok   busy line 34 (listener proto=tcp): seen
+ok   busy line 35 (listener proto=tcp): number of values
+ok   busy line 35 (listener proto=tcp): listener
+ok   busy line 35 (listener proto=tcp): proto
+ok   busy line 35 (listener proto=tcp): fam
+ok   busy line 35 (listener proto=tcp): l
+ok   busy line 35 (listener proto=tcp): lport
+ok   busy line 35 (listener proto=tcp): who
+ok   busy line 35 (listener proto=tcp): comm
+ok   busy line 35 (listener proto=tcp): inside
+ok   busy line 35 (listener proto=tcp): seen
+ok   busy line 36 (listener proto=tcp): number of values
+ok   busy line 36 (listener proto=tcp): listener
+ok   busy line 36 (listener proto=tcp): proto
+ok   busy line 36 (listener proto=tcp): fam
+ok   busy line 36 (listener proto=tcp): l
+ok   busy line 36 (listener proto=tcp): lport
+ok   busy line 36 (listener proto=tcp): who
+ok   busy line 36 (listener proto=tcp): comm
+ok   busy line 36 (listener proto=tcp): inside
+ok   busy line 36 (listener proto=tcp): seen
+ok   busy line 37 (listener proto=mptcp): number of values
+ok   busy line 37 (listener proto=mptcp): listener
+ok   busy line 37 (listener proto=mptcp): proto
+ok   busy line 37 (listener proto=mptcp): fam
+ok   busy line 37 (listener proto=mptcp): l
+ok   busy line 37 (listener proto=mptcp): lport
+ok   busy line 37 (listener proto=mptcp): who
+ok   busy line 37 (listener proto=mptcp): comm
+ok   busy line 37 (listener proto=mptcp): inside
+ok   busy line 37 (listener proto=mptcp): seen
+ok   busy line 38 (listener proto=tcp): number of values
+ok   busy line 38 (listener proto=tcp): listener
+ok   busy line 38 (listener proto=tcp): proto
+ok   busy line 38 (listener proto=tcp): fam
+ok   busy line 38 (listener proto=tcp): l
+ok   busy line 38 (listener proto=tcp): lport
+ok   busy line 38 (listener proto=tcp): who
+ok   busy line 38 (listener proto=tcp): comm
+ok   busy line 38 (listener proto=tcp): inside
+ok   busy line 38 (listener proto=tcp): seen
+ok   busy line 39 (listener proto=tcp): number of values
+ok   busy line 39 (listener proto=tcp): listener
+ok   busy line 39 (listener proto=tcp): proto
+ok   busy line 39 (listener proto=tcp): fam
+ok   busy line 39 (listener proto=tcp): l
+ok   busy line 39 (listener proto=tcp): lport
+ok   busy line 39 (listener proto=tcp): who
+ok   busy line 39 (listener proto=tcp): comm
+ok   busy line 39 (listener proto=tcp): inside
+ok   busy line 39 (listener proto=tcp): seen
+ok   busy line 40 (listener proto=raw): number of values
+ok   busy line 40 (listener proto=raw): listener
+ok   busy line 40 (listener proto=raw): proto
+ok   busy line 40 (listener proto=raw): fam
+ok   busy line 40 (listener proto=raw): l
+ok   busy line 40 (listener proto=raw): lport
+ok   busy line 40 (listener proto=raw): who
+ok   busy line 40 (listener proto=raw): comm
+ok   busy line 40 (listener proto=raw): inside
+ok   busy line 40 (listener proto=raw): seen
+ok   busy line 41 (churn opened=7): number of values
+ok   busy line 41 (churn opened=7): churn
+ok   busy line 41 (churn opened=7): opened
+ok   busy line 41 (churn opened=7): active
+ok   busy line 41 (churn opened=7): passive
+ok   busy line 41 (churn opened=7): failed
+ok   busy line 41 (churn opened=7): resets
+ok   busy line 41 (churn opened=7): seen_new
+ok   busy line 41 (churn opened=7): seen_closed
+ok   busy line 41 (churn opened=7): unseen
+ok   busy line 41 (churn opened=7): tw_max
+ok   busy line 42 (check inputs): number of values
+ok   busy line 42 (check inputs): check
+ok   busy line 42 (check inputs): inputs
+ok   busy line 42 (check inputs): grade
+ok   busy line 42 (check inputs): declared
+ok   busy line 42 (check inputs): complete
+ok   busy line 42 (check inputs): xlines
+ok   busy line 42 (check inputs): ended
+ok   busy line 43 (check restart): number of values
+ok   busy line 43 (check restart): check
+ok   busy line 43 (check restart): restart
+ok   busy line 43 (check restart): grade
+ok   busy line 43 (check restart): same
+ok   busy line 44 (check holders): number of values
+ok   busy line 44 (check holders): check
+ok   busy line 44 (check holders): holders
+ok   busy line 44 (check holders): grade
+ok   busy line 44 (check holders): unheld
+ok   busy line 44 (check holders): kernel_only
+ok   busy line 44 (check holders): listed
+ok   busy line 45 (check outside): number of values
+ok   busy line 45 (check outside): check
+ok   busy line 45 (check outside): outside
+ok   busy line 45 (check outside): grade
+ok   busy line 45 (check outside): outside
+ok   busy line 45 (check outside): expected
+ok   busy line 45 (check outside): unexpected
+ok   busy line 46 (check shared): number of values
+ok   busy line 46 (check shared): check
+ok   busy line 46 (check shared): shared
+ok   busy line 46 (check shared): grade
+ok   busy line 46 (check shared): shared
+ok   busy line 47 (check wildcard): number of values
+ok   busy line 47 (check wildcard): check
+ok   busy line 47 (check wildcard): wildcard
+ok   busy line 47 (check wildcard): grade
+ok   busy line 47 (check wildcard): wild
+ok   busy line 47 (check wildcard): expected
+ok   busy line 47 (check wildcard): unexpected
+ok   busy line 47 (check wildcard): ports
+ok   busy line 48 (check sockstat): number of values
+ok   busy line 48 (check sockstat): check
+ok   busy line 48 (check sockstat): sockstat
+ok   busy line 48 (check sockstat): grade
+ok   busy line 48 (check sockstat): compared
+ok   busy line 48 (check sockstat): differ
+ok   busy line 48 (check sockstat): first
+ok   busy line 49 (check nodefds): number of values
+ok   busy line 49 (check nodefds): check
+ok   busy line 49 (check nodefds): nodefds
+ok   busy line 49 (check nodefds): grade
+ok   busy line 49 (check nodefds): differ_samples
+ok   busy line 49 (check nodefds): min_gap
+ok   busy line 49 (check nodefds): max_gap
+ok   busy line 50 (check unlisted): number of values
+ok   busy line 50 (check unlisted): check
+ok   busy line 50 (check unlisted): unlisted
+ok   busy line 50 (check unlisted): grade
+ok   busy line 50 (check unlisted): nonzero_samples
+ok   busy line 50 (check unlisted): min
+ok   busy line 50 (check unlisted): max
+ok   busy line 51 (check coverage): number of values
+ok   busy line 51 (check coverage): check
+ok   busy line 51 (check coverage): coverage
+ok   busy line 51 (check coverage): grade
+ok   busy line 51 (check coverage): opened
+ok   busy line 51 (check coverage): failed
+ok   busy line 51 (check coverage): seen_new
+ok   busy line 51 (check coverage): unseen
+ok   busy line 52 (verdict grade=WARN): number of values
+ok   busy line 52 (verdict grade=WARN): verdict
+ok   busy line 52 (verdict grade=WARN): grade
+ok   busy line 52 (verdict grade=WARN): ok
+ok   busy line 52 (verdict grade=WARN): warn
+ok   busy line 52 (verdict grade=WARN): unknown
+ok   case 'unchanged': all ten OK
+ok   case 'unchanged': verdict OK
+ok   case 'no @end line': inputs=UNKNOWN
+ok   case 'no @end line': verdict UNKNOWN
+ok   case 'no @begin line': inputs=UNKNOWN
+ok   case 'no @begin line': verdict UNKNOWN
+ok   case 'no @ns line': inputs=UNKNOWN
+ok   case 'no @ns line': verdict UNKNOWN
+ok   case 'an @error line': inputs=UNKNOWN
+ok   case 'an @error line': verdict UNKNOWN
+ok   case 'a stray line after the end': inputs=UNKNOWN
+ok   case 'a stray line after the end': verdict UNKNOWN
+ok   case 'last sample not finished': inputs=UNKNOWN, coverage=UNKNOWN
+ok   case 'last sample not finished': verdict UNKNOWN
+ok   case 'first sample not finished': inputs=UNKNOWN, coverage=UNKNOWN
+ok   case 'first sample not finished': verdict UNKNOWN
+ok   case '@done of sample 2 carries another number': inputs=UNKNOWN, coverage=UNKNOWN
+ok   case '@done of sample 2 carries another number': verdict UNKNOWN
+ok   case 'third sample absent': inputs=UNKNOWN
+ok   case 'third sample absent': verdict UNKNOWN
+ok   case 'a fourth sample begun and not finished': inputs=UNKNOWN, coverage=UNKNOWN
+ok   case 'a fourth sample begun and not finished': verdict UNKNOWN
+ok   case 'one sample declared and present': coverage=UNKNOWN
+ok   case 'one sample declared and present': verdict UNKNOWN
+ok   case 'ss failed for IPv4 in sample 2': inputs=UNKNOWN, holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, wildcard=UNKNOWN, sockstat=UNKNOWN, nodefds=UNKNOWN, unlisted=UNKNOWN, coverage=UNKNOWN
+ok   case 'ss failed for IPv4 in sample 2': verdict UNKNOWN
+ok   case 'netlink list unreadable in sample 1': inputs=UNKNOWN, holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN, unlisted=UNKNOWN
+ok   case 'netlink list unreadable in sample 1': verdict UNKNOWN
+ok   case 'unix list unreadable in sample 3': inputs=UNKNOWN, holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN, unlisted=UNKNOWN
+ok   case 'unix list unreadable in sample 3': verdict UNKNOWN
+ok   case 'packet list unreadable in sample 2': inputs=UNKNOWN, holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN, unlisted=UNKNOWN
+ok   case 'packet list unreadable in sample 2': verdict UNKNOWN
+ok   case '/proc unreadable in sample 3': inputs=UNKNOWN, holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN
+ok   case '/proc unreadable in sample 3': verdict UNKNOWN
+ok   case 'one process's descriptors denied in sample 2': holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN
+ok   case 'one process's descriptors denied in sample 2': verdict UNKNOWN
+ok   case 'denied count absent in sample 1': holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN
+ok   case 'denied count absent in sample 1': verdict UNKNOWN
+ok   case 'p line absent in sample 1': holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN
+ok   case 'p line absent in sample 1': verdict UNKNOWN
+ok   case 'node descriptor count absent in sample 3': holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN
+ok   case 'node descriptor count absent in sample 3': verdict UNKNOWN
+ok   case 'sockstat unreadable in sample 2': inputs=UNKNOWN, sockstat=UNKNOWN, unlisted=UNKNOWN
+ok   case 'sockstat unreadable in sample 2': verdict UNKNOWN
+ok   case 'sockstat6 line absent in sample 1': sockstat=UNKNOWN, unlisted=UNKNOWN
+ok   case 'sockstat6 line absent in sample 1': verdict UNKNOWN
+ok   case 'tw counter absent in sample 3': sockstat=UNKNOWN, unlisted=UNKNOWN
+ok   case 'tw counter absent in sample 3': verdict UNKNOWN
+ok   case 'sockets_used absent in sample 2': sockstat=UNKNOWN, unlisted=UNKNOWN
+ok   case 'sockets_used absent in sample 2': verdict UNKNOWN
+ok   case 'snmp unreadable in sample 2': inputs=UNKNOWN, sockstat=UNKNOWN, coverage=UNKNOWN
+ok   case 'snmp unreadable in sample 2': verdict UNKNOWN
+ok   case 'active counter absent in sample 1': sockstat=UNKNOWN, coverage=UNKNOWN
+ok   case 'active counter absent in sample 1': verdict UNKNOWN
+ok   case 'curr counter absent in sample 3': sockstat=UNKNOWN, coverage=UNKNOWN
+ok   case 'curr counter absent in sample 3': verdict UNKNOWN
+ok   case 'an unreadable line inside sample 2': inputs=UNKNOWN, holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, wildcard=UNKNOWN, sockstat=UNKNOWN, nodefds=UNKNOWN, unlisted=UNKNOWN, coverage=UNKNOWN
+ok   case 'an unreadable line inside sample 2': verdict UNKNOWN
+ok   case 'a holder line whose socket line is absent': inputs=UNKNOWN, holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, sockstat=WARN, nodefds=UNKNOWN, unlisted=WARN, coverage=WARN
+ok   case 'a holder line whose socket line is absent': verdict UNKNOWN
+ok   case 'a holder line absent, count says 1': holders=UNKNOWN, outside=UNKNOWN, shared=UNKNOWN, nodefds=UNKNOWN
+ok   case 'a holder line absent, count says 1': verdict UNKNOWN
+ok   case 'holder flags: cgroup not known': outside=UNKNOWN
+ok   case 'holder flags: cgroup not known': verdict UNKNOWN
+ok   case 'holder flags: pidns not known': outside=UNKNOWN
+ok   case 'holder flags: pidns not known': verdict UNKNOWN
+ok   case 'holder flags: cgroup not known but pidns differs': outside=WARN
+ok   case 'holder flags: cgroup not known but pidns differs': verdict WARN
+ok   case 'container state after: missing': restart=UNKNOWN
+ok   case 'container state after: missing': verdict UNKNOWN
+ok   case 'container state before: line absent': restart=UNKNOWN
+ok   case 'container state before: line absent': verdict UNKNOWN
+ok   case 'container started at another time': restart=WARN
+ok   case 'container started at another time': verdict WARN
+ok   case 'container restart count rose': restart=WARN
+ok   case 'container restart count rose': verdict WARN
+ok   case 'a connection nobody holds': holders=WARN, nodefds=WARN
+ok   case 'a connection nobody holds': verdict WARN
+ok   case 'the same connection without an inode': nodefds=WARN, coverage=WARN
+ok   case 'the same connection without an inode': verdict WARN
+ok   case 'subflow line not marked as one': holders=WARN
+ok   case 'subflow line not marked as one': verdict WARN
+ok   case 'a netlink socket nobody holds': holders=WARN
+ok   case 'a netlink socket nobody holds': verdict WARN
+ok   case 'outside holder with another name': outside=WARN
+ok   case 'outside holder with another name': verdict WARN
+ok   case 'that name allowed by option': all ten OK
+ok   case 'that name allowed by option': verdict OK
+ok   case 'option names another daemon only': outside=WARN
+ok   case 'option names another daemon only': verdict WARN
+ok   case 'outside holder on a loopback socket': outside=WARN
+ok   case 'outside holder on a loopback socket': verdict WARN
+ok   case 'outside holder on a unix socket': outside=WARN
+ok   case 'outside holder on a unix socket': verdict WARN
+ok   case 'node holder in another PID namespace': outside=WARN
+ok   case 'node holder in another PID namespace': verdict WARN
+ok   case 'node holder in another cgroup': outside=WARN
+ok   case 'node holder in another cgroup': verdict WARN
+ok   case 'holder in another network namespace only': all ten OK
+ok   case 'holder in another network namespace only': verdict OK
+ok   case 'a socket held by two processes': shared=WARN
+ok   case 'a socket held by two processes': verdict WARN
+ok   case 'a socket held by two processes in sample 1 only': shared=WARN
+ok   case 'a socket held by two processes in sample 1 only': verdict WARN
+ok   case 'one process, two descriptors of one socket': all ten OK
+ok   case 'one process, two descriptors of one socket': verdict OK
+ok   case 'wildcard listener in sample 1 only': wildcard=WARN
+ok   case 'wildcard listener in sample 1 only': verdict WARN
+ok   case 'wildcard listener in sample 3 only': wildcard=WARN
+ok   case 'wildcard listener in sample 3 only': verdict WARN
+ok   case 'that port expected by option': all ten OK
+ok   case 'that port expected by option': verdict OK
+ok   case 'another port expected by option': wildcard=WARN
+ok   case 'another port expected by option': verdict WARN
+ok   case 'wildcard IPv6 listener': wildcard=WARN
+ok   case 'wildcard IPv6 listener': verdict WARN
+ok   case 'wildcard UDP socket of the daemon': outside=WARN, wildcard=WARN
+ok   case 'wildcard UDP socket of the daemon': verdict WARN
+ok   case 'a connection from a wildcard address is no listener': all ten OK
+ok   case 'a connection from a wildcard address is no listener': verdict OK
+ok   case 'a wildcard line in TIME-WAIT is no listener': all ten OK
+ok   case 'a wildcard line in TIME-WAIT is no listener': verdict OK
+ok   case 'TCP in use differs': sockstat=WARN
+ok   case 'TCP in use differs': verdict WARN
+ok   case 'TCP6 in use differs': sockstat=WARN
+ok   case 'TCP6 in use differs': verdict WARN
+ok   case 'UDP in use differs': sockstat=WARN
+ok   case 'UDP in use differs': verdict WARN
+ok   case 'UDP6 in use differs': sockstat=WARN
+ok   case 'UDP6 in use differs': verdict WARN
+ok   case 'RAW in use differs': sockstat=WARN
+ok   case 'RAW in use differs': verdict WARN
+ok   case 'RAW6 in use differs': sockstat=WARN
+ok   case 'RAW6 in use differs': verdict WARN
+ok   case 'time-wait count differs': sockstat=WARN
+ok   case 'time-wait count differs': verdict WARN
+ok   case 'established count differs': sockstat=WARN
+ok   case 'established count differs': verdict WARN
+ok   case 'CLOSE-WAIT line becomes FIN-WAIT-2': sockstat=WARN
+ok   case 'CLOSE-WAIT line becomes FIN-WAIT-2': verdict WARN
+ok   case 'TIME-WAIT line becomes ESTAB': sockstat=WARN, unlisted=WARN
+ok   case 'TIME-WAIT line becomes ESTAB': verdict WARN
+ok   case 'orphan and tcp_alloc counters are not compared': all ten OK
+ok   case 'orphan and tcp_alloc counters are not compared': verdict OK
+ok   case 'node holds one descriptor more than listed': nodefds=WARN
+ok   case 'node holds one descriptor more than listed': verdict WARN
+ok   case 'node holds one descriptor fewer than listed': nodefds=WARN
+ok   case 'node holds one descriptor fewer than listed': verdict WARN
+ok   case 'namespace counts one socket more': unlisted=WARN
+ok   case 'namespace counts one socket more': verdict WARN
+ok   case 'namespace counts one socket fewer': unlisted=WARN
+ok   case 'namespace counts one socket fewer': verdict WARN
+ok   case 'MPTCP line absent in sample 1': unlisted=WARN
+ok   case 'MPTCP line absent in sample 1': verdict WARN
+ok   case 'one more passive open than seen': coverage=WARN
+ok   case 'one more passive open than seen': verdict WARN
+ok   case 'one more active open than seen': coverage=WARN
+ok   case 'one more active open than seen': verdict WARN
+ok   case 'one more failed attempt': coverage=WARN
+ok   case 'one more failed attempt': verdict WARN
+ok   case 'the middle sample's counters do not matter': all ten OK
+ok   case 'the middle sample's counters do not matter': verdict OK
+ok   case 'active counter went back': coverage=UNKNOWN
+ok   case 'active counter went back': verdict UNKNOWN
+ok   case 'failed counter went back': coverage=UNKNOWN
+ok   case 'failed counter went back': verdict UNKNOWN
+ok   case 'reset counter does not matter': all ten OK
+ok   case 'reset counter does not matter': verdict OK
+ok   case 'a listener appearing later is no new connection': all ten OK
+ok   case 'a listener appearing later is no new connection': verdict OK
+ok   detail: first differing pair names sample, figure, listed, kernel
+ok   detail: expected and unexpected wildcard ports are counted apart
+ok   detail: busy fixture with three expected ports
+ok   detail: a connection from a wildcard address is not counted as a wildcard listener in its sample
+ok   detail: the socket row shows the largest number of descriptors one holder had
+ok   no complete sample: every per-sample check UNKNOWN
+ok   empty input: ten UNKNOWN
+ok   exit code 0 for the base fixture
+ok   exit code 1 for the busy fixture
+ok   exit code 2 for an UNKNOWN run
+ok   exit code 3 without a file
+ok   exit code 3 for two files
+ok   exit code 3 for an unknown option
+ok   exit code 3 for a file that is not there
+ok   --expect-wild on the command line reaches the check
+ok   --outside-comm on the command line: exit 0
+ok   without it: exit 1
+ok   output of main equals analyze()
+ok   collector: number of lines
+ok   collector line 1: @begin collector=1 kernel=fake-kernel samples=2 interval_s=30
+ok   collector line 2: @container before StartedAt=S RestartCount=0
+ok   collector line 3: @ns node_comm=postfiatd net_known=1 pid_known=1 cgroup_known=1 shares_host_net=0
+ok   collector line 4: @sample i=1 t_ns=7000001000000
+ok   collector line 5: k fam=4 proto=udp state=UNCONN l=dockerdns lport=40000 r=wild rport=* ino=90 sub=0 holders=1
+ok   collector line 6: h ino=90 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+ok   collector line 7: k fam=4 proto=tcp state=LISTEN l=wild lport=2559 r=wild rport=* ino=102 sub=0 holders=1
+ok   collector line 8: h ino=102 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 9: k fam=4 proto=tcp state=LISTEN l=loop lport=5005 r=wild rport=* ino=101 sub=0 holders=1
+ok   collector line 10: h ino=101 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 11: k fam=4 proto=tcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=1 holders=0
+ok   collector line 12: k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer1 rport=eph ino=201 sub=0 holders=1
+ok   collector line 13: h ino=201 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 14: k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer2 rport=2559 ino=202 sub=0 holders=1
+ok   collector line 15: h ino=202 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 16: k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer1 rport=443 ino=203 sub=0 holders=1
+ok   collector line 17: h ino=203 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 18: k fam=4 proto=tcp state=ESTAB l=loop lport=5005 r=loop rport=eph ino=0 sub=0 holders=0
+ok   collector line 19: k fam=4 proto=tcp state=TIME-WAIT l=own lport=eph r=own rport=2559 ino=0 sub=0 holders=0
+ok   collector line 20: k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=0 holders=1
+ok   collector line 21: h ino=91 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+ok   collector line 22: k fam=4 proto=raw state=UNCONN l=wild lport=icmp r=wild rport=* ino=97 sub=0 holders=2
+ok   collector line 23: h ino=97 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 24: h ino=97 who=o2 comm=helper fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 25: k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=103 sub=0 holders=1
+ok   collector line 26: h ino=103 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 27: k fam=6 proto=udp state=UNCONN l=wild lport=546 r=wild rport=* ino=96 sub=0 holders=0
+ok   collector line 28: k fam=6 proto=tcp state=ESTAB l=own lport=2559 r=peer3 rport=eph ino=204 sub=0 holders=1
+ok   collector line 29: h ino=204 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 30: k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=89 sub=0 holders=1
+ok   collector line 31: h ino=89 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+ok   collector line 32: k fam=nl proto=netlink state=eth15 l=- lport=- r=- rport=- ino=88 sub=0 holders=1
+ok   collector line 33: h ino=88 who=o2 comm=helper fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 34: k fam=ux proto=unix state=st01 l=- lport=- r=- rport=- ino=120 sub=0 holders=1
+ok   collector line 35: h ino=120 who=node comm=postfiatd fds=2 netns=1 pidns=1 cgroup=1
+ok   collector line 36: p scanned=4 gone=1 denied=1 nodefds=11 nsprocs=2 nl_kernel=1
+ok   collector line 37: s4 sockets_used=17 tcp_inuse=7 tcp_orphan=0 tcp_tw=1 tcp_alloc=9 udp_inuse=1 raw_inuse=1
+ok   collector line 38: s6 tcp6_inuse=2 udp6_inuse=1 raw6_inuse=0
+ok   collector line 39: t active=10 passive=20 fails=3 resets=4 curr=5
+ok   collector line 40: @done i=1 t_ns=7000002000000
+ok   collector line 41: @sample i=2 t_ns=7000003000000
+ok   collector line 42: x what=ss fam=4
+ok   collector line 43: x what=unix
+ok   collector line 44: k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=103 sub=0 holders=1
+ok   collector line 45: h ino=103 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 46: k fam=6 proto=udp state=UNCONN l=wild lport=546 r=wild rport=* ino=96 sub=0 holders=0
+ok   collector line 47: k fam=6 proto=tcp state=ESTAB l=own lport=eph r=peer4 rport=eph ino=205 sub=0 holders=0
+ok   collector line 48: k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=89 sub=0 holders=1
+ok   collector line 49: h ino=89 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+ok   collector line 50: k fam=nl proto=netlink state=eth15 l=- lport=- r=- rport=- ino=88 sub=0 holders=1
+ok   collector line 51: h ino=88 who=o2 comm=helper fds=1 netns=1 pidns=1 cgroup=1
+ok   collector line 52: p scanned=4 gone=1 denied=1 nodefds=11 nsprocs=2 nl_kernel=1
+ok   collector line 53: s4 sockets_used=17 tcp_inuse=7 tcp_orphan=0 tcp_tw=1 tcp_alloc=9 udp_inuse=1 raw_inuse=1
+ok   collector line 54: x what=sockstat6
+ok   collector line 55: x what=snmp
+ok   collector line 56: @done i=2 t_ns=7000004000000
+ok   collector line 57: @labels peers=4 others=2
+ok   collector line 58: @container after StartedAt=S RestartCount=0
+ok   collector line 59: @end
+ok   collector: one sleep of the interval between two samples
+ok   collector: own does not appear in the output
+ok   collector: peer A does not appear in the output
+ok   collector: peer B does not appear in the output
+ok   collector: own v6 does not appear in the output
+ok   collector: peer v6 does not appear in the output
+ok   collector: second peer v6 does not appear in the output
+ok   collector: loopback does not appear in the output
+ok   collector: resolver does not appear in the output
+ok   collector: a path of a unix socket does not appear in the output
+ok   collector: the analyzer grades its second sample UNKNOWN for what was missing
+ok   collector without a container: four lines
+ok   collector: process id 0 is no node
+ok   collector: host network namespace is reported
+ok   collector: /proc not listable gives an x line
+ok   collector: and nothing is counted as scanned
+ok   collector: then both netlink rows with port id 0 count as the kernel's
+ok   collector: sleeps aim at multiples of the interval
+ok   collector: time spent in a sample is taken off the sleep
+ok   addr_class of a wild address
+ok   addr_class of a wild address
+ok   addr_class of a wild address
+ok   addr_class of a dockerdns address
+ok   addr_class of a dockerdns address
+ok   addr_class of a loop address
+ok   addr_class of a loop address
+ok   addr_class of a loop address
+ok   addr_class of a loop address
+ok   addr_class of a plain address
+ok   addr_class of a plain address
+ok   split_addr: bracketed IPv6
+ok   split_addr: scope is cut
+ok   split_addr: star
+ok   split_addr: no colon
+ok   clean: other characters become ?
+ok   clean: empty becomes ?
+ok   table: absent counter is -
+ok   snmp_tcp: one Tcp line only gives -
+ok   the collector asks ss for TCP, UDP, raw and MPTCP, all states, with inode, no names
+ok   collector main: stdout is the same lines
+ok   collector main: stderr carries the SHA-256 of stdout
+ok   awk recount equals the analyzer on the base fixture
+ok   awk recount equals the analyzer on the busy fixture
+ok   the comparison refuses a run with missing inputs (the stand-in collector's second sample)
+ok   the comparison refuses a run without an end line
+ok   a recount that forgets CLOSE-WAIT is reported as a mismatch
+checks=1470 passed=1470 failed=0

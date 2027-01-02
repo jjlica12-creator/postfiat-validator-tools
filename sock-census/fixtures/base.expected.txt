@@ -1,0 +1,38 @@
+sockcensus version=1.0.0
+run declared=3 started=3 complete=3 interval_s=60 window_s=120.500 xlines=0 ended=1 peers=4 others=1
+container same=1 before_started=2026-01-01T00:00:00Z before_restarts=0 after_started=2026-01-01T00:00:00Z after_restarts=0
+ns node_comm=postfiatd shares_host_net=0
+sample i=1 listed=9 tcp4=5 tcp6=1 udp4=1 udp6=0 raw4=0 raw6=0 mptcp=1 sub=1 other=1 tw=0 estab=2 noino=0 noholder=0 outside=3 shared=0 wild=0 nodeheld=5 nodefds=5 used=9 unlisted=0 k_tcp4=5 k_tcp6=1 k_udp4=1 k_udp6=0 k_raw4=0 k_raw6=0 k_tw=0 k_estab=2 differ=0 scanned=40 gone=1 denied=0 nsprocs=2 nl_kernel=8 new=0 closed=0
+sample i=2 listed=10 tcp4=6 tcp6=1 udp4=1 udp6=0 raw4=0 raw6=0 mptcp=1 sub=1 other=1 tw=1 estab=3 noino=0 noholder=0 outside=3 shared=0 wild=0 nodeheld=6 nodefds=6 used=10 unlisted=0 k_tcp4=6 k_tcp6=1 k_udp4=1 k_udp6=0 k_raw4=0 k_raw6=0 k_tw=1 k_estab=3 differ=0 scanned=41 gone=0 denied=0 nsprocs=2 nl_kernel=8 new=1 closed=0
+sample i=3 listed=11 tcp4=7 tcp6=1 udp4=1 udp6=0 raw4=0 raw6=0 mptcp=1 sub=1 other=1 tw=0 estab=3 noino=1 noholder=0 outside=3 shared=0 wild=0 nodeheld=6 nodefds=6 used=11 unlisted=0 k_tcp4=7 k_tcp6=1 k_udp4=1 k_udp6=0 k_raw4=0 k_raw6=0 k_tw=0 k_estab=3 differ=0 scanned=41 gone=0 denied=0 nsprocs=2 nl_kernel=8 new=1 closed=1
+socket n=1 ino=90 fam=4 proto=udp sub=0 state=UNCONN l=dockerdns lport=40000 r=wild rport=* seen=3 first=1 last=3 holders=o1:dockerd:1 inside=0
+socket n=2 ino=101 fam=4 proto=tcp sub=0 state=LISTEN l=loop lport=5005 r=wild rport=* seen=3 first=1 last=3 holders=node:postfiatd:1 inside=1
+socket n=3 ino=102 fam=4 proto=tcp sub=0 state=LISTEN l=own lport=2559 r=wild rport=* seen=3 first=1 last=3 holders=node:postfiatd:1 inside=1
+socket n=4 ino=91 fam=4 proto=tcp sub=1 state=LISTEN l=dockerdns lport=41000 r=wild rport=* seen=3 first=1 last=3 holders=none inside=sub
+socket n=5 ino=201 fam=4 proto=tcp sub=0 state=ESTAB l=own lport=2559 r=peer1 rport=eph seen=3 first=1 last=3 holders=node:postfiatd:1 inside=1
+socket n=6 ino=202 fam=4 proto=tcp sub=0 state=ESTAB l=own lport=eph r=peer2 rport=2559 seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=7 ino=91 fam=4 proto=mptcp sub=0 state=LISTEN l=dockerdns lport=41000 r=wild rport=* seen=3 first=1 last=3 holders=o1:dockerd:1 inside=0
+socket n=8 ino=103 fam=6 proto=tcp sub=0 state=LISTEN l=loop lport=50051 r=wild rport=* seen=3 first=1 last=3 holders=node:postfiatd:1 inside=1
+socket n=9 ino=89 fam=nl proto=netlink sub=0 state=eth0 l=- lport=- r=- rport=- seen=3 first=1 last=3 holders=o1:dockerd:1 inside=0
+socket n=10 ino=203 fam=4 proto=tcp sub=0 state=ESTAB l=own lport=eph r=peer3 rport=2559 seen=2 first=2 last=3 holders=node:postfiatd:1 inside=1
+socket n=11 ino=204 fam=4 proto=tcp sub=0 state=CLOSE-WAIT l=own lport=2559 r=peer4 rport=eph seen=1 first=3 last=3 holders=node:postfiatd:1 inside=1
+holder who=node comm=postfiatd sockets=7 inside=1 netns=1 pidns=1 cgroup=1 listeners=3 connected=4 other=0
+holder who=o1 comm=dockerd sockets=3 inside=0 netns=0 pidns=0 cgroup=0 listeners=2 connected=0 other=1
+listener proto=udp fam=4 l=dockerdns lport=40000 who=o1 comm=dockerd inside=0 seen=3
+listener proto=tcp fam=4 l=loop lport=5005 who=node comm=postfiatd inside=1 seen=3
+listener proto=tcp fam=4 l=own lport=2559 who=node comm=postfiatd inside=1 seen=3
+listener proto=tcp fam=4 l=dockerdns lport=41000 who=none comm=none inside=sub seen=3
+listener proto=mptcp fam=4 l=dockerdns lport=41000 who=o1 comm=dockerd inside=0 seen=3
+listener proto=tcp fam=6 l=loop lport=50051 who=node comm=postfiatd inside=1 seen=3
+churn opened=3 active=1 passive=2 failed=1 resets=1 seen_new=2 seen_closed=1 unseen=0 tw_max=1
+check inputs grade=OK declared=3 complete=3 xlines=0 ended=1
+check restart grade=OK same=1
+check holders grade=OK unheld=0 kernel_only=1 listed=30
+check outside grade=OK outside=3 expected=3 unexpected=0
+check shared grade=OK shared=0
+check wildcard grade=OK wild=0 expected=0 unexpected=0 ports=-
+check sockstat grade=OK compared=24 differ=0 first=-
+check nodefds grade=OK differ_samples=0 min_gap=0 max_gap=0
+check unlisted grade=OK nonzero_samples=0 min=0 max=0
+check coverage grade=OK opened=3 failed=1 seen_new=2 unseen=0
+verdict grade=OK ok=10 warn=0 unknown=0

@@ -1,0 +1,81 @@
+@begin collector=1 kernel=fixture samples=3 interval_s=60
+@container before StartedAt=2026-01-01T00:00:00Z RestartCount=0
+@ns node_comm=postfiatd net_known=1 pid_known=1 cgroup_known=1 shares_host_net=0
+@sample i=1 t_ns=1000000000000
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=40000 r=wild rport=* ino=90 sub=0 holders=1
+h ino=90 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=loop lport=5005 r=wild rport=* ino=101 sub=0 holders=1
+h ino=101 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=own lport=2559 r=wild rport=* ino=102 sub=0 holders=1
+h ino=102 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=1 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer1 rport=eph ino=201 sub=0 holders=1
+h ino=201 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer2 rport=2559 ino=202 sub=0 holders=1
+h ino=202 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=0 holders=1
+h ino=91 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=103 sub=0 holders=1
+h ino=103 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=89 sub=0 holders=1
+h ino=89 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=40 gone=1 denied=0 nodefds=5 nsprocs=2 nl_kernel=8
+s4 sockets_used=9 tcp_inuse=5 tcp_orphan=0 tcp_tw=0 tcp_alloc=30 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=100 passive=50 fails=10 resets=5 curr=2
+@done i=1 t_ns=1000050000000
+@sample i=2 t_ns=1060000000000
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=40000 r=wild rport=* ino=90 sub=0 holders=1
+h ino=90 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=loop lport=5005 r=wild rport=* ino=101 sub=0 holders=1
+h ino=101 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=own lport=2559 r=wild rport=* ino=102 sub=0 holders=1
+h ino=102 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=1 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer1 rport=eph ino=201 sub=0 holders=1
+h ino=201 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer2 rport=2559 ino=202 sub=0 holders=1
+h ino=202 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=203 sub=0 holders=1
+h ino=203 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=TIME-WAIT l=loop lport=5005 r=loop rport=eph ino=0 sub=0 holders=0
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=0 holders=1
+h ino=91 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=103 sub=0 holders=1
+h ino=103 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=89 sub=0 holders=1
+h ino=89 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=41 gone=0 denied=0 nodefds=6 nsprocs=2 nl_kernel=8
+s4 sockets_used=10 tcp_inuse=6 tcp_orphan=0 tcp_tw=1 tcp_alloc=31 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=101 passive=50 fails=10 resets=5 curr=3
+@done i=2 t_ns=1060050000000
+@sample i=3 t_ns=1120500000000
+k fam=4 proto=udp state=UNCONN l=dockerdns lport=40000 r=wild rport=* ino=90 sub=0 holders=1
+h ino=90 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=4 proto=tcp state=LISTEN l=loop lport=5005 r=wild rport=* ino=101 sub=0 holders=1
+h ino=101 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=own lport=2559 r=wild rport=* ino=102 sub=0 holders=1
+h ino=102 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=1 holders=0
+k fam=4 proto=tcp state=ESTAB l=own lport=2559 r=peer1 rport=eph ino=201 sub=0 holders=1
+h ino=201 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=ESTAB l=own lport=eph r=peer3 rport=2559 ino=203 sub=0 holders=1
+h ino=203 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=CLOSE-WAIT l=own lport=2559 r=peer4 rport=eph ino=204 sub=0 holders=1
+h ino=204 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=4 proto=tcp state=FIN-WAIT-1 l=own lport=eph r=peer2 rport=2559 ino=0 sub=0 holders=0
+k fam=4 proto=mptcp state=LISTEN l=dockerdns lport=41000 r=wild rport=* ino=91 sub=0 holders=1
+h ino=91 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+k fam=6 proto=tcp state=LISTEN l=loop lport=50051 r=wild rport=* ino=103 sub=0 holders=1
+h ino=103 who=node comm=postfiatd fds=1 netns=1 pidns=1 cgroup=1
+k fam=nl proto=netlink state=eth0 l=- lport=- r=- rport=- ino=89 sub=0 holders=1
+h ino=89 who=o1 comm=dockerd fds=1 netns=0 pidns=0 cgroup=0
+p scanned=41 gone=0 denied=0 nodefds=6 nsprocs=2 nl_kernel=8
+s4 sockets_used=11 tcp_inuse=7 tcp_orphan=1 tcp_tw=0 tcp_alloc=31 udp_inuse=1 raw_inuse=0
+s6 tcp6_inuse=1 udp6_inuse=0 raw6_inuse=0
+t active=101 passive=52 fails=11 resets=6 curr=3
+@done i=3 t_ns=1120550000000
+@labels peers=4 others=1
+@container after StartedAt=2026-01-01T00:00:00Z RestartCount=0
+@end

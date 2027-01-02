@@ -1,0 +1,52 @@
+sockcensus version=1.0.0
+run declared=2 started=2 complete=2 interval_s=60 window_s=60.250 xlines=0 ended=1 peers=4 others=3
+container same=0 before_started=2026-02-02T00:00:00Z before_restarts=0 after_started=2026-02-02T00:00:00Z after_restarts=1
+ns node_comm=postfiatd shares_host_net=0
+sample i=1 listed=18 tcp4=8 tcp6=2 udp4=2 udp6=1 raw4=1 raw6=0 mptcp=1 sub=1 other=3 tw=2 estab=3 noino=1 noholder=1 outside=4 shared=1 wild=6 nodeheld=11 nodefds=13 used=20 unlisted=2 k_tcp4=8 k_tcp6=2 k_udp4=2 k_udp6=1 k_raw4=1 k_raw6=0 k_tw=3 k_estab=3 differ=1 scanned=55 gone=2 denied=0 nsprocs=3 nl_kernel=8 new=0 closed=0
+sample i=2 listed=18 tcp4=8 tcp6=2 udp4=2 udp6=1 raw4=1 raw6=0 mptcp=1 sub=1 other=3 tw=1 estab=4 noino=0 noholder=1 outside=4 shared=1 wild=6 nodeheld=12 nodefds=12 used=19 unlisted=1 k_tcp4=8 k_tcp6=2 k_udp4=2 k_udp6=1 k_raw4=1 k_raw6=0 k_tw=1 k_estab=5 differ=1 scanned=56 gone=0 denied=0 nsprocs=3 nl_kernel=7 new=2 closed=1
+socket n=1 ino=90 fam=4 proto=udp sub=0 state=UNCONN l=dockerdns lport=40000 r=wild rport=* seen=2 first=1 last=2 holders=o1:dockerd:1 inside=0
+socket n=2 ino=95 fam=4 proto=udp sub=0 state=UNCONN l=wild lport=5353 r=wild rport=* seen=2 first=1 last=2 holders=node:postfiatd:1,o2:helper:2 inside=1
+socket n=3 ino=96 fam=6 proto=udp sub=0 state=UNCONN l=wild lport=546 r=wild rport=* seen=2 first=1 last=2 holders=none inside=none
+socket n=4 ino=102 fam=4 proto=tcp sub=0 state=LISTEN l=wild lport=2559 r=wild rport=* seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=5 ino=101 fam=4 proto=tcp sub=0 state=LISTEN l=wild lport=5005 r=wild rport=* seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=6 ino=91 fam=4 proto=tcp sub=1 state=LISTEN l=dockerdns lport=41000 r=wild rport=* seen=2 first=1 last=2 holders=none inside=sub
+socket n=7 ino=110 fam=4 proto=tcp sub=0 state=LISTEN l=own lport=8080 r=wild rport=* seen=2 first=1 last=2 holders=o3:sshd:1 inside=0
+socket n=8 ino=201 fam=4 proto=tcp sub=0 state=ESTAB l=own lport=2559 r=peer1 rport=eph seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=9 ino=202 fam=4 proto=tcp sub=0 state=ESTAB l=own lport=eph r=peer2 rport=2559 seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=10 ino=205 fam=4 proto=tcp sub=0 state=SYN-SENT l=own lport=eph r=peer3 rport=eph seen=1 first=1 last=1 holders=node:postfiatd:1 inside=1
+socket n=11 ino=91 fam=4 proto=mptcp sub=0 state=LISTEN l=dockerdns lport=41000 r=wild rport=* seen=2 first=1 last=2 holders=o1:dockerd:1 inside=0
+socket n=12 ino=103 fam=6 proto=tcp sub=0 state=LISTEN l=loop lport=50051 r=wild rport=* seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=13 ino=104 fam=6 proto=tcp sub=0 state=LISTEN l=wild lport=6006 r=wild rport=* seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=14 ino=97 fam=4 proto=raw sub=0 state=UNCONN l=wild lport=icmp r=wild rport=* seen=2 first=1 last=2 holders=node:postfiatd:1 inside=1
+socket n=15 ino=89 fam=nl proto=netlink sub=0 state=eth0 l=- lport=- r=- rport=- seen=2 first=1 last=2 holders=o1:dockerd:1 inside=0
+socket n=16 ino=88 fam=nl proto=netlink sub=0 state=eth15 l=- lport=- r=- rport=- seen=2 first=1 last=2 holders=o2:helper:3 inside=1
+socket n=17 ino=120 fam=ux proto=unix sub=0 state=st01 l=- lport=- r=- rport=- seen=2 first=1 last=2 holders=node:postfiatd:2 inside=1
+socket n=18 ino=206 fam=4 proto=tcp sub=0 state=ESTAB l=own lport=eph r=peer3 rport=2559 seen=1 first=2 last=2 holders=node:postfiatd:1 inside=1
+socket n=19 ino=207 fam=4 proto=tcp sub=0 state=ESTAB l=own lport=2559 r=peer4 rport=eph seen=1 first=2 last=2 holders=node:postfiatd:1 inside=1
+holder who=node comm=postfiatd sockets=12 inside=1 netns=1 pidns=1 cgroup=1 listeners=6 connected=5 other=1
+holder who=o1 comm=dockerd sockets=3 inside=0 netns=0 pidns=0 cgroup=0 listeners=2 connected=0 other=1
+holder who=o2 comm=helper sockets=2 inside=1 netns=1 pidns=1 cgroup=1 listeners=1 connected=0 other=1
+holder who=o3 comm=sshd sockets=1 inside=0 netns=0 pidns=0 cgroup=0 listeners=1 connected=0 other=0
+listener proto=udp fam=4 l=dockerdns lport=40000 who=o1 comm=dockerd inside=0 seen=2
+listener proto=udp fam=4 l=wild lport=5353 who=node,o2 comm=postfiatd,helper inside=1 seen=2
+listener proto=udp fam=6 l=wild lport=546 who=none comm=none inside=none seen=2
+listener proto=tcp fam=4 l=wild lport=2559 who=node comm=postfiatd inside=1 seen=2
+listener proto=tcp fam=4 l=wild lport=5005 who=node comm=postfiatd inside=1 seen=2
+listener proto=tcp fam=4 l=dockerdns lport=41000 who=none comm=none inside=sub seen=2
+listener proto=tcp fam=4 l=own lport=8080 who=o3 comm=sshd inside=0 seen=2
+listener proto=mptcp fam=4 l=dockerdns lport=41000 who=o1 comm=dockerd inside=0 seen=2
+listener proto=tcp fam=6 l=loop lport=50051 who=node comm=postfiatd inside=1 seen=2
+listener proto=tcp fam=6 l=wild lport=6006 who=node comm=postfiatd inside=1 seen=2
+listener proto=raw fam=4 l=wild lport=icmp who=node comm=postfiatd inside=1 seen=2
+churn opened=7 active=4 passive=3 failed=1 resets=2 seen_new=2 seen_closed=1 unseen=4 tw_max=2
+check inputs grade=OK declared=2 complete=2 xlines=0 ended=1
+check restart grade=WARN same=0
+check holders grade=WARN unheld=2 kernel_only=1 listed=36
+check outside grade=WARN outside=4 expected=3 unexpected=1
+check shared grade=WARN shared=1
+check wildcard grade=WARN wild=6 expected=0 unexpected=6 ports=raw:icmp,tcp:2559,tcp:5005,tcp:6006,udp:546,udp:5353
+check sockstat grade=WARN compared=16 differ=2 first=1:tw:2:3
+check nodefds grade=WARN differ_samples=1 min_gap=0 max_gap=2
+check unlisted grade=WARN nonzero_samples=2 min=1 max=2
+check coverage grade=WARN opened=7 failed=1 seen_new=2 unseen=4
+verdict grade=WARN ok=1 warn=9 unknown=0
