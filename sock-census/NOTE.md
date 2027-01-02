@@ -54,8 +54,10 @@ The daemon also keeps a route-netlink socket that was opened in the namespace
 (`osl/namespace_linux.go` 124).
 
 So three descriptors of `dockerd` point into the container's namespace. `ss -p`
-run on the host with `nsenter` names `dockerd`; `ss -p` run inside the container
-shows the two listeners with no process at all.
+run on the host with `nsenter` names `dockerd`. Run inside the container it
+cannot name a process for the two listeners, because there it walks the
+container's `/proc`, which has no `dockerd` (this follows from how `ss` finds
+holders; it was not run inside the container here).
 
 The TCP listener is an MPTCP socket when the daemon is built with Go 1.24 or
 later: listeners ask for MPTCP by default (`src/net/dial.go` 31,
