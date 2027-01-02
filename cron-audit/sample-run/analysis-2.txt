@@ -1,0 +1,105 @@
+cronaudit analyze v1
+snapshot time: 2027-01-02T06:00:33Z  complete: yes
+packages: cron 3.0pl1-184ubuntu2, debianutils 5.17build1, logrotate 3.21.0-2build1
+time zone: localtime -> /usr/share/zoneinfo/Etc/UTC, /etc/timezone Etc/UTC
+processes in the container's cgroup: postfiatd (pid 1178, parent 1154, started 2026-12-03T18:14:36Z), cron (pid 1320, parent 1178, started 2026-12-03T18:14:36Z)
+
+crontab files read by cron: /etc/crontab, /etc/cron.d/e2scrub_all, /etc/cron.d/postfiatd-logrotate
+  ignored by cron: /etc/cron.d/.placeholder (name has characters other than letters, digits, _ and -; 0 job line(s) inside)
+
+jobs:
+J1  /etc/crontab:19  schedule '17 * * * *'  user root
+    command: cd / && run-parts --report /etc/cron.hourly
+    fires: 24 in the next 24 h, 168 in the next 7 days; next: 2027-01-02T06:17:00Z, 2027-01-02T07:17:00Z, 2027-01-02T08:17:00Z
+    run-parts skips /etc/cron.hourly/.placeholder (name)
+    run-parts /etc/cron.hourly: no script would run
+J2  /etc/crontab:20  schedule '25 6 * * *'  user root
+    command: test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; }
+    fires: 1 in the next 24 h, 7 in the next 7 days; next: 2027-01-02T06:25:00Z, 2027-01-03T06:25:00Z, 2027-01-04T06:25:00Z
+    guard: /usr/sbin/anacron is absent, so the rest of the line runs
+    run-parts skips /etc/cron.daily/.placeholder (name)
+    runs /etc/cron.daily/apt-compat
+    runs /etc/cron.daily/dpkg
+    runs /etc/cron.daily/logrotate
+J3  /etc/crontab:21  schedule '47 6 * * 7'  user root
+    command: test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; }
+    fires: 0 in the next 24 h, 1 in the next 7 days; next: 2027-01-03T06:47:00Z
+    guard: /usr/sbin/anacron is absent, so the rest of the line runs
+    run-parts skips /etc/cron.weekly/.placeholder (name)
+    run-parts /etc/cron.weekly: no script would run
+J4  /etc/crontab:22  schedule '52 6 1 * *'  user root
+    command: test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }
+    fires: 0 in the next 24 h, 0 in the next 7 days; next: 2027-02-01T06:52:00Z
+    guard: /usr/sbin/anacron is absent, so the rest of the line runs
+    run-parts skips /etc/cron.monthly/.placeholder (name)
+    run-parts /etc/cron.monthly: no script would run
+J5  /etc/cron.d/e2scrub_all:1  schedule '30 3 * * 0'  user root
+    command: test -e /run/systemd/system || SERVICE_MODE=1 /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron
+    fires: 1 in the next 24 h, 1 in the next 7 days; next: 2027-01-03T03:30:00Z
+    guard: /run/systemd/system is absent, so the rest of the line runs
+J6  /etc/cron.d/e2scrub_all:2  schedule '10 3 * * *'  user root
+    command: test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r
+    fires: 1 in the next 24 h, 7 in the next 7 days; next: 2027-01-03T03:10:00Z, 2027-01-04T03:10:00Z, 2027-01-05T03:10:00Z
+    guard: /run/systemd/system is absent, so the rest of the line runs
+J7  /etc/cron.d/postfiatd-logrotate:1  schedule '0 * * * *'  user root
+    command: /usr/sbin/logrotate -s /var/log/postfiatd/.logrotate.status /etc/logrotate.d/postfiatd
+    fires: 24 in the next 24 h, 168 in the next 7 days; next: 2027-01-02T07:00:00Z, 2027-01-02T08:00:00Z, 2027-01-02T09:00:00Z
+
+logrotate invocations:
+L1  by J2 (/etc/cron.daily/logrotate, schedule '25 6 * * *')  config /etc/logrotate.conf  state /var/lib/logrotate/status
+    /var/log/alternatives.log  [/etc/logrotate.d/alternatives]  monthly, rotate 12, compress (delayed)
+    /var/log/apt/term.log  [/etc/logrotate.d/apt]  monthly, rotate 12, compress
+    /var/log/apt/history.log  [/etc/logrotate.d/apt]  monthly, rotate 12, compress
+    /var/log/btmp  [/etc/logrotate.d/btmp]  monthly, rotate 1
+    /var/log/dpkg.log  [/etc/logrotate.d/dpkg]  monthly, rotate 12, compress (delayed)
+    /var/log/postfiatd/debug.log  [/etc/logrotate.d/postfiatd]  size 100M, rotate 5, copytruncate, compress (delayed)
+    /var/log/wtmp  [/etc/logrotate.d/wtmp]  monthly, rotate 1
+L2  by J7 (J7, schedule '0 * * * *')  config /etc/logrotate.d/postfiatd  state /var/log/postfiatd/.logrotate.status
+    /var/log/postfiatd/debug.log  [/etc/logrotate.d/postfiatd]  size 100M, rotate 5, copytruncate, compress (delayed)
+
+node log: /var/log/postfiatd/debug.log
+log directory /var/log/postfiatd:
+    .logrotate.status                                  75 bytes  modified 2027-01-02T06:00:01Z
+    debug.log                                    76014959 bytes  modified 2027-01-02T06:00:33Z
+    debug.log-20261231-120001.gz                  7505385 bytes  modified 2026-12-31T12:00:03Z
+    debug.log-20261231-210001.gz                  7439299 bytes  modified 2026-12-31T21:00:03Z
+    debug.log-20270101-060001.gz                  7349859 bytes  modified 2027-01-01T06:00:03Z
+    debug.log-20270101-150001.gz                  7271792 bytes  modified 2027-01-01T15:00:03Z
+    debug.log-20270102-000001                   114988396 bytes  modified 2027-01-02T00:00:03Z
+rotated copies of the node log: 5
+    debug.log-20261231-120001.gz  name time 2026-12-31T12:00:01Z  second 1 of its minute  last write +2 s  fits L2
+    debug.log-20261231-210001.gz  name time 2026-12-31T21:00:01Z  second 1 of its minute  last write +2 s  fits L2
+    debug.log-20270101-060001.gz  name time 2027-01-01T06:00:01Z  second 1 of its minute  last write +2 s  fits L2
+    debug.log-20270101-150001.gz  name time 2027-01-01T15:00:01Z  second 1 of its minute  last write +2 s  fits L2
+    debug.log-20270102-000001  name time 2027-01-02T00:00:01Z  second 1 of its minute  last write +2 s  fits L2
+    time between rotations (s): 32400 32400 32400 32400
+    live log: 76014959 bytes, 21632 s after the last rotation: 3514.0 bytes/s (derived)
+    threshold 104857600 bytes would be crossed about 2027-01-02T08:17:20Z; first covering run after that: 2027-01-02T09:00:00Z (derived, assumes the rate holds)
+    bytes held by the live log and its rotated copies: 220569690
+L1 state file /var/lib/logrotate/status: 7 entries, modified 2027-01-01T06:25:31Z
+    "/var/log/dpkg.log" 2026-12-1-6:26:36
+    "/var/log/apt/term.log" 2026-12-1-6:26:36
+    "/var/log/apt/history.log" 2026-12-1-6:26:36
+    "/var/log/alternatives.log" 2026-12-1-6:26:36
+    "/var/log/wtmp" 2026-11-28-6:0:0
+    "/var/log/postfiatd/debug.log" 2026-11-28-6:0:0
+    "/var/log/btmp" 2027-1-1-6:25:31
+L2 state file /var/log/postfiatd/.logrotate.status: 1 entries, modified 2027-01-02T06:00:01Z
+    "/var/log/postfiatd/debug.log" 2027-1-2-0:0:1
+
+checks:
+OK      timezone               container clock setting is UTC; fire times below are UTC
+OK      cron-running           1 cron daemon process(es) in the container
+OK      crontab-parse          7 job line(s) in 3 file(s), all parse
+OK      crond-ignored-files    no job line sits in a file cron skips
+OK      commands-exist         every command the jobs name exists and is executable
+OK      node-impact            no job line, script or logrotate script signals, stops or restarts a process
+OK      node-log-reopen        copytruncate (copy, then truncate in place; the node keeps its descriptor)
+WARN    double-coverage        the node log is rotated by 2 separate logrotate runs with state files L1=/var/lib/logrotate/status, L2=/var/log/postfiatd/.logrotate.status
+OK      dead-jobs              no job is switched off by its own guard
+OK      overlap                no minute in the next 7 days starts more than one job
+OK      rotation-on-schedule   all 5 rotated copies carry a name time inside a minute in which a covering logrotate run fires
+OK      retention              5 rotated copies, rule keeps 5
+OK      state-files            L1: state file lists every existing log it was probed for (7); L2: state file lists every existing log it was probed for (1)
+summary: 12 OK, 1 WARN, 0 FAIL, 0 UNKNOWN
+redactions made by the collector: 0

@@ -1,0 +1,40 @@
+# Every command this work sent to the validator host (one ssh call each unless noted), in order.
+# Host name replaced by validator-host; R stands for /proc/PID/root of the node process, found with
+#   P=$(sudo docker inspect -f "{{.State.Pid}}" postfiatd); R=/proc/$P/root
+# None of them redirects to a file, uses tee, mktemp, sort -o or a here-document on the host, and
+# none uses docker exec. Output went to the ssh client's terminal or to files on the operator's laptop.
+#
+# Scoping, while the task was being requested and before it was accepted (05:24 to 05:26 UTC):
+05:24  sudo ls -la R/etc/cron.d R/etc/cron.daily R/etc/cron.hourly R/etc/cron.weekly R/etc/cron.monthly R/var/spool/cron/crontabs R/etc/logrotate.d | head
+       sudo cat R/etc/crontab | head; sudo cat R/etc/cron.d/<each file> | head; sudo cat R/etc/os-release | head -n 3
+       sudo ls R/usr/sbin/cron R/usr/sbin/logrotate R/usr/sbin/anacron R/bin/run-parts R/usr/bin/run-parts
+       sudo cat /proc/$P/task/$P/children; sudo tr "\0" " " < /proc/<child>/cmdline; uptime
+05:25  sudo cat R/etc/logrotate.d/postfiatd R/etc/cron.daily/logrotate R/etc/cron.daily/dpkg R/etc/cron.daily/apt-compat R/etc/logrotate.conf R/etc/cron.d/.placeholder
+       sudo ls -la --time-style=... R/var/log/postfiatd | head; sudo cat R/var/log/postfiatd/.logrotate.status | head; sudo cat R/var/lib/logrotate/status | head
+       sudo ls -la <seven paths under R>; sudo grep -E "postfiatd| /var/log" /proc/$P/mountinfo | cut ... | head
+       sudo tr "\0" " " < /proc/$P/cmdline; sudo grep -E "^(Name|PPid|Uid)" /proc/<cron pid>/status; sudo stat -c "%y" /proc/<cron pid>; date -u; python3 --version
+#      (the "<" in the tr commands reads a /proc file; nothing is written)
+# From accepting on (05:26 UTC):
+05:26  sudo docker inspect -f "{{.State.StartedAt}} restarts={{.RestartCount}}" postfiatd; date -u +%FT%TZ
+       sudo awk -v RS= "/^Package: (cron|cron-daemon-common|logrotate|debianutils|e2fsprogs|apt|cronie)\n/" R/var/lib/dpkg/status | grep -E "^(Package|Version|Status):"
+       sudo ls -la <nine paths under R>; sudo ls -la R/sbin | head -n 3; sudo ls -la --time-style=+%FT%T R/var/log | head -n 30; sudo ls R/var/backups R/var/lib/apt/periodic | head; command -v jq awk python3
+05:32  sudo python3 - collect --pid $P --extra /etc/apt/apt.conf.d/docker-disable-periodic-update      (trial, earlier revision of the tool, not published)
+05:41  sudo docker inspect -f "StartedAt=... RestartCount=... Pid=..." postfiatd; date -u +%FT%TZ
+05:41  sudo python3 - collect ...                                                                       (trial, earlier revision, not published)
+05:47  the four tail/head pipelines of seam.txt; date -u +%FT%TZ
+05:54  sudo docker inspect -f "StartedAt=... RestartCount=... Pid=..." postfiatd; date -u +%FT%TZ      (container-before.txt)
+05:54  sudo python3 - collect ...                                                                       (snapshot-1)
+05:55  awk ... /proc/<cron pid>/stat                                                                    (cron-children.txt, first line)
+06:00  sudo python3 - collect ...                                                                       (snapshot-2)
+06:00  awk ... /proc/<cron pid>/stat
+06:17  awk ... /proc/<cron pid>/stat
+06:27  sudo python3 - collect ...                                                                       (snapshot-3)
+06:27  awk ... /proc/<cron pid>/stat
+06:27  the loop of daily-job-processes.txt (cat cgroup.procs, awk /proc/PID/stat, ps -o lstart=, date -d, tr < /proc/PID/cmdline)
+06:52  sudo python3 - collect ...                                                                       (snapshot-4)
+06:52  awk ... /proc/<cron pid>/stat
+06:52  sudo docker inspect -f "StartedAt=... RestartCount=... Pid=..." postfiatd; date -u +%FT%TZ      (container-after.txt)
+#
+# Not part of this work, and stated so that nobody is misled: the host's own monitoring (in place
+# long before) starts curl inside the container with docker exec several times a minute, and the
+# operator's routine health report, run at 05:23:51 UTC before this task was requested, does the same.

@@ -1,0 +1,19 @@
+# Worked by hand from fixtures/mini.txt: a snapshot that holds one crontab line and nothing else.
+# Everything that needs an input the snapshot lacks must be UNKNOWN, never OK.
+# Only two checks can be answered from the one line: it parses, and one job cannot overlap another.
+snapshot time: 2027-01-02T05:30:00Z  complete: NO (no #end line)
+    fires: 24 in the next 24 h, 168 in the next 7 days; next: 2027-01-02T06:17:00Z, 2027-01-02T07:17:00Z, 2027-01-02T08:17:00Z
+UNKNOWN timezone
+UNKNOWN cron-running
+OK      crontab-parse
+UNKNOWN crond-ignored-files
+UNKNOWN commands-exist
+UNKNOWN node-impact
+UNKNOWN node-log-reopen
+UNKNOWN double-coverage
+UNKNOWN dead-jobs
+OK      overlap
+UNKNOWN rotation-on-schedule
+UNKNOWN retention
+UNKNOWN state-files
+summary: 2 OK, 0 WARN, 0 FAIL, 11 UNKNOWN

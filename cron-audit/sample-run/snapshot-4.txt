@@ -1,0 +1,337 @@
+#cronaudit-snapshot v1
+T 1798872735 2027-01-02T06:52:15Z
+Z localtime /usr/share/zoneinfo/Etc/UTC
+Z timezone Etc/UTC
+P cron 3.0pl1-184ubuntu2
+P debianutils 5.17build1
+P logrotate 3.21.0-2build1
+X /etc/crontab f 0644 0 1136 1711843587
+F /etc/crontab 23
+| # /etc/crontab: system-wide crontab
+| # Unlike any other crontab you don't have to run the `crontab'
+| # command to install the new version when you edit this file
+| # and files in /etc/cron.d. These files also have username fields,
+| # that none of the other crontabs do.
+| 
+| SHELL=/bin/sh
+| # You can also override PATH, but by default, newer versions inherit it from the environment
+| #PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+| 
+| # Example of job definition:
+| # .---------------- minute (0 - 59)
+| # |  .------------- hour (0 - 23)
+| # |  |  .---------- day of month (1 - 31)
+| # |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...
+| # |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7) OR sun,mon,tue,wed,thu,fri,sat
+| # |  |  |  |  |
+| # *  *  *  *  * user-name command to be executed
+| 17 *	* * *	root	cd / && run-parts --report /etc/cron.hourly
+| 25 6	* * *	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; }
+| 47 6	* * 7	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; }
+| 52 6	1 * *	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }
+| #
+D /etc/cron.d 3
+X /etc/cron.d/.placeholder f 0644 0 102 1711843587
+X /etc/cron.d/e2scrub_all f 0644 0 201 1712587120
+X /etc/cron.d/postfiatd-logrotate f 0644 0 102 1791660949
+E
+F /etc/cron.d/.placeholder 2
+| # DO NOT EDIT OR REMOVE
+| # This file is a simple placeholder to keep dpkg from removing this directory
+F /etc/cron.d/e2scrub_all 2
+| 30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron
+| 10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r
+F /etc/cron.d/postfiatd-logrotate 1
+| 0 * * * * root /usr/sbin/logrotate -s /var/log/postfiatd/.logrotate.status /etc/logrotate.d/postfiatd
+D /var/spool/cron/crontabs 0
+E
+D /etc/cron.hourly 1
+X /etc/cron.hourly/.placeholder f 0644 0 102 1711843587
+E
+F /etc/cron.hourly/.placeholder 2
+| # DO NOT EDIT OR REMOVE
+| # This file is a simple placeholder to keep dpkg from removing this directory
+D /etc/cron.daily 4
+X /etc/cron.daily/.placeholder f 0644 0 102 1711843587
+X /etc/cron.daily/apt-compat f 0755 0 1478 1711102304
+X /etc/cron.daily/dpkg f 0755 0 123 1707100276
+X /etc/cron.daily/logrotate f 0755 0 377 1712592690
+E
+F /etc/cron.daily/.placeholder 2
+| # DO NOT EDIT OR REMOVE
+| # This file is a simple placeholder to keep dpkg from removing this directory
+F /etc/cron.daily/apt-compat 55
+| #!/bin/sh
+| 
+| set -e
+| 
+| # Systemd systems use a systemd timer unit which is preferable to
+| # run. We want to randomize the apt update and unattended-upgrade
+| # runs as much as possible to avoid hitting the mirrors all at the
+| # same time. The systemd time is better at this than the fixed
+| # cron.daily time
+| if [ -d /run/systemd/system ]; then
+|     exit 0
+| fi
+| 
+| check_power()
+| {
+|     # laptop check, on_ac_power returns:
+|     #       0 (true)    System is on main power
+|     #       1 (false)   System is not on main power
+|     #       255 (false) Power status could not be determined
+|     # Desktop systems always return 255 it seems
+|     if command -v on_ac_power >/dev/null; then
+|         if on_ac_power; then
+|             :
+|         elif [ $? -eq 1 ]; then
+|             return 1
+|         fi
+|     fi
+|     return 0
+| }
+| 
+| # sleep for a random interval of time (default 30min)
+| # (some code taken from cron-apt, thanks)
+| random_sleep()
+| {
+|     RandomSleep=1800
+|     eval $(apt-config shell RandomSleep APT::Periodic::RandomSleep)
+|     if [ $RandomSleep -eq 0 ]; then
+| 	return
+|     fi
+|     if [ -z "$RANDOM" ] ; then
+|         # A fix for shells that do not have this bash feature.
+| 	RANDOM=$(( $(dd if=/dev/urandom bs=2 count=1 2> /dev/null | cksum | cut -d' ' -f1) % 32767 ))
+|     fi
+|     TIME=$(($RANDOM % $RandomSleep))
+|     sleep $TIME
+| }
+| 
+| # delay the job execution by a random amount of time
+| random_sleep
+| 
+| # ensure we don't do this on battery
+| check_power || exit 0
+| 
+| # run daily job
+| exec /usr/lib/apt/apt.systemd.daily
+F /etc/cron.daily/dpkg 8
+| #!/bin/sh
+| 
+| # Skip if systemd is running.
+| if [ -d /run/systemd/system ]; then
+|   exit 0
+| fi
+| 
+| /usr/libexec/dpkg/dpkg-db-backup
+F /etc/cron.daily/logrotate 18
+| #!/bin/sh
+| 
+| # skip in favour of systemd timer
+| if [ -d /run/systemd/system ]; then
+|     exit 0
+| fi
+| 
+| # this cronjob persists removals (but not purges)
+| if [ ! -x /usr/sbin/logrotate ]; then
+|     exit 0
+| fi
+| 
+| /usr/sbin/logrotate /etc/logrotate.conf
+| EXITVALUE=$?
+| if [ $EXITVALUE != 0 ]; then
+|     /usr/bin/logger -t logrotate "ALERT exited abnormally with [$EXITVALUE]"
+| fi
+| exit $EXITVALUE
+D /etc/cron.weekly 1
+X /etc/cron.weekly/.placeholder f 0644 0 102 1711843587
+E
+F /etc/cron.weekly/.placeholder 2
+| # DO NOT EDIT OR REMOVE
+| # This file is a simple placeholder to keep dpkg from removing this directory
+D /etc/cron.monthly 1
+X /etc/cron.monthly/.placeholder f 0644 0 102 1711843587
+E
+F /etc/cron.monthly/.placeholder 2
+| # DO NOT EDIT OR REMOVE
+| # This file is a simple placeholder to keep dpkg from removing this directory
+X /etc/logrotate.conf f 0644 0 586 1712592690
+F /etc/logrotate.conf 27
+| # see "man logrotate" for details
+| 
+| # global options do not affect preceding include directives
+| 
+| # rotate log files weekly
+| weekly
+| 
+| # use the adm group by default, since this is the owning group
+| # of /var/log/.
+| su root adm
+| 
+| # keep 4 weeks worth of backlogs
+| rotate 4
+| 
+| # create new (empty) log files after rotating old ones
+| create
+| 
+| # use date as a suffix of the rotated file
+| #dateext
+| 
+| # uncomment this if you want your log files compressed
+| #compress
+| 
+| # packages drop log rotation information into this directory
+| include /etc/logrotate.d
+| 
+| # system-specific logs may also be configured here.
+D /etc/logrotate.d 6
+X /etc/logrotate.d/alternatives f 0644 0 120 1707100276
+X /etc/logrotate.d/apt f 0644 0 173 1711102304
+X /etc/logrotate.d/btmp f 0644 0 130 1571055031
+X /etc/logrotate.d/dpkg f 0644 0 112 1707100276
+X /etc/logrotate.d/postfiatd f 0644 0 287 1791660949
+X /etc/logrotate.d/wtmp f 0644 0 145 1571055031
+E
+F /etc/logrotate.d/alternatives 9
+| /var/log/alternatives.log {
+| 	monthly
+| 	rotate 12
+| 	compress
+| 	delaycompress
+| 	missingok
+| 	notifempty
+| 	create 644 root root
+| }
+F /etc/logrotate.d/apt 16
+| /var/log/apt/term.log {
+|   rotate 12
+|   monthly
+|   compress
+|   missingok
+|   notifempty
+| }
+| 
+| /var/log/apt/history.log {
+|   rotate 12
+|   monthly
+|   compress
+|   missingok
+|   notifempty
+| }
+| 
+F /etc/logrotate.d/btmp 7
+| # no packages own btmp -- we'll rotate it here
+| /var/log/btmp {
+|     missingok
+|     monthly
+|     create 0660 root utmp
+|     rotate 1
+| }
+F /etc/logrotate.d/dpkg 9
+| /var/log/dpkg.log {
+| 	monthly
+| 	rotate 12
+| 	compress
+| 	delaycompress
+| 	missingok
+| 	notifempty
+| 	create 644 root root
+| }
+F /etc/logrotate.d/postfiatd 14
+| # Logrotate configuration for postfiatd debug.log
+| # Rotates when log exceeds 100MB, keeps 5 rotated copies
+| 
+| /var/log/postfiatd/debug.log {
+|     size 100M
+|     rotate 5
+|     compress
+|     delaycompress
+|     missingok
+|     notifempty
+|     copytruncate
+|     dateext
+|     dateformat -%Y%m%d-%H%M%S
+| }
+F /etc/logrotate.d/wtmp 8
+| # no packages own wtmp -- we'll rotate it here
+| /var/log/wtmp {
+|     missingok
+|     monthly
+|     create 0664 root utmp
+|     minsize 1M
+|     rotate 1
+| }
+X /etc/apt/apt.conf.d/docker-disable-periodic-update f 0644 0 27 1789612167
+F /etc/apt/apt.conf.d/docker-disable-periodic-update 1
+| APT::Periodic::Enable "0";
+X /dev/null o 0666 0 0 1796321675
+X /dev/urandom o 0666 0 0 1796321675
+X /etc/cron.daily d 0755 0 4096 1791658171
+X /etc/cron.hourly d 0755 0 4096 1791658165
+X /etc/cron.monthly d 0755 0 4096 1791658165
+X /etc/cron.weekly d 0755 0 4096 1791658165
+X /etc/logrotate.conf f 0644 0 586 1712592690
+X /etc/logrotate.d/postfiatd f 0644 0 287 1791660949
+X /run/systemd/system - 0 0 0 0
+X /sbin/e2scrub_all f 0755 0 5394 1714347886
+X /usr/bin/logger f 0755 0 39904 1787158071
+X /usr/lib/apt/apt.systemd.daily f 0755 0 16325 1729602142
+X /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron f 0755 0 1978 1714347886
+X /usr/libexec/dpkg/dpkg-db-backup f 0755 0 2586 1778089098
+X /usr/sbin/anacron - 0 0 0 0
+X /usr/sbin/cron f 0755 0 60080 1711843587
+X /usr/sbin/crond - 0 0 0 0
+X /usr/sbin/logrotate f 0755 0 96504 1712592690
+X /var/lib/logrotate/status f 0640 0 314 1798872682
+X /var/log/postfiatd/.logrotate.status f 0640 0 75 1798869601
+B run-parts /usr/bin/run-parts
+F /var/lib/logrotate/status 8
+| logrotate state -- version 2
+| "/var/log/dpkg.log" 2026-12-1-6:26:36
+| "/var/log/apt/term.log" 2026-12-1-6:26:36
+| "/var/log/apt/history.log" 2026-12-1-6:26:36
+| "/var/log/alternatives.log" 2026-12-1-6:26:36
+| "/var/log/wtmp" 2026-11-28-6:0:0
+| "/var/log/postfiatd/debug.log" 2026-11-28-6:0:0
+| "/var/log/btmp" 2027-1-1-6:25:31
+F /var/log/postfiatd/.logrotate.status 2
+| logrotate state -- version 2
+| "/var/log/postfiatd/debug.log" 2027-1-2-0:0:1
+D /var/log 15
+X /var/log/README - 0 0 0 0
+X /var/log/alternatives.log f 0644 0 0 1796106396
+X /var/log/alternatives.log.1 f 0644 0 10410 1791658178
+X /var/log/apt d 0755 0 4096 1796106396
+X /var/log/bootstrap.log f 0644 0 61229 1789611613
+X /var/log/btmp f 0660 0 0 1798784731
+X /var/log/btmp.1 f 0660 0 0 1796106396
+X /var/log/dpkg.log f 0644 0 0 1796106396
+X /var/log/dpkg.log.1 f 0644 0 300811 1791658177
+X /var/log/faillog f 0644 0 0 1789611611
+X /var/log/journal d 2755 0 4096 1791658165
+X /var/log/lastlog f 0664 0 0 1789611601
+X /var/log/postfiatd d 0755 0 4096 1798869601
+X /var/log/private d 0700 0 4096 1791658165
+X /var/log/wtmp f 0664 0 0 1789611601
+E
+D /var/log/apt 5
+X /var/log/apt/eipp.log.xz f 0644 0 14820 1791658164
+X /var/log/apt/history.log f 0644 0 0 1796106396
+X /var/log/apt/history.log.1.gz f 0644 0 5403 1791658177
+X /var/log/apt/term.log f 0640 0 0 1796106396
+X /var/log/apt/term.log.1.gz f 0640 0 8846 1791658177
+E
+D /var/log/postfiatd 7
+X /var/log/postfiatd/.logrotate.status f 0640 0 75 1798869601
+X /var/log/postfiatd/debug.log f 0644 0 86687144 1798872735
+X /var/log/postfiatd/debug.log-20261231-120001.gz f 0644 0 7505385 1798718403
+X /var/log/postfiatd/debug.log-20261231-210001.gz f 0644 0 7439299 1798750803
+X /var/log/postfiatd/debug.log-20270101-060001.gz f 0644 0 7349859 1798783203
+X /var/log/postfiatd/debug.log-20270101-150001.gz f 0644 0 7271792 1798815603
+X /var/log/postfiatd/debug.log-20270102-000001 f 0644 0 114988396 1798848003
+E
+C 1178 1154 1796321676 postfiatd
+C 1320 1178 1796321676 cron
+R 0
+#end

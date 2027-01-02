@@ -1,0 +1,109 @@
+# name @@ which occurrence (1 = first) @@ text in cronaudit.py @@ replacement
+# Each line changes one thing in a copy of cronaudit.py; selftest.py must then fail.
+# \n stands for a line break, \\ for a backslash.
+minute-upper@@1@@parse_field(f[0], 0, 59)@@parse_field(f[0], 0, 60)
+hour-upper@@1@@parse_field(f[1], 0, 23)@@parse_field(f[1], 0, 24)
+dom-lower@@1@@parse_field(f[2], 1, 31)@@parse_field(f[2], 0, 31)
+dom-upper@@1@@parse_field(f[2], 1, 31)@@parse_field(f[2], 1, 32)
+month-lower@@1@@parse_field(f[3], 1, 12, MONTHS)@@parse_field(f[3], 0, 12, MONTHS)
+month-upper@@1@@parse_field(f[3], 1, 12, MONTHS)@@parse_field(f[3], 1, 13, MONTHS)
+dow-upper@@1@@parse_field(f[4], 0, 7, DOWS)@@parse_field(f[4], 0, 8, DOWS)
+dow-sunday-7@@1@@self.dow = set(d % 7 for d in dow)@@self.dow = set(dow)
+dow-weekday-shift@@1@@d2 = (tm.tm_wday + 1) % 7 in self.dow@@d2 = tm.tm_wday in self.dow
+dom-dow-always-and@@1@@        return d1 or d2@@        return d1 and d2
+dom-dow-always-or@@1@@            return d1 and d2@@            return d1 or d2
+dom-star-exact@@1@@self.dom_star = f[2].startswith("*")@@self.dom_star = f[2] == "*"
+dow-star-exact@@1@@self.dow_star = f[4].startswith("*")@@self.dow_star = f[4] == "*"
+range-reversed-allowed@@1@@if a < lo or b > hi or a > b:@@if a < lo or b > hi:
+range-step-ignored@@1@@vals.update(range(a, b + 1, step))@@vals.update(range(a, b + 1))
+range-end-extended@@1@@vals.update(range(a, b + 1, step))@@vals.update(range(a, b + 2, step))
+next-fire-limit@@1@@if limit is not None and len(out) >= limit:@@if limit is not None and len(out) > limit:
+fires-include-now@@1@@for k in range(1, minutes + 1):@@for k in range(0, minutes + 1):
+fires-stop-early@@1@@for k in range(1, minutes + 1):@@for k in range(1, minutes):
+month-names-off@@1@@for i, m in enumerate("jan feb@@for i, m in enumerate("dec jan feb
+nick-hourly@@1@@"@hourly": "0 * * * *"@@"@hourly": "* * * * *"
+nick-weekly@@1@@"@weekly": "0 0 * * 0"@@"@weekly": "0 0 * * 1"
+nick-monthly@@1@@"@monthly": "0 0 1 * *"@@"@monthly": "0 0 2 * *"
+reboot-fires@@1@@        if self.reboot:\n            return False@@        if self.reboot:\n            return True
+user-crontab-as-system@@1@@tabs.append((p, False, n))@@tabs.append((p, True, n))
+crond-name-rule@@1@@if not CRON_NAME_RE.match(n):\n            reason@@if False:\n            reason
+crond-owner-rule@@1@@elif st.get("uid", 0) != 0:@@elif False:
+crond-mode-rule@@1@@elif st.get("mode", 0) & 0o022:@@elif st.get("mode", 0) & 0o002:
+crond-mode-rule-other@@1@@elif st.get("mode", 0) & 0o022:@@elif st.get("mode", 0) & 0o020:
+ignored-counts-comments@@1@@njobs = sum(1 for l in body if l and strip_comment(l) and not is_crontab_env(l))@@njobs = sum(1 for l in body if l)
+env-line-as-job@@1@@            if is_crontab_env(s):\n                k, v = s.split("=", 1)@@            if False:\n                k, v = s.split("=", 1)
+guard-inverted@@1@@            if r is True:\n                active = False@@            if r is False:\n                active = False
+guard-x-as-e@@1@@        if flag == "x":\n            return bool(st["mode"] & 0o111)@@        if flag == "x":\n            return True
+inactive-still-expanded@@1@@        if active is False:\n            continue@@        if active is False:\n            pass
+runparts-name-rule@@1@@                    if not CRON_NAME_RE.match(n):@@                    if False:
+runparts-exec-rule@@1@@elif not st.get("mode", 0) & 0o111:@@elif False:
+script-guard-negation@@1@@elif (r is True) != bool(g.group(1)):@@elif r is True:
+script-guard-needs-exit@@1@@if g and k + 1 < len(code) and code[k + 1] == "exit 0":@@if g:
+noop-script-still-scanned@@1@@                dead.append("%s (%s)" % (p, noop))\n                continue@@                dead.append("%s (%s)" % (p, noop))
+missing-cmd-not-reported@@1@@                elif e is False:\n                    missing_cmd.append@@                elif False:\n                    missing_cmd.append
+missing-bare-cmd-not-reported@@1@@                if S.bins[cw] is None:@@                if False:
+unknown-cmd-as-ok@@1@@    elif unknown_probe or unread_scripts:\n        check("commands-exist", "UNKNOWN"@@    elif False:\n        check("commands-exist", "UNKNOWN"
+missing-beats-unknown@@1@@    if missing_cmd:\n        check("commands-exist", "FAIL"@@    if missing_cmd and not unknown_probe:\n        check("commands-exist", "FAIL"
+danger-comment-scanned@@1@@            code = [strip_comment(l) for l in lines if l is not None]@@            code = [l.strip() for l in lines if l is not None]
+danger-node-not-told-apart@@1@@danger.append((label, kind, bool(NODE_RE.search(ln)), ln.strip()))@@danger.append((label, kind, False, ln.strip()))
+danger-always-node@@1@@danger.append((label, kind, bool(NODE_RE.search(ln)), ln.strip()))@@danger.append((label, kind, True, ln.strip()))
+danger-pid1@@1@@\\bkill\\b.*\\s1\\b@@\\bkill\\b.*\\s2\\b
+danger-docker@@1@@("docker", re.compile(r"\\bdocker\\b.*\\b(restart|stop|kill|rm)\\b")),@@
+danger-postrotate-not-scanned@@1@@                scan_danger("%s %s %s" % (inv["id"], r["file"], n), v)@@                pass
+impact-unknown-as-ok@@1@@    if unread_scripts or unlisted:\n        check("node-impact", "UNKNOWN"@@    if False:\n        check("node-impact", "UNKNOWN"
+reopen-copytruncate-ignored@@1@@            if "copytruncate" in r["opts"]:\n                how.add@@            if False:\n                how.add
+reopen-any-postrotate@@1@@elif re.search(r"\\b(postfiatd|rippled|xrpld)\\b.*\\blogrotate\\b", post):@@elif post:
+reopen-no-rule-ok@@1@@check("node-log-reopen", "WARN", "no scheduled logrotate run covers@@check("node-log-reopen", "OK", "no scheduled logrotate run covers
+reopen-fail-as-ok@@1@@        if bad:\n            check("node-log-reopen", "FAIL"@@        if False:\n            check("node-log-reopen", "FAIL"
+reopen-missing-as-ok@@1@@    if not have_lr or lr_missing:\n        check("node-log-reopen", "UNKNOWN"@@    if False:\n        check("node-log-reopen", "UNKNOWN"
+no-form-ignored@@1@@    if w[0].startswith("no") and w[0][2:] in opts:@@    if False:
+freq-not-exclusive@@1@@        for k in FREQ:\n            opts.pop(k, None)@@        pass
+defaults-shared@@1@@"opts": dict(defaults)@@"opts": defaults
+taboo-read@@1@@if n.startswith(".") or any(fnmatch.fnmatch(n, "*" + t) for t in TABOO):@@if n.startswith("."):
+include-ignored@@1@@            if w[0] == "include" and len(w) > 1:@@            if False:
+pattern-exact-only@@1@@if any(fnmatch.fnmatch(node_log, p) for p in r["patterns"]):@@if any(node_log == p for p in r["patterns"]):
+state-default@@1@@DEFAULT_STATE = "/var/lib/logrotate/status"@@DEFAULT_STATE = "/var/lib/logrotate.status"
+state-option-s@@1@@if a in ("-s", "--state") and j + 1 < len(args):@@if a in ("--state",) and j + 1 < len(args):
+state-option-eq@@1@@                        state = a[8:]@@                        state = a[7:]
+force-flag@@1@@elif a in ("-f", "--force"):@@elif a in ("--force",):
+invocation-test-counted@@1@@(k == 0 or toks[k - 1] in ("exec", "then", "else", "do", "{"))@@True
+double-coverage-one@@1@@        if len(ids) > 1:@@        if len(ids) > 2:
+overlap-threshold@@1@@if len(ids) > 1)@@if len(ids) > 2)
+overlap-counts-inactive@@1@@            if active:\n                for f in fires:@@            if True:\n                for f in fires:
+rotation-minute-floor@@1@@inv["job"]["sched"].match(time.gmtime(e - e % 60))@@inv["job"]["sched"].match(time.gmtime(e + 60))
+rotation-off-as-ok@@1@@        elif off:\n            check("rotation-on-schedule", "WARN"@@        elif False:\n            check("rotation-on-schedule", "WARN"
+rotation-tz-ignored@@1@@elif not has_minute or utc is not True:@@elif not has_minute:
+rotation-none-as-ok@@1@@        if not rot:\n            check("rotation-on-schedule", "UNKNOWN"@@        if False:\n            check("rotation-on-schedule", "UNKNOWN"
+retention-boundary@@1@@        elif len(rot) > keep:@@        elif len(rot) >= keep:
+retention-unknown-as-ok@@1@@        if keep is None:\n            check("retention", "UNKNOWN"@@        if False and keep is None:\n            check("retention", "UNKNOWN"
+last-write-sign@@1@@st["mtime"] - e, "fits "@@e - st["mtime"], "fits "
+gap-order@@1@@gaps = [rot[k + 1][0] - rot[k][0]@@gaps = [rot[k][0] - rot[k + 1][0]
+rate-age@@1@@            age = S.t - rot[-1][0]@@            age = S.t - rot[0][0]
+threshold-cross@@1@@cross = rot[-1][0] + thr / rate@@cross = S.t + thr / rate
+next-run-after-cross@@1@@if f >= cross and (nxt is None or f < nxt):@@if f >= S.t and (nxt is None or f < nxt):
+total-without-live@@1@@tot = sum(st["size"] for e, n, st in rot) + (cur["size"] if cur and cur["kind"] != "-" else 0)@@tot = sum(st["size"] for e, n, st in rot)
+size-k@@1@@{"": 1, "k": 1024,@@{"": 1, "k": 1000,
+size-m@@1@@"M": 1024 ** 2,@@"M": 1000 ** 2,
+state-missing-log-ok@@1@@            if miss:\n                verdict = "WARN"@@            if False:\n                verdict = "WARN"
+state-unknown-as-ok@@1@@            if body is None or not logs or lr_missing:@@            if False:
+tz-any-name@@1@@utc = all(re.search(@@utc = any(re.search(
+tz-missing-as-ok@@1@@    if utc is None:\n        check("timezone", "UNKNOWN"@@    if False:\n        check("timezone", "UNKNOWN"
+daemon-missing-as-ok@@1@@            check("cron-running", "FAIL"@@            check("cron-running", "OK"
+daemon-name-crond@@1@@if p["comm"] in ("cron", "crond")]@@if p["comm"] in ("cron",)]
+daemon-unknown-as-ok@@1@@        check("cron-running", "UNKNOWN", "no process list@@        check("cron-running", "OK", "no process list
+dead-unknown-as-ok@@1@@    if unknown_guard or unlisted or unread_scripts:@@    if False:
+timegm-leap-century@@1@@(yy % 4 == 0 and (yy % 100 != 0 or yy % 400 == 0)) else 365@@(yy % 4 == 0) else 365
+timegm-leap-feb@@1@@29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28@@28
+collect-no-redaction@@1@@        line, n = rx.subn(rep, line)@@        n = len(rx.findall(line))
+collect-redaction-count@@1@@        counter[0] += n@@        counter[0] += 1
+collect-size-cap@@1@@os.path.getsize(host) > MAXFILE@@os.path.getsize(host) > MAXFILE * 10
+collect-hash-of-other@@1@@hashlib.sha256(data).hexdigest(), len(data))@@hashlib.sha256(data[:-1]).hexdigest(), len(data))
+collect-reads-logs@@1@@        emit_dir(d, False)@@        emit_dir(d, True)
+collect-removed-package@@1@@and s and "installed" in s.group(1).split()[-1:]:@@and s:
+collect-missing-dir-line@@1@@            L.append("D %s -" % quote(path))@@            pass
+collect-no-end-marker@@1@@    L.append("#end")@@    L.append("#fin")
+collect-time-line@@1@@L.append("T %d %s" % (t, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))))@@L.append("T %d %s" % (t + 1, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))))
+snapshot-dir-leak@@1@@            elif ln == "E":\n                curdir = None@@            elif ln == "E":\n                pass
+snapshot-truncated-body@@1@@b = lines[i + k] if i + k < len(lines) else "|?"@@b = lines[i + k] if i + k < len(lines) else "| "
+exists-missing-as-unknown@@1@@        if st["kind"] == "-":\n            return False@@        if st["kind"] == "-":\n            return None
+collect-dotdot-not-clamped@@1@@            if p == "..":\n                cur = cur.rsplit("/", 1)[0] if cur else ""\n                continue@@            if False:\n                continue

@@ -1,0 +1,75 @@
+#cronaudit-snapshot v1
+T 1798867800 2027-01-02T05:30:00Z
+Z localtime /usr/share/zoneinfo/Etc/UTC
+Z timezone Etc/UTC
+P cron 3.0pl1-184ubuntu2
+P logrotate 3.21.0-2build1
+X /etc/crontab f 0644 0 100 1700000000
+F /etc/crontab 3
+| SHELL=/bin/sh
+| # the daily run
+| 25 6 * * * root test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; }
+D /etc/cron.d 2
+X /etc/cron.d/.placeholder f 0644 0 10 1700000000
+X /etc/cron.d/node-logrotate f 0644 0 90 1700000000
+E
+F /etc/cron.d/.placeholder 1
+| # keep
+F /etc/cron.d/node-logrotate 1
+| 0 */6 * * * root /usr/sbin/logrotate -s /var/log/postfiatd/.state /etc/logrotate.d/postfiatd
+D /var/spool/cron/crontabs 0
+E
+D /etc/cron.daily 3
+X /etc/cron.daily/cleanup f 0755 0 50 1700000000
+X /etc/cron.daily/notes.txt f 0755 0 50 1700000000
+X /etc/cron.daily/old f 0644 0 50 1700000000
+E
+F /etc/cron.daily/cleanup 2
+| #!/bin/sh
+| /usr/bin/find /tmp -mtime +7 -delete
+F /etc/cron.daily/notes.txt 1
+| /usr/bin/find /var -name x
+F /etc/cron.daily/old 1
+| /usr/bin/find /var -name y
+X /etc/logrotate.conf f 0644 0 40 1700000000
+F /etc/logrotate.conf 3
+| weekly
+| rotate 4
+| include /etc/logrotate.d
+D /etc/logrotate.d 1
+X /etc/logrotate.d/postfiatd f 0644 0 120 1700000000
+E
+F /etc/logrotate.d/postfiatd 8
+| /var/log/postfiatd/debug.log {
+|     size 50M
+|     rotate 3
+|     compress
+|     copytruncate
+|     dateext
+|     dateformat -%Y%m%d-%H%M%S
+| }
+X /etc/cron.daily d 0755 0 4096 1700000000
+X /etc/logrotate.d/postfiatd f 0644 0 120 1700000000
+X /run/systemd/system - 0 0 0 0
+X /tmp d 1777 0 4096 1700000000
+X /usr/bin/find f 0755 0 200000 1700000000
+X /usr/sbin/anacron - 0 0 0 0
+X /usr/sbin/cron f 0755 0 60000 1700000000
+X /usr/sbin/crond - 0 0 0 0
+X /usr/sbin/logrotate f 0755 0 90000 1700000000
+X /var/lib/logrotate/status - 0 0 0 0
+X /var/log/postfiatd/.state f 0640 0 70 1798848002
+B run-parts /usr/bin/run-parts
+F /var/log/postfiatd/.state 2
+| logrotate state -- version 2
+| "/var/log/postfiatd/debug.log" 2027-1-2-0:0:2
+D /var/log/postfiatd 4
+X /var/log/postfiatd/.state f 0640 0 70 1798848002
+X /var/log/postfiatd/debug.log f 0644 0 19800000 1798867800
+X /var/log/postfiatd/debug.log-20270101-180002.gz f 0644 0 4000000 1798826403
+X /var/log/postfiatd/debug.log-20270102-000002.gz f 0644 0 4100000 1798848004
+E
+C 1 0 1796000000 postfiatd
+C 7 1 1796000000 cron
+R 0
+#end

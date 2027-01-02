@@ -1,0 +1,22 @@
+R01 OK   sha256=2d7a5dd0e79089e6 bytes=26976 https://manpages.debian.org/bookworm/cron/crontab.5.en.html
+R02 OK   sha256=2d7a5dd0e79089e6 bytes=26976 https://manpages.debian.org/bookworm/cron/crontab.5.en.html
+R03 OK   sha256=6fc15120d717b01b bytes=12410 https://salsa.debian.org/debian/cron/-/raw/debian/3.0pl1-184/entry.c
+R04 OK   sha256=6fc15120d717b01b bytes=12410 https://salsa.debian.org/debian/cron/-/raw/debian/3.0pl1-184/entry.c
+R05 OK   sha256=9b707933cf4ab6d3 bytes=32006 https://manpages.debian.org/bookworm/cron/cron.8.en.html
+R06 OK   sha256=9b707933cf4ab6d3 bytes=32006 https://manpages.debian.org/bookworm/cron/cron.8.en.html
+R07 OK   sha256=a3ca45f72644565a bytes=18569 https://manpages.ubuntu.com/manpages/noble/man8/run-parts.8.html
+R08 OK   sha256=b4f5bf136afb6649 bytes=56001 https://manpages.ubuntu.com/manpages/noble/man8/logrotate.8.html
+R09 OK   sha256=b4f5bf136afb6649 bytes=56001 https://manpages.ubuntu.com/manpages/noble/man8/logrotate.8.html
+R10 OK   sha256=b4f5bf136afb6649 bytes=56001 https://manpages.ubuntu.com/manpages/noble/man8/logrotate.8.html
+R11 OK   sha256=37dd673750fc92c4 bytes=103698 https://raw.githubusercontent.com/logrotate/logrotate/3.21.0/logrotate.c
+R12 OK   sha256=37dd673750fc92c4 bytes=103698 https://raw.githubusercontent.com/logrotate/logrotate/3.21.0/logrotate.c
+R13 OK   sha256=fc01681aa6b51699 bytes=80507 https://raw.githubusercontent.com/logrotate/logrotate/3.21.0/config.c
+R14 OK   sha256=dac28bb4d5980820 bytes=4209 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/Dockerfile
+R15 OK   sha256=dac28bb4d5980820 bytes=4209 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/Dockerfile
+R16 OK   sha256=ddd2d070d3d6f2d0 bytes=929 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/scripts/docker-entrypoint.sh
+R17 OK   sha256=ddd2d070d3d6f2d0 bytes=929 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/scripts/docker-entrypoint.sh
+R18 OK   sha256=70fa6ebc9c9958b5 bytes=287 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/scripts/logrotate-postfiatd.conf
+R19 OK   sha256=8075ad74aef2f53f bytes=11063 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/src/libxrpl/basics/Log.cpp
+R20 OK   sha256=8075ad74aef2f53f bytes=11063 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/src/libxrpl/basics/Log.cpp
+R21 OK   sha256=62fb06484eb3a931 bytes=1387 https://raw.githubusercontent.com/postfiatorg/postfiatd/32723c15e686a2088f2c83017a6ff909d93822cd/src/xrpld/rpc/handlers/LogRotate.cpp
+references: 21 checked, 0 not confirmed

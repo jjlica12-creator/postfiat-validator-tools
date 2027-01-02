@@ -1,0 +1,13 @@
+# Side check, not part of the tool: the processes of the container's cgroup other than the node,
+# while the daily job was running. One ssh call, read-only (/proc and ps on the host), pipes only.
+#   P=$(sudo docker inspect -f "{{.State.Pid}}" postfiatd); date -u +%FT%TZ
+#   for c in $(cat /sys/fs/cgroup$(sed -n "s/^0:://p" /proc/$P/cgroup)/cgroup.procs); do [ "$c" = "$P" ] && continue
+#     printf "%s ppid=%s start=%s cmd=" $c "$(awk "{print \$4}" /proc/$c/stat)" "$(date -u -d "$(ps -o lstart= -p $c)" +%T)"
+#     sudo tr "\0" " " < /proc/$c/cmdline | cut -c1-120; echo; done
+2027-01-02T06:27:52Z
+1320 ppid=1178 start=18:14:36 cmd=cron 
+2038584 ppid=1320 start=06:25:01 cmd=CRON 
+2038585 ppid=2038584 start=06:25:01 cmd=/bin/sh -c test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; } 
+2038586 ppid=2038585 start=06:25:01 cmd=run-parts --report /etc/cron.daily 
+2038587 ppid=2038586 start=06:25:01 cmd=/bin/sh /etc/cron.daily/apt-compat 
+2038594 ppid=2038587 start=06:25:01 cmd=sleep 1581 

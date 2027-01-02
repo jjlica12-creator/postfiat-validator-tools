@@ -1,0 +1,25 @@
+# Side check, not part of the tool: the time stamps (first 35 characters of a line, nothing else)
+# on both sides of the newest rotation, read through /proc/PID/root on 2027-01-02 at 05:47:03 UTC.
+# Command (one ssh call, pipes only, nothing written on the host, nothing started in the container):
+#   P=$(sudo docker inspect -f "{{.State.Pid}}" postfiatd); D=/proc/$P/root/var/log/postfiatd
+#   sudo tail -n 3 $D/debug.log-20270102-000001 | cut -c1-35
+#   sudo head -n 3 $D/debug.log | cut -c1-35
+#   sudo tail -n 400 $D/debug.log-20270102-000001 | cut -c1-20 | grep -E "^2027-Jan-02 00:00:0[0-3]" | sort | uniq -c
+#   sudo head -n 400 $D/debug.log | cut -c1-20 | grep -E "^2027-Jan-02 00:00:0[0-5]" | sort | uniq -c
+# last 3 lines of the newest rotated copy (first 35 characters)
+2027-Jan-02 00:00:02.903584049 UTC 
+2027-Jan-02 00:00:02.953618597 UTC 
+2027-Jan-02 00:00:03.015979252 UTC 
+# first 3 lines of the live log (first 35 characters)
+2027-Jan-02 00:00:03.237624197 UTC 
+2027-Jan-02 00:00:03.467189906 UTC 
+2027-Jan-02 00:00:03.679370677 UTC 
+# lines in the copy stamped 00:00:00 to 00:00:03, per second
+      8 2027-Jan-02 00:00:00
+      1 2027-Jan-02 00:00:01
+     32 2027-Jan-02 00:00:02
+      1 2027-Jan-02 00:00:03
+# lines in the live log stamped 00:00:00 to 00:00:05, per second
+      3 2027-Jan-02 00:00:03
+      2 2027-Jan-02 00:00:04
+     31 2027-Jan-02 00:00:05

@@ -1,0 +1,57 @@
+#cronaudit-snapshot v1
+T 1798867800 2027-01-02T05:30:00Z
+Z localtime /usr/share/zoneinfo/America/Denver
+Z timezone America/Denver
+P cron 3.0pl1-184ubuntu2
+X /etc/crontab f 0644 0 300 1700000000
+F /etc/crontab 6
+| 0 * * * * root /usr/sbin/logrotate /etc/logrotate.conf
+| */30 * * * * root pkill -HUP postfiatd
+| 15 3 * * * root /usr/sbin/logrotate -s /var/log/postfiatd/.state /etc/logrotate.d/postfiatd
+| 45 2 * * * root /usr/local/bin/missing-tool --all
+| 5 5 * * * root test -e /run/systemd/system || /usr/bin/find /tmp -delete
+| 61 * * * * root /usr/bin/find /tmp
+D /etc/cron.d 1
+X /etc/cron.d/backup.sh f 0644 0 40 1700000000
+E
+F /etc/cron.d/backup.sh 1
+| 30 1 * * * root /usr/bin/find /var/backups
+X /etc/logrotate.conf f 0644 0 40 1700000000
+F /etc/logrotate.conf 2
+| weekly
+| include /etc/logrotate.d
+D /etc/logrotate.d 2
+X /etc/logrotate.d/postfiatd f 0644 0 120 1700000000
+X /etc/logrotate.d/postfiatd.dpkg-old f 0644 0 120 1700000000
+E
+F /etc/logrotate.d/postfiatd 5
+| /var/log/postfiatd/debug.log {
+|     daily
+|     rotate 2
+|     compress
+| }
+F /etc/logrotate.d/postfiatd.dpkg-old 3
+| /var/log/postfiatd/old.log {
+|     rotate 9
+| }
+X /run/systemd/system d 0755 0 40 1700000000
+X /tmp d 1777 0 4096 1700000000
+X /usr/bin/find f 0755 0 200000 1700000000
+X /usr/local/bin/missing-tool - 0 0 0 0
+X /usr/sbin/logrotate f 0755 0 90000 1700000000
+X /var/backups d 0755 0 4096 1700000000
+B pkill /usr/bin/pkill
+F /var/lib/logrotate/status 1
+| logrotate state -- version 2
+F /var/log/postfiatd/.state 2
+| logrotate state -- version 2
+| "/var/log/postfiatd/debug.log" 2027-1-2-3:15:0
+D /var/log/postfiatd 4
+X /var/log/postfiatd/debug.log f 0644 0 1000 1798867800
+X /var/log/postfiatd/debug.log.1 f 0644 0 2000 1798848004
+X /var/log/postfiatd/debug.log.2.gz f 0644 0 300 1798826403
+X /var/log/postfiatd/debug.log.3.gz f 0644 0 400 1798800000
+E
+C 1 0 1796000000 postfiatd
+R 0
+#end

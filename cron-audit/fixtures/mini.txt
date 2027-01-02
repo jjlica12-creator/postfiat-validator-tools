@@ -1,0 +1,5 @@
+#cronaudit-snapshot v1
+T 1798867800 2027-01-02T05:30:00Z
+X /etc/crontab f 0644 0 60 1700000000
+F /etc/crontab 1
+| 17 * * * * root cd / && run-parts --report /etc/cron.hourly

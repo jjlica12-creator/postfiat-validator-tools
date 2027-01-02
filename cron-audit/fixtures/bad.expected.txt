@@ -1,0 +1,35 @@
+# Worked by hand from fixtures/bad.txt before the tool was run on it.
+# Time zone America/Denver: WARN, and rotation times cannot be matched to a UTC schedule: UNKNOWN.
+# No cron process among the container's processes: FAIL.
+# /etc/crontab line 6 has minute 61: FAIL. Five usable job lines in one file.
+# /etc/cron.d/backup.sh has a dot in its name and one job line: WARN.
+# /usr/local/bin/missing-tool does not exist: FAIL.
+# J2 sends a signal to postfiatd: FAIL.
+# The rule for debug.log has neither copytruncate nor a postrotate step: FAIL.
+# J1 (whole configuration) and J3 (the node's rule) both cover debug.log: WARN.
+# J5 is switched off by its guard (/run/systemd/system exists): WARN.
+# J1 '0 * * * *' and J2 '*/30 * * * *' both fire at every full hour: 168 minutes in 7 days; first 06:00.
+# (J5 is inactive and is not counted; J3 03:15 and J4 02:45 share no minute with the others.)
+# Three rotated copies (.1, .2.gz, .3.gz), rule keeps 2: WARN. Bytes: 1000 + 2000 + 300 + 400 = 3700.
+# The state file of J1's run lists no log although debug.log exists: WARN.
+# postfiatd.dpkg-old is a taboo extension and must not be read (no rule for old.log appears).
+    fires: 24 in the next 24 h, 168 in the next 7 days; next: 2027-01-02T06:00:00Z, 2027-01-02T07:00:00Z, 2027-01-02T08:00:00Z
+    fires: 48 in the next 24 h, 336 in the next 7 days; next: 2027-01-02T06:00:00Z, 2027-01-02T06:30:00Z, 2027-01-02T07:00:00Z
+    guard: /run/systemd/system exists, so the rest of the line never runs
+  ignored by cron: /etc/cron.d/backup.sh (name has characters other than letters, digits, _ and -; 1 job line(s) inside)
+rotated copies of the node log: 3
+    bytes held by the live log and its rotated copies: 3700
+WARN    timezone
+FAIL    cron-running
+FAIL    crontab-parse
+WARN    crond-ignored-files
+FAIL    commands-exist
+FAIL    node-impact
+FAIL    node-log-reopen
+WARN    double-coverage
+WARN    dead-jobs
+WARN    overlap                168 minute(s) in the next 7 days start more than one job; first: 2027-01-02T06:00:00Z J1+J2
+UNKNOWN rotation-on-schedule
+WARN    retention              3 rotated copies, rule keeps 2
+WARN    state-files
+summary: 0 OK, 7 WARN, 5 FAIL, 1 UNKNOWN
